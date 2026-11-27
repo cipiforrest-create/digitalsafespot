@@ -127,7 +127,7 @@ export const cluster4Localized = [
         ['How many short videos per month does a small business need?', 'Two to three quality posts per week (including 4–8 short videos a month) are enough when topics answer real buyer questions.'],
         ['How much does the Content System cost at Digital X?', 'Content System starts at 249 KM a month; on-site Content Day filming and travel scope are confirmed in writing upfront.'],
       ],
-      related: [['/en/usluge/video-proizvoda/', 'Product video'], ['/en/usluge/produkcija-sadrzaja/', 'Content production'], ['/en/shop/product/content-system/', 'Content System — from 249 KM/mo']],
+      related: [['/en/usluge/video-proizvoda/', 'Product video'], ['/en/usluge/produkcija-sadrzaja/', 'Content production'], ['/en/shop/product/content-system/', 'Content System — from 249 KM/mo'], ['/en/znanje/meta-oglasi-kreativa-i-testiranje/', 'How to test video creatives in Meta Ads']],
     },
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Kurzvideos & Content Day', '/de/znanje/kratki-video-reels-tiktok-produkcija/']],
@@ -149,7 +149,7 @@ export const cluster4Localized = [
         ['Wie viele Kurzvideos pro Monat braucht ein kleines Unternehmen?', 'Zwei bis drei hochwertige Beiträge pro Woche (inklusive 4–8 Kurzvideos im Monat) reichen aus, wenn die Themen echte Kundenfragen beantworten.'],
         ['Was kostet das Content-System bei Digital X?', 'Das Content-System startet ab 249 KM monatlich; Vor-Ort-Drehtage (Content Day) und Reisekosten werden vorab schriftlich bestätigt.'],
       ],
-      related: [['/de/usluge/video-proizvoda/', 'Produktvideo'], ['/de/usluge/produkcija-sadrzaja/', 'Content-Produktion'], ['/de/shop/product/content-system/', 'Content-System — ab 249 KM/Monat']],
+      related: [['/de/usluge/video-proizvoda/', 'Produktvideo'], ['/de/usluge/produkcija-sadrzaja/', 'Content-Produktion'], ['/de/shop/product/content-system/', 'Content-System — ab 249 KM/Monat'], ['/de/znanje/meta-oglasi-kreativa-i-testiranje/', 'Video-Creatives für Meta Ads testen']],
     },
   },
   {

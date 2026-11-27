@@ -1,17 +1,27 @@
-import { EDITORIAL_POLICY_URL, GBP_MAP_URL, ROBOTS_INDEX_CONTENT, SAME_AS } from './entity-profile.mjs';
+import {
+  BUSINESS_GEO,
+  DIGITAL_SHIPPING_DETAILS,
+  EDITORIAL_POLICY_URL,
+  GBP_MAP_URL,
+  ROBOTS_INDEX_CONTENT,
+  SAME_AS,
+  SERVICE_COUNTRIES,
+  merchantReturnPolicy,
+} from './entity-profile.mjs';
 
 const SITE_ORIGIN = 'https://digital-x-marketing.com';
 const LOGO_URL = `${SITE_ORIGIN}/assets/icon-512.png`;
-const UPDATED_DATE = '2026-09-09';
+const UPDATED_DATE = '2026-11-27';
 
 const config = (value) => Object.freeze(value);
 
 export const SERVICE_ROUTES = new Map([
   ['/usluge/ai-automatizacija/', config({
     sourcePath: '/landing-ai.html',
-    title: 'AI automatizacija poslovanja Sarajevo i BiH | Digital X',
-    description: 'AI automatizacija poslovanja u Sarajevu i BiH: chatbotovi, booking, podsjetnici i povezivanje CRM-a. Početni workflow od 349 KM, nakon dogovora o opsegu.',
+    title: 'AI automatizacija poslovanja Sarajevo i BiH — od 349 KM | Digital X',
+    description: 'AI automatizacija poslovanja u Sarajevu i BiH od 349 KM (≈ €178): chatbotovi, booking, podsjetnici i CRM tokovi. Zakažite besplatne konsultacije.',
     h1Html: 'AI automatizacija poslovanja za firme u <span class="grad-text">Sarajevu i BiH.</span>',
+    answer: 'AI automatizacija poslovanja u Digital X počinje od 349 KM (≈ €178) jednokratno za Automation Starter workflow. Povezujemo upite sa weba, društvenih mreža, emaila i CRM-a kako bi firma brže odgovarala klijentima, smanjila ručni unos i zadržala ljudsku kontrolu nad važnim odlukama.',
     serviceType: 'AI automation and chatbot',
     offer: { price: 349, description: 'Početna jednokratna cijena Automation Starter workflowa; opseg i integracije dogovaraju se zasebno.' },
     image: '/media/live/service-automation.webp',
@@ -21,13 +31,16 @@ export const SERVICE_ROUTES = new Map([
       ['Da li AI asistent radi 24/7?', 'Da. Asistent može odgovarati na odobrena pitanja u bilo koje vrijeme, prikupljati kontakt i predati razgovor čovjeku kada korisnik to traži ili odgovor nije siguran.'],
       ['Može li se povezati sa postojećim alatima?', 'Da, kada alat ima odgovarajući API ili integraciju. Prije izvedbe se definišu izvori podataka, dozvoljene radnje i gdje se čuva evidencija.'],
       ['Kako počinje projekat automatizacije?', 'Počinje mapiranjem jednog konkretnog procesa i mjerljivog cilja. Nakon toga se pravi demo ili prva faza prije širenja na dodatne tokove.'],
+      ['Koliko košta uvođenje AI automatizacije?', 'Automation Starter za jedan jasno definisan poslovni tok kreće od 349 KM (≈ €178) jednokratno, dok AI prodajni asistent kreće od 490 KM (≈ €251). Konačna cijena potvrđuje se pisanom ponudom prije rada.'],
+      ['Kako sprečavate netačne AI odgovore?', 'Asistent radi nad odobrenim internim dokumentima i pravilima firme, a osjetljive akcije poput ponuda, otkazivanja ili refundacija ostaju pod ljudskom potvrdom.'],
     ],
   })],
   ['/usluge/seo-aeo-geo/', config({
     sourcePath: '/landing-seo.html',
-    title: 'SEO, AEO i GEO optimizacija Sarajevo i BiH | Digital X',
-    description: 'SEO, AEO i GEO optimizacija za firme u Sarajevu i BiH od 249 KM mjesečno: tehnički SEO, lokalna vidljivost, sadržaj, schema i praćenje rezultata.',
+    title: 'SEO, AEO i GEO optimizacija Sarajevo i BiH — od 249 KM | Digital X',
+    description: 'SEO, AEO i GEO optimizacija za firme u BiH i regionu od 249 KM/mj (≈ €127): tehnički SEO, lokalni Google Maps, schema i AI vidljivost. Zatražite analizu.',
     h1Html: 'SEO, AEO i GEO optimizacija za <span class="grad-text">Google i AI pretragu.</span>',
+    answer: 'SEO, AEO i GEO optimizacija u Digital X počinje od 249 KM mjesečno (≈ €127) i spaja tehnički SEO, lokalni Google Business Profile, strukturirane JSON-LD podatke i sadržaj oblikovan kroz direktne odgovore za Google Search, AI Overviews, ChatGPT i Perplexity.',
     serviceType: 'SEO, local SEO, GEO and AEO optimization',
     offer: { price: 249, perMonth: true, description: 'Početna mjesečna cijena SEO, AEO i GEO usluge; konačan obim potvrđuje se ponudom.' },
     image: '/media/live/service-seo.webp',
@@ -37,6 +50,8 @@ export const SERVICE_ROUTES = new Map([
       ['Da li AEO zamjenjuje klasični SEO?', 'Ne. AEO se gradi na kvalitetnom SEO temelju. Jasna struktura, autoritet, odgovori i schema pomažu i klasičnoj pretrazi i AI sistemima.'],
       ['Da li radite Google Maps i lokalnu vidljivost?', 'Da. Lokalna optimizacija uključuje Google Business Profile kada je firma podobna, konzistentne poslovne podatke, kategorije, usluge, recenzije i lokalne landing signale.'],
       ['Kako mjerite rezultat?', 'Search Console, GA4 i poslovne konverzije koristimo zajedno: pratimo upite, landing stranice, pozicije, organski promet i stvarne lead događaje.'],
+      ['Kada se vide prvi pomaci u SEO i AI pretrazi?', 'Tehničke popravke, indeksacija i strukturirani podaci djeluju u prvih nekoliko sedmica nakon objave, dok konkurentni organski upiti obično traže 3 do 6 mjeseci kontinuiranog rada.'],
+      ['Možete li garantovati prvo mjesto na Googleu ili u ChatGPT-u?', 'Ne — niko ozbiljan ne može garantovati poziciju na algoritmima trećih strana. Garantujemo čist tehnički temelj, provjerljivu strukturu i transparentno mjerenje upita.'],
     ],
   })],
   ['/usluge/izrada-web-stranica/', config({
@@ -44,8 +59,9 @@ export const SERVICE_ROUTES = new Map([
     // EN/DE translations of this service still live at their legacy URLs.
     alternates: { en: '/en/landing-web.html', de: '/de/landing-web.html' },
     title: 'Izrada web stranica Sarajevo i BiH — od 449 KM | Digital X',
-    description: 'Izrada web stranica u Sarajevu i BiH od 449 KM: mobilni dizajn, osnovni SEO, kontakt forme i analitika. Tipičan rok 7–14 radnih dana po dogovoru.',
+    description: 'Izrada web stranica u Sarajevu i BiH od 449 KM (≈ €230), landing od 199 KM: brz mobilni dizajn, tehnički SEO, schema i mjerenje upita za 7–14 radnih dana.',
     h1Html: 'Izrada web stranica u <span class="grad-text">Sarajevu i BiH.</span>',
+    answer: 'Izrada prezentacijske web stranice u Digital X počinje od 449 KM (≈ €230), jednostranični landing za kampanje od 199 KM (≈ €102), a e-commerce web shop od 2.490 KM (≈ €1.273). Tipičan rok isporuke je 7–14 radnih dana uz uključen mobilni prikaz, tehnički SEO, JSON-LD strukturu i mjerenje upita.',
     serviceType: 'Web design and web development',
     offer: { price: 449, description: 'Početna jednokratna cijena prezentacijske stranice; rok i opseg potvrđuju se u ponudi.' },
     image: '/media/live/service-web.webp',
@@ -55,14 +71,18 @@ export const SERVICE_ROUTES = new Map([
       ['Da li je SEO uključen u izradu?', 'Tehnička SEO osnova, semantična struktura, metadata, sitemap, schema i mjerenje su dio ispravne izrade. Kontinuirani SEO sadržaj i rast ugovaraju se prema cilju.'],
       ['Da li stranica radi dobro na mobitelu?', 'Da. Dizajn i interakcije se provjeravaju za mobilne uređaje, uz kontrolu slike, fontova, animacija i učitavanja kako bi iskustvo ostalo brzo.'],
       ['Možete li povezati forme, CRM i analitiku?', 'Da. Forme se mogu povezati sa emailom, CRM-om i automatizacijama, a GA4/GTM se postavljaju da mjere stvarne lead događaje umjesto samo posjeta.'],
+      ['Koliko košta izrada web stranice u BiH i šta ulazi u cijenu?', 'Landing stranica za jednu ponudu kreće od 199 KM (≈ €102), poslovna prezentacijska web stranica od 449 KM (≈ €230), Smart Website Launch paket od 499 KM (≈ €255), a online trgovina od 2.490 KM (≈ €1.273). Tačan obim i faze potvrđuju se pisanom ponudom prije početka rada.'],
+      ['Ostaje li web stranica i domena u našem vlasništvu?', 'Da. Nakon završetka i uplate dogovorenog obima, klijent ima puni pristup domeni, sadržaju i zakupljenim računima, uz mogućnost mjesečnog održavanja od 49 KM ili samostalnog upravljanja.'],
     ],
   })],
   ['/usluge/google-business-profile/', config({
     sourcePath: '/google-business-profile.html',
-    title: 'Google Business Profile optimizacija | Digital X',
-    description: 'Google Business Profile optimizacija za firme koje žele više vidljivosti na Google Mapsu: kategorije, usluge, recenzije, sadržaj i mjerenje poziva i upita.',
+    title: 'Google Business Profile optimizacija Sarajevo i BiH | Digital X',
+    description: 'Google Business Profile optimizacija u Sarajevu i BiH (u sklopu lokalnog SEO paketa od 249 KM/mj): kategorije, Google Maps vidljivost, recenzije i pozivi.',
     h1Html: 'Google Business Profile optimizacija za <span class="grad-text">više poziva, ruta i upita.</span>',
+    answer: 'Google Business Profile optimizacija usklađuje kategorije, usluge, radno vrijeme, fotografije, recenzije i lokalni web landing kako bi firme u Sarajevu, BiH i regionu dobile više direktnih poziva, uputa za dolazak i kvalifikovanih upita sa Google Mapa i lokalne pretrage.',
     serviceType: 'Google Business Profile optimization and local SEO',
+    offer: { price: 249, perMonth: true, description: 'Dostupno kroz lokalni SEO / GEO / AEO paket od 249 KM mjesečno ili zasebno dogovorenu postavku profila.' },
     image: '/media/live/service-seo.webp',
     defaultAlt: 'Google Business Profile optimizacija — Digital X',
     faqs: [
@@ -70,6 +90,8 @@ export const SERVICE_ROUTES = new Map([
       ['Šta optimizujete na profilu?', 'Primarnu i dodatne kategorije, usluge, opis, radno vrijeme, fotografije, linkove, objave, pitanja i odgovore te konzistentnost podataka sa web stranicom.'],
       ['Da li možete garantovati prvo mjesto na Google Mapsu?', 'Ne. Lokalni rezultati zavise od relevantnosti, udaljenosti i autoriteta. Cilj je ukloniti tehničke i sadržajne slabosti i povećati kvalitet signala koje možemo kontrolisati.'],
       ['Kako pratite rezultate Google Business profila?', 'Pratimo klikove prema webu, pozive i druge dostupne interakcije, lokalne upite u Search Consoleu i lead događaje u GA4/GTM-u.'],
+      ['Šta ako imamo više poslovnica ili radimo u više gradova?', 'Svaka stvarna fizička poslovnica sa osobljem dobija zaseban verifikovan profil i povezanu lokalnu podstranicu na webu, dok service-area firme definišu područje pružanja usluge u skladu s Google pravilima.'],
+      ['Pomažete li oko verifikacije i odgovaranja na recenzije?', 'Da. Pripremamo profil i web signale prije verifikacije kako bi proces prošao bez blokada, te uvodimo strukturiran proces prikupljanja i profesionalnog odgovaranja na Google recenzije.'],
     ],
   })],
 ]);
@@ -193,6 +215,35 @@ function extractVisibleFaqs(html) {
   return entries;
 }
 
+function mergeAndInjectFaqs(html, routeFaqs = []) {
+  const visible = extractVisibleFaqs(html);
+  if (!visible.length) return { html, faqs: routeFaqs };
+  const seen = new Set(visible.map(([q]) => q.toLowerCase()));
+  const extra = routeFaqs.filter(([q]) => !seen.has(q.toLowerCase()));
+  if (!extra.length) return { html, faqs: visible };
+  const extraCards = extra
+    .map(([q, a]) => `<div class="card reveal"><h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p></div>`)
+    .join('');
+  let patched = false;
+  const updatedHtml = String(html).replace(
+    /(<section\b(?=[^>]*\bid=["']faq["'])[^>]*>[\s\S]*?<div\b[^>]*\bclass=["'][^"']*\bgrid\b[^"']*["'][^>]*>[\s\S]*?)(<\/div>\s*<\/div>\s*<\/section>)/i,
+    (_m, before, close) => {
+      patched = true;
+      return `${before}${extraCards}${close}`;
+    },
+  );
+  return { html: updatedHtml, faqs: patched ? [...visible, ...extra] : visible };
+}
+
+function injectAnswerAndFreshness(html, route, pathname) {
+  if (!route.answer || /\bdx-service-answer\b/i.test(html)) return html;
+  const webComparison = pathname === '/usluge/izrada-web-stranica/'
+    ? `<div style="overflow-x:auto;margin-top:20px"><table style="width:100%;border-collapse:collapse;font-size:.92rem">caption_placeholder<thead><tr style="border-bottom:1px solid rgba(255,255,255,.16)"><th style="text-align:left;padding:10px">Tip stranice</th><th style="text-align:left;padding:10px">Početna cijena</th><th style="text-align:left;padding:10px">Tipičan rok</th><th style="text-align:left;padding:10px">Najbolje za</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(255,255,255,.08)"><td style="padding:10px"><strong>Landing stranica</strong></td><td style="padding:10px">od 199 KM (≈ €102)</td><td style="padding:10px">3–7 radnih dana</td><td style="padding:10px">Jedna ponuda i plaćene Google / Meta kampanje</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,.08)"><td style="padding:10px"><strong>Prezentacijska web stranica</strong></td><td style="padding:10px">od 449 KM (≈ €230)</td><td style="padding:10px">7–14 radnih dana</td><td style="padding:10px">Uslužne firme, klinike, advokati i B2B timovi</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,.08)"><td style="padding:10px"><strong>Smart Website Launch</strong></td><td style="padding:10px">od 499 KM (≈ €255)</td><td style="padding:10px">7–14 radnih dana</td><td style="padding:10px">3D/cinematic web + AI asistent za upite</td></tr><tr><td style="padding:10px"><strong>E-commerce Launch</strong></td><td style="padding:10px">od 2.490 KM (≈ €1.273)</td><td style="padding:10px">2–4 sedmice</td><td style="padding:10px">Online prodaja, katalog, dostava i naplata</td></tr></tbody></table></div>`.replace('caption_placeholder', '<caption style="text-align:left;font-weight:600;margin-bottom:8px">Poređenje paketa izrade web stranica (BiH i region)</caption>')
+    : '';
+  const block = `<div class="dx-service-answer card" style="margin-top:22px;padding:18px 20px"><p style="margin:0 0 6px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75">Kratak odgovor · Zadnje ažurirano: <time datetime="${UPDATED_DATE}">27. 11. 2026.</time> · <a href="/tim/">Digital X tim</a></p><p style="margin:0;line-height:1.65">${escapeHtml(route.answer)}</p>${webComparison}</div>`;
+  return String(html).replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>(?:\s*<p\b[^>]*class=["'][^"']*sec-sub[^"']*["'][^>]*>[\s\S]*?<\/p>)?)/i, `$1\n${block}`);
+}
+
 function normalizeRelativeAssetUrls(html) {
   return String(html)
     .replace(/\bsrc=(["'])(?!\/|https?:|data:|blob:)((?:js|css|assets|media|fonts)\/[^"']+)\1/gi, (_m, quote, path) => `src=${quote}/${path}${quote}`)
@@ -206,6 +257,8 @@ function schemaMarkup(pathname, route, faqs = route.faqs) {
   const localBusinessId = `${SITE_ORIGIN}/#local-business`;
   const websiteId = `${SITE_ORIGIN}/#website`;
   const serviceId = `${canonical}#service`;
+  const returnPolicy = merchantReturnPolicy('bs');
+  const serviceTitle = route.title.replace(/\s*(?:—|\|).*$/, '').trim();
   const graph = [
     {
       '@type': 'Organization',
@@ -220,18 +273,8 @@ function schemaMarkup(pathname, route, faqs = route.faqs) {
       image: LOGO_URL,
       founder: { '@type': 'Organization', name: 'Digital X' },
       publishingPrinciples: EDITORIAL_POLICY_URL,
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: ['BA', 'HR', 'RS', 'ME', 'DE', 'AT', 'CH'],
-        returnPolicyCountry: 'BA',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 15,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-        refundType: 'https://schema.org/FullRefund',
-        merchantReturnLink: `${SITE_ORIGIN}/otkazivanje-povrat.html`,
-      },
-      address: { '@type': 'PostalAddress', streetAddress: 'Stupska bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
+      hasMerchantReturnPolicy: returnPolicy,
+      address: { '@type': 'PostalAddress', streetAddress: 'Patriotske lige bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
       sameAs: [...SAME_AS],
     },
     {
@@ -245,10 +288,10 @@ function schemaMarkup(pathname, route, faqs = route.faqs) {
       hasMap: GBP_MAP_URL,
       parentOrganization: { '@id': organizationId },
       logo: { '@type': 'ImageObject', '@id': `${organizationId}-logo`, url: LOGO_URL },
-      address: { '@type': 'PostalAddress', streetAddress: 'Stupska bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
-      geo: { '@type': 'GeoCoordinates', latitude: 43.8419, longitude: 18.3245 },
+      address: { '@type': 'PostalAddress', streetAddress: 'Patriotske lige bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
+      geo: BUSINESS_GEO,
       openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' }],
-      areaServed: ['BA', 'HR', 'RS', 'ME', 'DE', 'AT', 'CH'],
+      areaServed: [...SERVICE_COUNTRIES],
     },
     {
       '@type': 'WebSite',
@@ -271,9 +314,18 @@ function schemaMarkup(pathname, route, faqs = route.faqs) {
       inLanguage: 'bs',
     },
     {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Digital X', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Usluge', item: `${SITE_ORIGIN}/usluge/` },
+        { '@type': 'ListItem', position: 3, name: serviceTitle, item: canonical },
+      ],
+    },
+    {
       '@type': 'Service',
       '@id': serviceId,
-      name: route.title.replace(/\s*\|.*$/, ''),
+      name: serviceTitle,
       serviceType: route.serviceType,
       description: route.description,
       url: canonical,
@@ -282,8 +334,12 @@ function schemaMarkup(pathname, route, faqs = route.faqs) {
       ...(route.offer ? {
         offers: {
           '@type': 'Offer',
+          url: canonical,
           priceCurrency: 'BAM',
           price: route.offer.price,
+          availability: 'https://schema.org/InStock',
+          shippingDetails: DIGITAL_SHIPPING_DETAILS,
+          hasMerchantReturnPolicy: returnPolicy,
           description: route.offer.description,
           ...(route.offer.perMonth ? {
             priceSpecification: {
@@ -295,7 +351,7 @@ function schemaMarkup(pathname, route, faqs = route.faqs) {
           } : {}),
         },
       } : {}),
-      areaServed: ['BA', 'HR', 'RS', 'ME', 'DE', 'AT', 'CH'],
+      areaServed: [...SERVICE_COUNTRIES],
       mainEntityOfPage: { '@id': `${canonical}#webpage` },
     },
     {
@@ -356,11 +412,19 @@ export function replaceLegacyServiceLinks(source) {
 }
 
 function relatedServicesMarkup(pathname) {
-  const items = [...SERVICE_ROUTES.entries()]
-    .filter(([path]) => path !== pathname)
-    .map(([path, route]) => `<a class="card" href="${path}"><h3>${escapeHtml(route.title.replace(/\s*\|.*$/, ''))}</h3><p>${escapeHtml(route.description)}</p></a>`)
-    .join('\n');
-  return `<section class="dx-related-services" aria-labelledby="dx-related-services-title"><div class="container center"><h2 class="sec-title" id="dx-related-services-title">Povezane usluge Digital X</h2><div class="grid g2" style="text-align:left;margin-top:30px">${items}</div><p style="margin-top:28px"><a href="/blog/">Praktični vodiči i odgovori →</a></p></div></section>`;
+  const extraLinks = pathname === '/usluge/izrada-web-stranica/'
+    ? [
+      ['/usluge/izrada-web-stranica/sarajevo/', 'Izrada web stranica Sarajevo — lokalni tim i cijene', 'Prezentacijske stranice od 449 KM, landing od 199 KM i e-commerce od 2.490 KM u Sarajevu.'],
+      ['/usluge/cinematic-web-stranice/', 'Cinematic web stranice — od 499 KM', 'Interaktivni scroll storytelling i 3D vizuelno iskustvo bez gubitka brzine.'],
+    ]
+    : [];
+  const items = [
+    ...extraLinks.map(([path, title, desc]) => `<a class="card" href="${path}"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p></a>`),
+    ...[...SERVICE_ROUTES.entries()]
+      .filter(([path]) => path !== pathname)
+      .map(([path, route]) => `<a class="card" href="${path}"><h3>${escapeHtml(route.title.replace(/\s*\|.*$/, ''))}</h3><p>${escapeHtml(route.description)}</p></a>`),
+  ].join('\n');
+  return `<section class="dx-related-services" aria-labelledby="dx-related-services-title"><div class="container center"><h2 class="sec-title" id="dx-related-services-title">Povezane usluge Digital X</h2><div class="grid g2" style="text-align:left;margin-top:30px">${items}</div><p style="margin-top:28px"><a href="/cjenovnik/">Kompletan cjenovnik usluga →</a> · <a href="/blog/">Praktični vodiči i odgovori →</a></p></div></section>`;
 }
 
 export function injectTrackingFallback(source) {
@@ -377,9 +441,11 @@ export function enhanceServiceHtml(source, pathname) {
   if (!route || typeof source !== 'string') return source;
   let html = stripSeoHead(source);
   html = normalizeRelativeAssetUrls(html);
-  const visibleFaqs = extractVisibleFaqs(html);
-  html = insertBeforeHeadClose(html, `${metadataMarkup(normalized, route)}\n${schemaMarkup(normalized, route, visibleFaqs.length ? visibleFaqs : route.faqs)}`);
   html = replaceFirstH1(html, route);
+  html = injectAnswerAndFreshness(html, route, normalized);
+  const { html: htmlWithFaqs, faqs } = mergeAndInjectFaqs(html, route.faqs);
+  html = htmlWithFaqs;
+  html = insertBeforeHeadClose(html, `${metadataMarkup(normalized, route)}\n${schemaMarkup(normalized, route, faqs)}`);
   html = addMissingImageAlts(html, route);
   html = replaceLegacyServiceLinks(html);
   html = decorateTracking(html);

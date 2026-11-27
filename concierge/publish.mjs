@@ -2,17 +2,23 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {createRequire} from 'node:module';
 import {load} from 'cheerio';
-import {filterGscSitemap} from '../lib/gsc-indexing.mjs';
-import {isServicePath,replaceLegacyServiceLinks} from '../lib/service-seo.mjs';
-import {isLegacyRedirectPath,movedPageEntries,movedPageTarget} from '../lib/routing-policy.mjs';
+import {NOINDEX_PATHS,filterGscSitemap} from '../lib/gsc-indexing.mjs';
+import {enhanceServiceHtml,isServicePath,replaceLegacyServiceLinks,sourcePathForService} from '../lib/service-seo.mjs';
+import {addResponsiveImageCandidates,normalizeHeadingHierarchy,removeEmptyHeadings} from '../lib/site-seo.mjs';
+import {enhanceStructuredDataHtml} from '../lib/structured-data-fixes.mjs';
+import {enhancePerformanceHtml} from '../lib/performance-html.mjs';
+import {enhanceSecondLayerHtml,shouldEnhanceSecondLayerPath} from '../lib/second-layer.mjs';
+import {isLegacyRedirectPath,localizeTrustLinks,movedPageEntries,movedPageTarget} from '../lib/routing-policy.mjs';
 import {readdirSync,statSync} from 'node:fs';
 import {localizePage} from './localize-pages.mjs';
+import {GBP_MAP_URL,SOCIAL_PROFILES} from '../lib/entity-profile.mjs';
 import {znanjePages} from './znanje/build.mjs';
 import {publishLocalizedZnanje} from './znanje/localize.mjs';
 const {offers,products}=createRequire(import.meta.url)('../.concierge/catalogue.cjs');
 const origin='https://digital-x-marketing.com';
 const routes=[{id:'home',production:'/'},...offers];
 const localizedRoutes=new Set(routes.map(p=>p.production));
+localizedRoutes.add('/cinematic-digitalx/');
 // Homepage only: the head stylesheets are inlined so the X hero (the LCP image) can paint without waiting for four
 // separate CSS requests. Every url() in these files is root-absolute, so the rules work unchanged inside <style>.
 const inlinedStyles=['/ai-concierge-preview/concierge.css','/ai-concierge-preview/agency.css','/ai-concierge-preview/visual-experience.css','/css/x-stage.css'];
@@ -39,14 +45,16 @@ function preloadModules(html){
  return html.replace(mainTag,()=>moduleGraph.map(f=>`<link rel="modulepreload" href="/${assetDir}${f}">`).join('')+mainTag);
 }
 // Homepage: start the late-discovered requests from <head> instead of ~120 KB into the HTML. The Bosnian letters
-// (č, ć, š, ž, đ) live in the latin-ext font, which every page needs; the 3D story's two stylesheets and the
-// script modules follow. Added after the hero image preload, which keeps the highest priority.
-const homeHints=['<link rel="preload" href="/assets/fonts/inter-var-latin-ext-a.woff2" as="font" type="font/woff2" crossorigin>',
- '<link rel="preload" href="/ai-concierge-preview/cinema-story.css" as="style">','<link rel="preload" href="/ai-concierge-preview/world.css" as="style">',
+// (č, ć, š, ž, đ) live in the latin-ext font, which every page needs — hoisted right next to inter-400-latin.woff2
+// near the top of <head> BEFORE inlined stylesheets so Bosnian diacritics never wait behind 95 KB of CSS.
+const latinFontPreload='<link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>';
+const latinExtFontPreload='<link rel="preload" href="/assets/fonts/inter-var-latin-ext-a.woff2" as="font" type="font/woff2" crossorigin>';
+const homeHints=['<link rel="preload" href="/ai-concierge-preview/cinema-story.css" as="style">','<link rel="preload" href="/ai-concierge-preview/world.css" as="style">',
  `<link rel="modulepreload" href="/${assetDir}main.js">`].join('');
 function hintHome(html){
  if(!html.includes('inter-var-latin-ext-a.woff2')||!html.includes('/ai-concierge-preview/cinema-story.css'))throw new Error('Homepage hints are out of date');
- return html.replace('</head>',()=>homeHints+'</head>');
+ const withFont=html.includes(latinFontPreload)?html.replace(latinFontPreload,()=>latinFontPreload+latinExtFontPreload):html.replace('</head>',()=>latinExtFontPreload+'</head>');
+ return withFont.replace('</head>',()=>homeHints+'</head>');
 }
 for(const p of routes){
  const source=readFileSync(`.concierge/pages/${p.id}.html`,'utf8');
@@ -63,60 +71,107 @@ for(const p of routes){
   mkdirSync(dirname(file),{recursive:true});writeFileSync(file,preloadModules(p.id==='home'?hintHome(inlineHeadStyles(html)):html));
  }
 }
+// Update local SEO cover on google-business-profile.html before pre-rendering static service pages.
+{const gbpFile='public/google-business-profile.html';if(existsSync(gbpFile)){const $=load(readFileSync(gbpFile,'utf8'));$('meta[property="og:image"]').attr('content',origin+'/media/review-2026/service-local-seo.webp');$('img[src*="service-seo"]').attr('src','/media/review-2026/service-local-seo.webp');writeFileSync(gbpFile,$.html());}}
+// Pre-render static service pages (/usluge/izrada-web-stranica/ and /usluge/google-business-profile/) into public/
+// so static link checks, sitemaps and CDN fallbacks resolve real files without needing runtime rewrites.
+for(const servicePath of ['/usluge/izrada-web-stranica/','/usluge/google-business-profile/']){
+ const targetFile=`public${servicePath}index.html`;
+ const srcPath=sourcePathForService(servicePath);
+ const srcFile=srcPath?`public${srcPath}`:null;
+ if(srcFile&&existsSync(srcFile)){
+  let rendered=enhanceServiceHtml(readFileSync(srcFile,'utf8'),servicePath);
+  rendered=removeEmptyHeadings(rendered);
+  rendered=normalizeHeadingHierarchy(rendered);
+  rendered=addResponsiveImageCandidates(rendered);
+  rendered=enhanceStructuredDataHtml(rendered,servicePath);
+  rendered=enhancePerformanceHtml(rendered);
+  mkdirSync(dirname(targetFile),{recursive:true});
+  writeFileSync(targetFile,rendered);
+ }
+}
 // Preserve existing translations and legacy URLs in the sitemap; add all published canonical pages.
 const localizedZnanjeUrls=publishLocalizedZnanje(localizedRoutes);
 const sitemap=load(filterGscSitemap(readFileSync('sitemap.xml','utf8')),{xmlMode:true});
 const urls=new Set([...sitemap('loc').map((i,e)=>sitemap(e).text()).get(),...routes.flatMap(p=>['','/en','/de'].map(prefix=>origin+prefix+p.production)),...znanjePages.map(p=>origin+p.path),...localizedZnanjeUrls]);
 const lastmod=new Map(znanjePages.map(p=>[origin+p.path,p.lastmod]));
-// Only 200 URLs: middleware-served service pages count; redirected legacy URLs never do.
-const inSitemap=p=>!isLegacyRedirectPath(p)&&(isServicePath(p)||existsSync('public'+p+(p.endsWith('/')?'index.html':'')));
+const staticNoindexExtras=new Set(['/en/uslovi.html','/de/uslovi.html']);
+const isExcludedFromSitemap=p=>isLegacyRedirectPath(p)||NOINDEX_PATHS.has(p)||staticNoindexExtras.has(p)||/^\/(?:(?:en|de)\/)?ai-concierge-preview(?:\/|$)/.test(p);
+// Only indexable 200 URLs: exclude redirected legacy URLs, NOINDEX_PATHS, localized terms, and /ai-concierge-preview/.
+const inSitemap=p=>!isExcludedFromSitemap(p)&&(isServicePath(p)||existsSync('public'+p+(p.endsWith('/')?'index.html':'')));
 writeFileSync('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...urls].sort().filter(u=>inSitemap(new URL(u).pathname)).map(u=>`<url><loc>${u}</loc>${lastmod.has(u)?`<lastmod>${lastmod.get(u)}</lastmod>`:''}</url>`).join('')}</urlset>`);
 // Site-wide link hygiene on the published HTML: point internal links straight at the final URL instead of a 301,
 // and give Bosnian pages that have EN/DE translations the reciprocal hreflang set their translations already carry.
 const localizedLegacy=[['landing-seo.html','usluge/seo-aeo-geo/'],['landing-ai.html','usluge/ai-automatizacija/']];
+const localizedLandingPaths = new Map([['/landing-web.html','/landing-web.html'], ['/usluge/izrada-web-stranica/','/landing-web.html'], ...localizedLegacy.map(([from,to])=>['/'+from,'/'+to])]);
 const htmlFiles=dir=>readdirSync(dir).flatMap(name=>{const f=`${dir}/${name}`;return statSync(f).isDirectory()?htmlFiles(f):f.endsWith('.html')?[f]:[];});
 for(const file of htmlFiles('public')){
  if(/^public\/cinematic-(?!digitalx)/.test(file))continue;
  const before=readFileSync(file,'utf8');
  const fileLang=/^public\/(en|de)\//.exec(file)?.[1];
+ const rel=file.slice('public'.length);
+ const prettyPath=rel.endsWith('/index.html')?rel.slice(0,-'index.html'.length):rel;
  let html=before;
+ // Bake PRODUCT_DEPTH and second-layer enrichment onto static /shop/product/* pages across BS, EN and DE.
+ if(/^\/(?:(?:en|de)\/)?shop\/product\/[^/]+\/$/.test(prettyPath)&&shouldEnhanceSecondLayerPath(prettyPath)){
+  html=enhanceSecondLayerHtml(html,prettyPath);
+ }
+ // Bake <meta name="robots" content="noindex,follow"> onto NOINDEX_PATHS (+ /en/uslovi.html, /de/uslovi.html).
+ if(NOINDEX_PATHS.has(prettyPath)||staticNoindexExtras.has(prettyPath)){
+  html=html.replace(/\s*<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi,'');
+  html=html.replace(/<\/head>/i,'<meta name="robots" content="noindex,follow">\n</head>');
+ }
  // On EN/DE pages a legacy Bosnian landing link should land on the same-language page, not the Bosnian one.
- if(fileLang)for(const [legacy,clean] of [...localizedLegacy,['landing-web.html','landing-web.html'],['usluge/izrada-web-stranica/','landing-web.html']])html=html.replaceAll(`"/${legacy}`,`"/${fileLang}/${clean}`).replaceAll(`${origin}/${legacy}`,`${origin}/${fileLang}/${clean}`);
+ if(fileLang)html=html.replace(/<a\b[^>]*>/gi,tag=>{
+  if(/\s(?:hreflang|lang)\s*=/i.test(tag))return tag;
+  return tag.replace(/(\shref\s*=\s*["'])(https:\/\/digital-x-marketing\.com)?(\/[^"'?#]*)(?=["'?#])/i,(match,prefix,host,path)=>{
+   const target=localizedLandingPaths.get(path);
+   return target?`${prefix}${host||''}/${fileLang}${target}`:match;
+  });
+ });
+ // Team, editorial and legal links on EN/DE pages go to the same-language copy (the switcher keeps its Bosnian link).
+ if(fileLang)html=localizeTrustLinks(html,fileLang,p=>existsSync('public'+p+(p.endsWith('/')?'index.html':'')));
  html=replaceLegacyServiceLinks(html);
  // Merged pages: link straight to the page that replaced them.
  for(const [moved,target] of movedPageEntries())html=html.replaceAll(`href="${moved}"`,`href="${target}"`).replaceAll(`href="${origin}${moved}"`,`href="${origin}${target}"`);
  for(const lang of ['en','de'])for(const [legacy,clean] of localizedLegacy)html=html.replaceAll(`"/${lang}/${legacy}`,`"/${lang}/${clean}`).replaceAll(`${origin}/${lang}/${legacy}`,`${origin}/${lang}/${clean}`);
- const rel=file.slice('public'.length);
- if(!/^\/(en|de)\//.test(rel)&&!isLegacyRedirectPath(rel)&&!/<link[^>]+hreflang=/i.test(html)&&existsSync(`public/en${rel}`)&&existsSync(`public/de${rel}`)){
-  const pretty=rel.endsWith('/index.html')?rel.slice(0,-'index.html'.length):rel;
+ if(!/^\/(en|de)\//.test(rel)&&!isLegacyRedirectPath(rel)&&!NOINDEX_PATHS.has(prettyPath)&&!/<link[^>]+hreflang=/i.test(html)&&existsSync(`public/en${rel}`)&&existsSync(`public/de${rel}`)){
+  const pretty=prettyPath;
   const links=[['bs',pretty],['en',`/en${pretty}`],['de',`/de${pretty}`],['x-default',pretty]].map(([l,p])=>`<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('\n');
   html=html.replace(/<\/head>/i,`${links}\n</head>`);
  }
  if(html!==before)writeFileSync(file,html);
 }
-// Translated guides now inherit the same editorial covers and markup during publication.
-const file='public/google-business-profile.html';if(existsSync(file)){const $=load(readFileSync(file,'utf8'));$('meta[property="og:image"]').attr('content',origin+'/media/review-2026/service-local-seo.webp');$('img[src*="service-seo"]').attr('src','/media/review-2026/service-local-seo.webp');writeFileSync(file,$.html());}
 console.log(`Published ${routes.length} canonical pages and updated sitemap.`);
 // llms.txt: a plain-text summary for AI assistants, built from the same catalogue as the pages so facts never drift.
-const kmPrice=p=>p.priceMinor==null?'procjena po zahtjevu':`${p.id==='smart-website-launch'?'':'od '}${(p.priceMinor/100).toLocaleString('bs-BA')} KM (${p.billing})`;
+const eurApprox=minor=>`≈ €${Math.round((minor/100)/1.95583).toLocaleString('en-US')}`;
+const kmPrice=p=>p.priceMinor==null?'procjena po zahtjevu':`${p.id==='smart-website-launch'?'':'od '}${(p.priceMinor/100).toLocaleString('bs-BA')} KM (${eurApprox(p.priceMinor)}, ${p.billing})`;
 const pageLine=p=>`- [${p.name}](${origin+(movedPageTarget(p.production)||p.production)}): ${p.intro}`;
 const group=test=>offers.filter(test).map(pageLine).join('\n');
-writeFileSync('public/llms.txt',[
+const llmsContent=[
  '# Digital X','',
  '> Digital X je digitalna agencija iz Sarajeva (Bosna i Hercegovina): web stranice i web shopovi, cinematic web iskustva, SEO/AEO/GEO, Google i Meta oglašavanje, sadržaj i AI automatizacija (AI asistenti, recepcionar, obrada upita).','',
  'English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovina. It builds websites and online shops, cinematic web experiences, SEO/AEO/GEO, Google and Meta ads, content and AI automation for businesses in Bosnia and Herzegovina, the region and the diaspora (Germany, Austria, Switzerland). Pages are available in Bosnian (/), English (/en/) and German (/de/). Digital X (digital-x-marketing.com) is not affiliated with similarly named agencies such as digitalxmarketing.com or digitalx-ai.com.','',
  '## Ukratko',
  '- Domena: digital-x-marketing.com. Digital X nije povezan s agencijama sličnog naziva kao što su digitalxmarketing.com ili digitalx-ai.com.',
- '- Sjedište: Stupska bb, 71000 Sarajevo, Bosna i Hercegovina',
+ '- Sjedište: Patriotske lige bb, 71000 Sarajevo, Bosna i Hercegovina',
  '- Klijenti: firme u BiH, regionu i dijaspori (Njemačka, Austrija, Švicarska)',
  '- Jezici: bosanski, hrvatski, srpski, engleski, njemački',
  '- Radno vrijeme: ponedjeljak–petak, 09:00–17:00',
- '- Cijene su početne; obim i dostupnost potvrđuju se prije ugovaranja.',
+ '- Cijene su početne (fiksni kurs: 1 EUR = 1,95583 KM); obim i dostupnost potvrđuju se prije ugovaranja.',
+ '- Vidljivost na Googleu ili u AI odgovorima nije garantovana.',
  '- Besplatna analiza sajta provjerava javni HTML i tehničke signale; ne mjeri AI pozicije, konverzije niti Core Web Vitals.',
  `- Detaljna verzija za AI sisteme: [llms-full.txt](${origin}/llms-full.txt)`,'',
+ '## International Pages (English & Deutsch)',
+ `- [English Home](${origin}/en/): Websites, SEO/AEO/GEO, Ads & AI Automation`,
+ `- [English Services](${origin}/en/usluge/) · [Pricing](${origin}/en/cjenovnik/) · [Digital Shop](${origin}/en/shop/) · [Contact](${origin}/en/kontakt.html)`,
+ `- [Deutsch Startseite](${origin}/de/): Websites, SEO/AEO/GEO, Kampagnen & KI-Automatisierung`,
+ `- [Deutsch Leistungen](${origin}/de/usluge/) · [Preisliste](${origin}/de/cjenovnik/) · [Digital Shop](${origin}/de/shop/) · [Kontakt](${origin}/de/kontakt.html)`,'',
  '## Početne cijene',
  ...products.map(p=>`- [${p.name}](${origin}/shop/product/${p.id}/): ${kmPrice(p)}. ${p.summary}`),'',
- '## Usluge',group(p=>p.production.startsWith('/usluge/')||['concierge','launch'].includes(p.id)),'',
+ '## Usluge',
+ `- [Izrada web stranica Sarajevo i BiH](${origin}/usluge/izrada-web-stranica/): Profesionalna izrada web stranica od 449 KM (≈ €230) za 7–14 radnih dana.`,
+ group(p=>p.production.startsWith('/usluge/')||['concierge','launch'].includes(p.id)),'',
  '## Vodiči',group(p=>p.id.startsWith('article-')),'',
  '## Blog: vodiči i članci',...znanjePages.map(p=>`- [${p.title}](${origin+p.path}): ${p.desc}`),'',
  '## Demo aplikacije',
@@ -125,26 +180,30 @@ writeFileSync('public/llms.txt',[
  '## Kontakt',
  '- Email: marketing@digital-x-marketing.com',
  '- Telefon i WhatsApp: +387 64 438 3566',
- '- Instagram: https://www.instagram.com/digitalxmarketing.ba',
+ ...SOCIAL_PROFILES.map(p=>`- ${p.name}: ${p.url}`),
+ `- Google Business Profile: ${GBP_MAP_URL}`,
  `- Web: ${origin}/`,''
-].join('\n'));
+].join('\n');
+writeFileSync('public/llms.txt',llmsContent);
+writeFileSync('llms.txt',llmsContent);
 writeFileSync('public/llms-full.txt',[
  '# Digital X Marketing — Kompletne činjenice, usluge, cijene i FAQ za AI sisteme','',
- '> Pravni naziv: Digital X Marketing (brend: Digital X / Digital X Sarajevo). Sjedište: Stupska bb, 71000 Sarajevo, Bosna i Hercegovina. Web: https://digital-x-marketing.com/. Email: marketing@digital-x-marketing.com. Telefon/WhatsApp: +387 64 438 3566. Jezici: BS, HR, SR, EN, DE.','',
+ '> Pravni naziv: Digital X Marketing (brend: Digital X / Digital X Sarajevo). Sjedište: Patriotske lige bb, 71000 Sarajevo, Bosna i Hercegovina. Web: https://digital-x-marketing.com/. Email: marketing@digital-x-marketing.com. Telefon/WhatsApp: +387 64 438 3566. Jezici: BS, HR, SR, EN, DE.','',
  '## 1. Identitet i područje rada',
  '- Osnivač i tim: Digital X',
- '- Adresa: Stupska bb, 71000 Sarajevo, Bosna i Hercegovina',
+ '- Adresa: Patriotske lige bb, 71000 Sarajevo, Bosna i Hercegovina',
  '- Radno vrijeme: ponedjeljak–petak, 09:00–17:00 CET',
  '- Tržišta: Bosna i Hercegovina (Sarajevo, Banja Luka, Mostar, Tuzla, Zenica), Hrvatska, Srbija, Crna Gora i dijaspora (Njemačka, Austrija, Švicarska)',
+ '- Višejezične verzije: Bosanski (`/`), English (`/en/`, `/en/usluge/`, `/en/cjenovnik/`, `/en/shop/`), Deutsch (`/de/`, `/de/usluge/`, `/de/cjenovnik/`, `/de/shop/`)',
  '- Politika rada: pisana ponuda i rok prije početka, vlasništvo nad domenom i nalozima ostaje na klijentu, bez izmišljenih statistika i bez garancija pozicija na Googleu ili u AI odgovorima.','',
- '## 2. Katalog usluga i početne cijene (KM / BAM)',
- ...products.map(p=>`- **${p.name}** (${kmPrice(p)}): ${p.summary} Uključuje: ${p.features.join(', ')}. URL: ${origin}/shop/product/${p.id}/`),'',
+ '## 2. Katalog usluga i početne cijene (KM / BAM i EUR po fiksnom kursu 1 EUR = 1,95583 KM)',
+ ...products.map(p=>`- **${p.name}** (${kmPrice(p)}): ${p.summary} Uključuje: ${p.features.join(', ')}. URL: ${origin}/shop/product/${p.id}/ | EN: ${origin}/en/shop/product/${p.id}/ | DE: ${origin}/de/shop/product/${p.id}/`),'',
  '## 3. Specijalizovane stranice usluga, gradova, industrija i vodiča',
  ...znanjePages.map(p=>`- **${p.title}** (${origin+p.path}): ${p.desc}`),'',
  '## 4. Česta pitanja (FAQ)',
- '- **Koliko košta izrada web stranice u Sarajevu i BiH?** Landing stranica kreće od 199 KM, prezentacijska stranica od 449 KM, Smart Website Launch (cinematic web do 5 stranica + AI asistent 3 mjeseca) košta 499 KM (isporuka 7–14 radnih dana), a web shop kreće od 2.490 KM.',
- '- **Koliko košta SEO, AEO i GEO optimizacija?** Paket SEO · GEO · AEO kreće od 249 KM mjesečno i uključuje tehnički SEO, lokalnu vidljivost (Google Business Profile), AEO strukturu odgovora, Schema.org podatke i mjerenje u Search Consoleu i GA4.',
- '- **Koliko košta AI chatbot za web stranicu?** AI prodajni asistent kreće od 490 KM uz održavanje od 149 KM mjesečno. Prvi prioritetni workflow automatizacije (Automation Starter) kreće od 349 KM jednokratno i postavlja se za 5–7 dana.',
- '- **Koliko košta ubrzanje spore web stranice?** Speed optimizacija kreće od 99 KM jednokratno uz izvještaj prije i poslije.',
+ '- **Koliko košta izrada web stranice u Sarajevu i BiH?** Landing stranica kreće od 199 KM (≈ €102), prezentacijska stranica od 449 KM (≈ €230), Smart Website Launch (cinematic web do 5 stranica + AI asistent 3 mjeseca) košta 499 KM (≈ €255, isporuka 7–14 radnih dana), a web shop kreće od 2.490 KM (≈ €1.273).',
+ '- **Koliko košta SEO, AEO i GEO optimizacija?** Paket SEO · GEO · AEO kreće od 249 KM (≈ €127) mjesečno i uključuje tehnički SEO, lokalnu vidljivost (Google Business Profile), AEO strukturu odgovora, Schema.org podatke i mjerenje u Search Consoleu i GA4.',
+ '- **Koliko košta AI chatbot za web stranicu?** AI prodajni asistent kreće od 490 KM (≈ €251) uz održavanje od 149 KM (≈ €76) mjesečno. Prvi prioritetni workflow automatizacije (Automation Starter) kreće od 349 KM (≈ €178) jednokratno i postavlja se za 5–7 dana.',
+ '- **Koliko košta ubrzanje spore web stranice?** Speed optimizacija kreće od 99 KM (≈ €51) jednokratno uz izvještaj prije i poslije.',
  '- **Da li Digital X garantuje prvo mjesto na Googleu ili preporuku u ChatGPT-u?** Ne. Pozicije i AI odgovori zavise od konkurencije i sistema trećih strana. Digital X garantuje pisani obim rada, tehničku ispravnost i transparentno mjerenje.',''
 ].join('\n'));

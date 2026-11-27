@@ -4,16 +4,68 @@ import {copyTranslations} from './seo-copy.mjs';
 
 const origin='https://digital-x-marketing.com';
 const attributes=['alt','title','aria-label','placeholder','data-feature','data-goal-prompt'];
+const optionalAttributes=['data-caption','data-caption-a','data-caption-b'];
 const reviewed=JSON.parse(readFileSync(new URL('./locales/reviewed.json',import.meta.url),'utf8'));
 const seoEditorialTranslations=JSON.parse(readFileSync(new URL('./locales/seo-editorial-2026-11.json',import.meta.url),'utf8'));
 // Homepage answer block, pricing table, FAQ and case studies (reviewed copy, key = Bosnian source: [en, de]).
 const homepageTranslations=JSON.parse(readFileSync(new URL('./locales/homepage-2026-11.json',import.meta.url),'utf8'));
+
+// Built-in translations for 3D world captions, deduplicated EN/DE titles, homepage makesOffer items and editorial stamps.
+const extraTranslations={
+ 'Inteligencija · AI usluge':['Intelligence · AI services','Intelligenz · KI-Leistungen'],
+ 'Digitalno iskustvo · web usluge':['Digital experience · web services','Digitales Erlebnis · Web-Leistungen'],
+ 'Četiri pokretača rasta':['Four growth drivers','Vier Wachstumstreiber'],
+ 'Upiti · analitika':['Enquiries · analytics','Anfragen · Analyse'],
+ 'DIGITAL X — Infrastruktura za rast':['DIGITAL X — Growth Infrastructure','DIGITAL X — Wachstumsinfrastruktur'],
+ 'Strategija, cinematic web, AI asistenti i marketing povezani u infrastrukturu za rast.':['Strategy, cinematic web, AI assistants and marketing connected into growth infrastructure.','Strategie, Cinematic Web, KI-Assistenten und Marketing verbunden zu einer Wachstumsinfrastruktur.'],
+ 'STAR Parfimerija | DIGITAL X':['STAR Perfumery — Case Study | DIGITAL X','STAR Parfümerie — Fallstudie | DIGITAL X'],
+ 'EYNNA Hair | DIGITAL X':['EYNNA Hair — E-Commerce Case Study | DIGITAL X','EYNNA Hair — E-Commerce-Fallstudie | DIGITAL X'],
+ 'Digital X — Cinematic Brand Experience':['Digital X — Cinematic Brand Experience (EN)','Digital X — Cinematic Markenerlebnis'],
+ 'Prisustvo koje se pamti.':['A presence that stays with you.','Eine Präsenz, die in Erinnerung bleibt.'],
+ 'Digital X discipline':['Digital X disciplines','Digital X Disziplinen'],
+ 'Web & E-commerce':['Web & E-commerce','Web & E-Commerce'],
+ 'Stranice i trgovine s fokusom na brzinu učitavanja, mobilni prikaz i konverzije.':['Websites and online stores built for fast loading, mobile clarity and conversions.','Websites und Onlineshops mit Fokus auf Ladezeit, mobile Darstellung und Konversionen.'],
+ 'Aplikacije':['Custom applications','Individuelle Anwendungen'],
+ 'Rješenja po mjeri vaših procesa: portali, booking, CRM i interni alati.':['Tailored software for your workflows: portals, booking, CRM and internal tools.','Maßgeschneiderte Lösungen für Ihre Prozesse: Portale, Buchung, CRM und interne Tools.'],
+ 'Tehnički SEO, lokalna vidljivost na Google Mapama, AEO odgovori i GEO struktura za AI pretraživače.':['Technical SEO, local Google Maps visibility, AEO answers and GEO entity structure for AI search.','Technisches SEO, lokale Google-Maps-Sichtbarkeit, AEO-Antworten und GEO-Struktur für KI-Suche.'],
+ 'Oglašavanje':['Paid advertising','Online-Werbung'],
+ 'Meta i Google kampanje povezane s landing stranicom i mjerenjem upita.':['Meta and Google campaigns connected to landing pages and lead tracking.','Meta- und Google-Kampagnen verknüpft mit Landingpage und Anfrage-Tracking.'],
+ 'Sadržaj & Produkcija':['Content & production','Content & Produktion'],
+ 'Plan sadržaja, copy, fotografija i kratki video formati.':['Content planning, copywriting, photography and short-form video.','Content-Planung, Copywriting, Fotografie und Kurzvideo-Formate.'],
+ 'AI Automatizacija':['AI automation','KI-Automatisierung'],
+ 'AI prodajni asistenti, podsjetnici, recenzije i povezani CRM tokovi.':['AI sales assistants, reminders, review workflows and connected CRM automations.','KI-Verkaufsassistenten, Erinnerungen, Bewertungsprozesse und verknüpfte CRM-Workflows.'],
+ 'Landing stranica':['Landing page','Landingpage'],
+ 'Jedna stranica, jedan cilj. Spremna za oglase.':['One page, one goal — ready for ad campaigns.','Eine Seite, ein Ziel — bereit für Kampagnen.'],
+ 'Prezentacijska':['Business website','Unternehmenswebsite'],
+ 'Advokati, ordinacije, obrti, saloni.':['Law firms, clinics, trades and service businesses.','Kanzleien, Praxen, Handwerk und Dienstleister.'],
+ 'E-commerce':['E-commerce store','E-Commerce-Shop'],
+ 'Trgovina spremna za prodaju.':['Online store ready for sales.','Verkaufsbereiter Onlineshop.'],
+ 'E-commerce + SEO/AEO':['E-commerce + SEO/AEO','E-Commerce + SEO/AEO'],
+ 'Trgovina + 3 mjeseca optimizacije.':['Online store + 3 months of SEO/AEO optimization.','Onlineshop + 3 Monate SEO/AEO-Optimierung.'],
+ 'Društvene mreže':['Social media management','Social-Media-Betreuung'],
+ 'AI chatbot 24/7':['24/7 AI chatbot','24/7 KI-Chatbot'],
+ 'Speed optimizacija':['Speed optimization','Speed-Optimierung'],
+ 'Održavanje':['Website maintenance','Website-Wartung'],
+ 'Redizajn':['Website redesign','Website-Redesign'],
+ 'Web stranica s AI asistentom za upite, plan isporuke 7–14 radnih dana.':['Website with an AI enquiry assistant, 7–14 business day delivery plan.','Website mit KI-Anfrageassistent, Lieferplan 7–14 Werktage.'],
+ 'Početna cijena. Konačan obim i cijena potvrđuju se prije početka.':['Starting price. Final scope and price are confirmed before work begins.','Einstiegspreis. Endgültiger Umfang und Preis werden vor Projektbeginn bestätigt.'],
+ 'Zadnje ažurirano:':['Last updated:','Zuletzt aktualisiert:'],
+ 'Zadnje ažurirano':['Last updated','Zuletzt aktualisiert'],
+ 'Ažurirano:':['Updated:','Aktualisiert:'],
+ 'Ažurirano':['Updated','Aktualisiert'],
+ '27. novembar 2026.':['27 November 2026','27. November 2026'],
+ '27. 11. 2026.':['27 Nov 2026','27.11.2026'],
+ 'novembar 2026.':['November 2026','November 2026'],
+ 'Zatražite ponudu ↗':['Request a proposal ↗','Angebot anfordern ↗'],
+ 'Zatražite ponudu':['Request a proposal','Angebot anfordern'],
+};
 
 const dictionaries=Object.fromEntries(['en','de'].map((lang,index)=>{
  const cache=JSON.parse(readFileSync(new URL(`./locales/${lang}.json`,import.meta.url),'utf8'));
  for(const [key,values] of Object.entries(reviewed))cache[key]=values[index];
  for(const [key,values] of Object.entries(seoEditorialTranslations))cache[key]=values[index];
  for(const [key,values] of Object.entries(homepageTranslations))cache[key]=values[index];
+ for(const [key,values] of Object.entries(extraTranslations))cache[key]=values[index];
  for(const [key,values] of Object.entries(copyTranslations))cache[key]=values[index];
  // Symbols, numbers and brand names are not prose. Keep them intact.
  for(const key of Object.keys(cache)){
@@ -35,8 +87,14 @@ export function withEuro(text,lang){
  if(!text||!text.includes('KM'))return text;
  const number='\\d{1,3}(?:[.,]\\d{3})+|\\d+';
  const toEuro=amount=>Math.round(Number(amount.replace(/[.,]/g,''))/KM_PER_EUR).toLocaleString(lang==='de'?'de-DE':'en-GB');
- // "49/149/249 KM" lists several prices: convert each one.
- return text.replace(new RegExp(`((?:${number})(?:/(?:${number}))*)(\\s?)KM\\b(?!\\s*\\(≈)`,'g'),(match,amounts,space)=>{
+ // Handles single prices ("499 KM"), slash lists ("49/149/249 KM") and en-dash/hyphen ranges ("300–1.500 KM", "600–1,000 KM").
+ return text.replace(new RegExp(`((?:${number})(?:\\s*(?:[\\/-]|[–—])\\s*(?:${number}))*)(\\s?)KM\\b(?!\\s*\\(≈)`,'g'),(match,amounts,space)=>{
+  if(/[–—-]/.test(amounts)&&!amounts.includes('/')){
+   const parts=amounts.split(/\s*[–—-]\s*/);
+   if(parts.some(p=>!Number(p.replace(/[.,]/g,''))))return match;
+   const formatted=lang==='de'?`${parts.map(toEuro).join('–')} €`:parts.map(p=>`€${toEuro(p)}`).join('–');
+   return `${amounts}${space}KM (≈ ${formatted})`;
+  }
   const parts=amounts.split('/');
   if(parts.some(p=>!Number(p.replace(/[.,]/g,''))))return match;
   const euro=parts.map(toEuro).join('/');
@@ -52,18 +110,36 @@ export function localizePage(source,lang,route,routes){
   if(!(key in dictionary))throw new Error(`Missing ${lang} page translation: ${key}`);
   return value.replace(key,()=>dictionary[key]);
  };
+ const translateOptional=value=>{
+  if(!value?.trim())return value;
+  const key=value.trim();
+  return key in dictionary?value.replace(key,()=>dictionary[key]):value;
+ };
  const localPath=value=>{
   if(!value||value.startsWith('#'))return value;
   const url=new URL(value,origin);
-  if(url.origin!==origin||!routes.has(url.pathname))return value;
+  if(url.origin!==origin)return value;
+  if(['/otkazivanje-povrat.html','/pravne-informacije.html','/privatnost.html','/uslovi.html','/kolacici.html'].includes(url.pathname)){
+   const path=`/${lang}${url.pathname}${url.search}${url.hash}`;
+   return value.startsWith(origin)?origin+path:path;
+  }
+  if(!routes.has(url.pathname))return value;
   const path=`/${lang}${url.pathname}${url.search}${url.hash}`;
   return value.startsWith(origin)?origin+path:path;
  };
  $('*').contents().filter((_,node)=>node.type==='text'&&!$(node).parents('script,style,svg,code,pre').length).each((_,node)=>{node.data=translate(node.data);});
  // Visitors from the diaspora and the DACH region think in euros: show the fixed-rate equivalent after each KM price.
  $('body').find('*').contents().filter((_,node)=>node.type==='text'&&!$(node).parents('script,style,svg,code,pre').length).each((_,node)=>{node.data=withEuro(node.data,lang);});
- $('*').each((_,node)=>{for(const attr of attributes){const value=$(node).attr(attr);if(value)$(node).attr(attr,translate(value));}});
- $('meta[name="description"],meta[name="keywords"],meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]').each((_,node)=>{$(node).attr('content',translate($(node).attr('content')));});
+ $('*').each((_,node)=>{
+  for(const attr of attributes){const value=$(node).attr(attr);if(value)$(node).attr(attr,translate(value));}
+  for(const attr of optionalAttributes){const value=$(node).attr(attr);if(value)$(node).attr(attr,translateOptional(value));}
+ });
+ $('meta[name="description"],meta[name="keywords"],meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]').each((_,node)=>{
+  let next=translate($(node).attr('content'));
+  const name=$(node).attr('name')||$(node).attr('property')||'';
+  if(/description$/i.test(name)&&next&&next.length<=146)next=withEuro(next,lang);
+  $(node).attr('content',next);
+ });
  $('a[href]').each((_,node)=>{$(node).attr('href',localPath($(node).attr('href')));});
  // Cinematic demos exist in one language only: keep the original link and say which language it opens in.
  $('a[href]').each((_,node)=>{
@@ -77,19 +153,56 @@ export function localizePage(source,lang,route,routes){
   const eyebrow=$(node).closest('[data-showcase-panel]').find('.showcase-copy .eyebrow').first();
   if(eyebrow.length&&!eyebrow.text().includes(note))eyebrow.text(`${eyebrow.text()} · ${note}`);
  });
+ const localizedCanonical=`${origin}/${lang}${route}`;
+ const localizedTitle=$('title').text().trim();
+ const localizedDesc=$('meta[name="description"]').attr('content')||'';
+ const siteEntityIds=new Set([`${origin}/#organization`,`${origin}/#website`,`${origin}/#local-business`]);
  const schema=value=>{
   if(Array.isArray(value))return value.map(schema);
-  // Site-level entities (/#organization, /#website) are one entity in every language: never re-key them per locale.
-  if(value&&typeof value==='object'&&typeof value['@id']==='string'&&value['@id'].startsWith(`${origin}/#`))return value;
-  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,key==='inLanguage'?lang:schema(item)]));
+  if(value&&typeof value==='object'){
+   const id=typeof value['@id']==='string'?value['@id']:'';
+   // Pure @id reference to a site-level entity stays unprefixed across all locales.
+   if(siteEntityIds.has(id)&&Object.keys(value).length===1)return value;
+   if(id===`${origin}/#website`){
+    return {...value,'@id':`${origin}/#website`,url:`${origin}/`,inLanguage:lang};
+   }
+   if(id===`${origin}/#organization`){
+    const copy={...value,'@id':`${origin}/#organization`,url:`${origin}/`};
+    if(typeof copy.description==='string')copy.description=dictionary[copy.description]??copy.description;
+    if(typeof copy.slogan==='string')copy.slogan=dictionary[copy.slogan]??copy.slogan;
+    if(typeof copy.publishingPrinciples==='string')copy.publishingPrinciples=localPath(copy.publishingPrinciples);
+    if(copy.hasMerchantReturnPolicy)copy.hasMerchantReturnPolicy=schema(copy.hasMerchantReturnPolicy);
+    if(copy.hasOfferCatalog)copy.hasOfferCatalog=schema(copy.hasOfferCatalog);
+    if(Array.isArray(copy.makesOffer))copy.makesOffer=copy.makesOffer.map(schema);
+    return copy;
+   }
+   if(value['@type']==='MerchantReturnPolicy'){
+    return {...value,merchantReturnLink:`${origin}/${lang}/otkazivanje-povrat.html`};
+   }
+   if(value['@type']==='WebPage'&&id===`${origin}/#page`){
+    return {...value,'@id':`${localizedCanonical}#page`,url:localizedCanonical,name:localizedTitle||schema(value.name),description:localizedDesc||schema(value.description),inLanguage:lang};
+   }
+   return Object.fromEntries(Object.entries(value).map(([key,item])=>[
+    key,
+    key==='inLanguage'?lang:key==='sameAs'||key==='hasMap'||key==='geo'||key==='address'||key==='founder'?item:schema(item),
+   ]));
+  }
   if(typeof value!=='string')return value;
-  if(value.startsWith(origin))return localPath(value);
+  if(value.startsWith(origin)){
+   const hashIndex=value.indexOf('#');
+   if(hashIndex!==-1){
+    const base=value.slice(0,hashIndex),frag=value.slice(hashIndex);
+    if(siteEntityIds.has(value))return value;
+    return localPath(base)+frag;
+   }
+   return localPath(value);
+  }
   return dictionary[value]??value;
  };
  $('script[type="application/ld+json"]').each((_,node)=>{$(node).text(JSON.stringify(schema(JSON.parse($(node).text()))).replace(/</g,'\\u003c'));});
  $('html').attr('lang',lang);
- $('link[rel="canonical"]').attr('href',origin+`/${lang}${route}`);
- $('meta[property="og:url"]').attr('content',origin+`/${lang}${route}`);
+ $('link[rel="canonical"]').attr('href',localizedCanonical);
+ $('meta[property="og:url"]').attr('content',localizedCanonical);
  $('meta[property="og:locale"],link[rel="alternate"][hreflang]').remove();
  $('head').append(`<meta property="og:locale" content="${lang==='de'?'de_DE':'en_US'}">`);
  for(const code of ['bs','en','de','x-default'])$('head').append(`<link rel="alternate" hreflang="${code}" href="${origin}${code==='bs'||code==='x-default'?'':`/${code}`}${route}">`);

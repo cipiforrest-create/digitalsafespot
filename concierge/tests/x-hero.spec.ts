@@ -7,13 +7,13 @@ test('the X hero is the first screen, above the 3D story, with the orb on the X 
   await page.setViewportSize({width:w,height:h});await page.goto(route);
   const hero=page.locator('[data-x-stage]');await expect(hero).toBeVisible();
   expect(await page.evaluate(()=>{const x=document.querySelector('[data-x-stage]')!,story=document.querySelector('[data-cinema-story]')!;return x.getBoundingClientRect().top<=0&&Boolean(x.compareDocumentPosition(story)&Node.DOCUMENT_POSITION_FOLLOWING);})).toBe(true);
-  // The story keeps the page's single h1.
-  await expect(page.locator('h1')).toHaveCount(1);await expect(hero.locator('h2')).toHaveText('Vaša web stranica moževiše od dobrog izgleda.');
+  // Screen 1 carries the page's single h1 above the fold.
+  await expect(page.locator('h1')).toHaveCount(1);await expect(hero.locator('h1')).toHaveText('Digitalna agencija Sarajevo:web, SEO i AI za više upita.');
   const [orb,camera]=await Promise.all([hero.locator('.xh-orb').boundingBox(),hero.locator('.xs-camera').boundingBox()]);
   expect(Math.abs(orb!.x+orb!.width/2-(camera!.x+camera!.width*767.5/1536))).toBeLessThan(3);
   expect(Math.abs(orb!.y+orb!.height/2-(camera!.y+camera!.height*511/1024))).toBeLessThan(3);
   // Heading, then the orb, then the goals and actions; nothing scrolls sideways.
-  const [title,core,actions,goals]=await Promise.all(['h2','.xh-orb','.xh-actions','.xh-goals'].map(s=>hero.locator(s).boundingBox()));
+  const [title,core,actions,goals]=await Promise.all(['h1','.xh-orb','.xh-actions','.xh-goals'].map(s=>hero.locator(s).boundingBox()));
   expect(core!.y).toBeGreaterThan(title!.y+title!.height);for(const box of [actions,goals])expect(box!.y).toBeGreaterThan(core!.y+core!.height);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  }

@@ -32,6 +32,7 @@ import { enhanceStructuredDataHtml } from "./lib/structured-data-fixes.mjs";
 import { enhancePerformanceHtml } from "./lib/performance-html.mjs";
 import {
   canonicalHostTarget,
+  cleanShopQueryTarget,
   htmlTwinTarget,
   trailingSlashTarget,
   isRetiredLegacyPath,
@@ -316,6 +317,9 @@ export default async function middleware(request) {
 
   const serviceTarget = legacyServiceTarget(requestUrl);
   if (serviceTarget) return redirect301(serviceTarget);
+
+  const shopQueryTarget = cleanShopQueryTarget(requestUrl);
+  if (shopQueryTarget) return redirect301(shopQueryTarget);
 
   const slashTarget = htmlTwinTarget(requestUrl, HTML_ROUTES) || trailingSlashTarget(requestUrl);
   const canonicalTarget = canonicalHostTarget(slashTarget ? new URL(slashTarget) : requestUrl) || slashTarget;

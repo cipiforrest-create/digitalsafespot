@@ -4,7 +4,7 @@ import type {Goal,Context,Message,ToolCall,ToolResult,Section} from '../shared/c
 import {goalLabels} from '../shared/goals';
 import {pageFromPath,type PageId} from './routes';
 import {readSse} from '../shared/sse';
-import {el,text,notice,post,track,loadAnalytics} from './dom';
+import {el,text,notice,post,track,loadAnalytics,getConsent,applyConsent,type ConsentChoice} from './dom';
 import {Forms} from './forms';
 import {Waveform} from './waveform';
 import {xStageState,xStageVoice,xStageChunk} from './x-stage';
@@ -172,7 +172,34 @@ el<HTMLFormElement>('#chat-form').addEventListener('submit',event=>{event.preven
 el('#chat-input').addEventListener('input',resizeInput);el('#chat-input').addEventListener('keydown',event=>{const key=event as KeyboardEvent;if(key.key==='Enter'&&!key.shiftKey&&!key.isComposing&&key.keyCode!==229){key.preventDefault();el<HTMLFormElement>('#chat-form').requestSubmit();}});
 el('#retry-message').addEventListener('click',()=>{if(retryValue)void sendMessage(retryValue,true);});el('#review-lead').addEventListener('click',()=>{finishDrafts();forms.openLead();});
 el('#transcript').addEventListener('scroll',()=>{const node=el('#transcript');followTail=node.scrollHeight-node.scrollTop-node.clientHeight<60;if(followTail)el('#new-messages').hidden=true;});el('#new-messages').addEventListener('click',()=>{followTail=true;scrollTranscript();el('#new-messages').hidden=true;});
-el('#cookie-preferences').addEventListener('click',()=>el<HTMLDialogElement>('#consent-dialog').showModal());document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('dx-consent',b.dataset.consent!);}catch{/* Optional storage. */}el<HTMLDialogElement>('#consent-dialog').close();if(b.dataset.consent==='granted')loadAnalytics();else if(document.getElementById('concierge-gtm'))location.reload();});
+el('#cookie-preferences').addEventListener('click',()=>el<HTMLDialogElement>('#consent-dialog').showModal());
+function mountConsentControls(){
+ const actions=document.querySelector('#consent-dialog .dialog-actions');
+ if(actions){
+  actions.querySelector('[data-consent="granted"]')?.classList.remove('primary');
+  let allowAll=actions.querySelector<HTMLButtonElement>('[data-consent="all"]');
+  if(!allowAll){allowAll=text('button','','button primary');allowAll.type='button';allowAll.dataset.consent='all';actions.append(allowAll);}
+  allowAll.textContent=ui('Dozvoli sve','Allow all','Alle erlauben');allowAll.hidden=false;
+ }
+ if(!getConsent()&&!location.pathname.startsWith('/ai-concierge-preview')&&!document.getElementById('dx-consent-bar')){
+  const bar=text('aside','','dx-consent-bar');bar.id='dx-consent-bar';bar.setAttribute('data-nosnippet','');
+  bar.setAttribute('aria-label',ui('Postavke kolačića','Cookie preferences','Cookie-Einstellungen'));
+  const copy=text('p',ui('Koristimo nužne kolačiće za rad stranice te opcionalnu analitiku i mjerenje kampanja uz vašu saglasnost.','We use essential cookies for site operation and optional analytics and campaign measurement with your consent.','Wir verwenden notwendige Cookies für den Betrieb sowie optionale Analyse- und Kampagnenmessung mit Ihrer Einwilligung.'));
+  const btns=text('div','','dx-consent-bar-actions');
+  const deny=text('button',ui('Samo nužni','Essential only','Nur notwendige'));deny.type='button';deny.dataset.consent='denied';
+  const analytics=text('button',ui('Analitika','Analytics','Analyse'));analytics.type='button';analytics.dataset.consent='granted';
+  const all=text('button',ui('Dozvoli sve','Allow all','Alle erlauben'),'dx-consent-primary');all.type='button';all.dataset.consent='all';
+  btns.append(deny,analytics,all);bar.append(copy,btns);
+  (document.querySelector('.concierge-chrome')||document.body).append(bar);
+ }
+ document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b=>b.onclick=()=>{
+  const raw=b.dataset.consent;const choice:ConsentChoice=raw==='all'?'all':raw==='granted'?'granted':'denied';
+  document.getElementById('dx-consent-bar')?.remove();
+  const dlg=document.querySelector<HTMLDialogElement>('#consent-dialog');if(dlg?.open)dlg.close();
+  applyConsent(choice);
+ });
+}
+mountConsentControls();
 function viewport(){const view=window.visualViewport;document.documentElement.style.setProperty('--visible-height',`${view?.height||innerHeight}px`);document.documentElement.style.setProperty('--keyboard-offset',`${Math.max(0,innerHeight-(view?.height||innerHeight)-(view?.offsetTop||0))}px`);}
 mountExamplePrompts();
 // No measurement at start-up (it forced a layout during load): the CSS falls back to 100dvh and 0px until the

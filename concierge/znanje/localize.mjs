@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { load } from 'cheerio';
 import { withEuro } from '../localize-pages.mjs';
-import { EDITORIAL_POLICY_URL, ROBOTS_INDEX_CONTENT, SAME_AS } from '../../lib/entity-profile.mjs';
+import { BUSINESS_GEO, DIGITAL_SHIPPING_DETAILS, ROBOTS_INDEX_CONTENT, SAME_AS, SOCIAL_PROFILES, WHATSAPP_URL, merchantReturnPolicy } from '../../lib/entity-profile.mjs';
 import { localizedServices } from './localized-services.mjs';
 import { localizedGuides } from './localized-guides.mjs';
 
@@ -13,28 +13,11 @@ const strip = html => String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 const smallVariant = src => { const s = String(src).replace(/\.webp$/, '-768.webp'); return s !== src && existsSync('.' + s) ? s : null; };
 const slugify = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const returnPolicy = {
-  '@type': 'MerchantReturnPolicy',
-  applicableCountry: ['BA', 'HR', 'RS', 'ME', 'DE', 'AT', 'CH'],
-  returnPolicyCountry: 'BA',
-  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-  merchantReturnDays: 15,
-  returnMethod: 'https://schema.org/ReturnByMail',
-  returnFees: 'https://schema.org/FreeReturn',
-  refundType: 'https://schema.org/FullRefund',
-  merchantReturnLink: origin + '/otkazivanje-povrat.html',
-};
-const digitalShipping = {
-  '@type': 'OfferShippingDetails',
-  shippingRate: { '@type': 'MonetaryAmount', value: '0.00', currency: 'BAM' },
-  shippingDestination: ['BA', 'HR', 'RS', 'ME', 'DE', 'AT', 'CH'].map(addressCountry => ({ '@type': 'DefinedRegion', addressCountry })),
-  deliveryTime: {
-    '@type': 'ShippingDeliveryTime',
-    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 3, unitCode: 'DAY' },
-    transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 14, unitCode: 'DAY' },
-  },
-};
-const organization = {
+const gtmHead = `<!-- Consent Mode v2 default (before GTM) --><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});try{var c=localStorage.getItem('dx-consent');if(c==='granted'||c==='all'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}else if(c==='analytics'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}</script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=false;function go(){if(done)return;done=true;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true});});w.addEventListener('load',function(){setTimeout(go,2500);});})(window,document,'script','dataLayer','GTM-5JT2X695');</script><script src="/js/consent.js" defer></script>`;
+const gtmBody = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JT2X695" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
+
+const digitalShipping = DIGITAL_SHIPPING_DETAILS;
+const buildOrganization = (lang) => ({
   '@type': 'Organization',
   '@id': origin + '/#organization',
   name: 'Digital X',
@@ -42,14 +25,22 @@ const organization = {
   url: origin + '/',
   logo: origin + '/assets/icon-512.png',
   founder: { '@type': 'Organization', name: 'Digital X' },
-  publishingPrinciples: EDITORIAL_POLICY_URL,
-  hasMerchantReturnPolicy: returnPolicy,
+  publishingPrinciples: `${origin}/${lang}/uredjivacka-politika/`,
+  hasMerchantReturnPolicy: merchantReturnPolicy(lang),
   sameAs: [...SAME_AS],
-  address: { '@type': 'PostalAddress', streetAddress: 'Stupska bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
-  geo: { '@type': 'GeoCoordinates', latitude: 43.8419, longitude: 18.3245 },
+  address: { '@type': 'PostalAddress', streetAddress: 'Patriotske lige bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
+  geo: BUSINESS_GEO,
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' }],
   priceRange: '199 KM - 3490 KM',
-};
+});
+const buildWebsite = (lang) => ({
+  '@type': 'WebSite',
+  '@id': origin + '/#website',
+  name: 'Digital X',
+  url: origin + '/',
+  publisher: { '@id': origin + '/#organization' },
+  inLanguage: lang,
+});
 
 const UI = {
   en: {
@@ -77,6 +68,10 @@ const UI = {
     editorial: 'Editorial policy',
     facts: 'Facts about Digital X',
     glossary: 'Glossary (SEO, AEO, GEO, AI)',
+    industries: 'Industry solutions',
+    sarajevoWeb: 'Web design Sarajevo',
+    returns: 'Cancellation & refunds',
+    legal: 'Legal information',
     privacy: 'Privacy',
     terms: 'Terms of use',
     cookies: 'Cookies',
@@ -109,6 +104,10 @@ const UI = {
     editorial: 'Redaktionsrichtlinie',
     facts: 'Fakten über Digital X',
     glossary: 'Glossar (SEO, AEO, GEO, KI)',
+    industries: 'Branchenlösungen',
+    sarajevoWeb: 'Webdesign Sarajevo',
+    returns: 'Stornierung & Rückerstattung',
+    legal: 'Rechtliche Hinweise',
     privacy: 'Datenschutz',
     terms: 'Nutzungsbedingungen',
     cookies: 'Cookies',
@@ -129,10 +128,13 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
   const bsUrl = `${origin}${path}`;
   const enUrl = `${origin}/en${path}`;
   const deUrl = `${origin}/de${path}`;
+  const returnPolicy = merchantReturnPolicy(lang);
+  const organization = buildOrganization(lang);
+  const website = buildWebsite(lang);
   const logo = `<a class="brand" href="/${lang}/" aria-label="Digital X ${u.home}"><img class="brand-logo" src="/assets/brand/digital-x-header.webp" width="371" height="96" alt="" role="presentation" decoding="async"></a>`;
   const navLinks = u.nav.map(([h, n]) => `<a class="nav-item" href="${h}">${esc(n)}</a>`).join('');
   const header = `<a class="skip" href="#main">${esc(u.skip)}</a><header class="zn-header">${logo}<nav class="zn-nav" aria-label="Main navigation">${navLinks}</nav><nav class="zn-lang" aria-label="Language"><a href="${path}" lang="bs" hreflang="bs">BS</a><a href="/en${path}" lang="en" hreflang="en"${lang === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="/de${path}" lang="de" hreflang="de"${lang === 'de' ? ' aria-current="true"' : ''}>DE</a></nav><a class="zn-consult" href="/${lang}/kontakt.html">${esc(u.consult)} ↗</a><button class="zn-menu" aria-label="Menu" aria-expanded="false" aria-controls="zn-mobile"><span></span><span></span></button></header><nav id="zn-mobile" class="zn-mobile" aria-label="Mobile navigation" hidden>${u.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}<a href="/${lang}/kontakt.html">${esc(u.consult)}</a></nav>`;
-  const footer = `<footer class="zn-footer"><div>${logo}<p>${esc(u.tagline)}</p></div><div><h2>${esc(u.blogHeading)}</h2><a href="/${lang}/blog/">${esc(u.blogHeading)}</a><a href="/pojmovnik/">${esc(u.glossary)}</a></div><div><h2>${esc(u.exploreHeading)}</h2>${u.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div><div><h2>${esc(u.talkHeading)}</h2><a href="mailto:marketing@digital-x-marketing.com">marketing@digital-x-marketing.com</a><a href="tel:+387644383566">+387 64 438 3566</a><a href="https://wa.me/387644383566" rel="noopener">WhatsApp</a><a href="/${lang}/o-nama.html">${esc(u.about)}</a><a href="/${lang}/tim/">${esc(u.team)}</a><a href="/${lang}/uredjivacka-politika/">${esc(u.editorial)}</a><a href="/${lang}/cinjenice/">${esc(u.facts)}</a></div><div class="zn-footer-base"><span>© 2026 Digital X Sarajevo</span><a href="/${lang}/privatnost.html">${esc(u.privacy)}</a><a href="/${lang}/uslovi.html">${esc(u.terms)}</a><a href="/${lang}/kolacici.html">${esc(u.cookies)}</a></div></footer>`;
+  const footer = `<footer class="zn-footer"><div>${logo}<p>${esc(u.tagline)}</p></div><div><h2>${esc(u.blogHeading)}</h2><a href="/${lang}/blog/">${esc(u.blogHeading)}</a><a href="/pojmovnik/">${esc(u.glossary)}</a></div><div><h2>${esc(u.exploreHeading)}</h2>${u.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}<a href="/usluge/izrada-web-stranica/sarajevo/">${esc(u.sarajevoWeb)}</a><a href="/${lang}/industrije/">${esc(u.industries)}</a></div><div><h2>${esc(u.talkHeading)}</h2><a href="mailto:marketing@digital-x-marketing.com">marketing@digital-x-marketing.com</a><a href="tel:+387644383566">+387 64 438 3566</a><a href="${esc(WHATSAPP_URL)}" rel="noopener">WhatsApp</a>${SOCIAL_PROFILES.map((p) => `<a href="${p.url}" rel="noopener">${p.name}</a>`).join('')}<a href="/${lang}/o-nama.html">${esc(u.about)}</a><a href="/${lang}/tim/">${esc(u.team)}</a><a href="/${lang}/uredjivacka-politika/">${esc(u.editorial)}</a><a href="/${lang}/cinjenice/">${esc(u.facts)}</a><a href="/${lang}/otkazivanje-povrat.html">${esc(u.returns)}</a></div><div class="zn-footer-base"><span>© 2026 Digital X Sarajevo</span><a href="/${lang}/privatnost.html">${esc(u.privacy)}</a><a href="/${lang}/uslovi.html">${esc(u.terms)}</a><a href="/${lang}/pravne-informacije.html">${esc(u.legal)}</a><a href="/${lang}/kolacici.html">${esc(u.cookies)}</a></div></footer>`;
   const cta = `<section class="zn-cta"><div><p class="eyebrow">${esc(u.ctaEyebrow)}</p><h2>${esc(u.ctaTitle)}</h2><p>${esc(u.ctaBody)}</p></div><div class="zn-cta-actions"><a class="btn btn-primary" href="/${lang}/kontakt.html">${esc(u.consult)}</a><a class="btn" href="/${lang}/usluge/x-signal/">${esc(u.audit)}</a></div></section>`;
 
   const pubDate = entry.published || published;
@@ -158,22 +160,28 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
   } else {
     const toc = d.sections.map(([h]) => [h, slugify(h)]);
     const trail = [[u.home, `/${lang}/`], ...d.crumbs];
-    body = `<article class="guide" style="--accent:#9fc4ff"><header class="guide-hero"><nav class="crumbs" aria-label="Breadcrumb">${trail.map(([n, h], i) => i === trail.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a><span>/</span>`).join('')}</nav><p class="eyebrow">${esc(d.eyebrow)}</p><h1>${esc(d.h1)}</h1><p class="guide-meta">${esc(u.byline)}: <a href="/${lang}/tim/">${esc(u.teamName)}</a> · <a href="/${lang}/uredjivacka-politika/">${esc(u.methodology)}</a> · <time datetime="${pubDate}">${esc(updatedText)}</time></p><div class="hub-actions"><a class="btn btn-primary" href="/${lang}/kontakt.html">${esc(u.consult)}</a><a class="btn" href="/${lang}/usluge/x-signal/">${esc(u.audit)}</a></div>${coverHtml}</header><div class="guide-layout"><aside class="guide-toc" aria-label="${esc(u.toc)}"><h2>${esc(u.toc)}</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">${esc(u.faq)}</a></li></ol></aside><div class="guide-body"><div class="answer"><p class="eyebrow">${esc(u.answerLabel)}</p><p>${esc(d.answer)}</p></div>${d.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>${html}</section>`).join('')}<section id="pitanja"><h2>${esc(u.faq)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div></section><section class="related"><h2>${esc(u.related)}</h2><div class="related-grid">${d.related.map(([h, n]) => `<a href="${h}">${esc(n)}<span aria-hidden="true">→</span></a>`).join('')}</div></section></div></div></article>${cta}`;
+    const extraRelated = d.related.some(([h]) => h.startsWith('/industrije/') || h.startsWith(`/${lang}/industrije/`))
+      ? []
+      : [[`/${lang}/industrije/`, u.industries]];
+    body = `<article class="guide" style="--accent:#9fc4ff"><header class="guide-hero"><nav class="crumbs" aria-label="Breadcrumb">${trail.map(([n, h], i) => i === trail.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a><span>/</span>`).join('')}</nav><p class="eyebrow">${esc(d.eyebrow)}</p><h1>${esc(d.h1)}</h1><p class="guide-meta">${esc(u.byline)}: <a href="/${lang}/tim/">${esc(u.teamName)}</a> · <a href="/${lang}/uredjivacka-politika/">${esc(u.methodology)}</a> · <time datetime="${pubDate}">${esc(updatedText)}</time></p><div class="hub-actions"><a class="btn btn-primary" href="/${lang}/kontakt.html">${esc(u.consult)}</a><a class="btn" href="/${lang}/usluge/x-signal/">${esc(u.audit)}</a></div>${coverHtml}</header><div class="guide-layout"><aside class="guide-toc" aria-label="${esc(u.toc)}"><h2>${esc(u.toc)}</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">${esc(u.faq)}</a></li></ol></aside><div class="guide-body"><div class="answer"><p class="eyebrow">${esc(u.answerLabel)}</p><p>${esc(d.answer)}</p></div>${d.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>${html}</section>`).join('')}<section id="pitanja"><h2>${esc(u.faq)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div></section><section class="related"><h2>${esc(u.related)}</h2><div class="related-grid">${[...d.related, ...extraRelated].map(([h, n]) => `<a href="${h}">${esc(n)}<span aria-hidden="true">→</span></a>`).join('')}</div></section></div></div></article>${cta}`;
   }
 
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [[u.home, `/${lang}/`], ...d.crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: origin + (p.startsWith(`/${lang}/`) ? p : `/${lang}${p}`) })) };
   const faqNode = d.faq?.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
   const mainNode = entry.hub
-    ? { '@type': 'CollectionPage', '@id': canonical + '#hub', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, publisher: { '@id': origin + '/#organization' } }
+    ? { '@type': 'CollectionPage', '@id': canonical + '#hub', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': origin + '/#organization' } }
     : entry.article
-    ? { '@type': 'Article', '@id': canonical + '#article', headline: d.h1, description: d.desc, inLanguage: lang, datePublished: pubDate, dateModified: pubDate, wordCount: words, keywords: d.keywords.join(', '), mainEntityOfPage: canonical, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: EDITORIAL_POLICY_URL }
+    ? { '@type': 'Article', '@id': canonical + '#article', headline: d.h1, description: d.desc, inLanguage: lang, datePublished: pubDate, dateModified: pubDate, wordCount: words, keywords: d.keywords.join(', '), mainEntityOfPage: canonical, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: `${origin}/${lang}/uredjivacka-politika/`, isPartOf: { '@id': origin + '/#website' } }
     : entry.profilePage
-    ? { '@type': 'ProfilePage', '@id': canonical + '#profile', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, mainEntity: { '@id': origin + '/#organization' } }
+    ? { '@type': 'ProfilePage', '@id': canonical + '#profile', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, mainEntity: { '@id': origin + '/#organization' } }
     : entry.about
-    ? { '@type': 'AboutPage', '@id': canonical + '#about', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, about: { '@id': origin + '/#organization' }, mainEntity: { '@id': origin + '/#organization' } }
-    : { '@type': 'Service', '@id': canonical + '#service', name: d.serviceName, serviceType: entry.serviceType, description: d.desc, provider: { '@id': origin + '/#organization' }, areaServed: entry.areaServed, offers: entry.offers.map(([name, price, period]) => ({ '@type': 'Offer', name, price, priceCurrency: 'BAM', availability: 'https://schema.org/InStock', shippingDetails: digitalShipping, hasMerchantReturnPolicy: returnPolicy, ...(period ? { description: u.offerNote(period) } : {}) })) };
+    ? { '@type': 'AboutPage', '@id': canonical + '#about', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' }, mainEntity: { '@id': origin + '/#organization' } }
+    : { '@type': 'Service', '@id': canonical + '#service', name: d.serviceName, serviceType: entry.serviceType, description: d.desc, url: canonical, provider: { '@id': origin + '/#organization' }, areaServed: entry.areaServed, offers: entry.offers.map(([name, price, period]) => ({ '@type': 'Offer', name, url: canonical, price, priceCurrency: 'BAM', availability: 'https://schema.org/InStock', shippingDetails: digitalShipping, hasMerchantReturnPolicy: returnPolicy, ...(period ? { description: u.offerNote(period) } : {}) })) };
+  const webPageNode = (entry.hub || entry.profilePage || entry.about)
+    ? []
+    : [{ '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: d.title, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' } }];
 
-  const rawHtml = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="${ROBOTS_INDEX_CONTENT}"><meta name="theme-color" content="#050608"><title>${esc(d.title)}</title><meta name="description" content="${esc(d.desc)}"><meta name="keywords" content="${esc(d.keywords.join(', '))}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="bs" href="${bsUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="de" href="${deUrl}"><link rel="alternate" hreflang="x-default" href="${bsUrl}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>${preload}<link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/znanje/assets/znanje.css"><meta property="og:type" content="${entry.article ? 'article' : 'website'}"><meta property="og:site_name" content="Digital X Sarajevo"><meta property="og:locale" content="${u.ogLocale}"><meta property="og:title" content="${esc(d.title)}"><meta property="og:description" content="${esc(d.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}${ogImg}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}${ogImg}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, mainNode, crumbs, ...faqNode] }).replace(/</g, '\\u003c')}</script></head><body class="${entry.hub ? 'is-hub' : 'is-guide'}">${header}<main id="main">${body}</main>${footer}<script src="/znanje/assets/site.js" defer></script></body></html>`;
+  const rawHtml = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8">${gtmHead}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="${ROBOTS_INDEX_CONTENT}"><meta name="theme-color" content="#050608"><title>${esc(d.title)}</title><meta name="description" content="${esc(d.desc)}"><meta name="keywords" content="${esc(d.keywords.join(', '))}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="bs" href="${bsUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="de" href="${deUrl}"><link rel="alternate" hreflang="x-default" href="${bsUrl}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>${preload}<link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/znanje/assets/znanje.css"><meta property="og:type" content="${entry.article ? 'article' : 'website'}"><meta property="og:site_name" content="Digital X Sarajevo"><meta property="og:locale" content="${u.ogLocale}"><meta property="og:title" content="${esc(d.title)}"><meta property="og:description" content="${esc(d.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}${ogImg}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}${ogImg}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, website, ...webPageNode, mainNode, crumbs, ...faqNode] }).replace(/</g, '\\u003c')}</script></head><body class="${entry.hub ? 'is-hub' : 'is-guide'}">${gtmBody}${header}<main id="main">${body}</main>${footer}<script src="/znanje/assets/site.js" defer></script></body></html>`;
   return finalizeLocalizedHtml(rawHtml, lang, localizedRoutes);
 }
 function finalizeLocalizedHtml(rawHtml, lang, localizedRoutes) {
@@ -188,7 +196,7 @@ function finalizeLocalizedHtml(rawHtml, lang, localizedRoutes) {
     const suffix = hash ? `#${hash}` : '';
     if (clean === '/usluge/izrada-web-stranica/') { $(node).attr('href', `/${lang}/landing-web.html${suffix}`); return; }
     if (clean.startsWith(`/${lang}/`)) return;
-    if (localizedRoutes.has(clean) || localizedZnanjePaths.has(clean) || ['/privatnost.html', '/uslovi.html', '/kolacici.html', '/pravne-informacije.html'].includes(clean)) {
+    if (localizedRoutes.has(clean) || localizedZnanjePaths.has(clean) || ['/privatnost.html', '/uslovi.html', '/kolacici.html', '/pravne-informacije.html', '/otkazivanje-povrat.html'].includes(clean)) {
       $(node).attr('href', `/${lang}${clean}${suffix}`);
     }
   });
@@ -219,4 +227,3 @@ export function publishLocalizedZnanje(localizedRoutes) {
   console.log(`Localized ${allEntries.length} high-intent knowledge/service pages into EN and DE (${publishedUrls.length} URLs).`);
   return publishedUrls;
 }
-

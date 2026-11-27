@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from 'cheerio';
-import { canonicalHostTarget, legacyServiceTarget, trailingSlashTarget } from '../lib/routing-policy.mjs';
+import { canonicalHostTarget, cleanShopQueryTarget, legacyServiceTarget, trailingSlashTarget } from '../lib/routing-policy.mjs';
 
 function walkHtml(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -25,6 +25,20 @@ test('vercel.json has no apex-to-www loop, no www destinations, and no duplicate
   for (const [src, dst] of [['/index.html', '/'], ['/en/index.html', '/en/'], ['/de/index.html', '/de/']]) {
     assert.ok(vercel.redirects.some(r => r.source === src && r.destination === dst && r.permanent === true), `${src} -> ${dst}`);
   }
+  assert.ok(
+    vercel.redirects.some(
+      r => r.source === '/' && r.destination === 'https://digital-x-marketing.com/' && r.permanent === true &&
+        r.has?.some(h => h.type === 'host' && h.value === 'www.digital-x-marketing.com'),
+    ),
+    'www root host redirect present',
+  );
+  assert.ok(
+    vercel.redirects.some(
+      r => r.source === '/(.*)' && r.destination === 'https://digital-x-marketing.com/$1' && r.permanent === true &&
+        r.has?.some(h => h.type === 'host' && h.value === 'www.digital-x-marketing.com'),
+    ),
+    'www wildcard host redirect present',
+  );
 
   const seen = new Set();
   for (const r of vercel.redirects) {
@@ -52,6 +66,30 @@ test('routing policy and middleware enforce non-www canonical host without loops
   assert.equal(
     legacyServiceTarget('https://www.digital-x-marketing.com/smart-website-launch?utm_source=audit'),
     'https://digital-x-marketing.com/shop/product/smart-website-launch/?utm_source=audit',
+  );
+  assert.equal(
+    legacyServiceTarget('https://www.digital-x-marketing.com/promocije/smart-website-launch/'),
+    'https://digital-x-marketing.com/shop/product/smart-website-launch/',
+  );
+  assert.equal(
+    legacyServiceTarget('https://digital-x-marketing.com/primjeri-web-stranica/halcyon/'),
+    'https://digital-x-marketing.com/primjeri-web-stranica/',
+  );
+  assert.equal(
+    legacyServiceTarget('https://digital-x-marketing.com/primjeri-web-stranica/deepsea/'),
+    'https://digital-x-marketing.com/primjeri-web-stranica/',
+  );
+  assert.equal(
+    cleanShopQueryTarget('https://www.digital-x-marketing.com/shop/product/second-brain-os/?id=second-brain-os&utm_source=gsc'),
+    'https://digital-x-marketing.com/shop/product/second-brain-os/?utm_source=gsc',
+  );
+  assert.equal(
+    cleanShopQueryTarget('https://digital-x-marketing.com/shop/category/automation/?category=automation'),
+    'https://digital-x-marketing.com/shop/category/automation/',
+  );
+  assert.equal(
+    cleanShopQueryTarget('https://digital-x-marketing.com/shop/product/second-brain-os/?utm_source=gsc'),
+    null,
   );
 
   const mw = readFileSync('middleware.js', 'utf8');

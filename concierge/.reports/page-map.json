@@ -28,7 +28,7 @@
     "id": "visibility",
     "preview": "/usluge/seo-aeo-geo/",
     "production": "/usluge/seo-aeo-geo/",
-    "title": "SEO optimizacija Sarajevo, AEO i GEO | Digital X",
+    "title": "SEO optimizacija Sarajevo, AEO i GEO od 249 KM | Digital X",
     "description": "Budite tamo gdje počinje pitanje. SEO, AEO i GEO daju vašoj stručnosti jasnu, provjerljivu strukturu — za ljude, pretraživače i AI sisteme.",
     "primaryIntent": "X Visibility",
     "secondaryKeywords": [
@@ -58,7 +58,7 @@
     "id": "convert",
     "preview": "/usluge/x-convert/",
     "production": "/usluge/x-convert/",
-    "title": "Redizajn web stranice za više upita | Digital X",
+    "title": "Redizajn web stranice i CRO od 449 KM | Digital X",
     "description": "Povezujemo dizajn, sadržaj i razgovor u web iskustvo koje ljudima olakšava odluku.",
     "primaryIntent": "X Convert",
     "secondaryKeywords": [
@@ -72,7 +72,8 @@
       "Može li stranica razgovarati s posjetiocem?",
       "Koliko traje redizajn?",
       "Hoću li izgubiti pozicije na Googleu?",
-      "Šta ako mi treba potpuno nova stranica?"
+      "Šta ako mi treba potpuno nova stranica?",
+      "Kako provjeravate da kontakt forma i mjerenje rade?"
     ],
     "links": [
       "cinematic",
@@ -86,7 +87,7 @@
     "id": "growth",
     "preview": "/usluge/digitalne-kampanje/",
     "production": "/usluge/digitalne-kampanje/",
-    "title": "Digitalne kampanje: Google i Meta oglasi | Digital X",
+    "title": "Google i Meta oglasi za firme od 249 KM/mj | Digital X",
     "description": "Oglasi, sadržaj i konverzije trebaju zajednički cilj, a ne tri odvojena izvještaja.",
     "primaryIntent": "X Growth",
     "secondaryKeywords": [
@@ -100,7 +101,8 @@
       "Koji kanal je bolji za moj posao?",
       "Koliki budžet za oglase je potreban?",
       "Kada se vide prvi upiti?",
-      "Ko je vlasnik oglasnih naloga?"
+      "Ko je vlasnik oglasnih naloga?",
+      "Postoji li ugovorna obaveza na godinu dana?"
     ],
     "links": [
       "meta-ads",
@@ -114,7 +116,7 @@
     "id": "automate",
     "preview": "/usluge/ai-automatizacija/",
     "production": "/usluge/ai-automatizacija/",
-    "title": "AI automatizacija poslovanja BiH | Digital X",
+    "title": "AI automatizacija poslovanja BiH od 349 KM | Digital X",
     "description": "Povezujemo ponavljajuće korake uz jasno određene odgovornosti, pristupe i potvrde.",
     "primaryIntent": "X Automate",
     "secondaryKeywords": [
@@ -143,7 +145,7 @@
     "id": "cinematic",
     "preview": "/usluge/cinematic-web-stranice/",
     "production": "/usluge/cinematic-web-stranice/",
-    "title": "Cinematic web stranice: 3D i scroll animacije | Digital X",
+    "title": "Cinematic web stranice: 3D i scroll (499 KM) | Digital X",
     "description": "Filmski kadar, kontrolisan pokret i jasan put do ponude. Vizuelno iskustvo izgrađeno oko karaktera vašeg brenda.",
     "primaryIntent": "Cinematic Websites",
     "secondaryKeywords": [
@@ -157,7 +159,8 @@
       "Možemo li koristiti postojeće materijale?",
       "Koliko košta cinematic web stranica?",
       "Da li animacije usporavaju stranicu?",
-      "Da li Google može pročitati cinematic stranicu?"
+      "Da li Google može pročitati cinematic stranicu?",
+      "Za koje djelatnosti cinematic web daje najbolji učinak?"
     ],
     "links": [
       "storefront",
@@ -171,7 +174,7 @@
     "id": "storefront",
     "preview": "/usluge/smart-storefront/",
     "production": "/usluge/smart-storefront/",
-    "title": "Smart Storefront: web shop s AI asistentom za prodaju | Digital X",
+    "title": "Smart Storefront: prodajni web s AI od 2.490 KM | Digital X",
     "description": "Spajamo cinematic web, AI Concierge, jasnu strukturu ponude i dogovorene automatizacije.",
     "primaryIntent": "Smart Storefront",
     "secondaryKeywords": [
@@ -185,7 +188,8 @@
       "Može li se dodati postojećem webu?",
       "Koje načine plaćanja i dostave podržavate?",
       "Shopify, WooCommerce ili rješenje po mjeri?",
-      "Mogu li sam dodavati proizvode?"
+      "Mogu li sam dodavati proizvode?",
+      "Kako pripremate web shop za Google Merchant Center?"
     ],
     "links": [
       "cinematic",
@@ -199,7 +203,7 @@
     "id": "signal",
     "preview": "/usluge/x-signal/",
     "production": "/usluge/x-signal/",
-    "title": "Besplatna SEO analiza web stranice | Digital X",
+    "title": "Besplatna SEO analiza web stranice (X Signal) | Digital X",
     "description": "Početna analiza javno dostupne web stranice: metapodaci, struktura, upute za indeksiranje i put do upita.",
     "primaryIntent": "X Signal",
     "secondaryKeywords": [
@@ -210,7 +214,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Moram li ostaviti e-mail?",
-      "Dobijam li ocjenu AI vidljivosti?"
+      "Dobijam li ocjenu AI vidljivosti?",
+      "Koliko traje X Signal provjera stranice?",
+      "Da li X Signal mijenja išta na mojoj stranici?",
+      "Šta ako želim dublji tehnički i brzinski pregled?"
     ],
     "links": [
       "visibility",
@@ -224,7 +231,7 @@
     "id": "lead-desk",
     "preview": "/usluge/x-lead-desk/",
     "production": "/usluge/x-lead-desk/",
-    "title": "Obrada upita i leadova za firme | Digital X",
+    "title": "X Lead Desk: obrada i kvalifikacija B2B upita | Digital X",
     "description": "Jasno organizovan put od prvog kontakta do odgovorne osobe i narednog koraka.",
     "primaryIntent": "X Lead Desk",
     "secondaryKeywords": [
@@ -235,7 +242,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Šalje li ova demonstracija stvarne poruke?",
-      "Da li zamjenjuje prodajni tim?"
+      "Da li zamjenjuje prodajni tim?",
+      "Koje CRM alate možete povezati sa X Lead Deskom?",
+      "Šta ako prodajni tim radi samo preko e-maila ili Vibera?",
+      "Kako sprječavate spam i prazne poruke?"
     ],
     "links": [
       "receptionist",
@@ -249,7 +259,7 @@
     "id": "receptionist",
     "preview": "/usluge/ai-receptionist/",
     "production": "/usluge/ai-receptionist/",
-    "title": "AI recepcionar za pozive i termine | Digital X",
+    "title": "AI recepcionar 24/7 za pozive i termine (490 KM) | Digital X",
     "description": "AI recepcionar dočekuje upit, razjašnjava potrebu i priprema koristan sažetak za vaš tim.",
     "primaryIntent": "AI Receptionist",
     "secondaryKeywords": [
@@ -263,7 +273,8 @@
       "Može li razgovarati na više jezika?",
       "Koliko košta AI recepcionar?",
       "Šta se dešava kad asistent ne zna odgovor?",
-      "Mogu li ga isprobati prije kupovine?"
+      "Mogu li ga isprobati prije kupovine?",
+      "Za koje djelatnosti je AI recepcionar najkorisniji?"
     ],
     "links": [
       "lead-desk",
@@ -277,7 +288,7 @@
     "id": "concierge",
     "preview": "/ai-concierge-preview/",
     "production": "/ai-concierge-preview/",
-    "title": "AI asistent za web stranicu: isprobajte uživo | Digital X",
+    "title": "AI asistent za web stranicu od 490 KM | Digital X",
     "description": "Glasovni i tekstualni vodič koji povezuje pitanja posjetilaca s pravim dijelom vaše ponude.",
     "primaryIntent": "AI Concierge",
     "secondaryKeywords": [
@@ -288,7 +299,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Može li izvršavati bilo koju naredbu?",
-      "Radi li kada zaključam telefon?"
+      "Radi li kada zaključam telefon?",
+      "Koliko košta ugradnja i održavanje AI asistenta?",
+      "Izmišlja li AI asistent cijene ili nepostojeće usluge?",
+      "Može li posjetilac pisati poruke ako ne želi uključiti mikrofon?"
     ],
     "links": [
       "storefront",
@@ -302,7 +316,7 @@
     "id": "tracker",
     "preview": "/usluge/ai-visibility-tracker/",
     "production": "/usluge/ai-visibility-tracker/",
-    "title": "Praćenje vidljivosti u AI odgovorima | Digital X",
+    "title": "AI Visibility Tracker: praćenje ChatGPT i Google | Digital X",
     "description": "Metodologija praćenja spominjanja i izvora u AI odgovorima na dogovorena poslovna pitanja.",
     "primaryIntent": "AI Visibility Tracker",
     "secondaryKeywords": [
@@ -313,7 +327,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Prikazujete li ovdje moje stvarne rezultate?",
-      "Možete li garantovati AI preporuku?"
+      "Možete li garantovati AI preporuku?",
+      "Koliko pitanja i platformi pratite u jednom ciklusu?",
+      "Zašto AI asistenti daju različite odgovore različitim ljudima?",
+      "Šta radite kada vidimo da AI navodi netačne podatke o firmi?"
     ],
     "links": [
       "visibility",
@@ -327,7 +344,7 @@
     "id": "second-brain",
     "preview": "/usluge/ai-second-brain/",
     "production": "/usluge/ai-second-brain/",
-    "title": "AI Second Brain: baza znanja firme | Digital X",
+    "title": "AI Second Brain: poslovna baza znanja za firme | Digital X",
     "description": "Organizacija odobrenih poslovnih informacija u pretraživ sistem znanja s kontrolisanim pristupom.",
     "primaryIntent": "AI Second Brain",
     "secondaryKeywords": [
@@ -338,7 +355,11 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Može li koristiti naše dokumente?",
-      "Je li povezan s ovim asistentom?"
+      "Je li povezan s ovim asistentom?",
+      "Kako AI Second Brain rješava silose znanja u firmi?",
+      "Da li se naši interni dokumenti koriste za treniranje javnih AI modela?",
+      "Koliko košta uvođenje AI Second Brain sistema?",
+      "Mogu li različiti odjeli imati različita prava pristupa?"
     ],
     "links": [
       "automate",
@@ -352,7 +373,7 @@
     "id": "meta-ads",
     "preview": "/usluge/meta-ads/",
     "production": "/usluge/meta-ads/",
-    "title": "Facebook i Instagram oglasi u BiH | Digital X",
+    "title": "Meta Ads oglašavanje (Facebook i Instagram) BiH | Digital X",
     "description": "Facebook i Instagram kampanje povezane s ponudom, kreativom i relevantnim sljedećim korakom.",
     "primaryIntent": "Meta Ads",
     "secondaryKeywords": [
@@ -366,7 +387,8 @@
       "Je li praćenje automatski uključeno?",
       "Koliko košta reklama na Instagramu?",
       "Zašto ne samo dugme Promoviši?",
-      "Kada mogu očekivati rezultate?"
+      "Kada mogu očekivati rezultate?",
+      "Postavljate li Meta Pixel i Conversions API (CAPI)?"
     ],
     "links": [
       "content",
@@ -380,7 +402,7 @@
     "id": "google-ads",
     "preview": "/usluge/google-ads/",
     "production": "/usluge/google-ads/",
-    "title": "Google oglasi: vođenje kampanja u BiH | Digital X",
+    "title": "Google Ads oglašavanje u BiH: Search od 249 KM | Digital X",
     "description": "Kampanje u Google pretrazi i odgovarajući YouTube formati, povezani s jasnom ponudom i mjerenjem.",
     "primaryIntent": "Google Ads",
     "secondaryKeywords": [
@@ -394,7 +416,8 @@
       "Da li garantujete cijenu upita?",
       "Koliko koštaju Google oglasi?",
       "Gdje se oglasi prikazuju?",
-      "Treba li mi posebna landing stranica?"
+      "Treba li mi posebna landing stranica?",
+      "Kako sprječavate trošenje budžeta na pogrešne klikove?"
     ],
     "links": [
       "growth",
@@ -408,7 +431,7 @@
     "id": "social-management",
     "preview": "/usluge/drustvene-mreze/",
     "production": "/usluge/drustvene-mreze/",
-    "title": "Vođenje društvenih mreža u BiH | Digital X",
+    "title": "Vođenje društvenih mreža za firme od 249 KM/mj | Digital X",
     "description": "Planiranje, priprema i upravljanje sadržajem uz prepoznatljiv ton i jasnu organizaciju odobravanja.",
     "primaryIntent": "Upravljanje društvenim mrežama",
     "secondaryKeywords": [
@@ -422,7 +445,8 @@
       "Da li plaćeno oglašavanje ulazi u paket?",
       "Koliko objava mjesečno dobijam?",
       "Ko snima fotografije i video?",
-      "Kako mjerite uspjeh?"
+      "Kako mjerite uspjeh?",
+      "Kako izgleda odobravanje objava prije objave?"
     ],
     "links": [
       "social-growth",
@@ -436,7 +460,7 @@
     "id": "social-growth",
     "preview": "/usluge/social-growth/",
     "production": "/usluge/social-growth/",
-    "title": "Rast na društvenim mrežama: kratki video | Digital X",
+    "title": "Social Growth: rast kroz Reels i kratki video | Digital X",
     "description": "Napredni program sadržaja koji testira teme, formate i put od pažnje do interesa.",
     "primaryIntent": "Social Growth",
     "secondaryKeywords": [
@@ -447,7 +471,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Kupujete li pratioce?",
-      "Možete li obećati viralan video?"
+      "Možete li obećati viralan video?",
+      "Po čemu se Social Growth razlikuje od osnovnog vođenja mreža?",
+      "Možemo li snimati bez pojavljivanja vlasnika pred kamerom?",
+      "Kako se organski video povezuje s Meta oglasima?"
     ],
     "links": [
       "social-management",
@@ -461,7 +488,7 @@
     "id": "content",
     "preview": "/usluge/produkcija-sadrzaja/",
     "production": "/usluge/produkcija-sadrzaja/",
-    "title": "Foto i video produkcija za firme | Digital X",
+    "title": "Produkcija sadržaja za firme od 249 KM/mj | Digital X",
     "description": "Fotografija, video i tekst planirani oko ponude, publike i načina korištenja.",
     "primaryIntent": "Produkcija sadržaja",
     "secondaryKeywords": [
@@ -474,7 +501,8 @@
       "Možete li obraditi naš postojeći sadržaj?",
       "Šta uključuje Content Day?",
       "Gdje se snima?",
-      "Dobijam li materijal za sve formate?"
+      "Dobijam li materijal za sve formate?",
+      "Kome pripadaju prava korištenja isporučenih materijala?"
     ],
     "links": [
       "photography",
@@ -488,7 +516,7 @@
     "id": "photography",
     "preview": "/usluge/fotografija-proizvoda/",
     "production": "/usluge/fotografija-proizvoda/",
-    "title": "Fotografisanje proizvoda za web shop | Digital X",
+    "title": "Fotografisanje proizvoda za web shop i katalog | Digital X",
     "description": "Fotografije prilagođene web prodavnici, kampanji ili katalogu, s dosljednim prikazom proizvoda.",
     "primaryIntent": "Fotografija proizvoda",
     "secondaryKeywords": [
@@ -499,7 +527,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Gdje se organizuje snimanje?",
-      "Možete li pripremiti slike za webshop?"
+      "Možete li pripremiti slike za webshop?",
+      "Kako vam dostavljamo proizvode na fotografisanje?",
+      "Koliko fotografija po proizvodu je optimalno za web shop?",
+      "U kojim formatima isporučujete gotove fotografije?"
     ],
     "links": [
       "catalogues",
@@ -513,7 +544,7 @@
     "id": "video",
     "preview": "/usluge/video-proizvoda/",
     "production": "/usluge/video-proizvoda/",
-    "title": "Video proizvoda za web i oglase | Digital X",
+    "title": "Video produkcija proizvoda za web i Reels | Digital X",
     "description": "Pokret, detalj i kontekst proizvoda pretvoreni u video za web, oglase i društvene mreže.",
     "primaryIntent": "Video proizvoda",
     "secondaryKeywords": [
@@ -524,7 +555,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Da li svaki video ima zvuk?",
-      "Može li video postati cinematic web sekvenca?"
+      "Može li video postati cinematic web sekvenca?",
+      "Koliko traje idealan prodajni video za oglase i Reels?",
+      "Isporučujete li više uvodnih varijanti (hookova) za testiranje oglasa?",
+      "Radite li titlove na bosanskom, engleskom i njemačkom?"
     ],
     "links": [
       "cinematic",
@@ -538,7 +572,7 @@
     "id": "catalogues",
     "preview": "/usluge/dizajn-kataloga/",
     "production": "/usluge/dizajn-kataloga/",
-    "title": "Dizajn kataloga i brošura | Digital X",
+    "title": "Dizajn kataloga i brošura (PDF i štampa) | Digital X",
     "description": "Strukturisani digitalni i štampani katalozi s jasnim informacijama i dosljednim vizuelnim sistemom.",
     "primaryIntent": "Dizajn kataloga",
     "secondaryKeywords": [
@@ -549,7 +583,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Da li preuzimate podatke iz webshopa?",
-      "Da li je štampa uključena?"
+      "Da li je štampa uključena?",
+      "U kom formatu trebamo dostaviti listu proizvoda i cijene?",
+      "Možemo li kasnije lako mijenjati cijene u katalogu?",
+      "Može li digitalni PDF katalog voditi direktno na narudžbu u web shopu?"
     ],
     "links": [
       "photography",
@@ -563,7 +600,7 @@
     "id": "eynna",
     "preview": "/projekti/eynna-hair/",
     "production": "/projekti/eynna-hair/",
-    "title": "EYNNA Hair | DIGITAL X",
+    "title": "EYNNA Hair Sarajevo: studija izrade web shopa | Digital X",
     "description": "Prikaz EYNNA Hair digitalne ponude i puta prema informisanijem izboru proizvoda.",
     "primaryIntent": "EYNNA Hair",
     "secondaryKeywords": [
@@ -573,7 +610,8 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Gdje mogu vidjeti brend?",
-      "Jesu li prikazani poslovni rezultati?"
+      "Jesu li prikazani poslovni rezultati?",
+      "Koja je bila glavna prepreka kod online prodaje perika?"
     ],
     "links": [
       "designer",
@@ -587,7 +625,7 @@
     "id": "star",
     "preview": "/projekti/star-parfimerija/",
     "production": "/projekti/star-parfimerija/",
-    "title": "STAR Parfimerija | DIGITAL X",
+    "title": "STAR Parfimerija: cinematic web studija slučaja | Digital X",
     "description": "Cinematic prikaz parfimerijske ponude s naglaskom na ambijent, proizvod i ritam istraživanja.",
     "primaryIntent": "STAR Parfimerija",
     "secondaryKeywords": [
@@ -611,7 +649,7 @@
     "id": "designer",
     "preview": "/projekti/eynna-hair-dizajner-perika/",
     "production": "/projekti/eynna-hair-dizajner-perika/",
-    "title": "Dizajner perika | DIGITAL X",
+    "title": "EYNNA Dizajner perika: web konfigurator studija | Digital X",
     "description": "EYNNA Hair konfigurator pomaže korisniku da strukturira izbor modela, boje, dužine i detalja perike.",
     "primaryIntent": "Dizajner perika",
     "secondaryKeywords": [
@@ -635,7 +673,7 @@
     "id": "services",
     "preview": "/usluge/",
     "production": "/usluge/",
-    "title": "Usluge: web, SEO, oglasi i AI automatizacija | Digital X",
+    "title": "Digitalne usluge: web, SEO, oglasi i AI | Digital X",
     "description": "Krenite od jednog od četiri cilja (vidljivost, konverzija, rast, automatizacija) ili pregledajte svih šest disciplina.",
     "primaryIntent": "Sve usluge",
     "secondaryKeywords": [
@@ -645,7 +683,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Kako odabrati uslugu?",
-      "Postoje li manji paketi?"
+      "Postoje li manji paketi?",
+      "Moram li uzeti više usluga odjednom?",
+      "Kako radite s klijentima u Hrvatskoj, Srbiji i DACH regiji?",
+      "Postoji li objedinjeni mjesečni paket za firme koje žele cijeli tim?"
     ],
     "links": [
       "visibility",
@@ -660,7 +701,7 @@
     "id": "work",
     "preview": "/projekti/",
     "production": "/projekti/",
-    "title": "Radovi i studije slučaja | Digital X Sarajevo",
+    "title": "Studije slučaja i klijentski projekti | Digital X Sarajevo",
     "description": "Projekti i vizuelni prikazi koji povezuju identitet, sadržaj i korisnički put.",
     "primaryIntent": "Odabrani radovi",
     "secondaryKeywords": [
@@ -684,7 +725,7 @@
     "id": "about",
     "preview": "/o-nama.html",
     "production": "/o-nama.html",
-    "title": "O nama: digitalna agencija iz Sarajeva | Digital X",
+    "title": "O nama: digitalna agencija iz Sarajeva za BiH i EU | Digital X",
     "description": "Digital X povezuje strategiju, web dizajn, sadržaj, vidljivost i automatizaciju u smislen digitalni nastup.",
     "primaryIntent": "O nama",
     "secondaryKeywords": [
@@ -708,7 +749,7 @@
     "id": "pricing",
     "preview": "/cjenovnik/",
     "production": "/cjenovnik/",
-    "title": "Cjenovnik: web stranice, SEO i oglasi | Digital X",
+    "title": "Cjenovnik 2026: web stranice, SEO i AI (KM/€) | Digital X",
     "description": "Počnite malim, korisnim korakom. Usporedite obim i početne cijene prije razgovora.",
     "primaryIntent": "Cjenovnik",
     "secondaryKeywords": [
@@ -718,7 +759,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Kako započeti?",
-      "Mogu li tražiti drugačiji obim?"
+      "Mogu li tražiti drugačiji obim?",
+      "Jesu li u cjenovniku prikazane cijene s skrivenim troškovima?",
+      "Mogu li platiti iz inostranstva (Hrvatska, EU, Švicarska)?",
+      "Da li se veći web shopovi i aplikacije mogu plaćati po fazama?"
     ],
     "links": [
       "services",
@@ -732,7 +776,7 @@
     "id": "examples",
     "preview": "/primjeri-web-stranica/",
     "production": "/primjeri-web-stranica/",
-    "title": "Primjeri web stranica po branšama | Digital X",
+    "title": "Primjeri web stranica po branšama (3D demo) | Digital X",
     "description": "Od hotela do webshopa: pogledajte kako različiti poslovi mogu izgledati na ekranu.",
     "primaryIntent": "Primjeri web stranica",
     "secondaryKeywords": [
@@ -756,7 +800,7 @@
     "id": "contact",
     "preview": "/kontakt.html",
     "production": "/kontakt.html",
-    "title": "Kontakt i besplatne konzultacije | Digital X",
+    "title": "Kontakt i besplatne konzultacije — Sarajevo | Digital X",
     "description": "Recite nam šta želite postići. Zajedno ćemo složiti korake, obim i procjenu.",
     "primaryIntent": "Kontakt",
     "secondaryKeywords": [
@@ -780,7 +824,7 @@
     "id": "blog",
     "preview": "/blog/",
     "production": "/blog/",
-    "title": "Blog: vodiči za web, SEO, oglase i AI | Digital X",
+    "title": "Blog i baza znanja: vodiči za web, SEO i AI | Digital X",
     "description": "Praktični vodiči za web, sadržaj, oglašavanje i automatizaciju. Razumijte ponudu prije odluke.",
     "primaryIntent": "Naučite prije nego platite.",
     "secondaryKeywords": [
@@ -804,7 +848,7 @@
     "id": "shop",
     "preview": "/shop/",
     "production": "/shop/",
-    "title": "Shop: paketi i cijene digitalnih usluga | Digital X",
+    "title": "Digital X Shop: paketi i cijene usluga od 49 KM | Digital X",
     "description": "Odaberite kategoriju, usporedite proizvode i pronađite prvi korak za svoj posao.",
     "primaryIntent": "Digital X Shop",
     "secondaryKeywords": [
@@ -814,7 +858,10 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Kako započeti?",
-      "Mogu li tražiti drugačiji obim?"
+      "Mogu li tražiti drugačiji obim?",
+      "Da li u Shopu plaćam karticom odmah ili prvo dobijam potvrdu obima?",
+      "Mogu li spojiti dva paketa iz različitih kategorija?",
+      "Šta ako moj projekat traži funkcije izvan standardnog paketa?"
     ],
     "links": [
       "services",
@@ -828,7 +875,7 @@
     "id": "launch",
     "preview": "/smart-website-launch/",
     "production": "/smart-website-launch/",
-    "title": "Web stranica s AI asistentom za 499 KM | Digital X",
+    "title": "Smart Website Launch: web + AI za 499 KM | Digital X",
     "description": "Cinematic web do pet stranica i AI Lead Assistant prva tri mjeseca. Jasan početak digitalnog prisustva.",
     "primaryIntent": "Smart Website Launch",
     "secondaryKeywords": [
@@ -840,7 +887,8 @@
       "Kako započeti?",
       "Mogu li tražiti drugačiji obim?",
       "Šta se dešava nakon prva tri mjeseca?",
-      "Šta trebam pripremiti?"
+      "Šta trebam pripremiti?",
+      "Da li je osnovni SEO uključen u Smart Website Launch?"
     ],
     "links": [
       "services",
@@ -854,7 +902,7 @@
     "id": "shop-web",
     "preview": "/shop/category/web/",
     "production": "/shop/category/web/",
-    "title": "Web & E-commerce | DIGITAL X",
+    "title": "Web i E-commerce paketi: cijene od 199 KM | Digital X Shop",
     "description": "Stranice, trgovine i aplikacije koje pretvaraju interes u upit ili kupovinu.",
     "primaryIntent": "Web & E-commerce",
     "secondaryKeywords": [
@@ -877,7 +925,7 @@
     "id": "shop-ai",
     "preview": "/shop/category/ai/",
     "production": "/shop/category/ai/",
-    "title": "AI sistemi | DIGITAL X",
+    "title": "AI sistemi za firme: chatbot i baza znanja | Digital X Shop",
     "description": "Privatno poslovno znanje, razgovorni asistenti i sistemi koji rade s vašim kontekstom.",
     "primaryIntent": "AI sistemi",
     "secondaryKeywords": [
@@ -900,7 +948,7 @@
     "id": "shop-automation",
     "preview": "/shop/category/automation/",
     "production": "/shop/category/automation/",
-    "title": "Automatizacija | DIGITAL X",
+    "title": "Paketi AI automatizacije poslovanja od 199 KM | Digital X",
     "description": "Workflowi koji povezuju upite, CRM, termine, dokumente, obavijesti i izvještaje.",
     "primaryIntent": "Automatizacija",
     "secondaryKeywords": [
@@ -923,7 +971,7 @@
     "id": "shop-growth",
     "preview": "/shop/category/growth/",
     "production": "/shop/category/growth/",
-    "title": "Vidljivost & rast | DIGITAL X",
+    "title": "SEO, AEO, oglasi i brzina sajta od 99 KM | Digital X Shop",
     "description": "SEO, GEO, AEO, oglašavanje i optimizacija mjerljivog korisničkog puta.",
     "primaryIntent": "Vidljivost & rast",
     "secondaryKeywords": [
@@ -946,7 +994,7 @@
     "id": "shop-content",
     "preview": "/shop/category/content/",
     "production": "/shop/category/content/",
-    "title": "Sadržaj & brend | DIGITAL X",
+    "title": "Sadržaj, Reels i Digitalni partner od 249 KM | Digital X",
     "description": "Vizuali, video, copy i sistemi sadržaja koji izgledaju kao jedan dosljedan brend.",
     "primaryIntent": "Sadržaj & brend",
     "secondaryKeywords": [
@@ -969,7 +1017,7 @@
     "id": "product-web-presence",
     "preview": "/shop/product/web-presence/",
     "production": "/shop/product/web-presence/",
-    "title": "Premium web prisustvo — cijena i obim | DIGITAL X",
+    "title": "Izrada prezentacijske web stranice od 449 KM | Digital X",
     "description": "Prezentacijska stranica s jasnom ponudom, mobilnim dizajnom, osnovnim SEO-om i kontakt tokom.",
     "primaryIntent": "Premium web prisustvo",
     "secondaryKeywords": [
@@ -993,7 +1041,7 @@
     "id": "product-ecommerce-launch",
     "preview": "/shop/product/ecommerce-launch/",
     "production": "/shop/product/ecommerce-launch/",
-    "title": "E-commerce Launch — cijena i obim | DIGITAL X",
+    "title": "E-commerce Launch: izrada web shopa od 2.490 KM | Digital X",
     "description": "Kompletna trgovina s kategorijama, proizvodima, dostavom, plaćanjem i obukom.",
     "primaryIntent": "E-commerce Launch",
     "secondaryKeywords": [
@@ -1017,7 +1065,7 @@
     "id": "product-application-mvp",
     "preview": "/shop/product/application-mvp/",
     "production": "/shop/product/application-mvp/",
-    "title": "Aplikacija po mjeri — cijena i obim | DIGITAL X",
+    "title": "Aplikacija po mjeri (MVP): portal i booking | Digital X",
     "description": "Portal, booking, dashboard ili operativni alat prilagođen vašem procesu.",
     "primaryIntent": "Aplikacija po mjeri",
     "secondaryKeywords": [
@@ -1041,7 +1089,7 @@
     "id": "product-second-brain-os",
     "preview": "/shop/product/second-brain-os/",
     "production": "/shop/product/second-brain-os/",
-    "title": "AI Second Brain OS — cijena i obim | DIGITAL X",
+    "title": "AI Second Brain OS: privatna memorija firme | Digital X",
     "description": "Privatna poslovna memorija s Co-Pilot asistentom, povezanim izvorima i odobrenim komandama.",
     "primaryIntent": "AI Second Brain OS",
     "secondaryKeywords": [
@@ -1065,7 +1113,7 @@
     "id": "product-ai-concierge",
     "preview": "/shop/product/ai-concierge/",
     "production": "/shop/product/ai-concierge/",
-    "title": "AI prodajni asistent — cijena i obim | DIGITAL X",
+    "title": "AI prodajni asistent za web: cijena od 490 KM | Digital X",
     "description": "Asistent za web i kanale komunikacije koji odgovara, kvalifikuje i prikuplja upite.",
     "primaryIntent": "AI prodajni asistent",
     "secondaryKeywords": [
@@ -1089,7 +1137,7 @@
     "id": "product-workflow-starter",
     "preview": "/shop/product/workflow-starter/",
     "production": "/shop/product/workflow-starter/",
-    "title": "Automation Starter — cijena i obim | DIGITAL X",
+    "title": "Automation Starter: prvi AI workflow od 349 KM | Digital X",
     "description": "Jedan prioritetni workflow od upita do zadatka, obavijesti ili CRM zapisa.",
     "primaryIntent": "Automation Starter",
     "secondaryKeywords": [
@@ -1113,7 +1161,7 @@
     "id": "product-review-engine",
     "preview": "/shop/product/review-engine/",
     "production": "/shop/product/review-engine/",
-    "title": "Sistem recenzija — cijena i obim | DIGITAL X",
+    "title": "Sistem recenzija za Google mapu od 199 KM | Digital X Shop",
     "description": "Automatski zahtjev za recenziju nakon završene usluge, uz praćenje odgovora.",
     "primaryIntent": "Sistem recenzija",
     "secondaryKeywords": [
@@ -1137,7 +1185,7 @@
     "id": "product-seo-aeo",
     "preview": "/shop/product/seo-aeo/",
     "production": "/shop/product/seo-aeo/",
-    "title": "SEO · GEO · AEO — cijena i obim | DIGITAL X",
+    "title": "SEO · GEO · AEO mjesečni paket od 249 KM | Digital X Shop",
     "description": "Tehnička osnova, lokalna vidljivost, sadržaj i struktura za Google i AI odgovore.",
     "primaryIntent": "SEO · GEO · AEO",
     "secondaryKeywords": [
@@ -1161,7 +1209,7 @@
     "id": "product-growth-campaigns",
     "preview": "/shop/product/growth-campaigns/",
     "production": "/shop/product/growth-campaigns/",
-    "title": "Kampanje za rast — cijena i obim | DIGITAL X",
+    "title": "Kampanje za rast: Google i Meta od 249 KM/mj | Digital X",
     "description": "Meta i Google kampanje povezane s landing stranicom, analitikom i prodajnim ciljem.",
     "primaryIntent": "Kampanje za rast",
     "secondaryKeywords": [
@@ -1185,7 +1233,7 @@
     "id": "product-speed-optimization",
     "preview": "/shop/product/speed-optimization/",
     "production": "/shop/product/speed-optimization/",
-    "title": "Speed optimizacija — cijena i obim | DIGITAL X",
+    "title": "Speed optimizacija web stranice od 99 KM | Digital X Shop",
     "description": "Brže učitavanje, stabilniji prikaz i tehničko čišćenje postojećeg sajta.",
     "primaryIntent": "Speed optimizacija",
     "secondaryKeywords": [
@@ -1209,7 +1257,7 @@
     "id": "product-content-system",
     "preview": "/shop/product/content-system/",
     "production": "/shop/product/content-system/",
-    "title": "Sistem sadržaja — cijena i obim | DIGITAL X",
+    "title": "Sistem sadržaja za mreže i web od 249 KM/mj | Digital X",
     "description": "Plan, copy, vizuali i kratki video formatirani kao jedan dosljedan sadržajni sistem.",
     "primaryIntent": "Sistem sadržaja",
     "secondaryKeywords": [
@@ -1233,7 +1281,7 @@
     "id": "product-digital-partner",
     "preview": "/shop/product/digital-partner/",
     "production": "/shop/product/digital-partner/",
-    "title": "Digitalni partner — cijena i obim | DIGITAL X",
+    "title": "Digitalni partner: kompletan tim od 899 KM/mj | Digital X",
     "description": "Kombinovana saradnja za web, rast, sadržaj, automatizaciju i kontinuirano poboljšanje.",
     "primaryIntent": "Digitalni partner",
     "secondaryKeywords": [
@@ -1257,7 +1305,7 @@
     "id": "product-smart-website-launch",
     "preview": "/shop/product/smart-website-launch/",
     "production": "/shop/product/smart-website-launch/",
-    "title": "Smart Website Launch — cijena i obim | DIGITAL X",
+    "title": "Smart Website Launch: web + AI za 499 KM | Digital X Shop",
     "description": "Cinematic web do pet stranica i AI Lead Assistant uključen prva tri mjeseca.",
     "primaryIntent": "Smart Website Launch",
     "secondaryKeywords": [
@@ -1281,7 +1329,7 @@
     "id": "product-landing-starter",
     "preview": "/shop/product/landing-starter/",
     "production": "/shop/product/landing-starter/",
-    "title": "Landing stranica — cijena i obim | DIGITAL X",
+    "title": "Izrada landing stranice: paket od 199 KM | Digital X Shop",
     "description": "Jedna stranica, jedan cilj. Ponuda spremna za upit i kampanju.",
     "primaryIntent": "Landing stranica",
     "secondaryKeywords": [
@@ -1305,7 +1353,7 @@
     "id": "product-site-care",
     "preview": "/shop/product/site-care/",
     "production": "/shop/product/site-care/",
-    "title": "Održavanje stranice — cijena i obim | DIGITAL X",
+    "title": "Održavanje web stranice: paketi od 49 KM/mj | Digital X",
     "description": "Tri paketa: 49 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.",
     "primaryIntent": "Održavanje stranice",
     "secondaryKeywords": [
@@ -1329,7 +1377,7 @@
     "id": "article-koliko-kosta-web-stranica-bih",
     "preview": "/blog/koliko-kosta-web-stranica-bih.html",
     "production": "/blog/koliko-kosta-web-stranica-bih.html",
-    "title": "Koliko košta web stranica u BiH 2026: cijene | Digital X",
+    "title": "Koliko košta web stranica u BiH 2026 (Cijene) | Digital X",
     "description": "Realan vodič kroz cijene — i kako ne platiti dvaput.",
     "primaryIntent": "Koliko košta web stranica u BiH u 2026?",
     "secondaryKeywords": [
@@ -1337,7 +1385,13 @@
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koliko košta domena i hosting godišnje u BiH?",
+      "Zašto dvije ponude za naizgled istu web stranicu mogu imati trostruku razliku u cijeni?",
+      "Šta je bolji početak za novu firmu: landing stranica od 199 KM ili kompletan sajt?",
+      "Ko ostaje vlasnik koda, tekstova i domene nakon uplate?",
+      "Koliko košta mjesečno održavanje nakon što stranica bude objavljena?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1350,15 +1404,21 @@
     "id": "article-landing-stranica-vodic",
     "preview": "/blog/landing-stranica-vodic.html",
     "production": "/blog/landing-stranica-vodic.html",
-    "title": "Landing stranica: šta je i kako donosi upite | Digital X",
+    "title": "Izrada landing stranice od 199 KM: vodič 2026 | Digital X",
     "description": "Jedna stranica, jedan cilj — od 199 KM.",
-    "primaryIntent": "Landing stranica: od oglasa do upita",
+    "primaryIntent": "Izrada landing stranice: najbrži put od oglasa do upita",
     "secondaryKeywords": [
-      "Landing stranica: od oglasa do upita",
+      "Izrada landing stranice: najbrži put od oglasa do upita",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Po čemu se landing stranica razlikuje od obične početne stranice?",
+      "Koliko košta izrada landing stranice u BiH i Hrvatskoj?",
+      "Treba li mi posebna domena za landing stranicu?",
+      "Ko piše tekst za landing stranicu?",
+      "Mogu li pratiti koliko je upita došlo s Google i Facebook oglasa?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1371,15 +1431,21 @@
     "id": "article-aplikacije-po-mjeri",
     "preview": "/blog/aplikacije-po-mjeri.html",
     "production": "/blog/aplikacije-po-mjeri.html",
-    "title": "Aplikacija po mjeri za firmu: kada se isplati | Digital X",
+    "title": "Aplikacije po mjeri za firme: proces i cijene | Digital X",
     "description": "Kada Excel i sveske više nisu dovoljni.",
-    "primaryIntent": "Aplikacija po mjeri",
+    "primaryIntent": "Aplikacije po mjeri za firme: kada Excel više nije dovoljan",
     "secondaryKeywords": [
-      "Aplikacija po mjeri",
+      "Aplikacije po mjeri za firme: kada Excel više nije dovoljan",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Kako znati da li nam treba aplikacija po mjeri ili obična automatizacija?",
+      "Šta znači MVP pristup u izradi aplikacije?",
+      "Radi li web aplikacija po mjeri i na telefonima (Android i iOS)?",
+      "Vidimo li kako će aplikacija izgledati prije početka programiranja?",
+      "Kako se određuje cijena i održavanje aplikacije po mjeri?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1392,15 +1458,18 @@
     "id": "article-uiux-rebranding-vodic",
     "preview": "/blog/uiux-rebranding-vodic.html",
     "production": "/blog/uiux-rebranding-vodic.html",
-    "title": "Rebranding i UI/UX dizajn: kada i kako | Digital X",
+    "title": "Rebranding i UI/UX dizajn web stranice 2026 | Digital X",
     "description": "Prvi utisak se ne ponavlja.",
-    "primaryIntent": "Rebranding i UI/UX dizajn",
+    "primaryIntent": "Rebranding i UI/UX dizajn web stranice",
     "secondaryKeywords": [
-      "Rebranding i UI/UX dizajn",
+      "Rebranding i UI/UX dizajn web stranice",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Možemo li uraditi samo UX/UI redizajn weba bez mijenjanja logotipa?",
+      "Zašto se radi prototip prije pisanja koda?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1413,15 +1482,18 @@
     "id": "article-brzina-sajta",
     "preview": "/blog/brzina-sajta.html",
     "production": "/blog/brzina-sajta.html",
-    "title": "Brzina sajta: zašto spor web gubi kupce | Digital X",
+    "title": "Brzina sajta i Core Web Vitals: od 99 KM | Digital X",
     "description": "Svaka sekunda čekanja povećava broj posjetilaca koji odu.",
-    "primaryIntent": "Zašto spor sajt tiho ubija prodaju",
+    "primaryIntent": "Brzina sajta: zašto spor web tiho ubija prodaju",
     "secondaryKeywords": [
-      "Zašto spor sajt tiho ubija prodaju",
+      "Brzina sajta: zašto spor web tiho ubija prodaju",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koje tri Core Web Vitals metrike su najvažnije u 2026. godini?",
+      "Mijenja li Speed optimizacija izgled moje postojeće stranice?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1434,15 +1506,21 @@
     "id": "article-odrzavanje-sigurnost-vodic",
     "preview": "/blog/odrzavanje-sigurnost-vodic.html",
     "production": "/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Održavanje web stranice: šta uključuje i cijena | Digital X",
+    "title": "Održavanje web stranice: cijena od 49 KM/mj | Digital X",
     "description": "Šta se dešava sa sajtom koji niko ne dira.",
-    "primaryIntent": "Održavanje: polica osiguranja od 49 KM",
+    "primaryIntent": "Održavanje web stranice: sigurnost i cijena od 49 KM",
     "secondaryKeywords": [
-      "Održavanje: polica osiguranja od 49 KM",
+      "Održavanje web stranice: sigurnost i cijena od 49 KM",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koliko iznosi cijena održavanja web stranice u BiH?",
+      "Preuzimate li na održavanje i web stranice koje niste vi radili?",
+      "Šta spada u sitne mjesečne izmjene bez doplate?",
+      "Koliko brzo vraćate sajt iz backupa u slučaju kvara?",
+      "Treba li održavanje i statičnim HTML stranicama bez WordPressa?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1455,15 +1533,21 @@
     "id": "article-aeo-vodic",
     "preview": "/blog/aeo-vodic.html",
     "production": "/blog/aeo-vodic.html",
-    "title": "Kako da vas ChatGPT preporuči: AEO vodič | Digital X",
+    "title": "AEO vodič 2026: vidljivost u ChatGPT i Google | Digital X",
     "description": "Novo bojno polje vidljivosti.",
-    "primaryIntent": "Kako da vas ChatGPT preporuči",
+    "primaryIntent": "AEO optimizacija: kako da vas ChatGPT preporuči",
     "secondaryKeywords": [
-      "Kako da vas ChatGPT preporuči",
+      "AEO optimizacija: kako da vas ChatGPT preporuči",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Da li blokiranje GPTBot-a u robots.txt isključuje firmu iz ChatGPT pretrage?",
+      "Koliko riječi treba imati uvodni odgovor ispod H2 podnaslova za AEO?",
+      "Da li je samo postavljanje llms.txt fajla dovoljno za AI preporuke?",
+      "Može li bilo koja agencija garantovati prvo mjesto u ChatGPT odgovorima?",
+      "Koliko košta uvođenje SEO, AEO i GEO optimizacije u Digital X-u?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1476,15 +1560,21 @@
     "id": "article-lokalni-seo-google-mapa",
     "preview": "/blog/lokalni-seo-google-mapa.html",
     "production": "/blog/lokalni-seo-google-mapa.html",
-    "title": "Lokalni SEO: kako biti prvi na Google mapi | Digital X",
+    "title": "Lokalni SEO: kako biti u vrhu Google mape | Digital X",
     "description": "Top 3 na mapi dobijaju većinu poziva.",
-    "primaryIntent": "Kako biti prvi na Google mapi",
+    "primaryIntent": "Lokalni SEO: kako biti među prvima na Google mapi",
     "secondaryKeywords": [
-      "Kako biti prvi na Google mapi",
+      "Lokalni SEO: kako biti među prvima na Google mapi",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koliko košta otvaranje samog Google Business profila?",
+      "Šta ako moja firma radi u više gradova u BiH ili regionu?",
+      "Smijem li kupcima ponuditi popust u zamjenu za Google recenziju?",
+      "Šta znači NAP konzistentnost u lokalnom SEO-u?",
+      "Pomaže li Google Business profil i za preporuke u ChatGPT-u?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1497,15 +1587,18 @@
     "id": "article-google-meta-oglasi-vodic",
     "preview": "/blog/google-meta-oglasi-vodic.html",
     "production": "/blog/google-meta-oglasi-vodic.html",
-    "title": "Google i Meta oglasi: budžet u upite | Digital X",
+    "title": "Google i Meta oglasi: budžet u stvarne upite | Digital X",
     "description": "Kako izgleda profesionalno vođenje kampanja.",
-    "primaryIntent": "Oglasi: budžet u upite, ne u lajkove",
+    "primaryIntent": "Google i Meta oglasi: budžet u upite, ne u lajkove",
     "secondaryKeywords": [
-      "Oglasi: budžet u upite, ne u lajkove",
+      "Google i Meta oglasi: budžet u upite, ne u lajkove",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Da li da prvo pokrenem Google ili Facebook/Instagram oglase?",
+      "Zašto kampanja ima mnogo klikova, a nimalo upita?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1518,15 +1611,21 @@
     "id": "article-vodjenje-drustvenih-mreza",
     "preview": "/blog/vodjenje-drustvenih-mreza.html",
     "production": "/blog/vodjenje-drustvenih-mreza.html",
-    "title": "Vođenje društvenih mreža: šta plaćate | Digital X",
+    "title": "Vođenje društvenih mreža: cijena od 249 KM | Digital X",
     "description": "I kako prepoznati \"objavljivače sličica\".",
-    "primaryIntent": "Vođenje mreža: šta zapravo plaćate",
+    "primaryIntent": "Vođenje društvenih mreža: šta plaćate i šta dobijate",
     "secondaryKeywords": [
-      "Vođenje mreža: šta zapravo plaćate",
+      "Vođenje društvenih mreža: šta plaćate i šta dobijate",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koliko košta vođenje društvenih mreža u BiH, Hrvatskoj i Srbiji?",
+      "Šta ulazi u početni paket od 249 KM mjesečno?",
+      "Kako prepoznati agenciju koja samo „objavljuje sličice“ bez rezultata?",
+      "Jesu li budžeti za Facebook i Instagram oglase uključeni u cijenu vođenja?",
+      "Možemo li raditi ako je naša firma izvan Sarajeva (Zagreb, Beograd, Minhen, Beč)?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1539,15 +1638,18 @@
     "id": "article-content-marketing-vodic",
     "preview": "/blog/content-marketing-vodic.html",
     "production": "/blog/content-marketing-vodic.html",
-    "title": "Content marketing: sadržaj koji prodaje | Digital X",
+    "title": "Content marketing za firme: vodič za više upita | Digital X",
     "description": "Prodaja koja ne izgleda kao prodaja.",
-    "primaryIntent": "Content marketing",
+    "primaryIntent": "Content marketing za firme: sadržaj koji donosi upite",
     "secondaryKeywords": [
-      "Content marketing",
+      "Content marketing za firme: sadržaj koji donosi upite",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koliko tekstova mjesečno je dovoljno da content marketing pokaže rezultat?",
+      "Kako birate teme koje donose kupce, a ne samo čitaoce?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1560,15 +1662,17 @@
     "id": "article-foto-video-produkcija",
     "preview": "/blog/foto-video-produkcija.html",
     "production": "/blog/foto-video-produkcija.html",
-    "title": "Foto i video produkcija proizvoda | Digital X",
+    "title": "Foto i video produkcija za web shop i oglase | Digital X",
     "description": "Zašto amaterske fotografije koštaju kupaca.",
-    "primaryIntent": "Foto i video produkcija",
+    "primaryIntent": "Foto i video produkcija proizvoda za firme",
     "secondaryKeywords": [
-      "Foto i video produkcija",
+      "Foto i video produkcija proizvoda za firme",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koliko unaprijed treba rezervisati termin za snimanje?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1581,15 +1685,21 @@
     "id": "article-ai-chatbot-vodic",
     "preview": "/blog/ai-chatbot-vodic.html",
     "production": "/blog/ai-chatbot-vodic.html",
-    "title": "AI chatbot za firmu: šta radi i koliko košta | Digital X",
+    "title": "AI chatbot za firme i tvrtke: cijena od 490 KM | Digital X",
     "description": "Radnik koji ne spava — šta je i koliko košta.",
-    "primaryIntent": "AI chatbot za male biznise",
+    "primaryIntent": "AI chatbot za firme i tvrtke: šta radi i koliko košta",
     "secondaryKeywords": [
-      "AI chatbot za male biznise",
+      "AI chatbot za firme i tvrtke: šta radi i koliko košta",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Koliko košta izrada i mjesečno održavanje AI chatbota za firmu?",
+      "Može li AI chatbot raditi na hrvatskom, bosanskom, srpskom, engleskom i njemačkom?",
+      "Šta ako chatbot pogriješi ili izmisli popust koji ne nudimo?",
+      "Na kojim sve kanalima može raditi AI prodajni asistent?",
+      "Koliko vremena treba da se AI chatbot postavi na postojeću stranicu?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1602,15 +1712,21 @@
     "id": "article-ai-automatizacija-vodic",
     "preview": "/blog/ai-automatizacija-vodic.html",
     "production": "/blog/ai-automatizacija-vodic.html",
-    "title": "AI automatizacija: šta se može automatizovati | Digital X",
+    "title": "AI automatizacija poslovanja: vodič i cijene | Digital X",
     "description": "Šest automatizacija koje se najbrže isplate.",
-    "primaryIntent": "Šta se sve može automatizovati",
+    "primaryIntent": "AI automatizacija poslovanja: šta se može automatizovati",
     "secondaryKeywords": [
-      "Šta se sve može automatizovati",
+      "AI automatizacija poslovanja: šta se može automatizovati",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Moramo li mijenjati softver koji naš tim već koristi?",
+      "Koja je razlika između AI chatbota i automatizacije procesa (workflowa)?",
+      "Šta ako neka eksterna aplikacija promijeni API ili privremeno stane?",
+      "Koliko sati sedmično mala firma realno uštedi uvođenjem prvog toka?",
+      "Kako započinjemo ako nismo sigurni koji proces prvo automatizovati?"
+    ],
     "links": [
       "blog",
       "services",
@@ -1623,15 +1739,17 @@
     "id": "article-automatizacija-recenzija",
     "preview": "/blog/automatizacija-recenzija.html",
     "production": "/blog/automatizacija-recenzija.html",
-    "title": "Google recenzije: kako ih automatski skupljati | Digital X",
+    "title": "Google recenzije na autopilotu: od 199 KM | Digital X",
     "description": "Više recenzija bez moljenja kupaca.",
-    "primaryIntent": "Google recenzije na autopilotu",
+    "primaryIntent": "Google recenzije na autopilotu: automatsko prikupljanje",
     "secondaryKeywords": [
-      "Google recenzije na autopilotu",
+      "Google recenzije na autopilotu: automatsko prikupljanje",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
-    "questions": [],
+    "questions": [
+      "Šta ako nezadovoljan klijent dobije poruku za recenziju?"
+    ],
     "links": [
       "blog",
       "services",

@@ -218,85 +218,84 @@ document.querySelectorAll('form.lead-form').forEach(form => {
 (() => {
   if (document.querySelector(".digitalx-assistant")) return;
 
-  const rootPrefix = /\/(?:blog|shop)\//.test(location.pathname.replaceAll("\\", "/")) ? "../" : "";
-  const linkTo = (path) => `${rootPrefix}${path}`;
+  const linkTo = (path) => path.startsWith("/") ? path : `/${path}`;
   const normalize = (value) => value.toLocaleLowerCase("bs").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const knowledge = [
     {
       priority: 3,
       keys: ["cijena", "cijene", "cjenovnik", "koliko kosta", "budzet", "paket"],
       text: "Početne cijene su: landing stranica od 199 KM, prezentacijska stranica od 449 KM, e-commerce od 2.490 KM, e-commerce + SEO/AEO od 3.490 KM, SEO/GEO/AEO od 249 KM mjesečno, AI chatbot od 490 KM + 149 KM mjesečno, speed optimizacija od 99 KM i održavanje od 49 KM mjesečno. Konačna cijena zavisi od obima.",
-      href: linkTo("index.html#cjenovnik"),
+      href: linkTo("/cjenovnik/"),
       label: "Otvori cjenovnik",
     },
     {
       priority: 2,
       keys: ["web", "web stranica", "sajt", "landing", "ecommerce", "e-commerce", "web shop", "trgovina"],
       text: "Digital X izrađuje landing stranice, prezentacijske web stranice i e-commerce trgovine. Uključujemo responsive dizajn, jasnu strukturu konverzije, osnovni SEO i povezivanje formi, plaćanja ili CRM-a prema projektu.",
-      href: linkTo("landing-web.html"),
+      href: linkTo("/usluge/izrada-web-stranica/"),
       label: "Web usluge",
     },
     {
       priority: 2,
       keys: ["seo", "geo", "aeo", "google", "mapa", "vidljivost", "rangiranje"],
       text: "SEO / GEO / AEO usluga povezuje tehničku optimizaciju, sadržaj, Google Business i mape, strukturirane podatke i pripremu sadržaja za klasične i AI rezultate pretrage. Paket počinje od 249 KM mjesečno.",
-      href: linkTo("landing-seo.html"),
+      href: linkTo("/usluge/seo-aeo-geo/"),
       label: "SEO / GEO / AEO",
     },
     {
       priority: 2,
       keys: ["automatizacija", "automatizacije", "workflow", "crm", "n8n", "make", "proces"],
       text: "Automatizacije mogu povezati forme, email, CRM, kalendar, termine, dokumente, podsjetnike, recenzije i izvještaje. Rješenje se projektuje prema vašem stvarnom procesu, sa jasnim vlasnicima, uslovima i tragom izvršenja.",
-      href: linkTo("shop/category/automation/"),
-      label: "Automatizacijski proizvodi",
+      href: linkTo("/usluge/ai-automatizacija/"),
+      label: "AI automatizacija",
     },
     {
       priority: 2,
       keys: ["chatbot", "chat asistent", "ai asistent", "copilot", "co-pilot", "24/7"],
       text: "Digital X AI asistent koristi sadržaj i ton vaše firme za odgovore 24/7, kvalifikaciju upita i predaju razgovora čovjeku. Početna ponuda je od 490 KM + 149 KM mjesečno, uz demo prije kupovine.",
-      href: linkTo("landing-ai.html"),
+      href: linkTo("/usluge/ai-receptionist/"),
       label: "AI asistent detalji",
     },
     {
       priority: 2,
       keys: ["second brain", "drugi mozak", "brain os", "galaksija", "znanje", "knowledge"],
       text: "AI Second Brain OS povezuje dokumente, sastanke, projekte, klijente, odluke i procese u privatnu poslovnu memoriju. Co-Pilot pronalazi kontekst, prikazuje izvore i izvršava samo odobrene komande. Cijena se procjenjuje prema izvorima, korisnicima i integracijama.",
-      href: linkTo("second-brain-os.html"),
+      href: linkTo("/second-brain-os.html"),
       label: "AI Second Brain OS",
     },
     {
       priority: 2,
       keys: ["growthos", "growth os", "poslovni sistem", "dashboard", "aplikacija"],
       text: "GrowthOS je prilagodljiv poslovni operativni sistem za prodaju, klijente, projekte, termine, sadržaj, automatizacije, izvještaje, portal i poslovno znanje. Moduli se biraju prema potrebama klijenta, a javni demo koristi izmišljene podatke.",
-      href: linkTo("growthos.html"),
+      href: linkTo("/growthos.html"),
       label: "Pogledajte GrowthOS",
     },
     {
       priority: 2,
       keys: ["oglasavanje", "oglasi", "meta", "facebook", "instagram", "sadrzaj", "drustvene mreze", "reels"],
       text: "Ponuda za rast uključuje Meta i Google kampanje, remarketing, mjesečne izvještaje, plan sadržaja, objave, Reels i upravljanje društvenim mrežama. Oglašavanje i društvene mreže počinju od 249 KM mjesečno, bez medijskog budžeta.",
-      href: linkTo("index.html#cjenovnik"),
+      href: linkTo("/cjenovnik/"),
       label: "Paketi za rast",
     },
     {
       priority: 2,
       keys: ["audit", "analiza", "brzina", "speed", "sporo", "optimizacija"],
       text: "Možete pokrenuti besplatnu kratku analizu web stranice. Speed optimizacija počinje od 99 KM i uključuje prije/poslije izvještaj; tačan rezultat zavisi od hostinga, teme i postojećih dodataka.",
-      href: linkTo("audit.html"),
+      href: linkTo("/usluge/x-signal/"),
       label: "Pokreni analizu",
     },
     {
       priority: 1,
       keys: ["usluge", "sta nudite", "ponuda", "mozete uraditi", "digital x"],
       text: "Digital X nudi web i e-commerce, aplikacije po mjeri, SEO / GEO / AEO, oglašavanje, sadržaj i video, automatizacije, AI asistente, AI Second Brain OS, GrowthOS, speed optimizaciju, održavanje i projekte po zahtjevu.",
-      href: linkTo("index.html#visual-services"),
+      href: linkTo("/usluge/"),
       label: "Pregled usluga",
     },
     {
       priority: 1,
       keys: ["kontakt", "email", "razgovor", "procjena", "zahtjev", "treba mi", "po mjeri"],
       text: "Opišite cilj, problem i usluge koje trebate. Digital X zatim definiše obim, faze, način saradnje i realnu procjenu cijene. Možete koristiti kontakt formu ili pisati na marketing@digital-x-marketing.com.",
-      href: linkTo("index.html#custom-requirements"),
+      href: linkTo("/kontakt.html"),
       label: "Zatražite procjenu",
     },
   ];
@@ -312,23 +311,32 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     }
     return best || {
       text: "Mogu pomoći s uslugama, cijenama, web projektima, SEO/GEO/AEO, automatizacijama, GrowthOS-om, AI Second Brain OS-om ili procjenom projekta. Napišite šta želite postići.",
-      href: linkTo("index.html#custom-requirements"),
+      href: linkTo("/kontakt.html"),
       label: "Kontakt i procjena",
     };
   };
 
+  // Interface labels follow the page language. Quick-question buttons keep a Bosnian data-ask value because the
+  // knowledge base above matches Bosnian keywords; the answers themselves are still in Bosnian on EN/DE pages.
+  const COPILOT_COPY = {
+    bs: { open: "Otvorite Digital X Co-Pilot", tagline: "Usluge · cijene · rješenja", close: "Zatvorite chat", quick: "Brza pitanja", services: "Usluge", prices: "Cijene", label: "Vaše pitanje", placeholder: "Pitajte o uslugama…", send: "Pošaljite pitanje", note: "Lokalni vodič kroz javnu Digital X ponudu. Ne šalje podatke na server.", greeting: "Zdravo! Ja sam Digital X Co-Pilot. Pitajte me o uslugama, cijenama ili rješenju za vaš cilj." },
+    en: { open: "Open Digital X Co-Pilot", tagline: "Services · prices · solutions", close: "Close chat", quick: "Quick questions", services: "Services", prices: "Prices", label: "Your question", placeholder: "Ask about our services…", send: "Send question", note: "A local guide to Digital X's public offer. Answers are in Bosnian. Nothing is sent to a server.", greeting: "Hi! I'm the Digital X Co-Pilot. Ask about services, prices or a solution for your goal. Answers are in Bosnian; for English, use the contact form." },
+    de: { open: "Digital X Co-Pilot öffnen", tagline: "Leistungen · Preise · Lösungen", close: "Chat schließen", quick: "Schnelle Fragen", services: "Leistungen", prices: "Preise", label: "Ihre Frage", placeholder: "Fragen Sie nach unseren Leistungen…", send: "Frage senden", note: "Ein lokaler Leitfaden zum öffentlichen Angebot von Digital X. Antworten auf Bosnisch. Es werden keine Daten an einen Server gesendet.", greeting: "Hallo! Ich bin der Digital X Co-Pilot. Fragen Sie nach Leistungen, Preisen oder einer Lösung für Ihr Ziel. Antworten auf Bosnisch; auf Deutsch nutzen Sie bitte das Kontaktformular." },
+  };
+  const copy = COPILOT_COPY[PAGE_LOCALE] || COPILOT_COPY.bs;
+
   const assistant = document.createElement("div");
   assistant.className = "digitalx-assistant";
   assistant.innerHTML = `
-    <button class="dx-assistant-toggle" type="button" aria-label="Otvorite Digital X Co-Pilot" aria-expanded="false" aria-controls="dx-assistant-panel"><span>DX</span></button>
+    <button class="dx-assistant-toggle" type="button" aria-label="${copy.open}" aria-expanded="false" aria-controls="dx-assistant-panel"><span>DX</span></button>
     <aside id="dx-assistant-panel" class="dx-assistant-panel" role="dialog" aria-modal="false" aria-label="Digital X Co-Pilot" hidden>
-      <header><span class="dx-assistant-mark">DX</span><div><strong>Digital X Co-Pilot</strong><small>Usluge · cijene · rješenja</small></div><button class="dx-assistant-close" type="button" aria-label="Zatvorite chat">×</button></header>
+      <header><span class="dx-assistant-mark">DX</span><div><strong>Digital X Co-Pilot</strong><small>${copy.tagline}</small></div><button class="dx-assistant-close" type="button" aria-label="${copy.close}">×</button></header>
       <div class="dx-assistant-messages" role="log" aria-live="polite"></div>
-      <div class="dx-assistant-quick" aria-label="Brza pitanja">
-        <button type="button">Usluge</button><button type="button">Cijene</button><button type="button">GrowthOS</button><button type="button">Second Brain</button>
+      <div class="dx-assistant-quick" aria-label="${copy.quick}">
+        <button type="button" data-ask="Usluge">${copy.services}</button><button type="button" data-ask="Cijene">${copy.prices}</button><button type="button" data-ask="GrowthOS">GrowthOS</button><button type="button" data-ask="Second Brain">Second Brain</button>
       </div>
-      <form class="dx-assistant-form"><label class="sr-only" for="dx-assistant-input">Vaše pitanje</label><input id="dx-assistant-input" autocomplete="off" placeholder="Pitajte o uslugama…" required><button type="submit" aria-label="Pošaljite pitanje">→</button></form>
-      <p class="dx-assistant-note">Lokalni vodič kroz javnu Digital X ponudu. Ne šalje podatke na server.</p>
+      <form class="dx-assistant-form"><label class="sr-only" for="dx-assistant-input">${copy.label}</label><input id="dx-assistant-input" autocomplete="off" placeholder="${copy.placeholder}" required><button type="submit" aria-label="${copy.send}">→</button></form>
+      <p class="dx-assistant-note">${copy.note}</p>
     </aside>`;
   document.body.append(assistant);
 
@@ -342,9 +350,9 @@ document.querySelectorAll('form.lead-form').forEach(form => {
   const addMessage = (text, type, answer) => {
     const message = document.createElement("div");
     message.className = `dx-assistant-message ${type}`;
-    const copy = document.createElement("p");
-    copy.textContent = text;
-    message.append(copy);
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    message.append(paragraph);
     if (answer?.href) {
       const action = document.createElement("a");
       action.href = answer.href;
@@ -374,10 +382,16 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     else toggle.focus();
   };
 
-  addMessage("Zdravo! Ja sam Digital X Co-Pilot. Pitajte me o uslugama, cijenama ili rješenju za vaš cilj.", "assistant");
+  addMessage(copy.greeting, "assistant");
   toggle.addEventListener("click", () => setOpen(panel.hidden));
   close.addEventListener("click", () => setOpen(false));
-  assistant.querySelectorAll(".dx-assistant-quick button").forEach((button) => button.addEventListener("click", () => ask(button.textContent)));
+  // Show the visitor's own label in the chat, but match the knowledge base with the Bosnian keyword.
+  const askQuick = (button) => {
+    addMessage(button.textContent, "user");
+    const answer = findAnswer(button.dataset.ask || button.textContent);
+    addMessage(answer.text, "assistant", answer);
+  };
+  assistant.querySelectorAll(".dx-assistant-quick button").forEach((button) => button.addEventListener("click", () => askQuick(button)));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     ask(input.value);

@@ -24,6 +24,88 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/promocije/smart-website-launch",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/promocije/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/halcyon",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/halcyon/",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/deepsea",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/deepsea/",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/smart-website-launch",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/smart-website-launch",
+      "destination": "/en/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/smart-website-launch/",
+      "destination": "/en/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/de/smart-website-launch",
+      "destination": "/de/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/de/smart-website-launch/",
+      "destination": "/de/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
       "source": "/shop/product.html",
       "has": [
         {
@@ -711,6 +793,16 @@
       "permanent": true
     },
     {
+      "source": "/ai-visibility-tracker",
+      "destination": "/usluge/ai-visibility-tracker/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-visibility-tracker/",
+      "destination": "/usluge/ai-visibility-tracker/",
+      "permanent": true
+    },
+    {
       "source": "/ai-concierge-preview/tracker/",
       "destination": "/usluge/ai-visibility-tracker/",
       "permanent": true
@@ -817,7 +909,7 @@
     },
     {
       "source": "/ai-concierge-preview/launch/",
-      "destination": "/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
       "permanent": true
     },
     {
@@ -1065,6 +1157,10 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://digital-x-pi.vercel.app blob: data:; worker-src 'self' blob:; connect-src 'self' https://digital-x-pi.vercel.app wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleapis.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; frame-src 'self' https://digital-x-growthos.vercel.app https://www.googletagmanager.com https://td.doubleclick.net; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
         }
       ]
     },
@@ -1077,7 +1173,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://digital-x-pi.vercel.app blob: data:; worker-src 'self' blob:; connect-src 'self' wss://generativelanguage.googleapis.com https://digital-x-pi.vercel.app https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleapis.com; frame-src https://digital-x-growthos.vercel.app https://www.googletagmanager.com; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://digital-x-pi.vercel.app blob: data:; worker-src 'self' blob:; connect-src 'self' https://digital-x-pi.vercel.app wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleapis.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; frame-src 'self' https://digital-x-growthos.vercel.app https://www.googletagmanager.com https://td.doubleclick.net; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
         }
       ]
     },
@@ -1090,7 +1186,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
         }
       ]
     },
@@ -1175,7 +1271,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
         },
         {
           "key": "Cache-Control",
@@ -1192,7 +1288,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
         },
         {
           "key": "Cache-Control",
@@ -1209,7 +1305,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
         },
         {
           "key": "Cache-Control",

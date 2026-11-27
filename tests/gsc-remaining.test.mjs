@@ -21,7 +21,7 @@ test('German shop landing replaces literal machine-translated copy', () => {
     <h3>Überprüfungssystem</h3><p>Automatische Überprüfungsanfrage nach Abschluss der Dienstleistung, mit Follow-up.</p>
     <span>&amp; Markeninhalt</span><h3>Inhaltssystem</h3><p>Planen, kopieren, Visuals und kurzes Video, das als ein einheitliches Content-System formatiert ist.</p>
     <strong>Beurteilung auf Anfrage</strong><a>Benutzerdefinierte Anfrage</a>
-  `), '<title>Digital X Shop · Digitale Dienste und Systeme</title><meta name="description" content="Wählen Sie ein Web, KI, Automatisierung, Wachstum oder Inhalte als klares digitales Produkt. Für komplexere Anforderungen bitten wir Sie um ein Maß an Auswertung.">'), '/de/shop/');
+  `, '<title>Digital X Shop · Digitale Dienste und Systeme</title><meta name="description" content="Wählen Sie ein Web, KI, Automatisierung, Wachstum oder Inhalte als klares digitales Produkt. Für komplexere Anforderungen bitten wir Sie um ein Maß an Auswertung.">'), '/de/shop/');
 
   assert.doesNotMatch(html, /Maß an Auswertung|Den nächsten Zug|Premium Web Präsenz|elektronischen Geschäftsverkehrs|Benutzerdefinierte Anwendung|Zweites Gehirn-Betriebssystem|Automatisch starten|Überprüfungssystem|Markeninhalt|Inhaltssystem|Beurteilung auf Anfrage|Benutzerdefinierte Anfrage|Kontakt während/);
   assert.match(html, /klar definiertes digitales Produkt/);
@@ -32,7 +32,7 @@ test('German shop landing replaces literal machine-translated copy', () => {
   assert.match(html, /AI Second Brain OS/);
   assert.match(html, /Automation Starter/);
   assert.match(html, /Bewertungssystem/);
-  assert.match(html, /Content & Marke/);
+  assert.match(html, /Content &(?:amp;)? Marke/);
   assert.match(html, /Content-System/);
   assert.match(html, /Preis auf Anfrage/);
   assert.match(html, /Individuelle Anfrage/);

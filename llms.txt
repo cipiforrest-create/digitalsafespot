@@ -1,34 +1,168 @@
 # Digital X
 
-> Digital X je digitalna agencija iz Bosne i Hercegovine koja pruža izradu web stranica i web shopova, SEO/GEO/AEO optimizaciju, plaćeno oglašavanje (Google i Meta), vođenje društvenih mreža, content marketing, foto/video produkciju i AI automatizaciju poslovanja (chatbotovi, podsjetnici za termine, prikupljanje recenzija). Radimo za klijente u BiH, regionu i dijaspori (Njemačka, Austrija, Švicarska).
+> Digital X je digitalna agencija iz Sarajeva (Bosna i Hercegovina): web stranice i web shopovi, cinematic web iskustva, SEO/AEO/GEO, Google i Meta oglašavanje, sadržaj i AI automatizacija (AI asistenti, recepcionar, obrada upita).
 
-Ključne činjenice:
-- Cinematic web stranice: scroll-driven filmsko iskustvo kao standardni format izrade
-- Landing stranica: od 199 KM (copy + dizajn + forma, gotova za 3-5 dana)
-- Statična web stranica: od 449 KM (mobilni dizajn, osnovni SEO, SSL, 30 dana podrške)
-- E-commerce web shop: od 2.490 KM; shop + SEO/GEO/AEO optimizacija: od 3.490 KM
-- SEO/GEO/AEO mjesečni paket: od 249 KM/mj; obim i rezultati zavise od projekta
-- AI chatbot 24/7: od 490 KM + 149 KM/mj
-- GrowthOS: interaktivni demo poslovne aplikacije po mjeri sa CRM-om, projektima, automatizacijama, izvještajima, klijentskim portalom i AI Second Brain modulom
-- Speed optimizacija: od 99 KM (cilj: Google ocjena 90+)
-- Održavanje sajta: od 49 KM/mj
-- Besplatna analiza sajta (X Signal): https://digital-x-marketing.com/usluge/x-signal/
-- Kontakt: marketing@digital-x-marketing.com · +387 64 438 3566 (telefon/WhatsApp) · Sarajevo, BiH
+English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovina. It builds websites and online shops, cinematic web experiences, SEO/AEO/GEO, Google and Meta ads, content and AI automation for businesses in Bosnia and Herzegovina, the region and the diaspora (Germany, Austria, Switzerland). Pages are available in Bosnian (/), English (/en/) and German (/de/). Digital X (digital-x-marketing.com) is not affiliated with similarly named agencies such as digitalxmarketing.com or digitalx-ai.com.
 
-## Stranice
-- [Početna](https://digital-x-marketing.com/): uvodna izjava, zatim scroll-driven cinematic film preko cijelog ekrana (Digital X signal, cinematic web stranice, SEO/AEO/GEO, AI automatizacija, AI Second Brain, jedan sistem), pa Smart Website Launch ponuda, cinematic showcase po branšama, šest disciplina, put rasta, radovi, cjenovnik, shop, besplatna analiza, vodiči i kontakt
-- [Besplatna analiza sajta](https://digital-x-marketing.com/usluge/x-signal/): provjera naslova, opisa, strukture, robots, sitemapa i strukturiranih podataka
-- [Izrada web stranica](https://digital-x-marketing.com/usluge/izrada-web-stranica/): za advokate, ordinacije, obrte
-- [AI automatizacija](https://digital-x-marketing.com/usluge/ai-automatizacija/): chatbot, podsjetnici, recenzije
-- [GrowthOS poslovna aplikacija](https://digital-x-marketing.com/growthos.html): interaktivni demo sistema koji se prilagođava industriji, timu, procesima i integracijama klijenta
-- [SEO/GEO/AEO](https://digital-x-marketing.com/usluge/seo-aeo-geo/): vidljivost na Googlu, mapi i u AI pretrazi
-- [Blog — vodiči](https://digital-x-marketing.com/blog/): cijene, AEO, chatboti, brzina, recenzije
-- [O nama](https://digital-x-marketing.com/o-nama.html): ko je Digital X, pristup, proces i filozofija rada s AI-jem
-- [Kontakt](https://digital-x-marketing.com/kontakt.html): email, telefon, WhatsApp, radno vrijeme, besplatne konzultacije
+## Ukratko
+- Domena: digital-x-marketing.com. Digital X nije povezan s agencijama sličnog naziva kao što su digitalxmarketing.com ili digitalx-ai.com.
+- Sjedište: Patriotske lige bb, 71000 Sarajevo, Bosna i Hercegovina
+- Klijenti: firme u BiH, regionu i dijaspori (Njemačka, Austrija, Švicarska)
+- Jezici: bosanski, hrvatski, srpski, engleski, njemački
+- Radno vrijeme: ponedjeljak–petak, 09:00–17:00
+- Cijene su početne (fiksni kurs: 1 EUR = 1,95583 KM); obim i dostupnost potvrđuju se prije ugovaranja.
+- Vidljivost na Googleu ili u AI odgovorima nije garantovana.
+- Besplatna analiza sajta provjerava javni HTML i tehničke signale; ne mjeri AI pozicije, konverzije niti Core Web Vitals.
+- Detaljna verzija za AI sisteme: [llms-full.txt](https://digital-x-marketing.com/llms-full.txt)
 
-## Dodatni sadržaj za upite kupaca
-- [Koliko košta web stranica u BiH?](https://digital-x-marketing.com/blog/koliko-kosta-web-stranica-bih.html): orijentacioni tržišni rasponi, početne cijene i koraci za izbor ponude.
-- [SEO, AEO i GEO — vodič](https://digital-x-marketing.com/blog/aeo-vodic.html): objašnjenje razlika i praktičnih koraka.
-- [Primjeri cinematic web stranica](https://digital-x-marketing.com/primjeri-web-stranica/): pregled različitih demonstracijskih iskustava.
+## International Pages (English & Deutsch)
+- [English Home](https://digital-x-marketing.com/en/): Websites, SEO/AEO/GEO, Ads & AI Automation
+- [English Services](https://digital-x-marketing.com/en/usluge/) · [Pricing](https://digital-x-marketing.com/en/cjenovnik/) · [Digital Shop](https://digital-x-marketing.com/en/shop/) · [Contact](https://digital-x-marketing.com/en/kontakt.html)
+- [Deutsch Startseite](https://digital-x-marketing.com/de/): Websites, SEO/AEO/GEO, Kampagnen & KI-Automatisierung
+- [Deutsch Leistungen](https://digital-x-marketing.com/de/usluge/) · [Preisliste](https://digital-x-marketing.com/de/cjenovnik/) · [Digital Shop](https://digital-x-marketing.com/de/shop/) · [Kontakt](https://digital-x-marketing.com/de/kontakt.html)
 
-Napomena: cijene su početne, opseg se potvrđuje ponudom. Vidljivost na Googleu ili u AI odgovorima nije garantovana. Ovaj dokument je pomoćni pregled javnog sadržaja, a ne zamjena za HTML, sitemap i strukturirane podatke.
+## Početne cijene
+- [Premium web prisustvo](https://digital-x-marketing.com/shop/product/web-presence/): od 449 KM (≈ €230, jednokratno). Prezentacijska stranica s jasnom ponudom, mobilnim dizajnom, osnovnim SEO-om i kontakt tokom.
+- [E-commerce Launch](https://digital-x-marketing.com/shop/product/ecommerce-launch/): od 2.490 KM (≈ €1,273, jednokratno). Kompletna trgovina s kategorijama, proizvodima, dostavom, plaćanjem i obukom.
+- [Aplikacija po mjeri](https://digital-x-marketing.com/shop/product/application-mvp/): procjena po zahtjevu. Portal, booking, dashboard ili operativni alat prilagođen vašem procesu.
+- [AI Second Brain OS](https://digital-x-marketing.com/shop/product/second-brain-os/): procjena po zahtjevu. Privatna poslovna memorija s Co-Pilot asistentom, povezanim izvorima i odobrenim komandama.
+- [AI prodajni asistent](https://digital-x-marketing.com/shop/product/ai-concierge/): od 490 KM (≈ €251, + održavanje). Asistent za web i kanale komunikacije koji odgovara, kvalifikuje i prikuplja upite.
+- [Automation Starter](https://digital-x-marketing.com/shop/product/workflow-starter/): od 349 KM (≈ €178, jednokratno). Jedan prioritetni workflow od upita do zadatka, obavijesti ili CRM zapisa.
+- [Sistem recenzija](https://digital-x-marketing.com/shop/product/review-engine/): od 199 KM (≈ €102, + održavanje). Automatski zahtjev za recenziju nakon završene usluge, uz praćenje odgovora.
+- [SEO · GEO · AEO](https://digital-x-marketing.com/shop/product/seo-aeo/): od 249 KM (≈ €127, mjesečno). Tehnička osnova, lokalna vidljivost, sadržaj i struktura za Google i AI odgovore.
+- [Kampanje za rast](https://digital-x-marketing.com/shop/product/growth-campaigns/): od 249 KM (≈ €127, mjesečno + budžet). Meta i Google kampanje povezane s landing stranicom, analitikom i prodajnim ciljem.
+- [Speed optimizacija](https://digital-x-marketing.com/shop/product/speed-optimization/): od 99 KM (≈ €51, jednokratno). Brže učitavanje, stabilniji prikaz i tehničko čišćenje postojećeg sajta.
+- [Sistem sadržaja](https://digital-x-marketing.com/shop/product/content-system/): od 249 KM (≈ €127, mjesečno). Plan, copy, vizuali i kratki video formatirani kao jedan dosljedan sadržajni sistem.
+- [Digitalni partner](https://digital-x-marketing.com/shop/product/digital-partner/): od 899 KM (≈ €460, mjesečno). Kombinovana saradnja za web, rast, sadržaj, automatizaciju i kontinuirano poboljšanje.
+- [Smart Website Launch](https://digital-x-marketing.com/shop/product/smart-website-launch/): 499 KM (≈ €255, jednokratno). Cinematic web do pet stranica i AI Lead Assistant uključen prva tri mjeseca.
+- [Landing stranica](https://digital-x-marketing.com/shop/product/landing-starter/): od 199 KM (≈ €102, jednokratno). Jedna stranica, jedan cilj. Ponuda spremna za upit i kampanju.
+- [Održavanje stranice](https://digital-x-marketing.com/shop/product/site-care/): od 49 KM (≈ €25, mjesečno). Tri paketa: 49 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.
+
+## Usluge
+- [Izrada web stranica Sarajevo i BiH](https://digital-x-marketing.com/usluge/izrada-web-stranica/): Profesionalna izrada web stranica od 449 KM (≈ €230) za 7–14 radnih dana.
+- [X Visibility](https://digital-x-marketing.com/usluge/seo-aeo-geo/): Budite tamo gdje počinje pitanje. SEO, AEO i GEO daju vašoj stručnosti jasnu, provjerljivu strukturu — za ljude, pretraživače i AI sisteme.
+- [X Convert](https://digital-x-marketing.com/usluge/x-convert/): Povezujemo dizajn, sadržaj i razgovor u web iskustvo koje ljudima olakšava odluku.
+- [X Growth](https://digital-x-marketing.com/usluge/digitalne-kampanje/): Oglasi, sadržaj i konverzije trebaju zajednički cilj, a ne tri odvojena izvještaja.
+- [X Automate](https://digital-x-marketing.com/usluge/ai-automatizacija/): Povezujemo ponavljajuće korake uz jasno određene odgovornosti, pristupe i potvrde.
+- [Cinematic Websites](https://digital-x-marketing.com/usluge/cinematic-web-stranice/): Filmski kadar, kontrolisan pokret i jasan put do ponude. Vizuelno iskustvo izgrađeno oko karaktera vašeg brenda.
+- [Smart Storefront](https://digital-x-marketing.com/usluge/smart-storefront/): Spajamo cinematic web, AI Concierge, jasnu strukturu ponude i dogovorene automatizacije.
+- [X Signal](https://digital-x-marketing.com/usluge/x-signal/): Početna analiza javno dostupne web stranice: metapodaci, struktura, upute za indeksiranje i put do upita.
+- [X Lead Desk](https://digital-x-marketing.com/usluge/x-lead-desk/): Jasno organizovan put od prvog kontakta do odgovorne osobe i narednog koraka.
+- [AI Receptionist](https://digital-x-marketing.com/usluge/ai-receptionist/): AI recepcionar dočekuje upit, razjašnjava potrebu i priprema koristan sažetak za vaš tim.
+- [AI Concierge](https://digital-x-marketing.com/ai-concierge-preview/): Glasovni i tekstualni vodič koji povezuje pitanja posjetilaca s pravim dijelom vaše ponude.
+- [AI Visibility Tracker](https://digital-x-marketing.com/usluge/ai-visibility-tracker/): Metodologija praćenja spominjanja i izvora u AI odgovorima na dogovorena poslovna pitanja.
+- [AI Second Brain](https://digital-x-marketing.com/usluge/ai-second-brain/): Organizacija odobrenih poslovnih informacija u pretraživ sistem znanja s kontrolisanim pristupom.
+- [Meta Ads](https://digital-x-marketing.com/usluge/meta-ads/): Facebook i Instagram kampanje povezane s ponudom, kreativom i relevantnim sljedećim korakom.
+- [Google Ads](https://digital-x-marketing.com/usluge/google-ads/): Kampanje u Google pretrazi i odgovarajući YouTube formati, povezani s jasnom ponudom i mjerenjem.
+- [Upravljanje društvenim mrežama](https://digital-x-marketing.com/usluge/drustvene-mreze/): Planiranje, priprema i upravljanje sadržajem uz prepoznatljiv ton i jasnu organizaciju odobravanja.
+- [Social Growth](https://digital-x-marketing.com/usluge/social-growth/): Napredni program sadržaja koji testira teme, formate i put od pažnje do interesa.
+- [Produkcija sadržaja](https://digital-x-marketing.com/usluge/produkcija-sadrzaja/): Fotografija, video i tekst planirani oko ponude, publike i načina korištenja.
+- [Fotografija proizvoda](https://digital-x-marketing.com/usluge/fotografija-proizvoda/): Fotografije prilagođene web prodavnici, kampanji ili katalogu, s dosljednim prikazom proizvoda.
+- [Video proizvoda](https://digital-x-marketing.com/usluge/video-proizvoda/): Pokret, detalj i kontekst proizvoda pretvoreni u video za web, oglase i društvene mreže.
+- [Dizajn kataloga](https://digital-x-marketing.com/usluge/dizajn-kataloga/): Strukturisani digitalni i štampani katalozi s jasnim informacijama i dosljednim vizuelnim sistemom.
+- [Sve usluge](https://digital-x-marketing.com/usluge/): Krenite od jednog od četiri cilja (vidljivost, konverzija, rast, automatizacija) ili pregledajte svih šest disciplina.
+- [Smart Website Launch](https://digital-x-marketing.com/shop/product/smart-website-launch/): Cinematic web do pet stranica i AI Lead Assistant prva tri mjeseca. Jasan početak digitalnog prisustva.
+
+## Vodiči
+- [Koliko košta web stranica u BiH u 2026?](https://digital-x-marketing.com/blog/koliko-kosta-web-stranica-bih.html): Realan vodič kroz cijene — i kako ne platiti dvaput.
+- [Izrada landing stranice: najbrži put od oglasa do upita](https://digital-x-marketing.com/blog/landing-stranica-vodic.html): Jedna stranica, jedan cilj — od 199 KM.
+- [Aplikacije po mjeri za firme: kada Excel više nije dovoljan](https://digital-x-marketing.com/blog/aplikacije-po-mjeri.html): Kada Excel i sveske više nisu dovoljni.
+- [Rebranding i UI/UX dizajn web stranice](https://digital-x-marketing.com/blog/uiux-rebranding-vodic.html): Prvi utisak se ne ponavlja.
+- [Brzina sajta: zašto spor web tiho ubija prodaju](https://digital-x-marketing.com/blog/brzina-sajta.html): Svaka sekunda čekanja povećava broj posjetilaca koji odu.
+- [Održavanje web stranice: sigurnost i cijena od 49 KM](https://digital-x-marketing.com/blog/odrzavanje-sigurnost-vodic.html): Šta se dešava sa sajtom koji niko ne dira.
+- [AEO optimizacija: kako da vas ChatGPT preporuči](https://digital-x-marketing.com/blog/aeo-vodic.html): Novo bojno polje vidljivosti.
+- [Lokalni SEO: kako biti među prvima na Google mapi](https://digital-x-marketing.com/blog/lokalni-seo-google-mapa.html): Top 3 na mapi dobijaju većinu poziva.
+- [Google i Meta oglasi: budžet u upite, ne u lajkove](https://digital-x-marketing.com/blog/google-meta-oglasi-vodic.html): Kako izgleda profesionalno vođenje kampanja.
+- [Vođenje društvenih mreža: šta plaćate i šta dobijate](https://digital-x-marketing.com/blog/vodjenje-drustvenih-mreza.html): I kako prepoznati "objavljivače sličica".
+- [Content marketing za firme: sadržaj koji donosi upite](https://digital-x-marketing.com/blog/content-marketing-vodic.html): Prodaja koja ne izgleda kao prodaja.
+- [Foto i video produkcija proizvoda za firme](https://digital-x-marketing.com/blog/foto-video-produkcija.html): Zašto amaterske fotografije koštaju kupaca.
+- [AI chatbot za firme i tvrtke: šta radi i koliko košta](https://digital-x-marketing.com/blog/ai-chatbot-vodic.html): Radnik koji ne spava — šta je i koliko košta.
+- [AI automatizacija poslovanja: šta se može automatizovati](https://digital-x-marketing.com/blog/ai-automatizacija-vodic.html): Šest automatizacija koje se najbrže isplate.
+- [Google recenzije na autopilotu: automatsko prikupljanje](https://digital-x-marketing.com/blog/automatizacija-recenzija.html): Više recenzija bez moljenja kupaca.
+
+## Blog: vodiči i članci
+- [Blog](https://digital-x-marketing.com/blog/): Mapa svih vodiča po temama i koracima.
+- [Pojmovnik: SEO, AEO, GEO i AI](https://digital-x-marketing.com/pojmovnik/): Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.
+- [Digitalni marketing za male firme: plan za prvih 90 dana](https://digital-x-marketing.com/znanje/digitalni-marketing-za-male-firme/): Šta je digitalni marketing, koje kanale mala firma u BiH zaista treba i kako izgleda realan plan za prvih 90 dana — bez bacanja budžeta.
+- [Kako odabrati digitalnu agenciju u BiH: 9 pitanja prije potpisa](https://digital-x-marketing.com/znanje/kako-odabrati-digitalnu-agenciju/): Praktična lista za izbor digitalne agencije u Sarajevu i BiH: šta pitati, koje odgovore tražiti i koji su znakovi da treba otići.
+- [Izrada web stranica: kompletan vodič za firme u BiH (2026)](https://digital-x-marketing.com/znanje/izrada-web-stranica-vodic/): Kako napraviti web stranicu za firmu: koraci izrade, šta pripremiti, koliko traje, koliko košta i po čemu prepoznati stranicu koja donosi upite.
+- [WordPress, Shopify ili custom web: šta odabrati za firmu](https://digital-x-marketing.com/znanje/wordpress-shopify-ili-custom/): Poređenje WordPressa, Shopifyja i stranice po mjeri: kome koja platforma odgovara, šta košta dugoročno i kako donijeti odluku bez kajanja.
+- [Kako otvoriti web shop u BiH: koraci, troškovi i platforme](https://digital-x-marketing.com/znanje/kako-otvoriti-web-shop-bih/): Vodič za pokretanje web trgovine u BiH: platforma, plaćanje i dostava, fotografije proizvoda, pravne stranice, troškovi i prvi kupci.
+- [Šta je SEO optimizacija i koliko košta u BiH (2026)](https://digital-x-marketing.com/znanje/sta-je-seo-optimizacija/): SEO optimizacija objašnjena jednostavno: tri dijela SEO-a, šta možete sami, koliko košta u BiH, koliko se čeka na rezultate i kako prepoznati lošu ponudu.
+- [SEO, AEO i GEO: razlika i kako se pojaviti u AI odgovorima](https://digital-x-marketing.com/znanje/seo-aeo-geo-razlika/): Šta znače SEO, AEO i GEO, kako ChatGPT, Gemini i Google AI pregledi biraju izvore i šta konkretno uraditi da AI preporuči vašu firmu.
+- [Google oglasi: cijena, budžet i kako rade (vodič 2026)](https://digital-x-marketing.com/znanje/google-oglasi-cijena/): Kako se formira cijena Google oglasa, koliki budžet je razuman za firmu u BiH, koje vrste kampanja postoje i kako izbjeći bacanje novca.
+- [Instagram i Facebook reklama: cijena i kako početi (2026)](https://digital-x-marketing.com/znanje/instagram-facebook-reklama-cijena/): Koliko košta reklama na Instagramu i Facebooku, razlika između „Promoviši objavu“ i Ads Managera, kako odabrati cilj, publiku i kreativu.
+- [Plan sadržaja za društvene mreže: šta objavljivati i koliko često](https://digital-x-marketing.com/znanje/plan-sadrzaja-drustvene-mreze/): Kako napraviti plan sadržaja za Instagram, Facebook i TikTok: stubovi sadržaja, formati, učestalost objava i mjesečni kalendar koji se može održati.
+- [AI za male firme: 7 primjena koje se isplate i odakle početi](https://digital-x-marketing.com/znanje/ai-za-male-firme/): Praktičan vodič za AI u maloj firmi: gdje umjetna inteligencija pomaže, šta košta, koji su rizici i kako uvesti prvi AI alat bez haosa.
+- [Kako mjeriti rezultate marketinga: 6 brojeva koji su bitni](https://digital-x-marketing.com/znanje/kako-mjeriti-rezultate-marketinga/): Koje brojeve pratiti u Google Analyticsu i Search Consoleu, kako izračunati cijenu upita i povrat ulaganja te kako izgleda koristan mjesečni izvještaj.
+- [Koliko košta SEO, AEO i GEO optimizacija u BiH (2026/2027)](https://digital-x-marketing.com/znanje/koliko-kosta-seo-optimizacija-bih/): Realne cijene SEO, AEO i GEO optimizacije u BiH: od 249 KM do 1.500+ KM mjesečno. Šta ulazi u cijenu, kako prepoznati lošu ponudu i kako izračunati povrat.
+- [Agencija ili freelancer za izradu web stranice u BiH: pošteno poređenje](https://digital-x-marketing.com/znanje/agencija-ili-freelancer-web-stranica/): Pošteno poređenje agencije i freelancera za izradu web stranice u BiH: cijene, rokovi, vlasništvo nad domenom, SEO, održavanje i kada je ko bolji izbor.
+- [Meta Conversions API (CAPI) i server-side mjerenje: vodič za firme u BiH](https://digital-x-marketing.com/znanje/meta-capi-server-side-tracking/): Šta je Meta Conversions API (CAPI), zašto preglednici i blokatori skrivaju konverzije od Pixela, šta je Event Match Quality (EMQ) i kako smanjiti cijenu upita.
+- [X Signal 2026 benchmark: tehnička i AI spremnost web stranica](https://digital-x-marketing.com/znanje/ai-spremnost-web-stranica-bih-2026/): Empirijski vodič i X Signal metodologija za 2026: Google Search Central pravila za AI Overviews, KDD 2024 GEO-bench nalazi, Core Web Vitals pragovi i 18-tačkasta provjera.
+- [Google AI Overviews i AI Mode: kako biraju izvore (query fan-out)](https://digital-x-marketing.com/znanje/google-ai-overviews-kako-radi/): Kako Google AI Overviews i AI Mode razlažu upite kroz query fan-out, koje tehničke uslove traži Google Search Central i kako pisati pasuse od 40–80 riječi.
+- [Schema.org za AI pretragu u 2026: šta radi, a šta je Google ukinuo](https://digital-x-marketing.com/znanje/schema-markup-za-ai-pretragu/): Koji Schema.org tipovi grade povjerenje u Googleu i AI pretrazi 2026, kojih 7 tipova je Google povukao u junu 2025. i kako povezati JSON-LD bez grešaka.
+- [Da li vam treba llms.txt? Šta čitaju Google, ChatGPT i Perplexity](https://digital-x-marketing.com/znanje/llms-txt-sta-je-i-treba-li-vam/): Šta je llms.txt, zašto ga Google Search Central ne traži za AI Overviews, kako podesiti robots.txt za AI botove i kada llms.txt ipak ima smisla.
+- [Kako mjeriti AI vidljivost u ChatGPT-u i Perplexityju bez lažnih garancija](https://digital-x-marketing.com/znanje/kako-mjeriti-ai-vidljivost/): Metodologija mjerenja AI vidljivosti bez lažnih ocjena: fiksni set od 20–30 promptova, spominjanje vs. citat, GSC + GA4 atribucija i 7-dnevno Core Update pravilo.
+- [Google Business Profile verifikacija i suspenzija u BiH: kako riješiti](https://digital-x-marketing.com/znanje/google-business-profile-verifikacija-bih/): Kako proći Google Business Profile video verifikaciju u BiH, razlika između lokacije i service-area profila i kako riješiti suspenziju bez gubitka recenzija.
+- [Lokalni SEO za više gradova u BiH bez doorway stranica](https://digital-x-marketing.com/znanje/lokalni-seo-vise-gradova-bih/): Kako firme u BiH mogu pokriti Sarajevo, Banju Luku, Mostar, Tuzlu i Zenicu bez tankih doorway stranica koje krše Google Spam Policies.
+- [Google recenzije, Maps i AI preporuke: kako tekst recenzija utiče na upite](https://digital-x-marketing.com/znanje/google-recenzije-i-ai-preporuke/): Zašto tekst recenzije, svježina i odgovori vlasnika vrijede više od same ocjene 5.0 na Google Mapama i u AI odgovorima, te kako ih prikupljati po pravilima.
+- [Tehnički SEO audit u 15 minuta: 10 grešaka na BiH sajtovima](https://digital-x-marketing.com/znanje/tehnicki-seo-audit-checklist/): Praktična 10-tačkasta provjera zasnovana na X Signal analizi 78 javnih BiH poslovnih sajtova: H1 greške (56,4%), nedostatak entity scheme (50%) i max-snippet:-1.
+- [Core Web Vitals i optimizacija brzine sajta u 2026: LCP, INP i CLS](https://digital-x-marketing.com/znanje/core-web-vitals-optimizacija-brzine/): Šta su Core Web Vitals (LCP, INP, CLS) u 2026, zašto je INP zamijenio FID, koji su najčešći uzroci sporog sajta u BiH i kako ih riješiti bez redizajna.
+- [Redizajn web stranice bez gubitka SEO pozicija: 301 mapa i provjera](https://digital-x-marketing.com/znanje/redizajn-web-stranice-bez-gubitka-seo/): Kako uraditi redizajn web stranice bez pada posjeta: popis postojećih URL-ova, 301 preusmjerenja u jednom skoku, staging noindex zaštita i Search Console provjera.
+- [Web shop plaćanje i dostava u BiH: kartice, pouzeće i povrat](https://digital-x-marketing.com/znanje/web-shop-placanje-dostava-bih/): Kako povezati kartično plaćanje i pouzeće u BiH web shopu, prikazati cijenu dostave bez napuštanja korpe i podesiti OfferShippingDetails i MerchantReturnPolicy schemu.
+- [Optimizacija konverzije (CRO): zašto posjetioci ne šalju upit](https://digital-x-marketing.com/znanje/konverzija-web-stranice-cro-vodic/): Praktični CRO vodič za firme u BiH: zašto sajt ima posjete bez upita, kako srediti prvi ekran, cijene, mobilne forme, WhatsApp/AI predaju i GA4 mjerenje.
+- [Google Ads Search vs. Performance Max u BiH: šta odabrati za upite](https://digital-x-marketing.com/znanje/google-ads-search-vs-performance-max-bih/): Poređenje Google Search i Performance Max kampanja za firme u BiH: kontrola ključnih riječi, negativni pojmovi, lokalno ciljanje i zaštita od nekvalitetnih upita.
+- [Meta Ads kreative i testiranje u 2026: kako smanjiti cijenu upita](https://digital-x-marketing.com/znanje/meta-oglasi-kreativa-i-testiranje/): Zašto je kreativa glavno ciljanje na Meti u 2026, kako testirati 3–5 uglova bez resetovanja faze učenja i kako spojiti Meta CAPI s landing stranicom.
+- [Kratki video (Reels, TikTok, Shorts) za firme u BiH: produkcija u jednom danu](https://digital-x-marketing.com/znanje/kratki-video-reels-tiktok-produkcija/): Kako organizovati Content Day za snimanje Reels, TikTok i YouTube Shorts videa u jednom danu: hook u 3 sekunde, titlovi bez zvuka i upotreba u Meta oglasima.
+- [Fotografija proizvoda i digitalni katalog: kako vizuali dižu prodaju](https://digital-x-marketing.com/znanje/fotografija-proizvoda-i-katalog-prodaja/): Kako fotografija proizvoda, WebP kompresija, fiksne dimenzije (CLS < 0,1), alt opisi i digitalni PDF/web katalozi povećavaju povjerenje i prodaju u BiH.
+- [AI chatbot za web (RAG): kako odgovara tačno bez izmišljanja](https://digital-x-marketing.com/znanje/ai-chatbot-rag-za-web-stranicu/): Kako RAG (Retrieval-Augmented Generation) sprječava izmišljanje cijena i usluga kod AI chatbota na web stranici, uz OWASP LLM zaštitu i predaju timu.
+- [AI recepcionar i automatizacija upita: od poruke do CRM-a bez gubitka leada](https://digital-x-marketing.com/znanje/ai-recepcionar-i-automatizacija-upita/): Kako AI recepcionar i X Lead Desk kvalifikuju upite 24/7, sprječavaju duple zapise u CRM-u i predaju jasan sažetak timu uz ljudsku potvrdu termina.
+- [AI Second Brain za firme: interna baza znanja s kontrolom pristupa](https://digital-x-marketing.com/znanje/ai-second-brain-baza-znanja-firme/): Kako AI Second Brain OS razdvaja javnog web asistenta od privatnih SOP-ova, ponuda i procedura firme uz kontrolu pristupa i izvore na svakom odgovoru.
+- [GA4 i Consent Mode v2: mjerenje konverzija za BiH i EU tržište](https://digital-x-marketing.com/znanje/ga4-consent-mode-v2-mjerenje-konverzija/): Kako podesiti GA4 ključne događaje i Google Consent Mode v2 za BiH i EU/DACH posjetioce: ad_storage, analytics_storage, ad_user_data i ad_personalization.
+- [Izrada web stranica Sarajevo: cijene i rokovi](https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/): Izrada web stranica u Sarajevu: prezentacija od 449 KM, web s AI asistentom 499 KM, web shop od 2.490 KM. Lokalni SEO, Google mapa i sastanak uživo.
+- [Izrada web shopa u BiH: cijena i šta dobijate](https://digital-x-marketing.com/usluge/izrada-web-shopa/): Izrada web shopa za firme u BiH: kategorije, proizvodi, plaćanje, dostava i obuka. E-commerce Launch od 2.490 KM. Shopify, WooCommerce ili rješenje po mjeri.
+- [Web dizajn Sarajevo i BiH: cijene od 199 KM](https://digital-x-marketing.com/usluge/web-dizajn/): Web dizajn za firme u Sarajevu i BiH: landing stranica od 199 KM, web prezentacija od 449 KM, cinematic web s AI asistentom 499 KM, web shop od 2.490 KM.
+- [Redizajn web stranice: kad ima smisla i šta košta](https://digital-x-marketing.com/usluge/redizajn-web-stranice/): Redizajn web stranice za firme u BiH metodom X Convert: analiza, nova struktura, brža stranica i jasniji put do upita. Bez gubitka pozicija na Googleu.
+- [Lokalni SEO Sarajevo: Google mapa i pretraga](https://digital-x-marketing.com/usluge/lokalni-seo-sarajevo/): Lokalni SEO za firme u Sarajevu: Google Business profil, dosljedni podaci o firmi, recenzije i lokalne stranice usluga. SEO · GEO · AEO od 249 KM mjesečno.
+- [Web stranica za stomatološku ordinaciju](https://digital-x-marketing.com/industrije/stomatologija/): Izrada web stranice i lokalni SEO za stomatološke ordinacije u BiH: usluge, tim, lokacija, recenzije i jednostavno zakazivanje. Cinematic web s AI asistentom 499 KM.
+- [Web stranica za advokatsku kancelariju](https://digital-x-marketing.com/industrije/advokati/): Izrada web stranice za advokate i advokatske kancelarije u BiH: područja rada, tim, stručni odgovori na pitanja klijenata i diskretan kontakt. Od 449 KM.
+- [Web stranica za hotel i apartmane: direktne rezervacije](https://digital-x-marketing.com/industrije/hoteli-i-turizam/): Web stranice za hotele, apartmane i turističke agencije u BiH: više jezika, fotografije koje prodaju prostor, direktan upit i lokalni SEO. Cinematic web 499 KM.
+- [Web stranica za nekretnine i investitore](https://digital-x-marketing.com/industrije/nekretnine/): Web stranice za investitore, agencije za nekretnine i nove stambene projekte u BiH: stanovi, tlocrti, lokacija i upit za razgledanje. Cinematic prikaz projekta.
+- [Web stranica i marketing za restoran: meni, rezervacije, Google](https://digital-x-marketing.com/industrije/restorani/): Web stranica, lokalni SEO i Instagram oglasi za restorane i kafiće u BiH: meni koji se čita na mobitelu, rezervacija, Google Business profil i recenzije. Od 199 KM.
+- [Web stranica za luksuzni brend: cinematic web i web shop](https://digital-x-marketing.com/industrije/luksuzni-brendovi/): Cinematic web stranice i web shopovi za luksuzne brendove: satove, parfeme, modu i nakit. Proizvod u pokretu, diskretan upit i kupovina. Cinematic web 499 KM.
+- [Web stranica i SEO za privatne klinike i poliklinike](https://digital-x-marketing.com/industrije/privatne-klinike/): Izrada web stranica, lokalni SEO i AI recepcionar za privatne klinike, poliklinike i laboratorije u BiH: odjeli, doktori, cjenovnik i zakazivanje. Od 449 KM.
+- [Web stranica za računovodstvene agencije i konsultante](https://digital-x-marketing.com/industrije/racunovodstvo-i-konsalting/): Izrada web stranica i SEO za računovodstvene agencije, porezne savjetnike i B2B konsultante u BiH i dijaspori: jasne usluge, vodiči i upiti. Od 449 KM.
+- [Optimizacija brzine sajta: od 99 KM, mjereno prije i poslije](https://digital-x-marketing.com/usluge/optimizacija-brzine-sajta/): Spor sajt gubi posjetioce i pozicije na Googleu. Speed optimizacija od 99 KM: mjerenje, slike, kod, cache i mobilna stabilnost, uz izvještaj prije i poslije.
+- [AI chatbot za web stranicu: cijena od 490 KM](https://digital-x-marketing.com/usluge/ai-chatbot-za-web-stranicu/): AI chatbot za web stranicu firme u BiH: odgovori 24/7 iz vašeg sadržaja, pitanja za kvalifikaciju i predaja razgovora čovjeku. AI prodajni asistent od 490 KM.
+- [GDPR, kolačići i pristupačnost web stranice: vodič za firme u BiH](https://digital-x-marketing.com/znanje/gdpr-pristupacnost-web-stranice/): Kada GDPR važi za firmu iz BiH, šta treba za kolačiće, šta traži Evropski akt o pristupačnosti i šta s AI chatbotom. Praktičan pregled, bez pravnog žargona.
+- [Optimizacija Facebook i Instagram oglasa: niža cijena upita](https://digital-x-marketing.com/usluge/optimizacija-meta-oglasa/): Pregled i optimizacija Meta kampanja: mjerenje (Pixel i Conversions API), publika, retargeting, testiranje kreativa i cijena po upitu. Od 249 KM mjesečno plus budžet.
+- [Kako smanjiti cijenu Facebook i Instagram oglasa: 7 koraka](https://digital-x-marketing.com/znanje/kako-smanjiti-cijenu-facebook-oglasa/): Zašto Facebook oglasi poskupljuju i kako smanjiti cijenu po upitu: mjerenje, cilj kampanje, publika, retargeting, kreativa i stranica nakon klika.
+- [Digital X: činjenice o agenciji, usluge i cijene](https://digital-x-marketing.com/cinjenice/): Provjerene činjenice o Digital X Marketing iz Sarajeva: adresa, kontakt, jezici, područje rada, usluge i početne cijene u KM. Jedna stranica za brz i tačan odgovor.
+- [Urednička politika, izvori i metodologija mjerenja](https://digital-x-marketing.com/uredjivacka-politika/): Kako Digital X Marketing iz Sarajeva priprema vodiče, provjerava tehničke tvrdnje prema Google Search Central standardima, koristi AI alate pod ljudskom kontrolom i mjeri Core Update promjene.
+- [Digital X tim i specijalizovane prakse u Sarajevu](https://digital-x-marketing.com/tim/): Upoznajte specijalizovane prakse Digital X Marketing tima u Sarajevu: web razvoj i Core Web Vitals, tehnički SEO/GEO/AEO, AI automatizacija i produkcija sadržaja.
+- [SEO, GEO i AEO cijena (2026): transparentni paketi bez skrivenih dodataka](https://digital-x-marketing.com/usluge/seo-aeo-geo-cijena/): Uporedite cijene SEO, GEO i AEO usluga u BiH i DACH regiji: od 99 KM jednokratno i 249 KM mjesečno, bez skrivenih doplata po promptu ili dugoročnog zaključavanja.
+- [Web stranice i marketing po djelatnostima](https://digital-x-marketing.com/industrije/): Digital X web stranice, lokalni SEO i AI asistenti prilagođeni djelatnostima: stomatološke ordinacije, privatne klinike, advokati, računovodstvo, hoteli, nekretnine, restorani i luksuzni brendovi.
+
+## Demo aplikacije
+- [GrowthOS](https://digital-x-marketing.com/growthos.html): interaktivni demo poslovne aplikacije po mjeri sa CRM-om, projektima, automatizacijama, izvještajima, klijentskim portalom i AI Second Brain modulom
+
+## Projekti i stranice
+- [EYNNA Hair](https://digital-x-marketing.com/projekti/eynna-hair/): Prikaz EYNNA Hair digitalne ponude i puta prema informisanijem izboru proizvoda.
+- [STAR Parfimerija](https://digital-x-marketing.com/projekti/star-parfimerija/): Cinematic prikaz parfimerijske ponude s naglaskom na ambijent, proizvod i ritam istraživanja.
+- [Dizajner perika](https://digital-x-marketing.com/projekti/eynna-hair-dizajner-perika/): EYNNA Hair konfigurator pomaže korisniku da strukturira izbor modela, boje, dužine i detalja perike.
+- [Odabrani radovi](https://digital-x-marketing.com/projekti/): Projekti i vizuelni prikazi koji povezuju identitet, sadržaj i korisnički put.
+- [O nama](https://digital-x-marketing.com/o-nama.html): Digital X povezuje strategiju, web dizajn, sadržaj, vidljivost i automatizaciju u smislen digitalni nastup.
+- [Cjenovnik](https://digital-x-marketing.com/cjenovnik/): Počnite malim, korisnim korakom. Usporedite obim i početne cijene prije razgovora.
+- [Primjeri web stranica](https://digital-x-marketing.com/primjeri-web-stranica/): Od hotela do webshopa: pogledajte kako različiti poslovi mogu izgledati na ekranu.
+- [Kontakt](https://digital-x-marketing.com/kontakt.html): Recite nam šta želite postići. Zajedno ćemo složiti korake, obim i procjenu.
+- [Naučite prije nego platite.](https://digital-x-marketing.com/blog/): Praktični vodiči za web, sadržaj, oglašavanje i automatizaciju. Razumijte ponudu prije odluke.
+- [Digital X Shop](https://digital-x-marketing.com/shop/): Odaberite kategoriju, usporedite proizvode i pronađite prvi korak za svoj posao.
+
+## Kontakt
+- Email: marketing@digital-x-marketing.com
+- Telefon i WhatsApp: +387 64 438 3566
+- Instagram: https://www.instagram.com/digitalxmarketing.ba
+- Facebook: https://www.facebook.com/digitalxmarketing.ba/
+- YouTube: https://www.youtube.com/@DigitalXMarketingSarajevo
+- Google Business Profile: https://www.google.com/maps/place/Digital+X/@43.8778688,18.4077544,17z/data=!4m6!3m5!1s0x4758cfea08e87259:0xd478d21abc9b26ec!8m2!3d43.8778688!4d18.4103293!16s%2Fg%2F11ntfjpll8
+- Web: https://digital-x-marketing.com/

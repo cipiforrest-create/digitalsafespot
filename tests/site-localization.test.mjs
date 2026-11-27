@@ -3,15 +3,28 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cleanPathForLegacy } from "../lib/service-seo.mjs";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const origin = "https://digital-x-marketing.com";
-const excludedDirectories = new Set(["en", "de", "_preview", "tests", "node_modules", "cinematic-clothes", "cinematic-deepsea", "cinematic-dentist", "cinematic-hotel", "cinematic-penthouse", "cinematic-vanta", "cinematic-watch"]);
-const excludedFiles = new Set(["404.html", "audit.html", "hvala.html", "shop/product.html", "shop/category.html"]);
+// This suite covers the hand-maintained Bosnian pages whose EN/DE copies live in /en/ and /de/ of the repo.
+// Generated output is localized at build time and checked against public/ by other suites, so it is skipped:
+// public/ (build output), dot directories (.concierge build cache), ai-concierge-preview/ and concierge/
+// (preview app and its sources), and the generator-owned sections from concierge/znanje/build.mjs and
+// concierge/publish.mjs (znanje, industrije, usluge, projekti, tim, uredjivacka-politika, cinjenice, pojmovnik).
+// Single-language cinematic demos are skipped as well (cinematic-digitalx has EN/DE copies and stays in scope).
+const excludedDirectories = new Set([
+  "en", "de", "_preview", "tests", "node_modules", "public", "ai-concierge-preview", "concierge",
+  "znanje", "industrije", "usluge", "projekti", "tim", "uredjivacka-politika", "cinjenice", "pojmovnik",
+  "cinematic-clothes", "cinematic-deepsea", "cinematic-dentist", "cinematic-hotel", "cinematic-penthouse", "cinematic-vanta", "cinematic-watch",
+  "cinematic-kodent", "cinematic-perfume", "cinematic-sneakers",
+]);
+// google-business-profile.html is the source of the middleware-served /usluge/google-business-profile/ (Bosnian only).
+const excludedFiles = new Set(["404.html", "audit.html", "hvala.html", "shop/product.html", "shop/category.html", "google-business-profile.html"]);
 
 function walk(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.isDirectory() && excludedDirectories.has(entry.name)) return [];
+    if (entry.isDirectory() && (excludedDirectories.has(entry.name) || entry.name.startsWith("."))) return [];
     const absolute = join(directory, entry.name);
     return entry.isDirectory() ? walk(absolute) : [absolute];
   });
@@ -45,7 +58,11 @@ test("localized pages have language, self-canonical, reciprocal hreflang and swi
       const localized = route === "/" ? `/${lang}/` : `/${lang}${route}`;
       assert.match(html, new RegExp(`<html[^>]+lang=["']${lang}["']`), file);
       assert.ok(html.includes(`rel="canonical" href="${origin}${localized}"`) || html.includes(`href="${origin}${localized}" rel="canonical"`), `${file}: canonical`);
-      for (const [code, target] of [["bs", route], ["en", route === "/" ? "/en/" : `/en${route}`], ["de", route === "/" ? "/de/" : `/de${route}`]]) {
+      // The Bosnian alternate may be the legacy URL or the clean service URL it moved to
+      // (landing-web.html -> /usluge/izrada-web-stranica/). EN/DE landing-ai/-seo redirect to /en|de/usluge/ themselves.
+      const bsTargets = [route, cleanPathForLegacy(route)].filter(Boolean);
+      assert.ok(html.includes('hreflang="bs"') && bsTargets.some((target) => html.includes(`${origin}${target}"`)), `${file}: bs`);
+      for (const [code, target] of [["en", route === "/" ? "/en/" : `/en${route}`], ["de", route === "/" ? "/de/" : `/de${route}`]]) {
         assert.ok(html.includes(`hreflang="${code}"`) && html.includes(`${origin}${target}`), `${file}: ${code}`);
       }
       assert.match(html, /class="language-switcher"/, `${file}: switcher`);

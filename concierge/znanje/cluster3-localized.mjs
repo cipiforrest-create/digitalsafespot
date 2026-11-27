@@ -25,7 +25,7 @@ export const cluster3Localized = [
         ['Is a 100 PageSpeed Insights score required for SEO?', 'No. Google evaluates real-user Core Web Vitals thresholds (LCP ≤ 2.5s, INP < 200ms, CLS < 0.1) rather than a lab score of 100, though lab diagnostics pinpoint what slows mobile devices down.'],
         ['How much does one-off speed optimization cost?', 'At Digital X, one-off Speed Optimization starts at 99 KM with a before-and-after measurement report.'],
       ],
-      related: [['/en/shop/product/speed-optimization/', 'Speed optimization — from 99 KM'], ['/en/usluge/x-signal/', 'Free X Signal audit'], ['/en/znanje/tehnicki-seo-audit-checklist/', '15-minute technical SEO audit']],
+      related: [['/en/shop/product/speed-optimization/', 'Speed optimization — from 99 KM'], ['/en/usluge/x-signal/', 'Free X Signal audit'], ['/en/znanje/tehnicki-seo-audit-checklist/', '15-minute technical SEO audit'], ['/en/znanje/redizajn-web-stranice-bez-gubitka-seo/', 'Website redesign without losing search rankings']],
     },
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Core Web Vitals & Ladezeit', '/de/znanje/core-web-vitals-optimizacija-brzine/']],
@@ -47,7 +47,7 @@ export const cluster3Localized = [
         ['Ist ein PageSpeed-Score von 100 für SEO Pflicht?', 'Nein. Entscheidend sind die realen Core-Web-Vitals-Schwellenwerte (LCP ≤ 2,5 s, INP < 200 ms, CLS < 0,1), nicht ein Laborwert von 100.'],
         ['Was kostet eine einmalige Speed-Optimierung?', 'Bei Digital X beginnt die einmalige Speed-Optimierung bei 99 KM inklusive Vorher/Nachher-Messbericht.'],
       ],
-      related: [['/de/shop/product/speed-optimization/', 'Speed-Optimierung — ab 99 KM'], ['/de/usluge/x-signal/', 'Kostenlose X Signal Analyse'], ['/de/znanje/tehnicki-seo-audit-checklist/', '15-Minuten-Technik-SEO-Audit']],
+      related: [['/de/shop/product/speed-optimization/', 'Speed-Optimierung — ab 99 KM'], ['/de/usluge/x-signal/', 'Kostenlose X Signal Analyse'], ['/de/znanje/tehnicki-seo-audit-checklist/', '15-Minuten-Technik-SEO-Audit'], ['/de/znanje/redizajn-web-stranice-bez-gubitka-seo/', 'Website-Relaunch ohne Rankingverlust']],
     },
   },
   {

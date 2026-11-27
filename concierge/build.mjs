@@ -10,6 +10,9 @@ await import('./pages.mjs');
 // Centar znanja is generated into /znanje/ before the static copy below picks it up.
 await import('./znanje/build.mjs');
 mkdirSync('ai-concierge-preview/assets', { recursive: true });
+for (const name of readdirSync('ai-concierge-preview/assets')) {
+  if (name.endsWith('.js')) rmSync(`ai-concierge-preview/assets/${name}`, { force: true });
+}
 if (existsSync('concierge/client/main.ts')) await build({ entryPoints: ['concierge/client/main.ts'], outdir: 'ai-concierge-preview/assets', bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
 for (const name of ['session', 'chat', 'audit', 'brief', 'execution']) {
   if (existsSync(`concierge/server/${name}.ts`)) await build({ entryPoints: [`concierge/server/${name}.ts`], outfile: `.concierge/${name}.cjs`, bundle: true, platform: 'node', format: 'cjs', target: 'node24', packages: 'external' });
@@ -19,7 +22,7 @@ console.log('Concierge assets built; existing site files preserved.');
 // Build an isolated static output; server sources, dependencies and local secrets are never served.
 const output=resolve('public');if(dirname(output)!==process.cwd())throw new Error('Output must remain inside the site workspace');
 rmSync(output,{recursive:true,force:true,maxRetries:10,retryDelay:200});mkdirSync(output, { recursive: true });
-const excluded = new Set(['public','api','concierge','docs','node_modules','package.json','package-lock.json','tsconfig.json','eslint.config.mjs','vercel.json','test-results','playwright-report']);
+const excluded = new Set(['public','api','concierge','docs','node_modules','package.json','package-lock.json','tsconfig.json','eslint.config.mjs','vercel.json','test-results','playwright-report','AUDIT_REPORT.md','AGENTS.md','domain-seo-migration-report.txt']);
 for (const entry of readdirSync('.', { withFileTypes: true })) {
   if (entry.name.startsWith('.') || /\.(log|pid)$/.test(entry.name) || excluded.has(entry.name)) continue;
   if (process.platform === 'win32' && entry.isDirectory()) {

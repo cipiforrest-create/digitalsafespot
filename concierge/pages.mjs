@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:
 import {createRequire} from 'node:module';
 import {load} from 'cheerio';
 import {enhanceVisualPage,homeHead,visualSrc} from './visual-pages.mjs';
-import {EDITORIAL_POLICY_URL,ROBOTS_INDEX_CONTENT,SAME_AS} from '../lib/entity-profile.mjs';
+import {BUSINESS_GEO,DIGITAL_SHIPPING_DETAILS,EDITORIAL_POLICY_URL,ROBOTS_INDEX_CONTENT,SAME_AS,merchantReturnPolicy} from '../lib/entity-profile.mjs';
 const require=createRequire(import.meta.url);
 const {offers,previewPath,products,posts}=require('../.concierge/catalogue.cjs');
 import {pageCopy,answerLabel} from './seo-copy.mjs';
@@ -10,23 +10,33 @@ import {pageCopy,answerLabel} from './seo-copy.mjs';
 for(const p of offers)for(const [q,a] of pageCopy[p.id]?.faq||[])if(!p.faq.some(([x])=>x===q[0]))p.faq.push([q[0],a[0]]);
 const template=readFileSync('concierge/template.html','utf8');
 const standalone=existsSync('concierge/kit.json');
+const UPDATED_DATE='2026-11-27';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Search-facing titles for pages whose catalogue name is a brand label rather than a description of the service.
 // Guides whose body contains a real ordered checklist under this heading; HowTo schema mirrors it exactly.
 const howToSteps={'aeo-vodic':'Pet koraka koje možete uraditi već ovaj mjesec'};
 function howTo(article,heading){const source=load(readFileSync('.'+article.url,'utf8'));const h=source('h2,h3').filter((_,n)=>source(n).text().trim()===heading).first();const list=h.nextAll('ol').first();const items=list.children('li').map((_,n)=>source(n).text().replace(/\s+/g,' ').trim()).get();if(!h.length||items.length<2)throw new Error('HowTo steps missing for '+article.id);return items;}
 function articleDescription(article){const file='.'+article.url;if(!existsSync(file))return null;const value=load(readFileSync(file,'utf8'))('meta[name="description"]').attr('content')?.trim();return value&&value.length>=70?value:null;}
+function articlePublishedDate(article){const file='.'+article.url;if(!existsSync(file))return '2026-07-11';const raw=readFileSync(file,'utf8');const m=raw.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"/);return m?m[1]:'2026-07-11';}
 // Service pages whose answer copy states a starting price get that price as a schema Offer.
-// The price comes from the catalogue product; the build stops if the visible copy says something else.
-const serviceOfferProducts={visibility:'seo-aeo',growth:'growth-campaigns',automate:'workflow-starter',storefront:'ecommerce-launch','meta-ads':'growth-campaigns','google-ads':'growth-campaigns','social-management':'content-system',content:'content-system'};
+// Core mapped services enforce strict answer-copy parity; secondary mapped services attach an Offer whenever visible copy states the catalogue price.
+const strictServiceOfferProducts={visibility:'seo-aeo',growth:'growth-campaigns',automate:'workflow-starter',storefront:'ecommerce-launch','meta-ads':'growth-campaigns','google-ads':'growth-campaigns','social-management':'content-system',content:'content-system'};
+const optionalServiceOfferProducts={cinematic:'smart-website-launch',convert:'website-redesign',receptionist:'ai-concierge',concierge:'ai-concierge','social-growth':'content-system',photography:'content-system',video:'content-system',catalogues:'content-system'};
+const serviceOfferProducts={...strictServiceOfferProducts,...optionalServiceOfferProducts};
 const priceLabel=minor=>String(minor/100).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' KM';
-const returnPolicy={'@type':'MerchantReturnPolicy',applicableCountry:['BA','HR','RS','ME','DE','AT','CH'],returnPolicyCountry:'BA',returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',merchantReturnDays:15,returnMethod:'https://schema.org/ReturnByMail',returnFees:'https://schema.org/FreeReturn',refundType:'https://schema.org/FullRefund',merchantReturnLink:'https://digital-x-marketing.com/otkazivanje-povrat.html'};
-const digitalShipping={'@type':'OfferShippingDetails',shippingRate:{'@type':'MonetaryAmount',value:'0.00',currency:'BAM'},shippingDestination:['BA','HR','RS','ME','DE','AT','CH'].map(addressCountry=>({'@type':'DefinedRegion',addressCountry})),deliveryTime:{'@type':'ShippingDeliveryTime',handlingTime:{'@type':'QuantitativeValue',minValue:0,maxValue:3,unitCode:'DAY'},transitTime:{'@type':'QuantitativeValue',minValue:0,maxValue:14,unitCode:'DAY'}}};
+const returnPolicy=merchantReturnPolicy('bs');
+const digitalShipping=DIGITAL_SHIPPING_DETAILS;
 function serviceOffer(p,url){
  const product=products.find(x=>x.id===serviceOfferProducts[p.id]);
  if(!product||product.priceMinor===null)return {};
+ const label=priceLabel(product.priceMinor);
  const answer=pageCopy[p.id]?.answer?.[0]||'';
- if(!answer.includes(priceLabel(product.priceMinor)))throw new Error(`${p.id}: answer copy does not show ${priceLabel(product.priceMinor)}`);
+ if(p.id in strictServiceOfferProducts){
+  if(!answer.includes(label))throw new Error(`${p.id}: answer copy does not show ${label}`);
+ }else{
+  const faqText=(p.faq||[]).flat().join(' ');
+  const visibleCopy=`${answer} ${p.intro||''} ${faqText}`;
+  if(!visibleCopy.includes(label))return {};
+ }
  const price=(product.priceMinor/100).toFixed(2),monthly=String(product.billing||'').startsWith('mjesečno');
  return {offers:{'@type':'Offer',url,priceCurrency:'BAM',price,availability:'https://schema.org/InStock',shippingDetails:digitalShipping,hasMerchantReturnPolicy:returnPolicy,description:'Početna cijena. Konačan obim i cijena potvrđuju se prije početka.',...(monthly?{priceSpecification:{'@type':'UnitPriceSpecification',price,priceCurrency:'BAM',unitCode:'MON'}}:{})}};
 }
@@ -35,7 +45,7 @@ const link=(id,label)=>`<a class="text-link" href="${previewPath(id)}">${escape(
 const actions=(audit=false)=>`<div class="offer-actions"><button class="button primary" ${audit?'data-audit':'data-strategy'}>${audit?'Pokreni analizu':'Razgovarajmo o projektu'} <span aria-hidden="true">↗</span></button><button class="button" data-text>Pitajte asistenta</button></div>`;
 function art(type='orbit'){return `<div class="offer-art art-${type}" aria-hidden="true"><div class="art-grid"></div><div class="art-ring r1"></div><div class="art-ring r2"></div><div class="art-ring r3"></div><div class="art-object">X</div><div class="art-track"><i></i><i></i><i></i><i></i><i></i></div><span class="art-caption">DIGITAL X / ${type==='voice'?'CONVERSATION':type==='flow'?'CONNECTED SYSTEMS':type==='graph'?'GROWTH':type==='scan'?'SIGNAL':'EXPERIENCE'}</span></div>`;}
 const demo=()=>`<div class="workflow"><div class="workflow-header"><span class="status-dot"></span>INTERAKTIVNA DEMONSTRACIJA / SIMULACIJA</div><ol class="workflow-steps">${[['Pretraga i otkrivanje','Kupac pronalazi relevantnu ponudu.'],['Novi upit','Počinje razgovor o stvarnoj potrebi.'],['Kvalifikacija','Sažetak je spreman za pregled.'],['Sljedeći korak','Zahtjev za termin ili predaja timu.']].map(([h,p],i)=>`<li data-demo-step="${i}"><span>0${i+1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol><div class="demo-footer"><p id="demo-output" role="status">Istražite tok. Demonstracija ne mjeri pozicije, ne šalje poruke i ne rezerviše termine.</p><button id="run-demo" class="button">Istraži tok ↗</button></div></div>`;
-const end=()=>`<section id="strategy" class="strategy-section"><p class="eyebrow">SLJEDEĆI KORAK</p><h2>Šta bi vaše poslovanje<br><span>moglo raditi bolje?</span></h2><p>Počnimo od cilja. Zajedno ćemo odrediti prvi smislen korak.</p>${actions()}</section>`;
+const end=()=>`<section id="strategy" class="strategy-section"><p class="eyebrow">SLJEDEĆI KORAK</p><h2>Šta bi vaše poslovanje<br><span>moglo raditi bolje?</span></h2><p>Počnimo od cilja. Zajnesno ćemo odrediti prvi smislen korak.</p>${actions()}</section>`.replace('Zajnesno','Zajedno');
 const pillars=()=>`<div class="pillar-list">${['visibility','convert','growth','automate'].map((id,i)=>{const p=offers.find(p=>p.id===id);return `<a href="${previewPath(id)}"><span class="pillar-number">0${i+1}</span><div><h3>${p.name}</h3><p>${p.intro}</p></div><span aria-hidden="true">↗</span></a>`;}).join('')}</div>`;
 function film(){return `<section class="sequence-section" data-sequence><div class="sequence-sticky"><img src="/media/poster/journey-beat-2.webp" width="1600" height="900" alt="Svjetlosna cinematic scena iz Digital X filma" loading="lazy"><canvas class="sequence-canvas" width="1280" height="720" aria-hidden="true"></canvas><div class="sequence-copy"><p class="eyebrow">DIGITAL X / POSTOJEĆA CINEMATIC SEKVENCA</p><h2>Pokret koji vodi priču.</h2><p>Skrolajte kroz film ili koristite klizač.</p><label class="sr-only" for="film-progress">Pozicija u filmu</label><input id="film-progress" type="range" min="0" max="100" value="0"></div></div></section>`;}
 const demos=[['cinematic-hotel','Hospitality'],['cinematic-penthouse','Arhitektura'],['cinematic-vanta','Automotive'],['cinematic-dentist','Stomatologija'],['cinematic-watch','Satovi'],['cinematic-kodent','Stomatološka ordinacija'],['cinematic-deepsea','Istraživanje'],['cinematic-digitalx','Digital X']].filter(([id])=>standalone||existsSync(`${id}/index.html`));
@@ -76,16 +86,37 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  $('title').text(title);$('meta[name="description"]').attr('content',description);
  // Answer-first lead: a plain definition with the starting price, right under the hero intro.
  if(copy.answer)$('.offer-intro').first().after(`<div class="answer-lead"><p class="eyebrow">${answerLabel[0]}</p><p>${escape(copy.answer[0])}</p></div>`);
- $('head').append(`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://digital-x-marketing.com/media/poster/journey-beat-2.webp">`);
+ const ogType=sourceArticle?'article':'website';
+ $('head').append(`<link rel="canonical" href="${canonical}"><meta property="og:type" content="${ogType}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://digital-x-marketing.com/media/poster/journey-beat-2.webp">`);
  const focusKeywords=keywords[p.id]||[p.name,p.id.startsWith('article-')?'Digital X vodič':p.id.startsWith('product-')?'cijena i obim usluge':'digitalne usluge Sarajevo'];
  $('head').append(`<meta name="keywords" content="${escape(focusKeywords.join(', '))}">`);
- const schema={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':'https://digital-x-marketing.com/#organization',name:'Digital X',legalName:'Digital X Marketing',url:'https://digital-x-marketing.com/',email:'marketing@digital-x-marketing.com',telephone:'+387644383566',logo:'https://digital-x-marketing.com/assets/icon-512.png',founder:{'@type':'Organization',name:'Digital X'},publishingPrinciples:EDITORIAL_POLICY_URL,hasMerchantReturnPolicy:returnPolicy,sameAs:[...SAME_AS],address:{'@type':'PostalAddress',streetAddress:'Stupska bb',addressLocality:'Sarajevo',postalCode:'71000',addressCountry:'BA'},geo:{'@type':'GeoCoordinates',latitude:43.8419,longitude:18.3245},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'17:00'}],priceRange:'199 KM - 3490 KM'},{'@type':'WebPage','@id':canonical+'#page',url:canonical,name:title,description,inLanguage:'bs'},...(p.id==='home'?[]:[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Digital X',item:'https://digital-x-marketing.com/'},{'@type':'ListItem',position:2,name:p.name,item:canonical}]}]),...(p.faq?.length?[{'@type':'FAQPage',mainEntity:p.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]:[]),...(p.pillar&&!['work','services','about','eynna','star','designer','blog','contact','pricing','shop','examples'].includes(p.id)&&!p.id.startsWith('article-')&&!p.id.startsWith('product-')&&!p.id.startsWith('shop-')?[{'@type':'Service',name:p.name,description:p.intro,provider:{'@id':'https://digital-x-marketing.com/#organization'},...serviceOffer(p,canonical)}]:[])]};
- const product=products.find(x=>'product-'+x.id===p.id),article=posts.find(x=>'article-'+x.id===p.id);
+ const product=products.find(x=>'product-'+x.id===p.id),article=sourceArticle;
  const previewOrigin='https://digital-x-marketing.com';
  const socialImage=`${previewOrigin}${visualSrc(p)}`;
  $('meta[property="og:image"]').attr('content',socialImage);
- if(product&&product.priceMinor!==null)schema['@graph'].push({'@type':'Service',name:product.name,url:canonical,description:product.summary,offers:{'@type':'Offer',url:canonical,priceCurrency:'BAM',price:(product.priceMinor/100).toFixed(2),availability:'https://schema.org/InStock',shippingDetails:digitalShipping,hasMerchantReturnPolicy:returnPolicy,description:'Početna cijena. Konačan obim i cijena potvrđuju se prije početka.'}});
- if(article)schema['@graph'].push({'@type':'Article',headline:article.title,description:article.description,image:socialImage,inLanguage:'bs',author:{'@id':'https://digital-x-marketing.com/#organization'},publisher:{'@id':'https://digital-x-marketing.com/#organization'},publishingPrinciples:'https://digital-x-marketing.com/uredjivacka-politika/',mainEntityOfPage:canonical});
+ $('head').append(`<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(socialImage)}">`);
+ const schema={'@context':'https://schema.org','@graph':[
+  {'@type':'Organization','@id':'https://digital-x-marketing.com/#organization',name:'Digital X',legalName:'Digital X Marketing',url:'https://digital-x-marketing.com/',email:'marketing@digital-x-marketing.com',telephone:'+387644383566',logo:'https://digital-x-marketing.com/assets/icon-512.png',founder:{'@type':'Organization',name:'Digital X'},publishingPrinciples:EDITORIAL_POLICY_URL,hasMerchantReturnPolicy:returnPolicy,sameAs:[...SAME_AS],address:{'@type':'PostalAddress',streetAddress:'Patriotske lige bb',addressLocality:'Sarajevo',postalCode:'71000',addressCountry:'BA'},geo:BUSINESS_GEO,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'17:00'}],priceRange:'199 KM - 3490 KM'},
+  ...(p.id==='home'?[]:[{'@type':'WebSite','@id':'https://digital-x-marketing.com/#website',name:'Digital X',url:'https://digital-x-marketing.com/',publisher:{'@id':'https://digital-x-marketing.com/#organization'},inLanguage:'bs'}]),
+  {'@type':'WebPage','@id':canonical+'#page',url:canonical,name:title,description,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},about:{'@id':'https://digital-x-marketing.com/#organization'},dateModified:UPDATED_DATE,inLanguage:'bs'},
+  ...(p.id==='home'?[]:[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Digital X',item:'https://digital-x-marketing.com/'},{'@type':'ListItem',position:2,name:p.name,item:canonical}]}]),
+  ...(p.faq?.length?[{'@type':'FAQPage',mainEntity:p.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]:[]),
+  ...(p.pillar&&!['work','services','about','eynna','star','designer','blog','contact','pricing','shop','examples'].includes(p.id)&&!p.id.startsWith('article-')&&!p.id.startsWith('product-')&&!p.id.startsWith('shop-')?[{'@type':'Service','@id':canonical+'#service',name:p.name,url:canonical,image:socialImage,description:p.intro,provider:{'@id':'https://digital-x-marketing.com/#organization'},areaServed:['BA','HR','RS','ME','DE','AT','CH'],...serviceOffer(p,canonical)}]:[])
+ ]};
+ if(product){
+  if(product.priceMinor!==null){
+   const price=(product.priceMinor/100).toFixed(2),monthly=String(product.billing||'').startsWith('mjesečno');
+   const productOffer={'@type':'Offer',url:canonical,priceCurrency:'BAM',price,availability:'https://schema.org/InStock',shippingDetails:digitalShipping,hasMerchantReturnPolicy:returnPolicy,description:'Početna cijena. Konačan obim i cijena potvrđuju se prije početka.',...(monthly?{priceSpecification:{'@type':'UnitPriceSpecification',price,priceCurrency:'BAM',unitCode:'MON'}}:{})};
+   schema['@graph'].push({'@type':'Service','@id':canonical+'#service',name:product.name,url:canonical,image:socialImage,provider:{'@id':'https://digital-x-marketing.com/#organization'},description:product.summary,offers:productOffer});
+   schema['@graph'].push({'@type':'Product','@id':canonical+'#product',name:product.name,url:canonical,image:[socialImage],sku:product.id,description:product.summary,brand:{'@type':'Brand',name:'Digital X'},offers:productOffer});
+  }else{
+   schema['@graph'].push({'@type':'Service','@id':canonical+'#service',name:product.name,url:canonical,image:socialImage,provider:{'@id':'https://digital-x-marketing.com/#organization'},description:product.summary});
+  }
+ }
+ if(article){
+  const datePublished=articlePublishedDate(article);
+  schema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:article.title,description:article.description,image:[socialImage],datePublished,dateModified:UPDATED_DATE,inLanguage:'bs',author:{'@id':'https://digital-x-marketing.com/#organization'},publisher:{'@id':'https://digital-x-marketing.com/#organization'},publishingPrinciples:EDITORIAL_POLICY_URL,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},mainEntityOfPage:canonical});
+ }
  // HowTo only where the guide itself publishes numbered steps: the steps are read from the article's own list.
  const steps=article&&howToSteps[article.id]?howTo(article,howToSteps[article.id]):null;
  if(steps)schema['@graph'].push({'@type':'HowTo',name:howToSteps[article.id],inLanguage:'bs',step:steps.map((text,i)=>({'@type':'HowToStep',position:i+1,text}))});

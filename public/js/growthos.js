@@ -1,31 +1,31 @@
 (() => {
   const localPreview = ["localhost", "127.0.0.1"].includes(location.hostname);
-  const demoBase = localPreview ? "http://127.0.0.1:43173" : "https://digital-x-growthos.vercel.app";
-  const demoPath = "/beauty-salon/dashboard?lang=bs&utm_source=digital-x-marketing.com&utm_medium=growthos_showcase";
+  if (localPreview) {
+    document.querySelectorAll("[data-growthos-demo]").forEach((link) => {
+      link.href = "http://127.0.0.1:43173/beauty-salon/dashboard?lang=bs&utm_source=digital-x-marketing.com&utm_medium=growthos_showcase";
+      link.target = "_blank";
+      link.rel = "noopener";
+    });
+  }
 
-  document.querySelectorAll("[data-growthos-demo]").forEach((link) => {
-    link.href = `${demoBase}${demoPath}`;
-    link.target = "_blank";
-    link.rel = "noopener";
-  });
-
-  const previews = {
-    dashboard: {
-      src: "assets/images/growthos-dashboard.webp",
-      alt: "GrowthOS kontrolna tabla",
-      caption: "Jedan pregled prihoda, pipelinea, termina i aktivnosti.",
+  const captionsByLanguage = {
+    bs: {
+      dashboard: "Jedan pregled prihoda, pipelinea, termina i aktivnosti.",
+      crm: "Leadovi, vrijednost i naredni koraci kroz jasan prodajni pipeline.",
+      "second-brain": "Znanje, izvori i poslovni kontekst dostupni timu na jednom mjestu.",
     },
-    crm: {
-      src: "assets/images/growthos-crm.webp",
-      alt: "GrowthOS CRM pipeline sa prodajnim fazama",
-      caption: "Leadovi, vrijednost i naredni koraci kroz jasan prodajni pipeline.",
+    en: {
+      dashboard: "Revenue, pipeline, appointments and activity in one view.",
+      crm: "Track leads, deal values and next steps through the sales pipeline.",
+      "second-brain": "Team knowledge, sources and business context in one place.",
     },
-    "second-brain": {
-      src: "assets/images/growthos-second-brain.webp",
-      alt: "GrowthOS Second Brain modul za povezano poslovno znanje",
-      caption: "Znanje, izvori i poslovni kontekst dostupni timu na jednom mjestu.",
+    de: {
+      dashboard: "Umsatz, Vertriebspipeline, Termine und Aktivitäten im Überblick.",
+      crm: "Leads, Auftragswerte und nächste Schritte in der Vertriebspipeline.",
+      "second-brain": "Teamwissen, Quellen und Geschäftskontext an einem Ort.",
     },
   };
+  const captions = captionsByLanguage[document.documentElement.lang] || captionsByLanguage.bs;
 
   const image = document.querySelector("[data-growthos-preview]");
   const caption = document.querySelector("[data-growthos-caption]");
@@ -33,8 +33,8 @@
 
   document.querySelectorAll("[data-preview-target]").forEach((button) => {
     button.addEventListener("click", () => {
-      const preview = previews[button.dataset.previewTarget];
-      if (!preview || !image) return;
+      const view = button.dataset.previewTarget;
+      if (!Object.hasOwn(captions, view) || !image) return;
 
       document.querySelectorAll("[data-preview-target]").forEach((control) => {
         const active = control === button;
@@ -44,9 +44,9 @@
 
       frame?.classList.add("is-changing");
       const show = () => {
-        image.src = preview.src;
-        image.alt = preview.alt;
-        if (caption) caption.textContent = preview.caption;
+        image.src = new URL(`growthos-${view}.webp`, image.src).href;
+        image.alt = button.textContent.trim();
+        if (caption) caption.textContent = captions[view];
         frame?.classList.remove("is-changing");
       };
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) show();

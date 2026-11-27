@@ -62,7 +62,12 @@ describe("GrowthOS website integration", () => {
     }
     assert.match(landing, /data-growthos-demo/);
     assert.match(read("js/growthos.js"), /127\.0\.0\.1:43173/);
-    assert.match(read("js/growthos.js"), /digital-x-growthos\.vercel\.app/);
+    for (const prefix of ["", "en/", "de/"]) {
+      const page = read(prefix + "growthos.html");
+      assert.equal((page.match(/<a[^>]*data-growthos-demo[^>]*href="#platforma"/g) || []).length, 2);
+      assert.ok(page.includes('id="platforma"'));
+      assert.doesNotMatch(page, /digital-x-growthos\.vercel\.app/);
+    }
     assert.doesNotMatch(read("js/growthos.js"), /location\.protocol\s*===\s*["']file:/);
   });
 

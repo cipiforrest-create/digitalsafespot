@@ -1,10 +1,10 @@
-import { EDITORIAL_POLICY_URL, GBP_MAP_URL, SAME_AS } from "./entity-profile.mjs";
+import { BUSINESS_GEO, EDITORIAL_POLICY_URL, GBP_MAP_URL, SAME_AS, SERVICE_COUNTRIES, merchantReturnPolicy } from "./entity-profile.mjs";
 
 const SITE_ORIGIN = "https://digital-x-marketing.com";
 const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 const LOCAL_BUSINESS_ID = `${SITE_ORIGIN}/#local-business`;
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
-const UPDATED_DATE = "2026-08-26";
+const UPDATED_DATE = "2026-11-27";
 
 const BLOG_ITEMS = [
   ["Koliko košta web stranica u BiH u 2026?", "/blog/koliko-kosta-web-stranica-bih.html"],
@@ -51,6 +51,7 @@ const FAQS = {
     ["Po čemu se razlikuje od običnog AI chatbota?", "Obični chatbot uglavnom odgovara iz općeg modelskog znanja. Second Brain radi nad odobrenim poslovnim izvorima, prikazuje porijeklo konteksta i može izvršavati samo unaprijed dozvoljene radnje."],
     ["Da li AI automatski izvršava osjetljive radnje?", "Ne. Osjetljive komande mogu biti postavljene tako da čekaju potvrdu korisnika, uz evidenciju izvora, odluke i izvršenja."],
     ["Koje izvore može povezati?", "Opseg zavisi od projekta, ali tipično uključuje dokumente, bilješke, sastanke, CRM zapise, projekte i druge izvore za koje organizacija odobri pristup."],
+    ["Kako se procjenjuje cijena i uvođenje Second Brain OS sistema?", "Uvođenje počinje mapiranjem poslovnih izvora i jedne konkretne operativne prepreke (npr. razbijanje silosa znanja ili ubrzavanje prodajne pripreme), nakon čega firma dobija faznu pisanu ponudu u KM ili EUR prije početka rada."],
   ],
   "/primjeri-web-stranica/": [
     ["Kako odabrati pravi tip web stranice?", "Pođite od poslovnog cilja: landing stranica je najbolja kada imate jednu ponudu i jedan izvor prometa, prezentacijska stranica kada morate objasniti više usluga, a e-commerce kada korisnik treba završiti kupovinu online."],
@@ -59,8 +60,10 @@ const FAQS = {
   ],
   "/o-nama.html": [
     ["Šta je Digital X?", "Digital X je digitalna agencija iz Sarajeva koja povezuje web razvoj, SEO/GEO/AEO, aplikacije, oglašavanje, sadržaj i AI automatizaciju u jedan sistem rasta."],
-    ["Gdje Digital X radi?", "Tim je baziran u Sarajevu i radi online sa klijentima u Bosni i Hercegovini, regionu i dijaspori, zavisno od vrste projekta."],
+    ["Ko stoji iza agencije Digital X Marketing?", "Digital X Marketing je specijalizirani digitalni, web i AI tim sa sjedištem u Sarajevu (Patriotske lige bb, 71000 Sarajevo). Rad po stručnim praksama i urednička provjera vodi se kroz Digital X tim, a puni ugovorni podaci dostavljaju se u pisanoj ponudi prije početka rada."],
+    ["Gdje Digital X radi?", "Tim je baziran u Sarajevu i radi online sa klijentima u Bosni i Hercegovini, regionu (Hrvatska, Srbija, Crna Gora) i dijaspori (Njemačka, Austrija, Švicarska), zavisno od vrste projekta."],
     ["Kako počinje saradnja?", "Saradnja počinje kratkom dijagnozom cilja i postojećeg stanja. Nakon toga se definišu prioriteti, opseg, faze i mjerljiv rezultat prije početka izvedbe."],
+    ["Kako provjeravate kvalitet AI i SEO isporuka?", "Svaka stranica, kampanja i AI automatizacija prolazi tehničku i uredničku provjeru po javnoj metodologiji, bez neprovjerenih garancija pozicija i sa jasnom ljudskom kontrolom osjetljivih radnji."],
   ],
 };
 
@@ -188,16 +191,12 @@ function baseEntities() {
       parentOrganization: { "@id": ORGANIZATION_ID },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Stupska bb",
+        streetAddress: "Patriotske lige bb",
         addressLocality: "Sarajevo",
         postalCode: "71000",
         addressCountry: "BA",
       },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 43.8419,
-        longitude: 18.3245,
-      },
+      geo: BUSINESS_GEO,
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",

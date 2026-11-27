@@ -2,6 +2,7 @@
 // ("izrada web shopa", "lokalni seo sarajevo", "web stranica za stomatologe").
 // Same rules as cities.mjs: no invented clients, statistics, reviews or competitor prices.
 // Digital X prices come from the shop catalogue (public/llms.txt); demos are labelled as concepts.
+import { GBP_MAP_URL } from '../../lib/entity-profile.mjs';
 const a = (href, text) => `<a href="${href}">${text}</a>`;
 const demo = (href, name) => `<p class="demo-note">Interaktivni koncept: ${a(href, name)}. Koncept je napravljen kao demonstracija mogućnosti, nije stranica stvarnog klijenta.</p>`;
 
@@ -162,7 +163,7 @@ ${demo('/cinematic-dentist/', 'cinematic web za dentalnu ordinaciju')}
       ['Možete li povezati online zakazivanje?', 'Možemo povezati obrazac, WhatsApp ili postojeći sistem za termine koji ordinacija koristi. Šta je moguće zavisi od tog sistema, pa to provjeravamo prije ponude.'],
       ['Smijemo li objaviti cijene tretmana?', 'To odlučuje ordinacija u skladu s pravilima komore i propisima. Stranica može navesti okvirne cijene ili poziv na konsultacije.'],
     ],
-    related: [['/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/usluge/ai-receptionist/', 'AI recepcionar'], ['/industrije/', 'Sve industrije']],
+    related: [['/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/usluge/ai-receptionist/', 'AI recepcionar'], ['/industrije/', 'Sve industrije'], ['/industrije/privatne-klinike/', 'Web stranice za privatne klinike']],
   },
   {
     path: '/industrije/advokati/',
@@ -188,7 +189,7 @@ ${demo('/cinematic-dentist/', 'cinematic web za dentalnu ordinaciju')}
       ['Ko piše stručne tekstove?', 'Strukturu i nacrt pripremamo mi, a pravni sadržaj provjerava i odobrava kancelarija prije objave.'],
       ['Možete li stranicu napraviti na više jezika?', 'Da. Stranica može imati bosanski, engleski i njemački, s posebnim adresama za svaki jezik.'],
     ],
-    related: [['/shop/product/web-presence/', 'Premium web prisustvo — od 449 KM'], ['/usluge/seo-aeo-geo/', 'SEO optimizacija Sarajevo, AEO i GEO'], ['/industrije/', 'Sve industrije']],
+    related: [['/shop/product/web-presence/', 'Premium web prisustvo — od 449 KM'], ['/usluge/seo-aeo-geo/', 'SEO optimizacija Sarajevo, AEO i GEO'], ['/industrije/', 'Sve industrije'], ['/industrije/racunovodstvo-i-konsalting/', 'Web stranice za računovodstvo i konsalting']],
   },
   {
     path: '/industrije/hoteli-i-turizam/',
@@ -215,7 +216,7 @@ ${demo('/cinematic-hotel/', 'HALCYON, cinematic web za luksuzni hotel')}`],
       ['Možete li povezati Booking ili sistem za rezervacije?', 'Možemo povezati sistem koji već koristite, ako ima mogućnost ugradnje ili veze. To provjeravamo prije ponude.'],
       ['Da li vodite i oglase za smještaj?', 'Da. Kampanje za rast na Googleu i Meti kreću od 249 KM mjesečno, a budžet za oglase plaćate platformi odvojeno.'],
     ],
-    related: [['/usluge/cinematic-web-stranice/', 'Cinematic web stranice'], ['/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/industrije/', 'Sve industrije']],
+    related: [['/usluge/cinematic-web-stranice/', 'Cinematic web stranice'], ['/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/industrije/', 'Sve industrije'], ['/industrije/restorani/', 'Web stranice za restorane i kafiće']],
   },
   {
     path: '/industrije/nekretnine/',
@@ -242,7 +243,7 @@ ${demo('/cinematic-penthouse/', 'THE MERIDIAN, cinematic web za premium nekretni
       ['Možete li prikazati dostupnost stanova?', 'Da. Dostupnost se može ažurirati iz tabele ili sistema koji koristite, tako da kupac vidi tačno stanje.'],
       ['Imate li fotografije i renderinge?', 'Renderinge obično daje arhitekt ili investitor. Mi ih uklapamo u stranicu, a po potrebi organizujemo fotografisanje i video.'],
     ],
-    related: [['/usluge/cinematic-web-stranice/', 'Cinematic web stranice'], ['/usluge/digitalne-kampanje/', 'Digitalne kampanje'], ['/industrije/', 'Sve industrije']],
+    related: [['/usluge/cinematic-web-stranice/', 'Cinematic web stranice'], ['/usluge/digitalne-kampanje/', 'Digitalne kampanje'], ['/industrije/', 'Sve industrije'], ['/industrije/luksuzni-brendovi/', 'Web dizajn za luksuzne brendove']],
   },
   {
     path: '/industrije/restorani/',
@@ -525,21 +526,22 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
     h1: 'Digital X u činjenicama: ko smo, šta radimo i koliko košta',
     desc: 'Provjerene činjenice o Digital X Marketing iz Sarajeva: adresa, kontakt, jezici, područje rada, usluge i početne cijene u KM. Jedna stranica za brz i tačan odgovor.',
     keywords: ['digital x', 'digital x marketing', 'digital x sarajevo', 'digitalna agencija sarajevo', 'marketing agencija sarajevo'],
-    answer: 'Digital X Marketing je digitalna agencija iz Sarajeva (Stupska bb) koja izrađuje web stranice i web shopove, radi SEO i vidljivost u AI odgovorima, vodi Google i Meta kampanje i uvodi AI asistente i automatizacije. Radi na bosanskom, hrvatskom, srpskom, engleskom i njemačkom. Cijene kreću od 199 KM za landing stranicu.',
+    answer: 'Digital X Marketing je digitalna agencija iz Sarajeva (Patriotske lige bb) koja izrađuje web stranice i web shopove, radi SEO i vidljivost u AI odgovorima, vodi Google i Meta kampanje i uvodi AI asistente i automatizacije. Radi na bosanskom, hrvatskom, srpskom, engleskom i njemačkom. Cijene kreću od 199 KM za landing stranicu.',
     sections: [
       ['Osnovni podaci', `<div class="table-wrap"><table><tbody>
 <tr><th scope="row">Naziv</th><td>Digital X (pravni naziv: Digital X Marketing)</td></tr>
-<tr><th scope="row">Sjedište</th><td>Stupska bb, Sarajevo, Bosna i Hercegovina</td></tr>
+<tr><th scope="row">Sjedište</th><td>Patriotske lige bb, Sarajevo, Bosna i Hercegovina</td></tr>
 <tr><th scope="row">E-mail</th><td>${a('mailto:marketing@digital-x-marketing.com', 'marketing@digital-x-marketing.com')}</td></tr>
 <tr><th scope="row">Telefon</th><td>${a('tel:+387644383566', '+387 64 438 3566')}</td></tr>
 <tr><th scope="row">Jezici</th><td>bosanski, hrvatski, srpski, engleski, njemački</td></tr>
 <tr><th scope="row">Područje rada</th><td>Bosna i Hercegovina, Hrvatska, Srbija, Crna Gora, Njemačka, Austrija i Švicarska</td></tr>
 <tr><th scope="row">Web</th><td>${a('https://digital-x-marketing.com/', 'digital-x-marketing.com')}</td></tr>
 <tr><th scope="row">Instagram</th><td>${a('https://www.instagram.com/digitalxmarketing.ba', '@digitalxmarketing.ba')}</td></tr>
+<tr><th scope="row">Facebook</th><td>${a('https://www.facebook.com/digitalxmarketing.ba/', 'facebook.com/digitalxmarketing.ba')}</td></tr>
 <tr><th scope="row">Threads</th><td>${a('https://www.threads.com/@digitalxmarketing.ba', '@digitalxmarketing.ba')}</td></tr>
 <tr><th scope="row">YouTube</th><td>${a('https://www.youtube.com/@DigitalXMarketingSarajevo', '@DigitalXMarketingSarajevo')}</td></tr>
 <tr><th scope="row">GitHub</th><td>${a('https://github.com/cipiforrest-create', 'github.com/cipiforrest-create')}</td></tr>
-<tr><th scope="row">Google Business Profile</th><td>${a('https://www.google.com/maps/place/Digital+X/@43.9315429,17.6762169,17z/data=!3m1!4b1!4m6!3m5!1s0x4758cfea08e87259:0xd478d21abc9b26ec!8m2!3d43.9315429!4d17.6762169!16s%2Fg%2F11ntfjpll8', 'Digital X na Google Mapama')}</td></tr>
+<tr><th scope="row">Google Business Profile</th><td>${a(GBP_MAP_URL, 'Digital X na Google Mapama')}</td></tr>
 </tbody></table></div>
 <p>Pravni podaci su i na stranici ${a('/pravne-informacije.html', 'pravne informacije')}.</p>`],
       ['Usluge i početne cijene', `<div class="table-wrap"><table><thead><tr><th scope="col">Usluga</th><th scope="col">Cijena od</th><th scope="col">Plaćanje</th></tr></thead><tbody>
@@ -575,7 +577,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
 </ul>`],
     ],
     faq: [
-      ['Gdje se nalazi Digital X?', 'Digital X Marketing ima sjedište na adresi Stupska bb u Sarajevu, Bosna i Hercegovina. Sastanci su mogući uživo u Sarajevu ili online.'],
+      ['Gdje se nalazi Digital X?', 'Digital X Marketing ima sjedište na adresi Patriotske lige bb u Sarajevu, Bosna i Hercegovina. Sastanci su mogući uživo u Sarajevu ili online.'],
       ['Koliko košta web stranica kod Digital X?', 'Landing stranica kreće od 199 KM, prezentacijska stranica od 449 KM, web s AI asistentom 499 KM, a web shop od 2.490 KM.'],
       ['Na kojim jezicima radi Digital X?', 'Na bosanskom, hrvatskom, srpskom, engleskom i njemačkom jeziku.'],
       ['Kako kontaktirati Digital X?', 'E-mailom na marketing@digital-x-marketing.com, telefonom na +387 64 438 3566 ili preko kontakt stranice.'],
@@ -593,7 +595,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
     keywords: ['urednička politika digital x', 'metodologija seo mjerenja', 'google core update analiza', 'e-e-a-t standardi'],
     answer: 'Svaki vodič i tehnička preporuka na Digital X stranici prolazi ljudsku uredničku i inženjersku provjeru u Sarajevu. Tvrdnje zasnivamo na zvaničnoj Google Search Central dokumentaciji, recenziranim GEO istraživanjima i ponovljivim HTML provjerama kroz X Signal, bez izmišljenih statistika, lažnih recenzija ili garancija pozicija.',
     sections: [
-      ['Ko priprema i provjerava sadržaj (Who)', `<p>Sadržaj pripremaju i pregledaju specijalisti za web inženjering, tehnički SEO/GEO/AEO i AI automatizaciju unutar ${a('/tim/', 'Digital X tima u Sarajevu')} (Stupska bb). Ne koristimo masovno automatsko generisanje stranica bez ljudske kontrole, jer takva praksa krši Googleovu politiku protiv zloupotrebe skaliranog sadržaja (<a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">Google Spam Policies</a>).</p>`],
+      ['Ko priprema i provjerava sadržaj (Who)', `<p>Sadržaj pripremaju i pregledaju specijalisti za web inženjering, tehnički SEO/GEO/AEO i AI automatizaciju unutar ${a('/tim/', 'Digital X tima u Sarajevu')} (Patriotske lige bb). Ne koristimo masovno automatsko generisanje stranica bez ljudske kontrole, jer takva praksa krši Googleovu politiku protiv zloupotrebe skaliranog sadržaja (<a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">Google Spam Policies</a>).</p>`],
       ['Kako provjeravamo tehničke tvrdnje i AI nacrte (How)', `<ul>
 <li><strong>Primarni izvori:</strong> tehničke preporuke za indeksiranje, strukturirane podatke i AI preglede usklađujemo sa zvaničnom dokumentacijom <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">Google Search Central: AI Features</a> i <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener">Core Web Vitals</a>.</li>
 <li><strong>Ljudska kontrola AI alata:</strong> kada se AI koristi za strukturiranje nacrta, svaka cijena, tehnički podatak i pravna napomena ručno se provjeravaju prije objave u skladu sa smjernicama <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener">People-First Content</a>.</li>
@@ -618,7 +620,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
     h1: 'Digital X tim: prakse za web inženjering, SEO/GEO/AEO i AI automatizaciju',
     desc: 'Upoznajte specijalizovane prakse Digital X Marketing tima u Sarajevu: web razvoj i Core Web Vitals, tehnički SEO/GEO/AEO, AI automatizacija i produkcija sadržaja.',
     keywords: ['digital x tim', 'digitalna agencija sarajevo tim', 'seo stručnjaci sarajevo', 'web razvoj sarajevo'],
-    answer: 'Digital X Marketing u Sarajevu (Stupska bb) okuplja četiri povezane prakse: web inženjering i performanse, SEO/GEO/AEO vidljivost, AI automatizaciju i produkciju sadržaja. Svaki projekat i objavljeni vodič prolazi pregled odgovorne prakse prije isporuke ili objave.',
+    answer: 'Digital X Marketing u Sarajevu (Patriotske lige bb) okuplja četiri povezane prakse: web inženjering i performanse, SEO/GEO/AEO vidljivost, AI automatizaciju i produkciju sadržaja. Svaki projekat i objavljeni vodič prolazi pregled odgovorne prakse prije isporuke ili objave.',
     sections: [
       ['Četiri specijalizovane prakse pod jednim krovom', `<div class="table-wrap"><table><thead><tr><th scope="col">Praksa</th><th scope="col">Odgovornost</th><th scope="col">Standard provjere</th></tr></thead><tbody>
 <tr><th scope="row">Web inženjering i performanse</th><td>Prezentacijske stranice, web shopovi, aplikacije po mjeri i cinematic iskustva</td><td>Core Web Vitals (LCP ≤ 2,5 s, INP &lt; 200 ms, CLS &lt; 0,1), mobilni QA i čisti HTML</td></tr>
@@ -627,13 +629,14 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
 <tr><th scope="row">Sadržaj i produkcija</th><td>Struktura ponude, vodiči, fotografija proizvoda i kratki video formati</td><td>Urednička provjera činjenica, jasni odgovori od 40–80 riječi i dosljedan ton brenda</td></tr></tbody></table></div>`],
       ['Kako sarađujemo s klijentima u BiH i dijaspori', `<p>Sa klijentima u Sarajevu sastajemo se uživo ili online, dok sa firmama u Banjoj Luci, Mostaru, Tuzli, Zenici, Hrvatskoj, Srbiji, Njemačkoj, Austriji i Švicarskoj radimo putem video poziva i dijeljenih dokumenata na bosanskom, hrvatskom, srpskom, engleskom i njemačkom jeziku.</p>`],
       ['Provjerljivi kanali i kontakt', `<ul>
-<li><strong>Sjedište:</strong> Stupska bb, 71000 Sarajevo, Bosna i Hercegovina</li>
+<li><strong>Sjedište:</strong> Patriotske lige bb, 71000 Sarajevo, Bosna i Hercegovina</li>
 <li><strong>E-mail:</strong> ${a('mailto:marketing@digital-x-marketing.com', 'marketing@digital-x-marketing.com')}</li>
 <li><strong>Telefon / WhatsApp:</strong> ${a('tel:+387644383566', '+387 64 438 3566')}</li>
 <li><strong>GitHub:</strong> ${a('https://github.com/cipiforrest-create', 'github.com/cipiforrest-create')}</li>
 <li><strong>YouTube:</strong> ${a('https://www.youtube.com/@DigitalXMarketingSarajevo', '@DigitalXMarketingSarajevo')}</li>
-<li><strong>Google Business Profile:</strong> ${a('https://www.google.com/maps/place/Digital+X/@43.9315429,17.6762169,17z/data=!3m1!4b1!4m6!3m5!1s0x4758cfea08e87259:0xd478d21abc9b26ec!8m2!3d43.9315429!4d17.6762169!16s%2Fg%2F11ntfjpll8', 'Digital X na Google Mapama')}</li>
+<li><strong>Google Business Profile:</strong> ${a(GBP_MAP_URL, 'Digital X na Google Mapama')}</li>
 <li><strong>Instagram:</strong> ${a('https://www.instagram.com/digitalxmarketing.ba', '@digitalxmarketing.ba')}</li>
+<li><strong>Facebook:</strong> ${a('https://www.facebook.com/digitalxmarketing.ba/', 'facebook.com/digitalxmarketing.ba')}</li>
 <li><strong>Threads:</strong> ${a('https://www.threads.com/@digitalxmarketing.ba', '@digitalxmarketing.ba')}</li></ul>`],
     ],
     faq: [

@@ -318,98 +318,98 @@ export const posts = [
   {
     "id": "landing-stranica-vodic",
     "url": "/blog/landing-stranica-vodic.html",
-    "title": "Landing stranica: od oglasa do upita",
+    "title": "Izrada landing stranice: najbrži put od oglasa do upita",
     "description": "Jedna stranica, jedan cilj — od 199 KM.",
     "meta": "Web · 4 min"
   },
   {
     "id": "aplikacije-po-mjeri",
     "url": "/blog/aplikacije-po-mjeri.html",
-    "title": "Aplikacija po mjeri",
+    "title": "Aplikacije po mjeri za firme: kada Excel više nije dovoljan",
     "description": "Kada Excel i sveske više nisu dovoljni.",
     "meta": "Aplikacije · 5 min"
   },
   {
     "id": "uiux-rebranding-vodic",
     "url": "/blog/uiux-rebranding-vodic.html",
-    "title": "Rebranding i UI/UX dizajn",
+    "title": "Rebranding i UI/UX dizajn web stranice",
     "description": "Prvi utisak se ne ponavlja.",
     "meta": "Dizajn · 4 min"
   },
   {
     "id": "brzina-sajta",
     "url": "/blog/brzina-sajta.html",
-    "title": "Zašto spor sajt tiho ubija prodaju",
+    "title": "Brzina sajta: zašto spor web tiho ubija prodaju",
     "description": "Svaka sekunda čekanja povećava broj posjetilaca koji odu.",
     "meta": "Performanse · 4 min"
   },
   {
     "id": "odrzavanje-sigurnost-vodic",
     "url": "/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Održavanje: polica osiguranja od 49 KM",
+    "title": "Održavanje web stranice: sigurnost i cijena od 49 KM",
     "description": "Šta se dešava sa sajtom koji niko ne dira.",
     "meta": "Održavanje · 4 min"
   },
   {
     "id": "aeo-vodic",
     "url": "/blog/aeo-vodic.html",
-    "title": "Kako da vas ChatGPT preporuči",
+    "title": "AEO optimizacija: kako da vas ChatGPT preporuči",
     "description": "Novo bojno polje vidljivosti.",
     "meta": "AEO · 6 min"
   },
   {
     "id": "lokalni-seo-google-mapa",
     "url": "/blog/lokalni-seo-google-mapa.html",
-    "title": "Kako biti prvi na Google mapi",
+    "title": "Lokalni SEO: kako biti među prvima na Google mapi",
     "description": "Top 3 na mapi dobijaju većinu poziva.",
     "meta": "Lokalni SEO · 5 min"
   },
   {
     "id": "google-meta-oglasi-vodic",
     "url": "/blog/google-meta-oglasi-vodic.html",
-    "title": "Oglasi: budžet u upite, ne u lajkove",
+    "title": "Google i Meta oglasi: budžet u upite, ne u lajkove",
     "description": "Kako izgleda profesionalno vođenje kampanja.",
     "meta": "Oglašavanje · 5 min"
   },
   {
     "id": "vodjenje-drustvenih-mreza",
     "url": "/blog/vodjenje-drustvenih-mreza.html",
-    "title": "Vođenje mreža: šta zapravo plaćate",
+    "title": "Vođenje društvenih mreža: šta plaćate i šta dobijate",
     "description": "I kako prepoznati \"objavljivače sličica\".",
     "meta": "Mreže · 5 min"
   },
   {
     "id": "content-marketing-vodic",
     "url": "/blog/content-marketing-vodic.html",
-    "title": "Content marketing",
+    "title": "Content marketing za firme: sadržaj koji donosi upite",
     "description": "Prodaja koja ne izgleda kao prodaja.",
     "meta": "Sadržaj · 4 min"
   },
   {
     "id": "foto-video-produkcija",
     "url": "/blog/foto-video-produkcija.html",
-    "title": "Foto i video produkcija",
+    "title": "Foto i video produkcija proizvoda za firme",
     "description": "Zašto amaterske fotografije koštaju kupaca.",
     "meta": "Produkcija · 4 min"
   },
   {
     "id": "ai-chatbot-vodic",
     "url": "/blog/ai-chatbot-vodic.html",
-    "title": "AI chatbot za male biznise",
+    "title": "AI chatbot za firme i tvrtke: šta radi i koliko košta",
     "description": "Radnik koji ne spava — šta je i koliko košta.",
     "meta": "AI · 5 min"
   },
   {
     "id": "ai-automatizacija-vodic",
     "url": "/blog/ai-automatizacija-vodic.html",
-    "title": "Šta se sve može automatizovati",
+    "title": "AI automatizacija poslovanja: šta se može automatizovati",
     "description": "Šest automatizacija koje se najbrže isplate.",
     "meta": "Automatizacija · 5 min"
   },
   {
     "id": "automatizacija-recenzija",
     "url": "/blog/automatizacija-recenzija.html",
-    "title": "Google recenzije na autopilotu",
+    "title": "Google recenzije na autopilotu: automatsko prikupljanje",
     "description": "Više recenzija bez moljenja kupaca.",
     "meta": "Automatizacija · 4 min"
   }

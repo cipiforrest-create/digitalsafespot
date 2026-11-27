@@ -196,7 +196,7 @@ article.post blockquote{border-left:1px solid var(--a1);padding:12px 20px;backgr
 /* footer */
 footer{border-top:1px solid var(--border);padding:64px 0 40px;background:var(--bg2)}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:38px}
-footer h4{font-size:.78rem;margin-bottom:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--a1);font-family:var(--sans);font-weight:500}
+footer h3,footer h4{font-size:.78rem;margin-bottom:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--a1);font-family:var(--sans);font-weight:500}
 footer a{display:block;color:var(--muted);font-size:.86rem;margin-bottom:9px}
 footer a:hover{color:var(--a2)}
 .copy{color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);padding-top:24px;letter-spacing:.06em}
@@ -212,6 +212,7 @@ footer a:hover{color:var(--a2)}
 .cine-sec.film-only{display:none}
 #s1{background-image:url('../assets/film/poster-hero.webp');background-size:cover;background-position:center;background-repeat:no-repeat}
 .cine-play-wrap{display:none}}
+@media (scripting:none){.reveal,.pin-inner,.callout{opacity:1;transform:none;transition:none}}
 
 /* landing */
 .land-hero{padding:170px 0 80px}

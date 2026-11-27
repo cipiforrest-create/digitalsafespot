@@ -29,19 +29,29 @@ export function mountAmbient(signal:AbortSignal){
  }
  // On the homepage the rain belongs to the page below the cinematic part: it stays off over the hero, the 3D story
  // and the colour film, and fades in as the end of the film scrolls past. Elsewhere it is always on. It draws at
- // 30 frames a second; the streams fall slowly, so the lower rate is not visible.
+ // 30 frames a second and pauses its rAF loop completely whenever hidden or scrolled above the reveal threshold.
  const LIGHT=.72;
- const lastCinematic=()=>document.querySelector<HTMLElement>('[data-sequence]')??document.querySelector<HTMLElement>('[data-cinema-story]');
+ let endNode:HTMLElement|null=null,endBottomDoc=0,hasEnd=false,canvasVisible=true;
  let drawn=0,shown=-1;
+ function measureEnd(){
+  endNode=document.querySelector<HTMLElement>('[data-sequence]')??document.querySelector<HTMLElement>('[data-cinema-story]');
+  if(!endNode){hasEnd=false;endBottomDoc=0;return;}
+  hasEnd=true;const r=endNode.getBoundingClientRect();endBottomDoc=r.bottom+scrollY;
+ }
  function reveal(){
-  const end=lastCinematic();if(!end)return 1;
-  const bottom=end.getBoundingClientRect().bottom;return Math.min(1,Math.max(0,(innerHeight-bottom)/(innerHeight*.45)));
+  if(!hasEnd)return 1;
+  const bottom=endBottomDoc-scrollY;return Math.min(1,Math.max(0,(innerHeight-bottom)/(innerHeight*.45)));
+ }
+ function syncLoop(){
+  const v=reveal();if(v!==shown){shown=v;canvas!.style.opacity=String(+(v*LIGHT).toFixed(3));}
+  const active=!document.hidden&&canvasVisible&&!document.body.classList.contains('motion-paused')&&v>0;
+  if(active&&!raf){last=0;raf=requestAnimationFrame(tick);}
+  else if(!active&&raf){cancelAnimationFrame(raf);raf=0;last=0;}
  }
  function tick(now:number){
-  raf=requestAnimationFrame(tick);
-  if(document.body.classList.contains('motion-paused')){last=0;return;}
   const v=reveal();if(v!==shown){shown=v;canvas!.style.opacity=String(+(v*LIGHT).toFixed(3));}
-  if(v<=0){last=0;return;}
+  if(document.hidden||!canvasVisible||document.body.classList.contains('motion-paused')||v<=0){raf=0;last=0;return;}
+  raf=requestAnimationFrame(tick);
   if(now-drawn<29)return;drawn=now;
   const dt=Math.min(.1,last?(now-last)/1000:.033);last=now;
   // Matrix flicker: a few percent of the digits switch 0 ↔ 1 every frame.
@@ -59,7 +69,16 @@ export function mountAmbient(signal:AbortSignal){
   }
   ctx!.fillStyle=mid!;ctx!.fillRect(0,0,W,H);ctx!.fillStyle=vig!;ctx!.fillRect(0,0,W,H);
  }
- resize();raf=requestAnimationFrame(tick);window.addEventListener('resize',resize,{signal});
- document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);last=0;if(!document.hidden)raf=requestAnimationFrame(tick);},{signal});
- signal.addEventListener('abort',()=>{cancelAnimationFrame(raf);canvas!.style.removeProperty('opacity');},{once:true});
+ function onResize(){resize();measureEnd();syncLoop();}
+ resize();measureEnd();
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{canvasVisible=entries.some(e=>e.isIntersecting);syncLoop();});
+  io.observe(canvas);signal.addEventListener('abort',()=>io.disconnect(),{once:true});
+ }
+ syncLoop();
+ window.addEventListener('resize',onResize,{signal});
+ window.addEventListener('scroll',syncLoop,{passive:true,signal});
+ document.addEventListener('concierge:motion',syncLoop,{signal});
+ document.addEventListener('visibilitychange',()=>{last=0;syncLoop();},{signal});
+ signal.addEventListener('abort',()=>{cancelAnimationFrame(raf);raf=0;canvas!.style.removeProperty('opacity');},{once:true});
 }

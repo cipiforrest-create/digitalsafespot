@@ -9,13 +9,16 @@
   const status = stage.querySelector("[data-growthos-embed-status]");
   const external = stage.querySelector("[data-growthos-external]");
   const localPreview = ["127.0.0.1", "localhost"].includes(location.hostname);
-  const configuredUrl = new URL(stage.dataset.src);
-
-  if (localPreview) {
-    configuredUrl.protocol = "http:";
-    configuredUrl.hostname = "127.0.0.1";
-    configuredUrl.port = "43173";
-  }
+  if (!localPreview) return;
+  const configuredUrl = new URL(stage.dataset.src, "http://127.0.0.1:43173");
+  const localLabels = {
+    bs: ["Pokreni interaktivni demo", "Otvori cijeli demo"],
+    en: ["Start the interactive demo", "Open the full demo"],
+    de: ["Interaktive Demo starten", "Vollständige Demo öffnen"],
+  };
+  const labels = localLabels[document.documentElement.lang] || localLabels.bs;
+  button.textContent = labels[0];
+  external.textContent = labels[1];
 
   const expectedOrigin = configuredUrl.origin;
   const fullDemoUrl = new URL(configuredUrl);
@@ -29,14 +32,17 @@
 
   function loadDemo() {
     if (frame.src) return;
-    button.disabled = true;
+    button.setAttribute("aria-disabled", "true");
     button.textContent = "Učitavanje…";
     status.textContent = "Učitavamo sigurni javni GrowthOS demo…";
     frame.hidden = false;
     frame.src = configuredUrl.href;
   }
 
-  button.addEventListener("click", loadDemo);
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    loadDemo();
+  });
   frame.addEventListener("load", function () {
     placeholder.hidden = true;
     frame.classList.add("is-ready");

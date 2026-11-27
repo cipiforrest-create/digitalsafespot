@@ -21,7 +21,7 @@ test('homepage and service schemas carry complete entity, geo, hours, founder Di
   assert.equal(org.legalName, 'Digital X Marketing');
   assert.equal(org.founder?.name, 'Digital X');
   assert.equal(org.hasMerchantReturnPolicy?.['@type'], 'MerchantReturnPolicy');
-  assert.equal(org.address.streetAddress, 'Stupska bb');
+  assert.equal(org.address.streetAddress, 'Patriotske lige bb');
   assert.equal(org.address.postalCode, '71000');
   assert.ok(org.geo && org.openingHoursSpecification);
 });
@@ -41,7 +41,7 @@ test('llms-full.txt and /pojmovnik/ DefinedTermSet exist and are linked', () => 
   const llms = read('/llms.txt');
   const llmsFull = read('/llms-full.txt');
   assert.match(llms, /llms-full\.txt/);
-  assert.match(llmsFull, /Stupska bb, 71000 Sarajevo/);
+  assert.match(llmsFull, /Patriotske lige bb, 71000 Sarajevo/);
   assert.match(llmsFull, /Osnivač i tim: Digital X/);
   assert.doesNotMatch(llmsFull, /Vedad|Čičak|Cicak/i);
 

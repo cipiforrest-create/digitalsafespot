@@ -28,11 +28,11 @@ test('the page generator takes Offer prices from the catalogue and checks them a
   assert.match(source, /serviceOffer\(p,canonical\)/);
   assert.match(source, /answer copy does not show/);
   assert.match(source, /legalName:'Digital X Marketing'/);
-  assert.match(source, /streetAddress:'Stupska bb'/);
+  assert.match(source, /streetAddress:'Patriotske lige bb'/);
 });
 
 test('generated service pages name the legal entity and street address', () => {
   const org = schemaOf('public/usluge/meta-ads/index.html').find(n => n['@type'] === 'Organization');
   assert.equal(org.legalName, 'Digital X Marketing');
-  assert.equal(org.address.streetAddress, 'Stupska bb');
+  assert.equal(org.address.streetAddress, 'Patriotske lige bb');
 });

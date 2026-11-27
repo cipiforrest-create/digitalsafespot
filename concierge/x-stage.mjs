@@ -32,15 +32,15 @@ function scene(alt){
 const goals=[['customers','i-users','Želim više<br>klijenata'],['visibility','i-search','AI ne preporučuje<br>moju firmu'],['website','i-screen','Web stranici<br>treba novi izgled'],['response','i-bolt','Presporo odgovaramo<br>na upite']];
 const sides=[['lu','WEB STRANICE<br>ZA NOVU ERU<br>POSLOVANJA'],['ll','STRATEGIJA<br>DIZAJN<br>AI AUTOMATIZACIJA<br>AEO RAST'],['ru','UPEČATLJIVO<br>INTELIGENTNO<br>SVRSISHODNO'],['rl','VIŠE POSJETILACA<br>KVALITETNIJI UPITI<br>JASNIJI PROCES<br>SNAŽNIJI BREND']];
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-/** The heading is an h2: the cinema story below keeps the page's single h1. */
+/** Screen 1 carries the page's single h1 above the fold. */
 export function xHero(){
  return `<section class="xs-stage xh" id="asistent" data-x-stage data-state="idle" aria-labelledby="xh-title">
 <div class="xh-focus">${scene('Monumentalni X od crnog mramora na vodi, osvijetljen bijelim svjetlom')}
 <div class="xh-core"><canvas class="xh-wave" data-x-wave width="1560" height="240" aria-hidden="true"></canvas><button class="xh-orb" type="button" data-talk aria-label="Pokrenite glasovni razgovor s DIGITAL X asistentom"><span class="xh-sheen" aria-hidden="true"></span>${icon('i-mic')}</button>
 <p class="xh-status" data-x-status>Spreman za razgovor</p><p class="xh-caption">UPOZNAJTE DIGITAL X <span aria-hidden="true">·</span> <button type="button" data-text>NAPIŠITE PORUKU</button></p></div></div>
-<div class="xh-heading"><h2 id="xh-title" class="xh-title">Vaša web stranica može<br><span>više od dobrog izgleda.</span></h2><p class="xh-lead">Neka razumije posjetioce, prepozna prilike<br class="xh-break"> i pretvori interes u sljedeći korak.</p></div>
+<div class="xh-heading"><h1 id="xh-title" class="xh-title">Digitalna agencija Sarajevo:<br><span>web, SEO i AI za više upita.</span></h1><p class="xh-lead">Web stranice od 199 KM · isporuka 7–14 radnih dana ·<br class="xh-break"> SEO, AEO i AI automatizacija za firme u BiH i dijaspori.</p></div>
 ${sides.map(([id,text])=>`<p class="xh-side xh-side--${id}">${text}<span aria-hidden="true"></span></p>`).join('')}
 <div class="xh-goals" role="group" aria-label="Šta želite unaprijediti?">${goals.map(([id,svg,label])=>`<button class="xh-goal" type="button" data-goal="${id}" aria-pressed="false">${icon(svg)}<span>${label}</span></button>`).join('')}</div>
-<div class="xh-actions"><button class="xh-button xh-primary" type="button" data-talk>${icon('i-mic')}<span>Razgovaraj s DIGITAL X AI</span>${icon('i-arrow')}</button><button class="xh-button xh-secondary" type="button" data-audit><span>Pokreni AI analizu</span>${icon('i-arrow')}</button><button class="xh-button xh-secondary" type="button" data-tour-start><span>Provedi me kroz ponudu</span>${icon('i-arrow')}</button></div>
+<div class="xh-actions"><button class="xh-button xh-primary" type="button" data-talk>${icon('i-mic')}<span>Razgovaraj s DIGITAL X AI</span>${icon('i-arrow')}</button><button class="xh-button xh-secondary" type="button" data-strategy><span>Zatražite ponudu</span>${icon('i-arrow')}</button><button class="xh-button xh-secondary" type="button" data-audit><span>Pokreni AI analizu</span>${icon('i-arrow')}</button><button class="xh-button xh-secondary" type="button" data-tour-start><span>Provedi me kroz ponudu</span>${icon('i-arrow')}</button></div>
 <p class="xh-signoff">STVARNI RAZGOVORI. KONKRETNA RJEŠENJA.</p></section>`;
 }

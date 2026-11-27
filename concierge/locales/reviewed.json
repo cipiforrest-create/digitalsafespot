@@ -1,4 +1,5 @@
 {
+  "Digital X cinematic demo": ["Digital X cinematic demo", "Digital X Cinematic-Demo"],
   "Šta vaša web stranica": [
     "What could your website",
     "Was könnte Ihre Website"
@@ -1301,7 +1302,7 @@
   ],
   "Mjerenje prije intervencije": [
     "Measurement before any changes",
-    "Messung vor jedem Eingriff"
+    "Messung vor jeder Optimierung"
   ],
   "Slike, kod i cache": [
     "Images, code and cache",
@@ -1468,12 +1469,12 @@
     "INDIVIDUELLES PROJEKT"
   ],
   "Ne uklapate se": [
-    "Don't fit",
-    "Passen Sie nicht"
+    "Need more than",
+    "Brauchen Sie mehr als"
   ],
   "u gotov paket?": [
     "a ready-made package?",
-    "in ein fertiges Paket?"
+    "ein Standardpaket?"
   ],
   "Recite nam cilj. Dobijete plan i procjenu.": [
     "Tell us your goal. You get a plan and an estimate.",
@@ -4016,7 +4017,7 @@
     "Klarer Umfang, überprüfbares Ergebnis"
   ],
   "Odvajamo ono što je dizajnirano, povezano i testirano. Nova integracija nije završena dok ne radi dogovoreni put od početka do kraja.": [
-    "We keep apart what is designed, connected and tested. A new integration isn't finished until the agreed path works from start to end.",
+    "We clearly separate what has been designed, connected and tested. A new integration isn't finished until the agreed flow works end to end.",
     "Wir unterscheiden klar zwischen gestaltet, angebunden und getestet. Eine neue Integration ist erst fertig, wenn der vereinbarte Ablauf von Anfang bis Ende funktioniert."
   ],
   "Kako započinje saradnja?": [
@@ -5157,11 +5158,11 @@
   ],
   "Mjerenje prije intervencije. Slike, kod i cache. Mobilna stabilnost. Izvještaj prije/poslije.": [
     "Measurement before any changes. Images, code and cache. Mobile stability. Before/after report.",
-    "Messung vor jedem Eingriff. Bilder, Code und Cache. Mobile Stabilität. Vorher/Nachher-Bericht."
+    "Messung vor jeder Optimierung. Bilder, Code und Cache. Mobile Stabilität. Vorher/Nachher-Bericht."
   ],
   "Vizuelni koncept: Speed optimizacija — Mjerenje prije intervencije": [
     "Visual concept: Speed optimisation — Measurement before any changes",
-    "Visuelles Konzept: Speed-Optimierung — Messung vor jedem Eingriff"
+    "Visuelles Konzept: Speed-Optimierung — Messung vor jeder Optimierung"
   ],
   "Vizuelni koncept: Speed optimizacija — Slike, kod i cache": [
     "Visual concept: Speed optimisation — Images, code and cache",
@@ -7458,5 +7459,29 @@
   "95% sajtova u BiH nema ni osnovni schema markup. Ko se optimizuje prvi u svojoj branši, postaje referenca koju AI citira — a tu poziciju je poslije teško preoteti.": [
     "Many websites in Bosnia and Herzegovina still lack basic schema markup. Businesses that structure their facts clearly early on make it easier for search engines and AI assistants to understand and cite them.",
     "Viele Websites in Bosnien und Herzegowina nutzen noch kein grundlegendes Schema-Markup. Unternehmen, die ihre Fakten frühzeitig klar strukturieren, erleichtern Suchmaschinen und KI-Assistenten das Verstehen und Zitieren."
+  ],
+  "Instagram ↗": [
+    "Instagram ↗",
+    "Instagram ↗"
+  ],
+  "Facebook ↗": [
+    "Facebook ↗",
+    "Facebook ↗"
+  ],
+  "YouTube ↗": [
+    "YouTube ↗",
+    "YouTube ↗"
+  ],
+  "Instagram": [
+    "Instagram",
+    "Instagram"
+  ],
+  "Facebook": [
+    "Facebook",
+    "Facebook"
+  ],
+  "YouTube": [
+    "YouTube",
+    "YouTube"
   ]
 }

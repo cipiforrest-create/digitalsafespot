@@ -123,7 +123,7 @@ test("AI Second Brain page intent-loads the secure GrowthOS premium embed", () =
   const js = read("js/growthos-embed.js");
   assert.ok(html.includes('id="growthos-live-demo"'));
   assert.ok(html.includes('data-growthos-embed-load'));
-  assert.ok(html.includes('data-src="https://digital-x-growthos.vercel.app/embed/beauty-salon?lang=bs&amp;view=second-brain"'));
+  assert.ok(html.includes('data-src="/embed/beauty-salon?lang=bs&amp;view=second-brain"'));
   assert.ok(html.includes('sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups"'));
   assert.ok(html.includes('src="js/growthos-embed.js"'));
   assert.ok(js.includes('event.origin !== expectedOrigin'));
@@ -139,10 +139,15 @@ test("public URLs use the canonical production domain", () => {
     assert.doesNotMatch(content, /https:\/\/digital-x-agency\.vercel\.app/);
     assert.match(content, /https:\/\/digital-x-marketing\.com/);
   }
-  assert.match(read("second-brain-os.html"), /https:\/\/digital-x-growthos\.vercel\.app/);
+  for (const prefix of ["", "en/", "de/"]) {
+    const page = read(prefix + "second-brain-os.html");
+    assert.ok(page.includes('href="/assets/images/growthos-second-brain.webp"'));
+    assert.ok(page.includes('href="/' + prefix + 'growthos.html#platforma"'));
+    assert.doesNotMatch(page, /digital-x-growthos\.vercel\.app/);
+  }
 });
 
-test("file previews use the public GrowthOS embed instead of an absent localhost server", () => {
+test("file and public previews keep the first-party links", () => {
   const js = read("js/growthos-embed.js");
   assert.doesNotMatch(js, /location\.protocol\s*===\s*["']file:/);
   assert.match(js, /\["127\.0\.0\.1",\s*"localhost"\]\.includes\(location\.hostname\)/);

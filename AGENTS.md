@@ -1,0 +1,94 @@
+# AGENTS.md — Digital X (`digital-x-marketing.com`) Engineering, SEO & Build Guide
+
+This document defines the architecture, build pipeline, SEO/GEO/AEO invariants, localization rules, and verification commands for `digital-x-marketing.com`. Read this before modifying pages, metadata, structured data, redirects, or build scripts.
+
+---
+
+## 1. Build & Publishing Pipeline (`npm run build`)
+
+**Never edit `public/` or `.concierge/` by hand.** `npm run build` (`node concierge/build.mjs`) wipes `public/` and regenerates the entire site in a strict sequence:
+
+1. **Catalogue Compilation (`concierge/shared/catalogue.ts` + `concierge/shared/experience-data.ts` → `.concierge/catalogue.cjs`):**
+   - Defines all Concierge offers, services, shop products, categories, case studies, and blog guide metadata (`posts`).
+   - **Invariant:** `products` and `categories` in `experience-data.ts` feed `compileCorpus()` (`concierge/tests/knowledge-corpus.test.ts` enforces checksum `b4a26bb9`). Do not alter `products` or `categories` prices/IDs unless intentionally updating the knowledge corpus and its test checksum in lockstep.
+2. **Preview & Base Page Generation (`concierge/pages.mjs` + `concierge/visual-pages.mjs` + `concierge/seo-copy.mjs`):**
+   - Renders `.concierge/pages/*.html` and `ai-concierge-preview/**/index.html`, plus writes `lib/concierge-routes.json` and `lib/html-routes.json`.
+   - **Service Offer Price Guard (`concierge/pages.mjs`):** Any service ID mapped in `serviceOfferProducts` *must* display its exact Bosnian catalog `priceLabel` (e.g., `249 KM`, `349 KM`, `499 KM`) inside `pageCopy[id].answer[0]` in `concierge/seo-copy.mjs`, or the build throws an error by design to prevent schema-vs-visible-copy drift.
+   - **HowTo Step Guard (`concierge/pages.mjs`):** `blog/aeo-vodic.html` must keep its exact heading `Pet koraka koje možete uraditi već ovaj mjesec` followed by an `<ol>` of `<li>` steps so `HowTo` JSON-LD mirrors visible HTML.
+3. **Knowledge Hub Generation (`concierge/znanje/build.mjs`):**
+   - Generates the Bosnian `/blog/` interactive galaxy hub, `/znanje/*` guides, `/industrije/*` verticals, `/tim/`, `/cinjenice/`, `/pojmovnik/`, and `/uredjivacka-politika/`.
+4. **Client & API Bundles (`esbuild`):**
+   - Cleans stale hashed `.js` chunks in `ai-concierge-preview/assets/` and bundles `concierge/client/main.ts` + serverless handlers (`.concierge/*.cjs`).
+5. **Workspace Copy & Exclusion (`concierge/build.mjs`):**
+   - Copies non-excluded root directories/files into `public/`.
+   - **Invariant:** Internal repo documentation (`AUDIT_REPORT.md`, `AGENTS.md`, `domain-seo-migration-report.txt`), `docs/`, `tests/`, `concierge/`, `api/`, and config files are listed in `excluded` so they are never publicly served in `public/`. Add any new root documentation/scratch files to `excluded`.
+6. **Multi-Locale Publication, Sitemap & `llms.txt` (`concierge/publish.mjs` + `concierge/localize-pages.mjs` + `concierge/znanje/localize.mjs`):**
+   - Publishes Bosnian (`/`), English (`/en/`), and German (`/de/`) HTML into `public/`.
+   - Pre-renders static `public/usluge/izrada-web-stranica/index.html` and `public/usluge/google-business-profile/index.html` so static file/link checks (`concierge/check-links.mjs`) pass without relying solely on Edge sub-requests.
+   - Bakes `PRODUCT_DEPTH` (`lib/second-layer.mjs`) into `/shop/product/*` and `<meta name="robots" content="noindex,follow">` onto `NOINDEX_PATHS` (`lib/gsc-indexing.mjs`).
+   - Generates `public/sitemap.xml` (post-filtered against `NOINDEX_PATHS`, `/ai-concierge-preview/`, and localized `noindex` terms pages), `public/llms.txt` (synced to root `llms.txt`), and `public/llms-full.txt`.
+7. **Content-Hash `<lastmod>` Stamping (`concierge/sitemap-lastmod.mjs`):**
+   - Updates `<lastmod>` in `public/sitemap.xml` and `concierge/.reports/sitemap-lastmod.json` *only* when a page's published HTML SHA-1 hash changes.
+
+---
+
+## 2. Routing, Canonical & Indexation Rules
+
+- **Canonical Origin:** Always apex `https://digital-x-marketing.com` (never `www.digital-x-marketing.com` or `.vercel.app`).
+  - `vercel.json` redirects `www.digital-x-marketing.com` and `.vercel.app` hosts via `301` to `https://digital-x-marketing.com` in a single hop. **Never add a `host: "digital-x-marketing.com"` redirect rule in `vercel.json`** (`tests/domain-canonical-audit.test.mjs` forbids self-redirect loops).
+- **Slug Stability:** Never rename or delete an existing URL slug without adding a permanent `301` redirect in **both** `vercel.json` and `lib/routing-policy.mjs` (`MOVED_PAGES` / `legacyServiceTarget`), and updating internal links to point directly to the final `200` destination (zero redirect chains).
+- **Indexation & Sitemap Parity (`lib/gsc-indexing.mjs`):**
+  - Every URL in `public/sitemap.xml` must return `200`, carry a self-referencing `<link rel="canonical">`, and carry `index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1`.
+  - `/otkazivanje-povrat.html` and `/pravne-informacije.html` (and `/en/`, `/de/` variants) **must remain indexable** because `MerchantReturnPolicy.merchantReturnLink` references `/otkazivanje-povrat.html`.
+  - `/uslovi.html` (`/en/`, `/de/`), `/kolacici.html` (`/en/`, `/de/`), `/404.html`, `/hvala.html`, `/ai-concierge-preview/`, `/cinematic-*` demos (except `/cinematic-digitalx/`), and thin shop category archives in `NOINDEX_PATHS` remain `noindex,follow` and excluded from `public/sitemap.xml`.
+
+---
+
+## 3. Localization & Currency Rules (`BS` / `EN` / `DE`)
+
+- **100% Translation Coverage Required (`concierge/localize-pages.mjs` + `concierge/seo-copy.mjs`):**
+  - Every visible Bosnian string added to Concierge templates, headings, comparison tables, image `alt` text, `data-caption*` attributes, or `blog/*.html` `<article>` bodies **must** have `[en, de]` entries in `copyTranslations` (`concierge/seo-copy.mjs`) or `concierge/locales/{en,de,reviewed}.json`. Missing strings break EN/DE language purity tests (`tests/site-localization.test.mjs`, `concierge/tests/localized-pages.test.ts`).
+- **Fixed BAM-to-EUR Peg (`1 EUR = 1.95583 KM`):**
+  - `withEuro()` in `concierge/localize-pages.mjs` converts single values (`499 KM` → `≈ €255` / `≈ 255 €`), slash lists (`49/149/249 KM`), and hyphen/en-dash ranges (`300–1.500 KM` → `≈ €153–€767`).
+- **Reciprocal `hreflang`:** Every localized route must emit matching `bs`, `en`, `de`, and `x-default` (`bs`) `<link rel="alternate" hreflang="...">` tags, and trust/footer links on `/en/*` and `/de/*` must point to same-language trust pages (`localizeTrustLinks`).
+
+---
+
+## 4. Structured Data (JSON-LD), GEO/AEO & Editorial Honesty
+
+- **Required `@graph` Entities:**
+  - Canonical `@id`s: `https://digital-x-marketing.com/#organization` and `https://digital-x-marketing.com/#website` (keep global across locales; localize `WebPage` `@id` as `${canonical}#page` with matching `inLanguage: 'bs' | 'en' | 'de'`, `isPartOf: { "@id": ".../#website" }`, and `dateModified`).
+- **GSC Merchant / Product Compliance:**
+  - Every `@type: "Offer"` across `index.html` (`makesOffer`), `concierge/pages.mjs` (`Product` + `Service`), `lib/service-seo.mjs`, and `lib/structured-data-fixes.mjs` **must** include `priceCurrency: "BAM"`, `price`, `availability: "https://schema.org/InStock"`, `url`, `shippingDetails` (`DIGITAL_SHIPPING_DETAILS`), and locale-matched `hasMerchantReturnPolicy` (`merchantReturnPolicy(locale)`).
+  - Fixed-price `/shop/product/*/` SKUs emit both `Product` and `Service` nodes; custom-quote SKUs (`priceMinor: null`) emit `Service` only.
+- **1:1 Visible Copy ↔ Schema Parity & Evidence Policy:**
+  - `FAQPage` questions/answers, `Offer` prices, and `HowTo` steps must match visible HTML on the page.
+  - **Never invent** search volumes, client statistics, rankings, personal founder names, or unverified superlatives (e.g., *"first/best agency"* or guaranteed `#1` Google/ChatGPT rankings). Keep Digital X's evidence-based editorial voice (`concierge/tests/output-guards.test.ts`).
+
+---
+
+## 5. Security (CSP), Consent Mode v2 & Core Web Vitals Rules
+
+- **Content-Security-Policy (`vercel.json`):**
+  - Preserve `wss://generativelanguage.googleapis.com` and required media origins (`concierge/tests/security.test.ts`), while keeping GTM (`googletagmanager.com`), GA4 (`*.google-analytics.com`, `*.analytics.google.com`), and Google Ads (`pagead2.googlesyndication.com`, `www.googleadservices.com`, `googleads.g.doubleclick.net`) allowed so analytics and ad conversions are never blocked in production.
+- **Consent Mode v2:**
+  - Default consent state initializes to `denied` prior to GTM execution. Supporting states: essential-only (`denied`), analytics-only (`analytics` → grants `analytics_storage`), and full consent (`all` / `granted` → grants `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`).
+- **Heading Hierarchy & CWV:**
+  - Maintain **exactly one `<h1>` per page** rendered above the fold before any `<h2>`, with zero skipped levels (`H1 → H2 → H3`).
+  - Set `fetchpriority="high"` only on the single above-the-fold eager LCP image (`eager === true` in `concierge/visual-pages.mjs`).
+  - Gate continuous canvas/animation loops (`concierge/client/ambient.ts`) with `IntersectionObserver` and cache DOM geometry outside `requestAnimationFrame` / `pointermove` handlers.
+
+---
+
+## 6. Verification Checklist (Run Before Every Commit/Deploy)
+
+```powershell
+npm run build
+npm run typecheck
+npm run lint
+npm test
+node --test tests/*.test.mjs
+node concierge/check-links.mjs
+```
+
+All six commands must exit with code `0` (`0` TypeScript errors, `0` ESLint warnings, `0` broken internal links, `0` JSON-LD parse errors).
