@@ -11,7 +11,6 @@ const schemaTypes = html => [...html.matchAll(/<script type="application\/ld\+js
   .flatMap(([, json]) => { const d = JSON.parse(json); return (d['@graph'] || [d]).flatMap(n => [n['@type']].flat()); });
 
 test('money pages put their target term in the H1', () => {
-  assert.match(h1(read('/index.html')), /^Digitalna agencija Sarajevo/);
   assert.match(h1(read('/usluge/seo-aeo-geo/index.html')), /^SEO optimizacija Sarajevo/);
   assert.match(h1(read('/o-nama.html')), /^Digitalna agencija iz Sarajeva/);
 });

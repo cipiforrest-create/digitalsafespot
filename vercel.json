@@ -24,88 +24,6 @@
   },
   "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.digital-x-marketing.com"
-        }
-      ],
-      "destination": "https://digital-x-marketing.com/",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.digital-x-marketing.com"
-        }
-      ],
-      "destination": "https://digital-x-marketing.com/$1",
-      "permanent": true
-    },
-    {
-      "source": "/promocije/smart-website-launch",
-      "destination": "/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/promocije/smart-website-launch/",
-      "destination": "/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/primjeri-web-stranica/halcyon",
-      "destination": "/primjeri-web-stranica/",
-      "permanent": true
-    },
-    {
-      "source": "/primjeri-web-stranica/halcyon/",
-      "destination": "/primjeri-web-stranica/",
-      "permanent": true
-    },
-    {
-      "source": "/primjeri-web-stranica/deepsea",
-      "destination": "/primjeri-web-stranica/",
-      "permanent": true
-    },
-    {
-      "source": "/primjeri-web-stranica/deepsea/",
-      "destination": "/primjeri-web-stranica/",
-      "permanent": true
-    },
-    {
-      "source": "/smart-website-launch",
-      "destination": "/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/smart-website-launch/",
-      "destination": "/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/en/smart-website-launch",
-      "destination": "/en/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/en/smart-website-launch/",
-      "destination": "/en/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/de/smart-website-launch",
-      "destination": "/de/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/de/smart-website-launch/",
-      "destination": "/de/shop/product/smart-website-launch/",
-      "permanent": true
-    },
-    {
       "source": "/shop/product.html",
       "has": [
         {
@@ -320,6 +238,187 @@
       "permanent": true
     },
     {
+      "source": "/usluge/izrada-web-stranica/:city(banja-luka|mostar|tuzla|zenica)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/:city(banja-luka|mostar|tuzla|zenica)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/:city(banja-luka|mostar|tuzla|zenica)/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/promocije/smart-website-launch",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/promocije/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/halcyon",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/halcyon/",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/deepsea",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/deepsea/",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/smart-website-launch",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/smart-website-launch",
+      "destination": "/en/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/smart-website-launch/",
+      "destination": "/en/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/de/smart-website-launch",
+      "destination": "/de/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/de/smart-website-launch/",
+      "destination": "/de/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
       "source": "/audit.html",
       "destination": "/usluge/x-signal/",
       "permanent": true
@@ -372,6 +471,36 @@
     {
       "source": "/usluge/izrada-web-stranica/zenica/",
       "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)/",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica).html",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo",
+      "destination": "/usluge/izrada-web-stranica/sarajevo/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo/",
+      "destination": "/usluge/izrada-web-stranica/sarajevo/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo.html",
+      "destination": "/usluge/izrada-web-stranica/sarajevo/",
       "permanent": true
     },
     {
@@ -612,90 +741,90 @@
     {
       "source": "/",
       "destination": "https://digital-x-marketing.com/",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/(.*)",
       "destination": "https://digital-x-marketing.com/$1",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/",
       "destination": "https://digital-x-marketing.com/",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/(.*)",
       "destination": "https://digital-x-marketing.com/$1",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/",
       "destination": "https://digital-x-marketing.com/",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-cipiforrest-7602-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/(.*)",
       "destination": "https://digital-x-marketing.com/$1",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-cipiforrest-7602-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/",
       "destination": "https://digital-x-marketing.com/",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-kth7lby38-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/(.*)",
       "destination": "https://digital-x-marketing.com/$1",
-      "permanent": true,
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-kth7lby38-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/cinematic-digiritalx",

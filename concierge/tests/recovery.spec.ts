@@ -34,6 +34,9 @@ test('published routes, concierge controls and free audit download survive recov
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  await page.screenshot({path:'concierge/.reports/recovery-mobile.png'});
  await page.locator('#cookie-preferences').click();await page.locator('[data-consent="granted"]').click();
+ expect(await page.evaluate(() => localStorage.getItem('dx-consent'))).toBe('analytics');
+ const consent = await page.evaluate(() => (window.dataLayer || []).map(entry => entry as IArguments).filter(e => e[0] === 'consent' && e[1] === 'update').at(-1)?.[2]);
+ expect(consent).toMatchObject({analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
  await expect(page.locator('#concierge-gtm')).toHaveCount(1);await page.locator('[data-audit]').first().click();
  expect(await page.evaluate(()=>window.dataLayer?.some(e=>'event' in e&&e.event==='cta_click'&&e.interaction==='concierge_audit_open'))).toBe(true);
  expect(errors).toEqual([]);

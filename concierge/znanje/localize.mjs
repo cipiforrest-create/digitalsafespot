@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeGeneratedFile } from '../write-generated-file.mjs';
 import { dirname } from 'node:path';
 import { load } from 'cheerio';
 import { withEuro } from '../localize-pages.mjs';
@@ -209,7 +210,7 @@ export function publishLocalizedZnanje(localizedRoutes) {
     for (const lang of ['en', 'de']) {
       const outFile = `public/${lang}${entry.path}index.html`;
       mkdirSync(dirname(outFile), { recursive: true });
-      writeFileSync(outFile, renderLocalizedPage(entry, lang, localizedRoutes));
+      writeGeneratedFile(outFile, renderLocalizedPage(entry, lang, localizedRoutes));
       publishedUrls.push(`${origin}/${lang}${entry.path}`);
     }
     const bsFile = `public${entry.path}index.html`;
@@ -221,7 +222,7 @@ export function publishLocalizedZnanje(localizedRoutes) {
       }
       $('.zn-lang a[lang="en"]').attr('href', `/en${entry.path}`);
       $('.zn-lang a[lang="de"]').attr('href', `/de${entry.path}`);
-      writeFileSync(bsFile, $.html());
+      writeGeneratedFile(bsFile, $.html());
     }
   }
   console.log(`Localized ${allEntries.length} high-intent knowledge/service pages into EN and DE (${publishedUrls.length} URLs).`);

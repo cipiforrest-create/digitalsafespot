@@ -37,7 +37,9 @@ for(const lang of ['en','de']){
   const $=load(read(`/${lang}/`));
   assert.equal($('[data-showcase]').length,9);
   assert.deepEqual($('[data-showcase]').map((_,n)=>$(n).attr('data-showcase')).get().slice(0,3),['hotel','watch','penthouse']);
-  assert.equal($('[data-cinema-story]').length,1);
+  assert.equal($('#signal + #usluge + #journey').length,1);
+  assert.deepEqual($('#journey .act, #radovi .case').map((_,node)=>node.attribs.id).get(),['cilj','smjer','sistemi','eynna','dip']);
+  assert.equal($('#dx-home + #cinematic[data-sequence] + .visual-home').length,1);
   assert.ok($('[data-strategy]').length>0);
   assert.doesNotMatch($('main').text(),/Vaš sljedeći upit|Odaberite branšu|Šta dobijate/);
  });

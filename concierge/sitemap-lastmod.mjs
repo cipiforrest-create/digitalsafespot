@@ -32,9 +32,13 @@ const next={};let dated=0;
 const out=xml.replace(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<\/url>/g,(block,loc,given)=>{
  const file=publishedFile(new URL(loc,ORIGIN).pathname);
  if(!file)return given?block:`<url><loc>${loc}</loc></url>`;
- const hash=createHash('sha1').update(readFileSync(file)).digest('hex').slice(0,16);
+ const raw=readFileSync(file);
+ const legacyHash=createHash('sha1').update(raw).digest('hex').slice(0,16);
+ const normalized=raw.toString('utf8').replace(/\r\n/g,'\n');
+ const hash=createHash('sha1').update(normalized).digest('hex').slice(0,16);
  const known=store[loc];
- const date=known&&known.hash===hash?known.date:(known?today:(gitDate(file)||given||today));
+ const unchanged=known&&(known.hash===hash||known.hash===legacyHash);
+ const date=unchanged?known.date:(known?today:(gitDate(file)||given||today));
  next[loc]={hash,date};dated++;
  return `<url><loc>${loc}</loc><lastmod>${date}</lastmod></url>`;
 });

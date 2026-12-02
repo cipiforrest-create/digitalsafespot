@@ -114,7 +114,7 @@ test("sitemap and internal destinations use only static shop routes", () => {
   for (const product of catalog.products) assert.ok(sitemap.includes(`${catalog.origin}/${catalog.productPath(product.id)}`));
   for (const id of Object.keys(catalog.categories)) assert.ok(sitemap.includes(`${catalog.origin}/${catalog.categoryPath(id)}`));
 
-  const textFiles = readdirSync(site, { recursive: true }).filter((file) => /\.(?:html|js|xml)$/.test(file));
+  const textFiles = readdirSync(site, { recursive: true }).filter((file) => /\.(?:html|js|xml)$/.test(file) && !file.includes("node_modules") && !file.includes(".git") && !file.includes("public"));
   for (const relative of textFiles) {
     assert.doesNotMatch(read(relative), /(?:href|canonical|loc|href:)[^>\n]*shop\/(?:product|category)\.html\?/, relative);
   }

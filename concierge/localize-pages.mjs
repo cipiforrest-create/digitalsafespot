@@ -3,7 +3,7 @@ import {load} from 'cheerio';
 import {copyTranslations} from './seo-copy.mjs';
 
 const origin='https://digital-x-marketing.com';
-const attributes=['alt','title','aria-label','placeholder','data-feature','data-goal-prompt'];
+const attributes=['alt','title','aria-label','placeholder','data-feature','data-goal-prompt','data-help'];
 const optionalAttributes=['data-caption','data-caption-a','data-caption-b'];
 const reviewed=JSON.parse(readFileSync(new URL('./locales/reviewed.json',import.meta.url),'utf8'));
 const seoEditorialTranslations=JSON.parse(readFileSync(new URL('./locales/seo-editorial-2026-11.json',import.meta.url),'utf8'));
@@ -137,7 +137,10 @@ export function localizePage(source,lang,route,routes){
  $('meta[name="description"],meta[name="keywords"],meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]').each((_,node)=>{
   let next=translate($(node).attr('content'));
   const name=$(node).attr('name')||$(node).attr('property')||'';
-  if(/description$/i.test(name)&&next&&next.length<=146)next=withEuro(next,lang);
+  if(/description$/i.test(name)&&next){
+   const candidate=withEuro(next,lang);
+   if(candidate.length<=160)next=candidate;
+  }
   $(node).attr('content',next);
  });
  $('a[href]').each((_,node)=>{$(node).attr('href',localPath($(node).attr('href')));});

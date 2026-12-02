@@ -80,9 +80,9 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  const canonical=`https://digital-x-marketing.com${p.production}`;
  const copy=pageCopy[p.id]||{};
  const title=p.id==='home'?'DIGITAL X — Infrastruktura za rast':copy.title?.[0]||searchTitles[p.id]||`${p.name}${p.id.startsWith('product-')?' — cijena i obim':''} | DIGITAL X`;
- // Guides keep the search description written for the original article; the card subtitle (intro) is too short for search.
+ // Prefer curated search descriptions from seo-copy.mjs; fall back to source article meta description or intro.
  const sourceArticle=posts.find(x=>'article-'+x.id===p.id);
- const description=(sourceArticle&&articleDescription(sourceArticle))||copy.desc?.[0]||p.intro;
+ const description=copy.desc?.[0]||(sourceArticle&&articleDescription(sourceArticle))||p.intro;
  $('title').text(title);$('meta[name="description"]').attr('content',description);
  // Answer-first lead: a plain definition with the starting price, right under the hero intro.
  if(copy.answer)$('.offer-intro').first().after(`<div class="answer-lead"><p class="eyebrow">${answerLabel[0]}</p><p>${escape(copy.answer[0])}</p></div>`);
@@ -115,7 +115,7 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  }
  if(article){
   const datePublished=articlePublishedDate(article);
-  schema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:article.title,description:article.description,image:[socialImage],datePublished,dateModified:UPDATED_DATE,inLanguage:'bs',author:{'@id':'https://digital-x-marketing.com/#organization'},publisher:{'@id':'https://digital-x-marketing.com/#organization'},publishingPrinciples:EDITORIAL_POLICY_URL,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},mainEntityOfPage:canonical});
+  schema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:article.title,description,image:[socialImage],datePublished,dateModified:UPDATED_DATE,inLanguage:'bs',author:{'@id':'https://digital-x-marketing.com/#organization'},publisher:{'@id':'https://digital-x-marketing.com/#organization'},publishingPrinciples:EDITORIAL_POLICY_URL,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},mainEntityOfPage:canonical});
  }
  // HowTo only where the guide itself publishes numbered steps: the steps are read from the article's own list.
  const steps=article&&howToSteps[article.id]?howTo(article,howToSteps[article.id]):null;

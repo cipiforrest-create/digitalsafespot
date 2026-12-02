@@ -57,8 +57,8 @@ test("every localized homepage drives the same frame ladder", () => {
 test("the localized hero and closing plate are written in their own language", () => {
   const expectations = [
     { file: "index.html", headline: "Prisustvo koje se pamti.", closing: "Cinematic web stranice." },
-    { file: "en/index.html", headline: "A presence that stays with you.", closing: "Cinematic websites." },
-    { file: "de/index.html", headline: "Eine Präsenz, die in Erinnerung bleibt.", closing: "Cinematic Websites." },
+    { file: "en/index.html", headline: "A presence that stays with you.", closing: "Your website can do more than look good." },
+    { file: "de/index.html", headline: "Eine Präsenz, die in Erinnerung bleibt.", closing: "Ihre Website kann mehr als gut aussehen." },
   ];
 
   for (const { file, headline, closing } of expectations) {

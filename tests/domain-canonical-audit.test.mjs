@@ -27,14 +27,14 @@ test('vercel.json has no apex-to-www loop, no www destinations, and no duplicate
   }
   assert.ok(
     vercel.redirects.some(
-      r => r.source === '/' && r.destination === 'https://digital-x-marketing.com/' && r.permanent === true &&
+      r => r.source === '/' && r.destination === 'https://digital-x-marketing.com/' && r.statusCode === 301 &&
         r.has?.some(h => h.type === 'host' && h.value === 'www.digital-x-marketing.com'),
     ),
     'www root host redirect present',
   );
   assert.ok(
     vercel.redirects.some(
-      r => r.source === '/(.*)' && r.destination === 'https://digital-x-marketing.com/$1' && r.permanent === true &&
+      r => r.source === '/(.*)' && r.destination === 'https://digital-x-marketing.com/$1' && r.statusCode === 301 &&
         r.has?.some(h => h.type === 'host' && h.value === 'www.digital-x-marketing.com'),
     ),
     'www wildcard host redirect present',
@@ -78,6 +78,14 @@ test('routing policy and middleware enforce non-www canonical host without loops
   assert.equal(
     legacyServiceTarget('https://digital-x-marketing.com/primjeri-web-stranica/deepsea/'),
     'https://digital-x-marketing.com/primjeri-web-stranica/',
+  );
+  assert.equal(
+    legacyServiceTarget('https://www.digital-x-marketing.com/izrada-web-stranica-mostar.html'),
+    'https://digital-x-marketing.com/usluge/izrada-web-stranica/',
+  );
+  assert.equal(
+    legacyServiceTarget('https://digital-x-marketing.com/izrada-web-stranica-sarajevo.html'),
+    'https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/',
   );
   assert.equal(
     cleanShopQueryTarget('https://www.digital-x-marketing.com/shop/product/second-brain-os/?id=second-brain-os&utm_source=gsc'),

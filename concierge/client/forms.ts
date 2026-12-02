@@ -14,6 +14,7 @@ export class Forms {
   private request: AbortController | null = null;
   private submissionId = crypto.randomUUID();
   private fingerprint = '';
+  private trackedSubmissionId = '';
   private deliveryConfigured = false;
   constructor(private context: () => Context, private recommendation: () => string) {
     document.querySelectorAll('[data-close-dialog]').forEach(b => b.addEventListener('click', () => b.closest('dialog')?.close()));
@@ -115,9 +116,19 @@ export class Forms {
   private leadPayload() { const form=el<HTMLFormElement>('#lead-form');const data=new FormData(form);return {source:'AI Concierge',submissionId:this.submissionId,company:String(data.get('company')||''),businessWebsite:String(data.get('businessWebsite')||''),name:String(data.get('name')||''),email:String(data.get('email')||''),goal:this.context().goal,summary:String(data.get('summary')||''),recommendedService:this.recommendation().slice(0,160),auditStatus:this.auditStatus,...this.auditPayload(),consent:data.get('consent')==='on',website:String(data.get('website')||'')}; }
   private auditPayload(){const r=this.result;if(!r?.signature||!r.checks.every(c=>c.severity))return {};const {signature,...result}=r;return {audit:{result,signature}};}
   private async submitLead() {
-    const form=el<HTMLFormElement>('#lead-form');if(!form.reportValidity())return;const button=form.querySelector<HTMLButtonElement>('[type=submit]')!;button.disabled=true;const status=el('#lead-status');status.textContent='Šaljemo vaš odobreni sažetak…';
+    const form = el<HTMLFormElement>('#lead-form');
+    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    if (button.disabled || !form.reportValidity()) return;
+    button.disabled = true;
+    const status=el('#lead-status');status.textContent='Šaljemo vaš odobreni sažetak…';
     try { const payload=this.leadPayload();const fingerprint=JSON.stringify({...payload,submissionId:''});if(this.fingerprint&&this.fingerprint!==fingerprint)this.submissionId=crypto.randomUUID();this.fingerprint=fingerprint;payload.submissionId=this.submissionId;
-      await post('/api/concierge/session',{mode:'text',context:this.context()});const response=await post('/api/lead',payload);const data=await response.json() as {message:string};status.textContent=data.message;track('concierge_lead_handoff',{status:'accepted'});
+      await post('/api/concierge/session',{mode:'text',context:this.context()});const response = await post('/api/lead', payload);
+      const data = await response.json() as {message?: string; status: string};
+      status.textContent = data.message || '';
+      if (['email_sent', 'webhook_accepted', 'delivered'].includes(data.status) && this.trackedSubmissionId !== payload.submissionId) {
+        this.trackedSubmissionId = payload.submissionId;
+        track('concierge_lead_handoff', {status: 'accepted'});
+      }
     } catch(error) { status.textContent=error instanceof Error?error.message:'Upit nije poslan. Preuzmite sažetak ili pokušajte ponovo.';this.offerMail(status); } finally {button.disabled=false;}
   }
   // Fallback that always works: the visitor's own e-mail app, addressed to Digital X, with summary and report highlights.

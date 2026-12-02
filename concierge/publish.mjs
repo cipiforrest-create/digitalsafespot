@@ -1,4 +1,6 @@
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {integrateHome} from './home-integration/integrate.mjs';
+import {readFileSync,mkdirSync,existsSync} from 'node:fs';
+import { writeGeneratedFile } from './write-generated-file.mjs';
 import {dirname} from 'node:path';
 import {createRequire} from 'node:module';
 import {load} from 'cheerio';
@@ -11,7 +13,7 @@ import {enhanceSecondLayerHtml,shouldEnhanceSecondLayerPath} from '../lib/second
 import {isLegacyRedirectPath,localizeTrustLinks,movedPageEntries,movedPageTarget} from '../lib/routing-policy.mjs';
 import {readdirSync,statSync} from 'node:fs';
 import {localizePage} from './localize-pages.mjs';
-import {GBP_MAP_URL,SOCIAL_PROFILES} from '../lib/entity-profile.mjs';
+import {GBP_MAP_URL,SOCIAL_PROFILES,ORGANIZATION_ID,WEBSITE_ID,ROBOTS_INDEX_CONTENT} from '../lib/entity-profile.mjs';
 import {znanjePages} from './znanje/build.mjs';
 import {publishLocalizedZnanje} from './znanje/localize.mjs';
 const {offers,products}=createRequire(import.meta.url)('../.concierge/catalogue.cjs');
@@ -19,6 +21,10 @@ const origin='https://digital-x-marketing.com';
 const routes=[{id:'home',production:'/'},...offers];
 const localizedRoutes=new Set(routes.map(p=>p.production));
 localizedRoutes.add('/cinematic-digitalx/');
+localizedRoutes.add('/growthos.html');
+localizedRoutes.add('/second-brain-os.html');
+localizedRoutes.add('/growthos.html');
+localizedRoutes.add('/second-brain-os.html');
 // Homepage only: the head stylesheets are inlined so the X hero (the LCP image) can paint without waiting for four
 // separate CSS requests. Every url() in these files is root-absolute, so the rules work unchanged inside <style>.
 const inlinedStyles=['/ai-concierge-preview/concierge.css','/ai-concierge-preview/agency.css','/ai-concierge-preview/visual-experience.css','/css/x-stage.css'];
@@ -62,17 +68,19 @@ for(const p of routes){
  $('link[rel="alternate"][hreflang]').remove();
  for(const lang of ['bs','en','de','x-default'])$('head').append(`<link rel="alternate" hreflang="${lang}" href="${origin}${lang==='bs'||lang==='x-default'?'':`/${lang}`}${p.production}">`);
  $('.language-nav a').each((_,node)=>{const lang=$(node).attr('lang');$(node).attr('href',`${lang==='bs'?'':`/${lang}`}${p.production}`).attr('hreflang',lang).removeAttr('target rel');});
- const base=$.html();
+ const base=p.id==='home'
+  ?integrateHome(hintHome(inlineHeadStyles($.html())),readFileSync(new URL('./home-integration/home.bs.html',import.meta.url),'utf8'))
+  :$.html();
  for(const lang of ['bs','en','de']){
   // The Bosnian /blog/ is the knowledge galaxy (concierge/znanje/build.mjs); EN and DE keep the article list.
   if(p.id==='blog'&&lang==='bs')continue;
   const file='public'+(lang==='bs'?'':`/${lang}`)+p.production+(p.production.endsWith('/')?'index.html':'');
   const html=lang==='bs'?base:localizePage(base,lang,p.production,localizedRoutes);
-  mkdirSync(dirname(file),{recursive:true});writeFileSync(file,preloadModules(p.id==='home'?hintHome(inlineHeadStyles(html)):html));
+  mkdirSync(dirname(file),{recursive:true});writeGeneratedFile(file,preloadModules(html));
  }
 }
 // Update local SEO cover on google-business-profile.html before pre-rendering static service pages.
-{const gbpFile='public/google-business-profile.html';if(existsSync(gbpFile)){const $=load(readFileSync(gbpFile,'utf8'));$('meta[property="og:image"]').attr('content',origin+'/media/review-2026/service-local-seo.webp');$('img[src*="service-seo"]').attr('src','/media/review-2026/service-local-seo.webp');writeFileSync(gbpFile,$.html());}}
+{const gbpFile='public/google-business-profile.html';if(existsSync(gbpFile)){const $=load(readFileSync(gbpFile,'utf8'));$('meta[property="og:image"]').attr('content',origin+'/media/review-2026/service-local-seo.webp');$('img[src*="service-seo"]').attr('src','/media/review-2026/service-local-seo.webp');writeGeneratedFile(gbpFile,$.html());}}
 // Pre-render static service pages (/usluge/izrada-web-stranica/ and /usluge/google-business-profile/) into public/
 // so static link checks, sitemaps and CDN fallbacks resolve real files without needing runtime rewrites.
 for(const servicePath of ['/usluge/izrada-web-stranica/','/usluge/google-business-profile/']){
@@ -87,7 +95,7 @@ for(const servicePath of ['/usluge/izrada-web-stranica/','/usluge/google-busines
   rendered=enhanceStructuredDataHtml(rendered,servicePath);
   rendered=enhancePerformanceHtml(rendered);
   mkdirSync(dirname(targetFile),{recursive:true});
-  writeFileSync(targetFile,rendered);
+  writeGeneratedFile(targetFile,rendered);
  }
 }
 // Preserve existing translations and legacy URLs in the sitemap; add all published canonical pages.
@@ -99,7 +107,7 @@ const staticNoindexExtras=new Set(['/en/uslovi.html','/de/uslovi.html']);
 const isExcludedFromSitemap=p=>isLegacyRedirectPath(p)||NOINDEX_PATHS.has(p)||staticNoindexExtras.has(p)||/^\/(?:(?:en|de)\/)?ai-concierge-preview(?:\/|$)/.test(p);
 // Only indexable 200 URLs: exclude redirected legacy URLs, NOINDEX_PATHS, localized terms, and /ai-concierge-preview/.
 const inSitemap=p=>!isExcludedFromSitemap(p)&&(isServicePath(p)||existsSync('public'+p+(p.endsWith('/')?'index.html':'')));
-writeFileSync('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...urls].sort().filter(u=>inSitemap(new URL(u).pathname)).map(u=>`<url><loc>${u}</loc>${lastmod.has(u)?`<lastmod>${lastmod.get(u)}</lastmod>`:''}</url>`).join('')}</urlset>`);
+writeGeneratedFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...urls].sort().filter(u=>inSitemap(new URL(u).pathname)).map(u=>`<url><loc>${u}</loc>${lastmod.has(u)?`<lastmod>${lastmod.get(u)}</lastmod>`:''}</url>`).join('')}</urlset>`);
 // Site-wide link hygiene on the published HTML: point internal links straight at the final URL instead of a 301,
 // and give Bosnian pages that have EN/DE translations the reciprocal hreflang set their translations already carry.
 const localizedLegacy=[['landing-seo.html','usluge/seo-aeo-geo/'],['landing-ai.html','usluge/ai-automatizacija/']];
@@ -112,6 +120,23 @@ for(const file of htmlFiles('public')){
  const rel=file.slice('public'.length);
  const prettyPath=rel.endsWith('/index.html')?rel.slice(0,-'index.html'.length):rel;
  let html=before;
+ if (/^\/(?:(?:en|de)\/)?cinematic-digitalx\/$/.test(prettyPath)) {
+  const $ = load(html);
+  $('meta[name="robots"]').remove();
+  $('head').append(`<meta name="robots" content="${ROBOTS_INDEX_CONTENT}">`);
+  html = $.html();
+ }
+ if (/^\/(?:(?:en|de)\/)?privatnost\.html$/.test(prettyPath)) {
+  const $ = load(html);
+  const canonical = origin + prettyPath;
+  const page = {
+   '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: $('h1').first().text().trim(),
+   inLanguage: fileLang || 'bs', dateModified: '2026-07-28',
+   isPartOf: {'@id': WEBSITE_ID}, publisher: {'@id': ORGANIZATION_ID},
+  };
+  $('head').append(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[page]}).replaceAll('<','\\u003c')}</script>`);
+  html = $.html();
+ }
  // Bake PRODUCT_DEPTH and second-layer enrichment onto static /shop/product/* pages across BS, EN and DE.
  if(/^\/(?:(?:en|de)\/)?shop\/product\/[^/]+\/$/.test(prettyPath)&&shouldEnhanceSecondLayerPath(prettyPath)){
   html=enhanceSecondLayerHtml(html,prettyPath);
@@ -140,7 +165,7 @@ for(const file of htmlFiles('public')){
   const links=[['bs',pretty],['en',`/en${pretty}`],['de',`/de${pretty}`],['x-default',pretty]].map(([l,p])=>`<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('\n');
   html=html.replace(/<\/head>/i,`${links}\n</head>`);
  }
- if(html!==before)writeFileSync(file,html);
+ if(html!==before)writeGeneratedFile(file,html);
 }
 console.log(`Published ${routes.length} canonical pages and updated sitemap.`);
 // llms.txt: a plain-text summary for AI assistants, built from the same catalogue as the pages so facts never drift.
@@ -184,9 +209,9 @@ const llmsContent=[
  `- Google Business Profile: ${GBP_MAP_URL}`,
  `- Web: ${origin}/`,''
 ].join('\n');
-writeFileSync('public/llms.txt',llmsContent);
-writeFileSync('llms.txt',llmsContent);
-writeFileSync('public/llms-full.txt',[
+writeGeneratedFile('public/llms.txt',llmsContent);
+writeGeneratedFile('llms.txt',llmsContent);
+writeGeneratedFile('public/llms-full.txt',[
  '# Digital X Marketing — Kompletne činjenice, usluge, cijene i FAQ za AI sisteme','',
  '> Pravni naziv: Digital X Marketing (brend: Digital X / Digital X Sarajevo). Sjedište: Patriotske lige bb, 71000 Sarajevo, Bosna i Hercegovina. Web: https://digital-x-marketing.com/. Email: marketing@digital-x-marketing.com. Telefon/WhatsApp: +387 64 438 3566. Jezici: BS, HR, SR, EN, DE.','',
  '## 1. Identitet i područje rada',

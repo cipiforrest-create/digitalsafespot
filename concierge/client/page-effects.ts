@@ -11,6 +11,18 @@ export function seekFilm(chapter:number){const section=document.querySelector<HT
 export function mountEffects(){
  dispose();const controller=new AbortController(),{signal}=controller;dispose=()=>controller.abort();
  mountAmbient(signal);mountDemo(signal);mountXStage(signal);const cinema=document.querySelector<HTMLElement>('[data-cinema-story]');if(cinema)mountCinemaStory(cinema,signal);const sequence=document.querySelector<HTMLElement>('[data-sequence]');if(sequence)mountCinematic(sequence,signal);
+ const cases = document.querySelectorAll('#radovi .case');
+ if (cases.length) {
+  const reveal = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('arrived');
+    reveal.unobserve(entry.target);
+   }
+  }, {threshold: 0.12});
+  cases.forEach(card => reveal.observe(card));
+  signal.addEventListener('abort', () => reveal.disconnect(), {once:true});
+ }
  // Showcase buttons are ARIA tabs (aria-selected); the discipline buttons are toggle buttons (aria-pressed).
  for(const kind of ['showcase','system'])document.querySelectorAll<HTMLButtonElement>(`[data-${kind}]`).forEach(button=>button.addEventListener('click',()=>{const id=button.dataset[kind];document.querySelectorAll<HTMLElement>(`[data-${kind}-panel]`).forEach(panel=>panel.hidden=panel.dataset[kind+'Panel']!==id);document.querySelectorAll<HTMLButtonElement>(`[data-${kind}]`).forEach(b=>{const selected=b===button;if(kind==='showcase'){b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;}else b.setAttribute('aria-pressed',String(selected));});},{signal}));
  document.querySelectorAll<HTMLButtonElement>('[data-feature]').forEach(button=>button.addEventListener('click',()=>{const stage=button.closest<HTMLElement>('[data-visual]');if(!stage)return;const index=Number(button.dataset.featureIndex);stage.querySelector('[data-feature-caption]')!.textContent=button.dataset.feature!;stage.querySelectorAll<HTMLElement>('[data-feature-image]').forEach(image=>{image.hidden=Number(image.dataset.featureImage)!==index;image.setAttribute('aria-hidden',String(image.hidden));});stage.querySelectorAll<HTMLButtonElement>('[data-feature]').forEach(b=>{const selected=b===button;b.setAttribute('aria-pressed',String(selected));b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});stage.dataset.selected=String(index);stage.classList.remove('feature-changed');void stage.offsetWidth;stage.classList.add('feature-changed');},{signal}));

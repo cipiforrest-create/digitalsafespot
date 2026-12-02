@@ -1,6 +1,7 @@
 // Generates the Blog hub (/znanje/) and its guides as static HTML.
 // Runs from the repo root, before the site is copied into public/.
-import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { writeGeneratedFile } from '../write-generated-file.mjs';
 import { createRequire } from 'node:module';
 import { visualSrc } from '../visual-pages.mjs';
 import { BUSINESS_GEO, DIGITAL_SHIPPING_DETAILS, EDITORIAL_POLICY_URL, ROBOTS_INDEX_CONTENT, SAME_AS, SOCIAL_PROFILES, WHATSAPP_URL, merchantReturnPolicy } from '../../lib/entity-profile.mjs';
@@ -279,13 +280,13 @@ ${glossaryTerms.map(([term, def, href]) => `<section id="${slugify(term)}"><h2>$
 
 mkdirSync('znanje', { recursive: true });
 for (const retired of ['banja-luka', 'mostar', 'tuzla', 'zenica']) rmSync(`usluge/izrada-web-stranica/${retired}`, { recursive: true, force: true });
-for (const c of cities) { mkdirSync(`.${cityUrl(c)}`, { recursive: true }); writeFileSync(`.${cityUrl(c)}index.html`, cityPage(c)); }
-for (const l of landings) { mkdirSync(`.${l.path}`, { recursive: true }); writeFileSync(`.${l.path}index.html`, landingPage(l)); }
-mkdirSync(`.${industryHub.path}`, { recursive: true }); writeFileSync(`.${industryHub.path}index.html`, industryHubPage());
-mkdirSync('pojmovnik', { recursive: true }); writeFileSync('pojmovnik/index.html', glossaryPage());
-mkdirSync('blog', { recursive: true }); writeFileSync('blog/index.html', hubPage());
+for (const c of cities) { mkdirSync(`.${cityUrl(c)}`, { recursive: true }); writeGeneratedFile(`.${cityUrl(c)}index.html`, cityPage(c)); }
+for (const l of landings) { mkdirSync(`.${l.path}`, { recursive: true }); writeGeneratedFile(`.${l.path}index.html`, landingPage(l)); }
+mkdirSync(`.${industryHub.path}`, { recursive: true }); writeGeneratedFile(`.${industryHub.path}index.html`, industryHubPage());
+mkdirSync('pojmovnik', { recursive: true }); writeGeneratedFile('pojmovnik/index.html', glossaryPage());
+mkdirSync('blog', { recursive: true }); writeGeneratedFile('blog/index.html', hubPage());
 rmSync('znanje/index.html', { force: true });
-guides.forEach((g, i) => { mkdirSync(`znanje/${g.slug}`, { recursive: true }); writeFileSync(`znanje/${g.slug}/index.html`, guidePage(g, i)); });
+guides.forEach((g, i) => { mkdirSync(`znanje/${g.slug}`, { recursive: true }); writeGeneratedFile(`znanje/${g.slug}/index.html`, guidePage(g, i)); });
 // Shared with publish.mjs so the sitemap and llms.txt list the same pages.
 export const znanjePages = [{ path: '/blog/', title: 'Blog', desc: 'Mapa svih vodiča po temama i koracima.', lastmod: published }, { path: '/pojmovnik/', title: 'Pojmovnik: SEO, AEO, GEO i AI', desc: 'Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.', lastmod: published }, ...guides.map(g => ({ path: url(g), title: g.title, desc: g.desc, lastmod: g.published || published })), ...cities.map(c => ({ path: cityUrl(c), title: c.title.replace(' | Digital X', ''), desc: c.desc, lastmod: published })), ...[...landings, industryHub].map(l => ({ path: l.path, title: l.title.replace(' | Digital X', ''), desc: l.desc, lastmod: published }))];
 console.log(`Blog: hub + ${guides.length} guides.`);

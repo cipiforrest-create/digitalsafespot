@@ -4,31 +4,36 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { load } from "cheerio";
 
 const require = createRequire(import.meta.url);
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(resolve(site, path), "utf8");
+const published = resolve(site, "public");
+const publishedHtml = readdirSync(published, { recursive: true })
+  .filter((file) => file.endsWith(".html"));
 
 test("homepage preserves cinematic animation and integrates new destinations", () => {
-  const html = read("index.html");
-  assert.ok(html.includes('<canvas id="cine"></canvas>'));
-  assert.ok(html.includes('<script src="js/cinema.js"></script>'));
-  assert.ok(html.includes('href="/second-brain-os.html"'));
-  assert.ok(html.includes('href="/shop/"'));
-  assert.ok(html.includes('id="visual-services"'));
-  assert.ok(html.includes('id="second-brain"'));
-  assert.ok(html.includes('id="custom-requirements"'));
-  assert.match(html, /brain-band-media"><img src="assets\/images\/second-brain-galaxy\.webp"/);
-  assert.doesNotMatch(html, /brain-band-media"><img data-depth/);
+  const $ = load(read("public/index.html"));
+  assert.equal($("#cinematic[data-sequence] canvas").length, 1);
+  assert.equal($('script[type="module"][src="/ai-concierge-preview/assets/main.js"]').length, 1);
+  for (const section of ["services", "shop", "strategy"]) assert.equal($("#" + section).length, 1);
+  for (const route of ["/usluge/ai-second-brain/", "/shop/"]) {
+    assert.ok($(`a[href="${route}"]`).length, route);
+    assert.ok(existsSync(resolve(published, "." + route, "index.html")), route);
+  }
 });
 
 test("three real before visuals are paired with existing premium after concepts", () => {
-  const html = read("index.html");
+  const $ = load(read("public/index.html"));
   for (const pair of ["legal", "dental", "commerce"]) {
-    assert.ok(existsSync(resolve(site, "assets", "images", `before-${pair}.webp`)));
-    assert.ok(existsSync(resolve(site, "assets", "images", `portfolio-${pair}.webp`)));
-    assert.ok(html.includes(`assets/images/before-${pair}.webp`));
-    assert.ok(html.includes(`assets/images/portfolio-${pair}.webp`));
+    const before = `/media/live/before-${pair}.webp`;
+    const after = `/media/live/portfolio-${pair}.webp`;
+    const comparison = $("#transformations [data-comparison]").has(`img[src="${before}"]`);
+    assert.equal(comparison.length, 1, before);
+    assert.equal(comparison.find(`img[src="${after}"]`).length, 1, after);
+    assert.equal(comparison.find('input[type="range"]').length, 1, pair);
+    for (const image of [before, after]) assert.ok(existsSync(resolve(published, "." + image)), image);
   }
 });
 
@@ -65,41 +70,39 @@ test("site-wide Digital X assistant has a local company knowledge base", () => {
   assert.ok(js.includes("addEventListener(\"submit\""));
 });
 
-test("Vercel Analytics and Speed Insights load through every static page", () => {
-  const js = read("js/main.js");
+test("legacy pages load Vercel Analytics and Speed Insights through their published runtime", () => {
+  const js = read("public/js/main.js");
   assert.ok(js.includes("/_vercel/insights/script.js"));
   assert.ok(js.includes("/_vercel/speed-insights/script.js"));
   assert.ok(js.includes("window.va = window.va ||"));
   assert.ok(js.includes("window.si = window.si ||"));
   assert.ok(js.includes('location.protocol === "file:"'));
 
-  const htmlFiles = readdirSync(site, { recursive: true })
-    .filter((file) => file.endsWith(".html"));
-  for (const relative of htmlFiles) {
-    const html = read(relative);
-    // Shop legacy redirect stubs are instant noindex client-side redirects and
-    // load no scripts by design; every real page must load main.js.
-    if (/content="noindex,follow"/.test(html) && /location\.replace/.test(html)) continue;
-    assert.match(html, /<script src="(?:(?:\.\.\/)+|\/)?js\/main\.js"><\/script>/, relative);
+  for (const file of publishedHtml) {
+    const html = read("public/" + file);
+    if (!/href="(?:[^"]*\/)?css\/style\.css"/.test(html)) continue;
+    const $ = load(html);
+    const base = "https://digital-x-marketing.com/" + file.replaceAll("\\", "/");
+    const scripts = $("script[src]").map((_, el) => new URL(el.attribs.src, base).pathname).get();
+    assert.ok(scripts.includes("/js/main.js"), file);
   }
 });
 
-test("every static page uses only the current Google Tag Manager container", () => {
-  const htmlFiles = readdirSync(site, { recursive: true })
-    .filter((file) => file.endsWith(".html"));
-  for (const relative of htmlFiles) {
-    const html = read(relative);
-    const containerIds = [...html.matchAll(/GTM-[A-Z0-9]+/g)].map((match) => match[0]);
-    // Full pages carry the container twice (head loader + <noscript>); the shop
-    // legacy redirect stubs (shop/product.html, shop/category.html) are instant
-    // noindex client-side redirects and intentionally carry no analytics.
-    const isRedirectStub = /content="noindex,follow"/.test(html) && /location\.replace/.test(html);
-    if (isRedirectStub) {
-      assert.deepEqual(containerIds, [], relative);
+test("published pages use the current GTM container through the consent runtime or page markup", () => {
+  const id = "GTM-5JT2X695";
+  const runtime = "/ai-concierge-preview/assets/main.js";
+  const bundle = read("public" + runtime);
+  assert.deepEqual(bundle.match(/GTM-[A-Z0-9]+/g), [id]);
+  for (const file of publishedHtml) {
+    const html = read("public/" + file);
+    const inline = html.match(/GTM-[A-Z0-9]+/g) || [];
+    if (html.includes(`src="${runtime}"`) || /location\.replace/.test(html)) {
+      assert.deepEqual(inline, [], file);
+    } else if (/^cinematic-[^/\\]+[/\\]/.test(file) && inline.length === 0) {
+      assert.doesNotMatch(html, /googletagmanager\.com/, file);
     } else {
-      assert.deepEqual(containerIds, ["GTM-5JT2X695", "GTM-5JT2X695"], relative);
+      assert.deepEqual(inline, [id, id], file);
     }
-    assert.doesNotMatch(html, /GTM-M6CM4Q5L/, relative);
   }
 });
 
@@ -153,7 +156,17 @@ test("file and public previews keep the first-party links", () => {
   assert.match(js, /\["127\.0\.0\.1",\s*"localhost"\]\.includes\(location\.hostname\)/);
 });
 
-test("shop includes static catalog, category and product routes plus local cart", () => {
+test("the published shop links the catalogue, AI category and product inquiry", () => {
+  const catalogPage = load(read("public/shop/index.html"));
+  const aiCategory = load(read("public/shop/category/ai/index.html"));
+  const product = load(read("public/shop/product/second-brain-os/index.html"));
+  assert.ok(catalogPage('a[href="/shop/category/ai/"]').length);
+  assert.ok(aiCategory('a[href="/shop/product/second-brain-os/"]').length);
+  assert.equal(product("h1").text(), "AI Second Brain OS");
+  assert.ok(product('button[data-product-inquiry="AI Second Brain OS"]').length);
+});
+
+test("legacy shop views retain their local cart and unique catalogue images", () => {
   for (const file of ["shop/index.html", "shop/category/ai/index.html", "shop/product/second-brain-os/index.html", "js/shop.js", "js/shop-catalog.js"]) {
     assert.ok(existsSync(resolve(site, file)), `missing ${file}`);
   }
@@ -170,18 +183,16 @@ test("shop includes static catalog, category and product routes plus local cart"
 });
 
 test("all local image, script, and stylesheet references resolve", () => {
-  const htmlFiles = readdirSync(site, { recursive: true })
-    .filter((file) => file.endsWith(".html"));
-  for (const relative of htmlFiles) {
-    const html = read(relative);
-    const base = dirname(resolve(site, relative));
+  for (const relative of publishedHtml) {
+    const html = read("public/" + relative);
+    const base = dirname(resolve(published, relative));
     const refs = [
       ...html.matchAll(/(?:src|href)="([^"#?]+)"/g),
     ].map((match) => match[1]).filter((ref) =>
       !/^(?:https?:|mailto:|tel:)/.test(ref) && /\.(?:png|jpg|jpeg|webp|css|js|html)$/.test(ref)
     );
     for (const ref of refs) {
-      const target = ref.startsWith("/") ? resolve(site, `.${ref}`) : resolve(base, ref);
+      const target = ref.startsWith("/") ? resolve(published, `.${ref}`) : resolve(base, ref);
       assert.ok(existsSync(target), `${relative} references missing ${ref}`);
     }
   }

@@ -422,5 +422,21 @@
   "Urednička metodologija": [
     "Editorial methodology",
     "Redaktionsmethodik"
+  ],
+  "Kako izgleda predaja prilagođenog upita čovjeku": [
+    "How custom requests are handed over to a person",
+    "Wie Sonderanfragen an Ihr Team übergeben werden"
+  ],
+  "Chatbot prvo provjerava odobreni cjenovnik, radno vrijeme i pravila isporuke. Kada kupac traži nestandardnu ponudu, prilagođeni projekat ili razgovor s osobom, asistent ne nagađa cijenu nego prikupi ime, kontakt i sažetak zahtjeva te ih odmah proslijedi vašem timu.": [
+    "The chatbot checks your approved price list, opening hours and delivery rules first. When a buyer asks for a custom quote, bespoke scope or a human reply, the assistant never guesses a price — it collects the name, contact details and request summary and forwards them to your team.",
+    "Der Chatbot prüft zuerst Ihre freigegebene Preisliste, Öffnungszeiten und Versandregeln. Fragt ein Kunde nach einem individuellen Angebot, Sonderprojekt oder persönlichen Gespräch, rät der Assistent keinen Preis, sondern erfasst Name, Kontakt und Anliegen und leitet alles an Ihr Team weiter."
+  ],
+  "Protokol provjere radnog vremena i evidencije izmjena": [
+    "Opening-hours audit and change-logging protocol",
+    "Prüfprotokoll für Öffnungszeiten und Änderungsprotokoll"
+  ],
+  "Najčešći tihi gubitak poziva nastaje kada na Google mapi stoji da firma radi subotom, a na kontakt stranici sajta piše da je zatvorena. Otvorite svoj profil kao kupac, provjerite primarnu kategoriju, telefon, radno vrijeme i link do sajta, ispravite zastarjeli podatak i upišite datum izmjene kako biste nakon 30 dana uporedili broj poziva i klikova.": [
+    "A common silent drop in calls happens when Google Maps shows Saturday opening hours while the website contact page says closed. Open your profile as a customer, check the primary category, phone number, hours and website link, fix any outdated entry and log the change date to compare calls and clicks 30 days later.",
+    "Ein häufiger stiller Verlust an Anrufen entsteht, wenn auf Google Maps Samstagsöffnungszeiten stehen, die Kontaktseite auf der Website jedoch geschlossen meldet. Öffnen Sie Ihr Profil wie ein Kunde, prüfen Sie Hauptkategorie, Telefonnummer, Öffnungszeiten und Website-Link, korrigieren Sie veraltete Angaben und notieren Sie das Änderungsdatum für den 30-Tage-Vergleich."
   ]
 }

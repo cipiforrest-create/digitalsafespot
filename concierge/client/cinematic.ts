@@ -1,3 +1,4 @@
+import {ui} from './page-language';
 // Production journey frames/pacing; compressed preload, bounded decoding, fractional blending.
 export function mountCinematic(section:HTMLElement,signal:AbortSignal){
  const canvas=section.querySelector<HTMLCanvasElement>('canvas')!,ctx=canvas.getContext('2d'),slider=section.querySelector<HTMLInputElement>('input')!;
@@ -18,8 +19,8 @@ export function mountCinematic(section:HTMLElement,signal:AbortSignal){
    wake();
   }).catch(()=>{/* Keep available frames/poster. */}).finally(()=>decoding.delete(index));
  }
- async function worker(){while(alive&&pendingFetch.size){const index=nextFetch();if(index<0)break;try{const response=await fetch(`/media/frames/journey/r2/${small?'sm':'lg'}/frame_${String(index+1).padStart(4,'0')}.webp`,{signal,cache:'force-cache'});if(!response.ok)continue;const blob=await response.blob();if(!alive)return;blobs.set(index,blob);if(coarse.has(index)||Math.abs(index-playhead*(count-1))<8)decode(index);if(status)status.textContent=blobs.size===count?'Film spreman':`Priprema filma · ${Math.round(blobs.size/count*100)}%`;section.dataset.preloaded=String(blobs.size);}catch{if(signal.aborted)return;}}
-  workersDone++;if(workersDone===6&&alive&&status&&blobs.size<count)status.textContent='Dio filma nije dostupan. Istražite dostupne kadrove klizačem.';
+ async function worker(){while(alive&&pendingFetch.size){const index=nextFetch();if(index<0)break;try{const response=await fetch(`/media/frames/journey/r2/${small?'sm':'lg'}/frame_${String(index+1).padStart(4,'0')}.webp`,{signal,cache:'force-cache'});if(!response.ok)continue;const blob=await response.blob();if(!alive)return;blobs.set(index,blob);if(coarse.has(index)||Math.abs(index-playhead*(count-1))<8)decode(index);if(status)status.textContent=blobs.size===count?ui('Film spreman','Film ready','Film bereit'):`${ui('Priprema filma','Loading film','Film wird geladen')} · ${Math.round(blobs.size/count*100)}%`;section.dataset.preloaded=String(blobs.size);}catch{if(signal.aborted)return;}}
+  workersDone++;if(workersDone===6&&alive&&status&&blobs.size<count)status.textContent=ui('Dio filma nije dostupan. Istražite dostupne kadrove klizačem.','Part of the film is unavailable. Explore the available frames with the slider.','Ein Teil des Films ist nicht verfügbar. Mit dem Regler können Sie die verfügbaren Bilder ansehen.');
  }
  function start(){if(started)return;started=true;for(let i=0;i<6;i++)void worker();}
  function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,small?1.5:1.25);canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));drawn=-1;wake();}

@@ -133,7 +133,9 @@ export async function orchestrate(input: OrchestrateInput, emit: Emit): Promise<
 
   // Degraded mode (budget exhausted): skip the model, return grounded snippet or a safe fallback.
   if (input.degraded) {
-    const reply = grounding ? grounding.replace(/^\[[^\]]+\]\s?/gm, '') : LINES.greeting[locale];
+    const reply = locale === 'bs'
+      ? (grounding ? grounding.replace(/^\[[^\]]+\]\s?/gm, '') : LINES.greeting.bs)
+      : GUARD_FALLBACK[locale];
     return finishDeterministic(emit, reply.split('\n')[0], null);
   }
 

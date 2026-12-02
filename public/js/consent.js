@@ -6,29 +6,34 @@
   var locale = document.documentElement.lang || "bs";
   var copy = locale === "en" ? {
     label: "Cookie settings",
-    text: "We use cookies for analytics and measurement to improve your experience. You can accept or decline optional cookies. ",
-    privacy: "Privacy Policy", decline: "Decline", accept: "Accept", privacyHref: "/en/privatnost.html"
+    text: "Choose essential cookies only, allow analytics, or also allow advertising measurement. ",
+    privacy: "Privacy Policy", decline: "Decline", accept: "Allow all", privacyHref: "/en/privatnost.html"
   } : locale === "de" ? {
     label: "Cookie-Einstellungen",
-    text: "Wir verwenden Cookies für Analysen und Messungen, um Ihre Erfahrung zu verbessern. Optionale Cookies können Sie akzeptieren oder ablehnen. ",
-    privacy: "Datenschutzerklärung", decline: "Ablehnen", accept: "Akzeptieren", privacyHref: "/de/privatnost.html"
+    text: "Wählen Sie nur notwendige Cookies, erlauben Sie die Analyse oder zusätzlich die Werbemessung. ",
+    privacy: "Datenschutzerklärung", decline: "Ablehnen", accept: "Alle erlauben", privacyHref: "/de/privatnost.html"
   } : {
     label: "Postavke kolačića",
-    text: "Koristimo kolačiće za analitiku i mjerenje kako bismo poboljšali iskustvo. Neobavezne možete prihvatiti ili odbiti. ",
-    privacy: "Politika privatnosti", decline: "Odbij", accept: "Prihvati", privacyHref: "/privatnost.html"
+    text: "Možete koristiti samo nužne kolačiće, uključiti analitiku ili dozvoliti i mjerenje oglasa. ",
+    privacy: "Politika privatnosti", decline: "Odbij", accept: "Dozvoli sve", privacyHref: "/privatnost.html"
   };
   function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
 
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
-  if (stored === "granted" || stored === "denied") return; // already chosen; inline default handled it
+  if (["granted", "all", "analytics", "denied"].includes(stored)) {
+    apply(stored);
+    return;
+  }
 
   function apply(state) {
+    var ads = state === "all" || state === "granted" ? "granted" : "denied";
+    var analytics = ads === "granted" || state === "analytics" ? "granted" : "denied";
     gtag("consent", "update", {
-      ad_storage: state, ad_user_data: state, ad_personalization: state, analytics_storage: state
+      ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: analytics
     });
-    window.dataLayer.push({ event: state === "granted" ? "consent_granted" : "consent_denied" });
-    if (state === "granted" && typeof window.loadDigitalXGTM === "function") {
+    if (state !== stored) window.dataLayer.push({ event: state === "analytics" ? "consent_analytics" : ads === "granted" ? "consent_granted" : "consent_denied" });
+    if (analytics === "granted" && typeof window.loadDigitalXGTM === "function") {
       window.loadDigitalXGTM();
     }
   }
@@ -40,7 +45,7 @@
     "display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 50px rgba(0,0,0,.5);" +
     "font-family:Inter,system-ui,sans-serif}" +
     ".dx-consent p{margin:0;font-size:.85rem;line-height:1.5;flex:1 1 280px}.dx-consent a{color:#5fc9ff}" +
-    ".dx-consent-actions{display:flex;gap:10px;flex:0 0 auto}" +
+    ".dx-consent-actions{display:flex;gap:10px;flex:0 1 auto;flex-wrap:wrap}" +
     ".dx-consent button{cursor:pointer;border-radius:9px;padding:10px 18px;font-size:.85rem;font-weight:600;border:1px solid transparent}" +
     ".dx-consent-decline{background:transparent;color:#e7eefc;border-color:rgba(255,255,255,.25)}" +
     ".dx-consent-accept{background:#5fc9ff;color:#05224a}" +
@@ -61,7 +66,8 @@
     '<a href="' + copy.privacyHref + '">' + copy.privacy + "</a>.</p>" +
     '<div class="dx-consent-actions">' +
     '<button type="button" data-consent="denied" class="dx-consent-decline">' + copy.decline + "</button>" +
-    '<button type="button" data-consent="granted" class="dx-consent-accept">' + copy.accept + "</button>" +
+    '<button type="button" data-consent="analytics">' + (locale === 'en' ? 'Analytics only' : locale === 'de' ? 'Nur Analyse' : 'Samo analitika') + '</button>' +
+    '<button type="button" data-consent="all" class="dx-consent-accept">' + copy.accept + "</button>" +
     "</div>";
   bar.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-consent]");

@@ -10,6 +10,7 @@ test-results/
 .concierge/
 *.log
 *.zip
+*.bak
 *.rar
 *.7z
 .env

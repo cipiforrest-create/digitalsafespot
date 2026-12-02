@@ -1,4 +1,5 @@
-import {readFileSync,existsSync,statSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,existsSync,statSync,mkdirSync} from 'node:fs';
+import {writeGeneratedFile} from './write-generated-file.mjs';
 import {load} from 'cheerio';
 const config=JSON.parse(readFileSync('vercel.json','utf8'));
 const origin='https://digital-x-marketing.com';
@@ -20,6 +21,6 @@ for(const url of urls){const result=resolve(new URL(url));if(result.error){error
  }
  const canonical=$('link[rel=canonical]').attr('href');if(!canonical)errors.push({page:url,error:'missing canonical'});else if(resolve(new URL(canonical,url)).error)errors.push({page:url,target:canonical,error:'broken canonical'});
 }
-mkdirSync('concierge/.reports',{recursive:true});writeFileSync('concierge/.reports/link-check.json',JSON.stringify({pages:urls.length,errors,redirects},null,2));
+mkdirSync('concierge/.reports',{recursive:true});writeGeneratedFile('concierge/.reports/link-check.json',JSON.stringify({pages:urls.length,errors,redirects},null,2));
 console.log(JSON.stringify({pages:urls.length,errors:errors.length,targets:[...new Set(errors.map(e=>e.target||e.page))]},null,2));
 process.exitCode=errors.length?1:0;

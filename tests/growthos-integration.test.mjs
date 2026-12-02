@@ -4,26 +4,32 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { describe, it } from "node:test";
+import { load } from "cheerio";
 import assert from "node:assert/strict";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const read = (relative) => readFileSync(resolve(site, relative), "utf8");
+const published = resolve(site, "public");
+const read = (relative) => readFileSync(resolve(published, relative), "utf8");
 
 describe("GrowthOS website integration", () => {
-  it("preserves the existing cinematic runtime and adds a homepage showcase", () => {
-    const home = read("index.html");
-    const cinema = readFileSync(resolve(site, "js/cinema.js"));
+  it("preserves the legacy cinematic runtime and links localized homepages to GrowthOS via Second Brain", () => {
+    const cinema = readFileSync(resolve(published, "js/cinema.js"));
 
     assert.equal(
       createHash("sha256").update(cinema).digest("hex").toUpperCase(),
       "B767FE3205E112464500408A67F3A0464643585A0DFAE74560C057C646A0428E",
     );
-    assert.match(home, /id="growthos-showcase"/);
-    assert.match(home, /href="\/growthos\.html"/);
-    assert.match(home, /growthos-dashboard\.webp/);
-    assert.match(home, /Ne obećavamo sistem\./);
-    assert.match(home, /Pokazujemo ga\./);
-    assert.match(home, /src="js\/cinema\.js"/);
+    for (const prefix of ["", "en/", "de/"]) {
+      const home = load(read(prefix + "index.html"));
+      const service = "/" + prefix + "usluge/ai-second-brain/";
+      assert.ok(home(`a[href="${service}"]`).length, service);
+      const detail = load(read(service.slice(1) + "index.html"));
+      for (const page of ["growthos.html", "second-brain-os.html"]) {
+        const destination = "/" + prefix + page;
+        assert.ok(detail(`a[href="${destination}"]`).length, `${service} → ${destination}`);
+      }
+      assert.equal(home("#cinematic[data-sequence] canvas").length, 1, prefix);
+    }
   });
 
   it("ships a semantic SEO landing page with truthful structured data", () => {
@@ -79,7 +85,7 @@ describe("GrowthOS website integration", () => {
       "growthos-mobile.webp",
     ];
     for (const asset of assets) {
-      const path = resolve(site, "assets/images", asset);
+      const path = resolve(published, "assets/images", asset);
       assert.equal(existsSync(path), true, `missing ${asset}`);
       assert.ok(statSync(path).size > 10_000, `${asset} is unexpectedly small`);
     }
@@ -91,10 +97,8 @@ describe("GrowthOS website integration", () => {
       if (/^(?:https?:|#|mailto:|tel:)/.test(reference)) continue;
       const pathOnly = reference.split("#")[0].split("?")[0];
       if (!pathOnly) continue;
-      const target = pathOnly.startsWith("/") ? resolve(site, `.${pathOnly}`) : resolve(site, pathOnly);
-      // Generated routes (e.g. /usluge/x-signal/) exist only in the build output.
-      const built = pathOnly.startsWith("/") ? resolve(site, "public", `.${pathOnly}`) : null;
-      assert.equal(existsSync(target) || Boolean(built && existsSync(built)), true, `broken local reference: ${reference}`);
+      const target = resolve(published, pathOnly.startsWith("/") ? "." + pathOnly : pathOnly);
+      assert.ok(existsSync(target), `broken local reference: ${reference}`);
     }
   });
 

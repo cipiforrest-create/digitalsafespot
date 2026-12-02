@@ -872,13 +872,15 @@ export const pageCopy = {
     ],
   },
   'article-lokalni-seo-google-mapa': {
-    title: T('Lokalni SEO: kako biti u vrhu Google mape | Digital X', 'Local SEO Guide: How to Rank on Google Maps | Digital X', 'Lokales SEO: Besser sichtbar auf Google Maps | Digital X'),
-    desc: T('Lokalni SEO vodič za firme u BiH i regionu: Google Business profil, recenzije i NAP podaci za više poziva s mape. Provjerite sajt besplatno.',
-      'Local SEO guide for businesses: Google Business Profile categories, reviews and consistent NAP citations to earn more calls from Google Maps.',
-      'Leitfaden für lokales SEO: Google-Unternehmensprofil, Bewertungen und einheitliche Standortdaten für mehr Anrufe über Google Maps. Jetzt prüfen.'),
-    answer: T('Lokalni SEO pomaže vašoj firmi da se prikaže na Google mapi i u lokalnim rezultatima kada kupac u blizini traži uslugu poput stomatologa, advokata, restorana ili servisa. Tri najvažnija faktora su potpuno uređen Google Business profil, redovne stvarne recenzije i identični podaci o adresi i telefonu na sajtu.',
-      'Local SEO helps your business appear in Google Maps and local search results when nearby customers look for a dentist, lawyer, restaurant or service. The three pillars are a complete Google Business Profile, steady genuine reviews and matching name, address and phone details on your site.',
-      'Lokales SEO sorgt dafür, dass Ihr Unternehmen auf Google Maps und in lokalen Suchergebnissen sichtbar wird, wenn Kunden vor Ort nach einer Leistung suchen. Entscheidend sind ein gepflegtes Google-Unternehmensprofil, echte Bewertungen und konsistente Adress- und Telefondaten.'),
+    title: T('Google Maps za firme: kako provjeriti lokalnu vidljivost | Digital X',
+      'Google Maps for Business: Check Your Local Visibility | Digital X',
+      'Google Maps für Unternehmen: Lokale Sichtbarkeit prüfen | Digital X'),
+    desc: T('Provjerite kategoriju, telefon, radno vrijeme i link do stranice na Google Mapama. Vodite evidenciju izmjena i uporedite pozive i klikove.',
+      'Check your Google Business Profile category, phone number, hours and website link. Log changes and compare calls and website clicks.',
+      'Prüfen Sie Kategorie, Telefonnummer, Öffnungszeiten und Website im Google-Unternehmensprofil. Dokumentieren Sie Änderungen und vergleichen Sie Anrufe und Klicks.'),
+    answer: T('Potražite naziv firme na Google Mapama kao kupac. Otvorite profil, provjerite glavnu kategoriju, telefon i današnje radno vrijeme, a zatim pratite link do web stranice. Ako salon na profilu radi subotom, a na kontakt stranici piše da je zatvoren, potvrdite raspored i ispravite zastarjeli podatak. Zabilježite datum izmjene za kasnije poređenje poziva i klikova.',
+      'Search for your business by name in Google Maps. Check the primary category, phone number and today’s hours, then follow the website link. If a salon lists Saturday hours on Maps but its contact page says it is closed, confirm the schedule and correct the outdated entry. Record the change date to compare calls and website clicks later.',
+      'Suchen Sie Ihr Unternehmen in Google Maps nach Namen. Prüfen Sie Hauptkategorie, Telefonnummer und die heutigen Öffnungszeiten. Folgen Sie dem Link zur Website. Steht beim Salon auf Google Maps eine Samstagsöffnung, auf der Kontaktseite aber ein Ruhetag, klären Sie die Öffnungszeiten und korrigieren Sie den veralteten Eintrag. Halten Sie das Änderungsdatum für den Vergleich der Anrufe und Websiteklicks fest.'),
     faq: [
       [T('Koliko košta otvaranje samog Google Business profila?', 'Does creating a Google Business Profile cost money?', 'Kostet der Eintrag im Google-Unternehmensprofil selbst Gebühren?'),
         T('Sam profil na Googleu je besplatan, a profesionalno podešavanje kategorija, lokalnog sadržaja na sajtu i Schema.org podataka ulazi u naš SEO · GEO · AEO paket od 249 KM mjesečno.', 'Google Business Profile itself is free; professional category tuning, local landing pages and Schema.org setup are included in our 249 KM/mo SEO · GEO · AEO package.', 'Das Google-Unternehmensprofil selbst ist kostenlos; professionelle Optimierung, lokale Seiten und Schema.org sind im Paket ab 249 KM/Monat enthalten.')],
@@ -889,7 +891,7 @@ export const pageCopy = {
       [T('Šta znači NAP konzistentnost u lokalnom SEO-u?', 'What does NAP consistency mean in local SEO?', 'Was bedeutet NAP-Konsistenz beim lokalen SEO?'),
         T('NAP znači da naziv firme, ulica, poštanski broj i broj telefona budu napisani identično na web stranici, u JSON-LD kodu, na Google mapi i društvenim mrežama.', 'NAP means your Name, Address and Phone number match character-for-character across your website, JSON-LD schema, Google Maps and social profiles.', 'NAP bedeutet, dass Firmenname, Adresse und Telefonnummer auf Website, im JSON-LD-Code, auf Google Maps und in Verzeichnissen exakt übereinstimmen.')],
       [T('Pomaže li Google Business profil i za preporuke u ChatGPT-u?', 'Does Google Business Profile also help with AI recommendations?', 'Hilft das Google-Unternehmensprofil auch für KI-Antworten?'),
-        T('Da. AI sistemi pri lokalnim upitima oslanjaju se na provjerene podatke o lokaciji, radnom vremenu, cijenama i recenzijama koji su usklađeni s vašim webom.', 'Yes. For local queries, AI assistants cross-check verified location, opening hours, service lists and review signals aligned with your website.', 'Ja. Bei lokalen Suchanfragen greifen KI-Systeme stark auf konsistente Standort-, Öffnungszeiten- und Bewertungssignale zurück.')],
+        T('Ažuran profil kupcima daje provjerljive informacije. Da biste pratili spominjanje firme u AI odgovorima, ponovite isto lokalno pitanje i zabilježite odgovor, datum i navedene izvore.', 'An up-to-date profile gives customers facts they can verify. To track mentions in AI answers, repeat the same local question and record the answer, date and sources cited.', 'Ein aktuelles Profil liefert überprüfbare Angaben. Um Erwähnungen in KI-Antworten zu verfolgen, stellen Sie wiederholt dieselbe lokale Frage und dokumentieren Sie Antwort, Datum und Quellen.')],
     ],
   },
   'article-google-meta-oglasi-vodic': {
@@ -957,13 +959,15 @@ export const pageCopy = {
     ],
   },
   'article-ai-chatbot-vodic': {
-    title: T('AI chatbot za firme i tvrtke: cijena od 490 KM | Digital X', 'AI Chatbot for Business & SMEs: Cost from 490 KM | Digital X', 'KI-Chatbot für Unternehmen & KMU: ab 490 KM | Digital X'),
-    desc: T('Kako radi AI chatbot za firme i male biznise 24/7: prijem upita, termini i cijena od 490 KM (≈ €251) uz održavanje. Isprobajte demo za vaš web.',
-      'How an AI chatbot for small business works 24/7: answering buyer questions, qualifying leads and booking slots from 490 KM (≈ €251). Try a live demo.',
-      'Wie ein KI-Chatbot für Unternehmen und KMU 24/7 Kundenfragen beantwortet, Leads qualifiziert und Termine vorbereitet – ab 490 KM (≈ 251 €).'),
-    answer: T('Moderan AI chatbot za firme i male biznise (tvrtke) radi 24/7 na web stranici i porukama, razumije prirodan jezik i odgovara isključivo iz vaših tačnih cijena, usluga i pravila. Kada kupac zatraži ponudu ili termin, prikuplja kontakt i predaje sažetak timu; postavka kreće od 490 KM uz održavanje od 149 KM mjesečno.',
-      'A modern AI chatbot for small and mid-sized businesses works 24/7 across your website and messaging, answering in natural language strictly from your approved prices, services and rules. It qualifies enquiries and hands summaries to your team, starting at 490 KM setup plus 149 KM/mo maintenance.',
-      'Ein moderner KI-Chatbot für kleine und mittlere Unternehmen arbeitet 24/7 auf Ihrer Website, versteht natürliche Sprache und antwortet ausschließlich anhand Ihrer freigegebenen Preise und Leistungen. Einrichtung ab 490 KM zuzüglich 149 KM/Monat Wartung.'),
+    title: T('AI chatbot za firme: cijena, primjeri i predaja upita | Digital X',
+      'AI Chatbot for Business: Costs, Examples and Human Handoff | Digital X',
+      'KI-Chatbot für Unternehmen: Kosten, Beispiele und Übergabe | Digital X'),
+    desc: T('Kako chatbot odgovara iz vašeg cjenovnika i kada upit preuzima čovjek. Postavka od 490 KM, održavanje od 149 KM mjesečno.',
+      'See how a business chatbot answers from your price list and hands custom requests to a person. Setup from 490 KM and maintenance from 149 KM per month.',
+      'So beantwortet ein KI-Chatbot Fragen anhand Ihrer Preisliste und übergibt Sonderfälle an Ihr Team. Einrichtung ab 490 KM, Wartung ab 149 KM pro Monat.'),
+    answer: T('AI chatbot za firme odgovara na ponovljena pitanja iz odobrenog cjenovnika i pravila. Kupcu može pokazati cijenu standardne dostave. Za posebnu isporuku timu prosljeđuje zahtjev za ponudu. U Digital X-u postavka kreće od 490 KM, a održavanje od 149 KM mjesečno. Za povezivanje s kalendarom ili CRM-om prvo dogovaramo obim posla.',
+      'An AI chatbot for business answers recurring questions using your approved prices and policies. It can quote standard delivery and pass a custom shipping request to your team for a price. Digital X setup starts at 490 KM, with maintenance from 149 KM per month. Calendar and CRM integrations are scoped separately.',
+      'Ein KI-Chatbot für Unternehmen beantwortet wiederkehrende Fragen anhand Ihrer freigegebenen Preise und Regeln. Er kann die Standardversandkosten nennen und eine Anfrage zum Sonderversand an Ihr Team weitergeben. Die Einrichtung bei Digital X beginnt bei 490 KM, die Wartung bei 149 KM pro Monat. Den Umfang einer Kalender- oder CRM-Anbindung vereinbaren wir separat.'),
     faq: [
       [T('Koliko košta izrada i mjesečno održavanje AI chatbota za firmu?', 'How much does an AI chatbot for business cost upfront and monthly?', 'Was kostet ein KI-Chatbot für Unternehmen einmalig und monatlich?'),
         T('U Digital X-u postavka i obuka asistenta na vašim podacima kreću od 490 KM jednokratno, a mjesečno održavanje sajta i AI asistenta iznosi 149 KM mjesečno.', 'At Digital X, setup and training on your company data starts at 490 KM (≈ €251) one-off, with monthly maintenance at 149 KM (≈ €76)/mo.', 'Bei Digital X beginnt die Einrichtung mit Ihren Unternehmensdaten bei 490 KM (≈ 251 €) einmalig, die monatliche Wartung liegt bei 149 KM (≈ 76 €).')],
@@ -1206,6 +1210,8 @@ export const answerLabel = T('KRATAK ODGOVOR', 'SHORT ANSWER', 'KURZE ANTWORT');
 
 // UI, heading, breadcrumb, alt, deep-link and blog-article strings added or updated in Slice 3.
 const uiTranslations = [
+  ['Vaša web stranica može više od dobrog izgleda.', 'Your website can do more than look good.', 'Ihre Website kann mehr als nur gut aussehen.'],
+  ['Neka razumije posjetioce, prepozna prilike i pretvori interes u sljedeći korak.', 'Help it understand visitors, spot opportunities and turn interest into a next step.', 'Sie kann Besucher verstehen, Chancen erkennen und aus Interesse einen konkreten nächsten Schritt machen.'],
   // Homepage X Hero (x-stage.mjs) & Cinema Story (cinema-story.mjs)
   T('Digitalna agencija Sarajevo:', 'Digital agency Sarajevo:', 'Digitalagentur Sarajevo:'),
   T('web, SEO i AI za više upita.', 'websites, SEO and AI for more enquiries.', 'Websites, SEO und KI für mehr Anfragen.'),

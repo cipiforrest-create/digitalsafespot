@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
@@ -9,7 +6,7 @@ import {
   enhanceCinematicHtml,
 } from "../lib/cinematic-seo.mjs";
 
-const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import middleware, { config } from "../middleware.js";
 
 describe("cinematic SEO/AEO proxy", () => {
   it("covers every cinematic route surfaced by the audit", () => {
@@ -75,15 +72,39 @@ describe("cinematic SEO/AEO proxy", () => {
     assert.doesNotMatch(html, /content="old"/);
   });
 
-  it("keeps cinematic routes explicit while allowing only the intended shop subtree wildcard", () => {
-    const middleware = readFileSync(resolve(site, "middleware.js"), "utf8");
-    assert.doesNotMatch(middleware, /from ["']@vercel\/functions["']/);
-    assert.match(middleware, /"x-middleware-next": "1"/);
+  it("enhances registered cinematic pages using a single same-origin fetch", async (t) => {
+    const rawFetch = t.mock.method(globalThis, "fetch", () => new Response(
+      "<html><head></head><body>Film</body></html>",
+      { headers: { "content-type": "text/html" } },
+    ));
+    const matches = pathname => config.matcher.some(pattern => new RegExp(`^${pattern}$`).test(pathname));
+
     for (const slug of Object.keys(CINEMATIC_PAGES)) {
-      assert.match(middleware, new RegExp(`/${slug.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")}`));
+      const path = `/${slug}/`;
+      assert.ok(matches(path), path);
+      const url = new URL(path, "https://digital-x-marketing.com");
+      const before = rawFetch.mock.callCount();
+      const page = await middleware(new Request(url));
+      assert.equal(page.status, 200, slug);
+      assert.ok(page.headers.has("x-digital-x-cinematic-seo"), slug);
+      assert.equal(rawFetch.mock.callCount(), before + 1, slug);
+      const [rawUrl] = rawFetch.mock.calls[before].arguments;
+      assert.equal(rawUrl.origin, url.origin);
+      assert.equal(rawUrl.pathname, path);
+      const raw = await middleware(new Request(rawUrl));
+      assert.equal(raw.headers.get("x-middleware-next"), "1");
+      assert.equal(rawFetch.mock.callCount(), before + 1, "raw request must bypass the proxy");
     }
-    assert.match(middleware, /\/shop\/:path\*/);
-    assert.doesNotMatch(middleware, /["']\/:path\*["']/);
-    assert.doesNotMatch(middleware, /\/assets\/:path\*/);
+
+    assert.ok(matches("/shop/product/landing-starter/"));
+    for (const path of ["/api/contact", "/assets/example.js", "/cinematic-shared/preload.js", "/cinematic-watch/media/watch/poster.webp"]) {
+      assert.equal(matches(path), false, path);
+    }
+    const before = rawFetch.mock.callCount();
+    for (const path of ["/cinematic-hotel/assets/index.js", "/cinematic-penthouse/assets/tour/manifest.json"]) {
+      const response = await middleware(new Request(new URL(path, "https://digital-x-marketing.com")));
+      assert.equal(response.headers.get("x-middleware-next"), "1", path);
+    }
+    assert.equal(rawFetch.mock.callCount(), before, "nested assets must bypass the HTML proxy");
   });
 });

@@ -1,63 +1,61 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relative) => readFileSync(resolve(site, relative), "utf8");
-const referenceOrigin = "https://digital-x-pi.vercel.app";
+const origin = "https://digital-x-marketing.com";
 const mirroredRoutes = [
   {
     slug: "cinematic-hotel",
     title: "HALCYON — A Glass and Travertine Estate",
-    entryAsset: "/cinematic-hotel/assets/index-BjBVhkrr-perf.js",
-    runtime: "cinematic-hotel/assets/index-BjBVhkrr-perf.js",
-    mediaPath: `${referenceOrigin}/cinematic-hotel/assets/film/arrival.mp4`,
+    mediaReference: "assets/film/arrival.mp4",
+    mediaFile: "assets/film/arrival.mp4",
   },
   {
     slug: "cinematic-watch",
     title: "AURUM & NOIR — Eclipse",
-    entryAsset: "./assets/index-DKmP0uHv-perf.js",
-    runtime: "cinematic-watch/assets/index-DKmP0uHv-perf.js",
-    mediaPath: `${referenceOrigin}/cinematic-watch/media/`,
+    mediaReference: "watch/desktop/frame_%03d.webp",
+    mediaFile: "media/watch/desktop/frame_000.webp",
   },
   {
     slug: "cinematic-penthouse",
     title: "THE MERIDIAN — Sixty floors above everything",
-    entryAsset: "./assets/index-CGSoINYS-perf.js",
-    runtime: "cinematic-penthouse/assets/index-CGSoINYS-perf.js",
-    mediaPath: `${referenceOrigin}/cinematic-penthouse/assets/tour/manifest.json`,
-    runtimeChecks: [
-      `${referenceOrigin}/cinematic-penthouse/`,
-      "DX_PENTHOUSE_ORIGIN",
-    ],
+    mediaReference: "assets/tour/manifest.json",
+    mediaFile: "assets/tour/manifest.json",
   },
   {
     slug: "cinematic-clothes",
     title: "ONYX SUPPLY — MIDNIGHT DROP",
-    entryAsset: "script.js",
-    runtime: "cinematic-clothes/script.js",
-    mediaPath: `${referenceOrigin}/cinematic-clothes/assets/videos/cloth-4.mp4`,
+    mediaReference: "assets/videos/cloth-4.mp4",
+    mediaFile: "assets/videos/cloth-4.mp4",
   },
   {
     slug: "cinematic-deepsea",
     title: "ABYSSAL — Descend Aboard the EREBUS",
-    entryAsset: "app.js",
-    runtime: "cinematic-deepsea/app.js",
-    mediaPath: `${referenceOrigin}/cinematic-deepsea/frames/frame_{frame}.jpg`,
+    mediaReference: "frames/f_",
+    mediaFile: "frames/f_0001.jpg",
   },
 ];
 
-test("all five reference cinematics have local route entries and local runtimes", () => {
-  for (const route of mirroredRoutes) {
-    const html = read(`${route.slug}/index.html`);
-    const runtime = read(route.runtime);
+function entryRuntime(slug) {
+  const html = read(`${slug}/index.html`);
+  const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)];
+  const entries = scripts.map(([, src]) => new URL(src, `${origin}/${slug}/`))
+    .filter(url => url.origin === origin && url.pathname.startsWith(`/${slug}/`));
+  assert.equal(entries.length, 1, `${slug} must load its local entry script`);
+  return read(entries[0].pathname.slice(1));
+}
 
-    assert.match(html, new RegExp(`<title>${route.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</title>`));
-    assert.match(html, new RegExp(`(?:src|href)="${route.entryAsset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
-    assert.match(runtime, new RegExp(route.mediaPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    for (const expected of route.runtimeChecks || []) assert.ok(runtime.includes(expected), expected);
+test("all five cinematic demos ship their local entry scripts and media", () => {
+  for (const { slug, title, mediaReference, mediaFile } of mirroredRoutes) {
+    assert.ok(read(`${slug}/index.html`).includes(`<title>${title}</title>`), slug);
+    const runtime = entryRuntime(slug);
+    assert.ok(runtime.includes(mediaReference), `${slug} runtime must reference ${mediaReference}`);
+    assert.ok(!runtime.includes("digital-x-pi.vercel.app"), slug);
+    assert.ok(statSync(resolve(site, slug, mediaFile)).size > 0, `${slug}/${mediaFile}`);
   }
 
   for (const file of [
@@ -84,9 +82,9 @@ test("VANTA ships its local cinematic page and contiguous frame set", () => {
   assert.match(runtime, /const FRAME_COUNT = 361;/);
   assert.match(runtime, /\/assets\/primjeri\/vanta\/frames\/frame_/);
   assert.match(runtime, /HERO_SRC\s+=\s+"\/assets\/primjeri\/vanta\/hero\.jpg"/);
-  // The scrub eases the frame film toward the scroll target (smooth) and does so
-  // slowly (a low lerp factor) rather than snapping frame-to-frame.
-  assert.match(runtime, /smoothProg \+= \(targetProg - smoothProg\) \* \(reduce \? 1 : 0\.06\)/);
+  // Frame-rate independent easing preserves the original 6% step at 60 Hz.
+  assert.match(runtime, /reduce \? 1 : 1 - Math\.pow\(0\.94, dt \* 60\)/);
+  assert.match(runtime, /smoothProg \+= Math\.sign\(gap\) \* Math\.min\(step, cap\)/);
 
   const expected = Array.from({ length: 361 }, (_, index) => `frame_${String(index + 1).padStart(3, "0")}.jpg`);
   const frames = readdirSync(resolve(site, "assets/primjeri/vanta/frames"))
@@ -132,7 +130,6 @@ test("Vercel leaves every cinematic on its local route source", () => {
     .filter(({ source }) => !typoRedirect.test(source));
   const dentistAssetRedirects = config.redirects.filter(({ source }) => source.startsWith("/assets/primjeri/dentist"));
   const cinematicRewrites = config.rewrites.filter(({ source }) => source.startsWith("/cinematic-"));
-  const middleware = read("middleware.js");
 
   assert.deepEqual(cinematicRedirects, []);
   const typoRedirects = config.redirects.filter(({ source }) => typoRedirect.test(source));
@@ -144,9 +141,6 @@ test("Vercel leaves every cinematic on its local route source", () => {
   }
   assert.deepEqual(dentistAssetRedirects, []);
   assert.deepEqual(cinematicRewrites, []);
-  assert.doesNotMatch(middleware, /const UPSTREAM_ORIGIN/);
-  assert.match(middleware, /rawUrl\.searchParams\.set\(RAW_QUERY, "1"\)/);
-  assert.match(middleware, /const upstreamUrl = new URL\(request\.url\)/);
 });
 
 test("reference media origin is narrowly allowlisted for cinematic assets", () => {
@@ -214,16 +208,16 @@ test("frame sequence engines use bounded preload and visibility-aware animation"
   const shared = read("cinematic-shared/scroll-cinematic.js");
   const dentist = read("js/cinematic-dentist.js");
   const vanta = read("cinematic-vanta/app.js");
-  const watch = read("cinematic-watch/assets/index-DKmP0uHv-perf.js");
+  const watch = entryRuntime("cinematic-watch");
 
   // Smoothing is per-section now; the shared default it falls back to is unchanged.
   assert.match(shared, /Number\.isFinite\(section\.lerp\) \? section\.lerp : 0\.085/);
-  assert.match(shared, /section\.progress \+ delta \* lerp/);
+  assert.match(shared, /section\.progress \+ Math\.sign\(delta\) \* Math\.min\(step, cap\)/);
   assert.match(shared, /document\.hidden\) stopLoop\(\)/);
   assert.match(dentist, /const concurrency = Math\.min\(8/);
   assert.match(dentist, /index === lastDrawnFrame/);
   assert.match(vanta, /function stopRaf\(\)/);
   assert.match(vanta, /lastHud/);
-  assert.match(watch, /const n=Op\(this\.count\),r=8/);
-  assert.match(watch, /PREPARING THE ECLIPSE/);
+  assert.match(watch, /this\.mobile\?4:8/);
+  assert.ok(watch.includes('className:"cine__loader"') && watch.includes('"data-active"'), "watch load progress");
 });

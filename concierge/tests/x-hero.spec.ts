@@ -37,7 +37,7 @@ test('hero goals, text and audit reach the concierge; the hero follows its state
 test('the homepage URL serves the indexable 3D homepage, and Back from a page returns to it',async({page})=>{
  await page.goto('/');await expect(page.locator('[data-x-stage]')).toBeVisible();
  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',/^index,follow/);
- await expect(page).toHaveTitle('Digital X Sarajevo | Web stranice, SEO i AI automatizacija');
+ await expect(page).toHaveTitle('Digitalna agencija Sarajevo | Web, SEO i AI — Digital X');
  await page.locator('.desktop-nav').getByRole('link',{name:'Usluge',exact:true}).click();await expect(page).toHaveURL(/services\/$/);
  await page.goBack();await expect.poll(()=>new URL(page.url()).pathname).toBe('/');await expect(page.locator('[data-x-stage]')).toBeVisible();
 });

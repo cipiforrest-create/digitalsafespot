@@ -157,7 +157,12 @@ if(target.dataset.tourAction)void tour.action(target.dataset.tourAction);
 if(target.dataset.productInquiry){tour.pause();recommendation=target.dataset.productInquiry;forms.prepareInquiry({service:recommendation});}
 if(target.hasAttribute('data-audit')||target.hasAttribute('data-strategy'))tour.pause();
 if(target.hasAttribute('data-talk'))void startVoice();if(target.hasAttribute('data-text'))toText();if(target.hasAttribute('data-audit'))forms.openAudit();if(target.hasAttribute('data-strategy')){finishDrafts();forms.openLead();track('concierge_strategy_open');}
-if(target.dataset.goal){const value=target.dataset.goal as Goal;selectGoal(value);void sendMessage(target.dataset.goalPrompt||goalLabels[value]);}
+if(target.dataset.goal){
+ const value=target.dataset.goal as Goal;
+ selectGoal(value);
+ const label=target.querySelector('span')?.innerText.replace(/\s+/g,' ').trim();
+ void sendMessage(target.dataset.goalPrompt||label||goalLabels[value]);
+}
 if(target.matches('.menu-toggle')){const menu=el('#mobile-menu');menu.hidden=!menu.hidden;target.setAttribute('aria-expanded',String(!menu.hidden));}
 if(target.id==='run-demo')startDemo();if(target.closest('#mobile-menu')){el('#mobile-menu').hidden=true;document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false');}
 if(target instanceof HTMLAnchorElement&&!target.closest('.language-nav')&&!target.target&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){const url=new URL(target.href);const id=pageFromPath(url.pathname);if(url.origin===location.origin&&id){event.preventDefault();tour.pause();minimizePanel();void navigate(id,url.hash).catch(()=>notice('Stranica se nije otvorila. Pokušajte ponovo.'));}}
@@ -187,13 +192,13 @@ function mountConsentControls(){
   const copy=text('p',ui('Koristimo nužne kolačiće za rad stranice te opcionalnu analitiku i mjerenje kampanja uz vašu saglasnost.','We use essential cookies for site operation and optional analytics and campaign measurement with your consent.','Wir verwenden notwendige Cookies für den Betrieb sowie optionale Analyse- und Kampagnenmessung mit Ihrer Einwilligung.'));
   const btns=text('div','','dx-consent-bar-actions');
   const deny=text('button',ui('Samo nužni','Essential only','Nur notwendige'));deny.type='button';deny.dataset.consent='denied';
-  const analytics=text('button',ui('Analitika','Analytics','Analyse'));analytics.type='button';analytics.dataset.consent='granted';
+  const analytics=text('button',ui('Analitika','Analytics','Analyse'));analytics.type='button';analytics.dataset.consent='analytics';
   const all=text('button',ui('Dozvoli sve','Allow all','Alle erlauben'),'dx-consent-primary');all.type='button';all.dataset.consent='all';
   btns.append(deny,analytics,all);bar.append(copy,btns);
   (document.querySelector('.concierge-chrome')||document.body).append(bar);
  }
  document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b=>b.onclick=()=>{
-  const raw=b.dataset.consent;const choice:ConsentChoice=raw==='all'?'all':raw==='granted'?'granted':'denied';
+  const raw=b.dataset.consent;const choice:ConsentChoice=raw==='all'?'all':raw==='granted'||raw==='analytics'?'analytics':'denied';
   document.getElementById('dx-consent-bar')?.remove();
   const dlg=document.querySelector<HTMLDialogElement>('#consent-dialog');if(dlg?.open)dlg.close();
   applyConsent(choice);

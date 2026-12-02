@@ -1,6 +1,6 @@
 import { CINEMATIC_PAGES, enhanceCinematicHtml } from "./lib/cinematic-seo.mjs";
-import conciergeRoutes from "./lib/concierge-routes.json";
-import htmlRouteList from "./lib/html-routes.json";
+import conciergeRoutes from "./lib/concierge-routes.json" with { type: "json" };
+import htmlRouteList from "./lib/html-routes.json" with { type: "json" };
 import {
   enhanceGscIndexingHtml,
   filterGscSitemap,
@@ -335,8 +335,8 @@ export default async function middleware(request) {
   if (pathname === "/sitemap.xml") return next();
   if (isServicePath(pathname)) return enhanceServiceRequest(request, pathname);
 
-  const slug = pathname.split("/").filter(Boolean)[0];
-  if (CINEMATIC_PAGES[slug]) return enhanceCinematicRequest(request, slug);
+  const slug = pathname.slice(1).replace(/\/(?:index\.html)?$/, "");
+  if (Object.hasOwn(CINEMATIC_PAGES, slug)) return enhanceCinematicRequest(request, slug);
 
   if (
     pathname.startsWith("/blog/") ||

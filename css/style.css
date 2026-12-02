@@ -224,7 +224,7 @@ footer a:hover{color:var(--a2)}
 @media(max-width:900px){
   .g3,.g4{grid-template-columns:repeat(2,1fr)}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .land-flex{grid-template-columns:1fr}
+  .land-flex{grid-template-columns:minmax(0,1fr)}
   .callouts{grid-template-columns:1fr 1fr;gap:5vh 26px}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(5,8,12,.97);flex-direction:column;padding:22px;border-bottom:1px solid var(--border)}
   .nav-links.open{display:flex}
