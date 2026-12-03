@@ -45,6 +45,7 @@ export const pageCopy = {
     ],
   },
   visibility: {
+    updated: '2026-12-03',
     title: T('SEO optimizacija Sarajevo, AEO i GEO od 249 KM | Digital X', 'SEO, AEO & GEO Optimization from 249 KM | Digital X', 'SEO-, AEO- & GEO-Optimierung ab 249 KM | Digital X'),
     desc: T('SEO, AEO i GEO optimizacija u Sarajevu i BiH: tehnička osnova, lokalni SEO i struktura za Google i AI odgovore od 249 KM (≈ €127)/mj. Zatražite analizu.',
       'SEO, AEO and GEO optimization for businesses in Bosnia and the region: technical SEO, local visibility and AI answer structure from 249 KM/mo. Request an audit.',
@@ -123,6 +124,7 @@ export const pageCopy = {
     ],
   },
   cinematic: {
+    updated: '2026-12-03',
     title: T('Cinematic web stranice: 3D i scroll (499 KM) | Digital X', 'Cinematic Websites: 3D & Scroll Design (499 KM) | Digital X', 'Cinematic Websites: 3D- & Scroll-Design (499 KM) | Digital X'),
     desc: T('Cinematic web stranice sa 3D i scroll animacijama za hotele, klinike, nekretnine i brendove. Smart Website Launch paket košta 499 KM (≈ €255). Pogledajte demo.',
       'Cinematic websites with 3D and scroll-driven animation for hotels, clinics, real estate and premium brands. Smart Website Launch costs 499 KM. View live demos.',
@@ -133,6 +135,10 @@ export const pageCopy = {
     faq: [
       [T('Koliko košta cinematic web stranica?', 'How much does a cinematic website cost?', 'Was kostet eine Cinematic Website?'),
         T('Smart Website Launch, cinematic web do pet stranica s AI asistentom prva tri mjeseca, košta 499 KM. Veći projekti procjenjuju se prema obimu.', 'Smart Website Launch, a cinematic site of up to five pages with an AI assistant for the first three months, costs 499 KM. Larger projects are quoted by scope.', 'Smart Website Launch, eine Cinematic Website mit bis zu fünf Seiten und KI-Assistent in den ersten drei Monaten, kostet 499 KM. Größere Projekte werden nach Umfang kalkuliert.')],
+      [T('Kako odabrati prvi kadar za cinematic web stranicu?', 'How do I choose the opening shot for a cinematic website?', 'Wie wähle ich die erste Szene für eine Cinematic Website aus?'),
+        T('Počnite od odluke kupca. Za hotel pokažite pogled iz sobe koju gost može rezervisati. Za proizvod pokažite detalj koji objašnjava njegovu upotrebu. Uz kadar stavite naziv ponude i link za rezervaciju ili upit. Provjerite na telefonu može li posjetilac doći do istog cilja i kada preskoči film.',
+          'Start with the decision the visitor needs to make. For a hotel, show the view from a room the guest can book. For a product, show a detail that explains how it works. Put the offer name and booking or enquiry link beside the shot. On a phone, check that someone who skips the film can reach the same destination.',
+          'Gehen Sie von der Entscheidung Ihrer Besucher aus. Zeigen Sie bei einem Hotel den Ausblick aus einem buchbaren Zimmer, bei einem Produkt ein Detail, das die Anwendung erklärt. Platzieren Sie den Namen des Angebots und den Buchungs- oder Anfragelink neben der Szene. Prüfen Sie auf dem Smartphone, ob Gäste das Ziel auch beim Überspringen des Films erreichen.')],
       [T('Da li animacije usporavaju stranicu?', 'Do the animations slow the site down?', 'Verlangsamen die Animationen die Website?'),
         T('Mogu, ako nisu pažljivo urađene. Zato mjerimo učitavanje, prilagođavamo kvalitet mobitelu i nudimo preskakanje animacije.', 'They can if they are not built carefully. That is why we measure loading, adapt quality for phones and let visitors skip the animation.', 'Das kann passieren, wenn sie nicht sorgfältig umgesetzt sind. Deshalb messen wir die Ladezeit, passen die Qualität für Smartphones an und bieten das Überspringen der Animation an.')],
       [T('Da li Google može pročitati cinematic stranicu?', 'Can Google read a cinematic website?', 'Kann Google eine Cinematic Website lesen?'),
@@ -215,6 +221,7 @@ export const pageCopy = {
     ],
   },
   tracker: {
+    updated: '2026-12-03',
     title: T('AI Visibility Tracker: praćenje ChatGPT i Google | Digital X', 'AI Visibility Tracker: ChatGPT & Google AI Audit | Digital X', 'AI Visibility Tracker: KI-Sichtbarkeit messen | Digital X'),
     desc: T('Pratite kako ChatGPT, Perplexity, Gemini i Google AI spominju vašu firmu i koje izvore citiraju kroz vrijeme. Zatražite metodologiju i probni uzorak.',
       'Track how ChatGPT, Perplexity, Gemini and Google AI mention your company and which sources they cite month to month. Request our tracking methodology.',
@@ -225,6 +232,10 @@ export const pageCopy = {
     faq: [
       [T('Koliko pitanja i platformi pratite u jednom ciklusu?', 'How many prompts and platforms are tracked per cycle?', 'Wie viele Suchfragen und Plattformen werden pro Zyklus geprüft?'),
         T('Skup pitanja, jezike (npr. bosanski, engleski, njemački) i platforme definišemo prema vašim glavnim uslugama prije početka mjerenja.', 'We define the prompt set, languages (Bosnian, English, German) and platforms around your core services before measurement starts.', 'Fragenset, Sprachen (Bosnisch, Englisch, Deutsch) und Plattformen legen wir vor Messbeginn passend zu Ihren Kernleistungen fest.')],
+      [T('Kako se iz izvještaja vidi razlika između spominjanja i citiranja?', 'How does the report distinguish a brand mention from a citation?', 'Wie unterscheidet der Bericht eine Markenerwähnung von einem Quellenverweis?'),
+        T('Primjer zapisa: asistent navede naziv hotela i kao izvor priloži turistički portal. Bilježimo spominjanje hotela, adresu portala kao izvor i podatak da nema linka na web hotela. Za poređenje ponavljamo isto pitanje na istoj platformi i jeziku te čuvamo datum i odgovor.',
+          'For example, an assistant might name a hotel and link to a tourism directory. We record the hotel mention, the directory URL as the source and the absence of a link to the hotel website. To compare runs, we repeat the same question on the same platform in the same language and keep the date and answer.',
+          'Nennt ein Assistent beispielsweise ein Hotel und verlinkt auf ein Tourismusportal, erfassen wir die Hotelerwähnung, die Portaladresse als Quelle und den fehlenden Link zur Hotelwebsite. Für den Vergleich wiederholen wir dieselbe Frage auf derselben Plattform und in derselben Sprache. Datum und Antwort bleiben dokumentiert.')],
       [T('Zašto AI asistenti daju različite odgovore različitim ljudima?', 'Why do AI assistants give different answers to different users?', 'Warum geben KI-Assistenten verschiedenen Nutzern unterschiedliche Antworten?'),
         T('Odgovori zavise od formulacije pitanja, jezika, lokacije i svježine indeksiranih izvora. Zato pratimo ponovljive uzorke s tačnim vremenom i citatom.', 'Answers depend on prompt phrasing, language, location and retrieved sources. That is why we log repeatable samples with timestamps and citations.', 'Antworten hängen von Formulierung, Sprache, Standort und abgerufenen Quellen ab. Deshalb protokollieren wir wiederholbare Stichproben mit Zeitstempel und Quelle.')],
       [T('Šta radite kada vidimo da AI navodi netačne podatke o firmi?', 'What happens if AI states outdated or wrong facts about our company?', 'Was tun Sie, wenn KI veraltete oder falsche Unternehmensdaten nennt?'),
@@ -600,6 +611,7 @@ export const pageCopy = {
 
   // Shop products (15)
   'product-landing-starter': {
+    updated: '2026-12-03',
     title: T('Izrada landing stranice: paket od 199 KM | Digital X Shop', 'Landing Page Package from 199 KM | Digital X Shop', 'Landingpage-Paket erstellen lassen ab 199 KM | Digital X'),
     desc: T('Namjenska landing stranica za Google i Meta kampanje: prodajni copy, mobilni dizajn, brza kontakt forma i osnovni SEO od 199 KM (≈ €102) jednokratno.',
       'Dedicated campaign landing page for Google and Meta ads: conversion copy, mobile design, fast lead form and basic SEO from 199 KM (≈ €102) one-off.',
@@ -607,6 +619,12 @@ export const pageCopy = {
     answer: T('Paket Landing stranica donosi jednu fokusiranu odredišnu stranicu s jednim prodajnim ciljem, pisanu i dizajniranu da klikove s Google i Meta oglasa pretvori u upite ili pozive. Početna cijena iznosi 199 KM jednokratno i uključuje prodajni tekst, mobilni prikaz, kontakt formu i osnovni SEO.',
       'The Landing Page package delivers one focused conversion page built around a single offer to turn Google and Meta ad clicks into enquiries or calls. Starting at 199 KM one-off, it includes sales copy, mobile-first design, a lead form and basic on-page SEO.',
       'Das Paket Landingpage umfasst eine fokussierte Zielseite für genau ein Angebot, um Klicks aus Google- und Meta-Anzeigen in Anfragen umzuwandeln. Ab 199 KM einmalig inklusive Verkaufstext, mobilem Design, Formular und Basis-SEO.'),
+    faq: [
+      [T("Kada je jedna landing stranica dovoljna?", "When is one landing page enough?", "Wann genügt eine einzelne Landingpage?"),
+        T("Za oglas koji vodi na jednu uslugu odaberite jednu glavnu radnju, poput zahtjeva za termin. Pripremite opis usluge, fotografiju i kontakt osobe koja prima upit. Ako kupci trebaju uporediti više usluga ili naručiti i platiti proizvod, u ponudi navedite i te korake.",
+          "For an ad promoting one service, choose one action, such as requesting an appointment. Prepare the service description, a photo and a contact for incoming enquiries. If customers need to compare several services or order and pay for a product, include those steps in the brief.",
+          "Wählen Sie für eine Anzeige zu einer Leistung ein Ziel, etwa eine Terminanfrage. Bereiten Sie Leistungsbeschreibung, Foto und Kontakt für eingehende Anfragen vor. Sollen Kunden mehrere Leistungen vergleichen oder ein Produkt bestellen und bezahlen, gehören diese Schritte ins Briefing.")],
+    ],
   },
   'product-web-presence': {
     title: T('Izrada prezentacijske web stranice od 449 KM | Digital X', 'Business Website Package from 449 KM | Digital X Shop', 'Unternehmenswebsite-Paket ab 449 KM | Digital X Shop'),
@@ -618,6 +636,7 @@ export const pageCopy = {
       'Premium-Webauftritt ist eine vollständige Unternehmenswebsite für Firmen, Praxen, Kanzleien und Dienstleister mit schnellem, überzeugendem Auftritt auf Smartphone und Desktop. Ab 449 KM einmalig inklusive Struktur, Basis-SEO, Analyse und Kontaktweg.'),
   },
   'product-smart-website-launch': {
+    updated: '2026-12-03',
     title: T('Smart Website Launch: web + AI za 499 KM | Digital X Shop', 'Smart Website Launch: Site + AI for 499 KM | Digital X Shop', 'Smart Website Launch: Website + KI (499 KM) | Digital X'),
     desc: T('Cinematic web do 5 stranica i AI Lead Assistant prva 3 mjeseca u jednom paketu za 499 KM (≈ €255) jednokratno, uz isporuku 7–14 radnih dana. Naručite.',
       'Cinematic website up to 5 pages plus AI Lead Assistant for 3 months at 499 KM (≈ €255) one-off, with 7–14 working days delivery after content. Enquire.',
@@ -625,6 +644,12 @@ export const pageCopy = {
     answer: T('Smart Website Launch spaja izradu cinematic web stranice do pet stranica i AI Lead Assistant uključen prva tri mjeseca za 499 KM jednokratno. Plan isporuke iznosi 7 do 14 radnih dana nakon prijema sadržaja, a vlasništvo nad stranicom ostaje trajno vaše.',
       'Smart Website Launch combines a cinematic website of up to five pages with an AI Lead Assistant included for the first three months at 499 KM one-off. Planned delivery is 7 to 14 working days after content arrives, and full site ownership stays yours.',
       'Smart Website Launch kombiniert eine Cinematic Website mit bis zu fünf Seiten und einen KI-Lead-Assistenten für die ersten drei Monate für 499 KM einmalig. Der Lieferplan beträgt 7 bis 14 Arbeitstage nach Inhaltseingang.'),
+    faq: [
+      [T("Šta trebamo pripremiti prije početka izrade?", "What do we need before the build starts?", "Was brauchen wir vor Projektbeginn?"),
+        T("Odaberite do pet stranica i odredite kuda svaka vodi posjetioca. Za hotel to mogu biti sobe, sadržaji, lokacija, kontakt i početna stranica. Priložite fotografije koje smijete objaviti i odobrene odgovore o dolasku, rezervaciji i otkazivanju za AI asistenta.",
+          "Choose up to five pages and decide where each should lead. A hotel might choose rooms, amenities, location, contact and a homepage. Supply photos you have permission to publish and approved answers about arrival, booking and cancellation for the AI assistant.",
+          "Wählen Sie bis zu fünf Seiten und legen Sie für jede das Besucherziel fest. Ein Hotel könnte Zimmer, Ausstattung, Lage, Kontakt und Startseite wählen. Stellen Sie Bilder mit Nutzungsrechten sowie freigegebene Antworten zu Anreise, Buchung und Stornierung für den KI-Assistenten bereit.")],
+    ],
   },
   'product-ecommerce-launch': {
     title: T('E-commerce Launch: izrada web shopa od 2.490 KM | Digital X', 'E-commerce Launch: Online Shop from 2,490 KM | Digital X', 'E-Commerce Launch: Onlineshop ab 2.490 KM | Digital X Shop'),
@@ -654,6 +679,7 @@ export const pageCopy = {
       'AI Second Brain OS verbindet interne Richtlinien, Angebote und Dokumente mit einem privaten Co-Pilot-Assistenten inklusive Quellenangabe und Rollenrechten. Umfang und Preis werden individuell nach Ihren Datenquellen kalkuliert.'),
   },
   'product-ai-concierge': {
+    updated: '2026-12-03',
     title: T('AI prodajni asistent za web: cijena od 490 KM | Digital X', 'AI Sales Assistant for Websites from 490 KM | Digital X', 'KI-Verkaufsassistent für Websites ab 490 KM | Digital X'),
     desc: T('AI prodajni asistent odgovara kupcima 24/7 u tonu vašeg brenda, kvalifikuje leadove i predaje sažetak čovjeku. Postavka od 490 KM (≈ €251) + održavanje.',
       'An AI sales assistant that answers visitors 24/7 in your brand voice, qualifies leads and hands summaries to your team. From 490 KM + maintenance.',
@@ -661,6 +687,12 @@ export const pageCopy = {
     answer: T('AI prodajni asistent je konverzacijski sistem za vaš web i kanale komunikacije koji 24/7 odgovara iz odobrenog sadržaja vaše firme, kvalifikuje upite i predaje jasan sažetak vašem prodajnom timu. Početna cijena postavke iznosi 490 KM uz mjesečno održavanje.',
       'The AI Sales Assistant is a conversational system for your website and messaging channels that answers 24/7 from your approved content, qualifies leads and hands structured summaries to your team. Setup starts at 490 KM plus maintenance.',
       'Der KI-Verkaufsassistent beantwortet Anfragen auf Ihrer Website und Ihren Kanälen 24/7 anhand freigegebener Inhalte, qualifiziert Leads und übergibt klare Zusammenfassungen an Ihr Team. Einrichtung ab 490 KM zuzüglich Wartung.'),
+    faq: [
+      [T('Šta pripremiti za probni razgovor s asistentom?', 'What should we prepare for a test conversation?', 'Was brauchen wir für ein Testgespräch?'),
+        T('Pripremite važeći cjenovnik, pravila isporuke i nekoliko stvarnih pitanja bez ličnih podataka. Označite koje odgovore smije dati asistent, a za koje je potrebno odobrenje. Dodajte kontakt tima koji preuzima posebne upite i provjerite prijem jednog probnog sažetka.',
+          'Bring your current price list, delivery rules and a few real questions with personal details removed. Mark which answers the assistant can give and which need approval. Name the team handling exceptions and check that a test summary reaches them.',
+          'Bereiten Sie Ihre aktuelle Preisliste, Lieferregeln und einige echte Fragen ohne personenbezogene Daten vor. Markieren Sie, welche Auskünfte der Assistent geben darf und wo eine Freigabe nötig ist. Benennen Sie das zuständige Team und prüfen Sie, ob eine Testzusammenfassung dort ankommt.')],
+    ],
   },
   'product-workflow-starter': {
     title: T('Automation Starter: prvi AI workflow od 349 KM | Digital X', 'Automation Starter: First Workflow from 349 KM | Digital X', 'Automation Starter: Erster Workflow ab 349 KM | Digital X'),
@@ -726,6 +758,7 @@ export const pageCopy = {
       'Digitaler Partner ist die ganzheitliche Monatsbetreuung für wachsende Unternehmen und Onlineshops, die Webentwicklung, SEO/AEO, Kampagnen, Content und Automatisierung in einem Team bündeln möchten – ab 899 KM monatlich.'),
   },
   'product-site-care': {
+    updated: '2026-12-03',
     title: T('Održavanje web stranice: paketi od 49 KM/mj | Digital X', 'Website Maintenance Packages from 49 KM/mo | Digital X Shop', 'Website-Wartung & Sicherheit ab 49 KM/Monat | Digital X'),
     desc: T('Tri jasna paketa održavanja: 49 KM (≈ €25)/mj osnovno tehničko održavanje, 149 KM uz AI asistenta i 249 KM uz održavanje automatizacija. Osigurajte sajt.',
       'Three clear website care tiers: 49 KM (≈ €25)/mo core technical maintenance, 149 KM with AI assistant care, and 249 KM including workflow automation.',
@@ -733,6 +766,12 @@ export const pageCopy = {
     answer: T('Održavanje stranice štiti vaš web redovnim sigurnosnim ažuriranjima, dnevnim kopijama, nadzorom dostupnosti i sitnim izmjenama kroz tri jasna nivoa: 49 KM mjesečno za tehničko održavanje sajta, 149 KM uz održavanje AI asistenta i 249 KM uz održavanje automatizacija.',
       'Website Maintenance protects your site with security updates, backups, uptime checks and minor content edits across three clear tiers: 49 KM/mo for technical care, 149 KM/mo including AI assistant care, and 249 KM/mo including automations.',
       'Die Website-Wartung schützt Ihren Auftritt durch Sicherheitsupdates, Backups, Monitoring und kleine Anpassungen in drei Stufen: 49 KM/Monat Basiswartung, 149 KM inklusive KI-Assistent und 249 KM inklusive Automatisierungen.'),
+    faq: [
+      [T("Koji paket odgovara mojoj stranici?", "Which maintenance plan fits my site?", "Welcher Wartungsplan passt zu meiner Website?"),
+        T("Popišite šta posjetilac može uraditi na stranici. Ako samo čita usluge i šalje formu, krenite od tehničkog održavanja. Ako razgovara s asistentom o cijenama, planirajte i ažuriranje baze odgovora. Ako forma pokreće podsjetnik ili otvara zadatak u CRM-u, uključite provjeru tog toka od početka do kraja.",
+          "List what a visitor can do on your site. For service pages with a contact form, start with technical care. If an assistant quotes prices, include updates to its answers. If a form triggers a reminder or opens a CRM task, include an end-to-end check of that workflow.",
+          "Listen Sie auf, was Besucher auf der Website tun können. Für Leistungsseiten mit Kontaktformular ist technische Wartung der Ausgangspunkt. Nennt ein Assistent Preise, planen Sie die Pflege seiner Antworten ein. Löst das Formular Erinnerungen oder CRM-Aufgaben aus, gehört ein Test des gesamten Ablaufs dazu.")],
+    ],
   },
 
   // Blog guides (15) — desc[0] MUST match <meta name="description"> in blog/<slug>.html character-for-character!
@@ -872,12 +911,12 @@ export const pageCopy = {
     ],
   },
   'article-lokalni-seo-google-mapa': {
-    title: T('Google Maps za firme: kako provjeriti lokalnu vidljivost | Digital X',
-      'Google Maps for Business: Check Your Local Visibility | Digital X',
-      'Google Maps für Unternehmen: Lokale Sichtbarkeit prüfen | Digital X'),
+    title: T('Google Maps za firme: provjera vidljivosti | Digital X',
+      'Google Maps for Business: Check Local Visibility | Digital X',
+      'Google Maps für Firmen: Sichtbarkeit prüfen | Digital X'),
     desc: T('Provjerite kategoriju, telefon, radno vrijeme i link do stranice na Google Mapama. Vodite evidenciju izmjena i uporedite pozive i klikove.',
       'Check your Google Business Profile category, phone number, hours and website link. Log changes and compare calls and website clicks.',
-      'Prüfen Sie Kategorie, Telefonnummer, Öffnungszeiten und Website im Google-Unternehmensprofil. Dokumentieren Sie Änderungen und vergleichen Sie Anrufe und Klicks.'),
+      'Prüfen Sie Kategorie, Telefon, Öffnungszeiten und Website im Google-Unternehmensprofil. Vergleichen Sie Anrufe und Klicks nach jeder Änderung.'),
     answer: T('Potražite naziv firme na Google Mapama kao kupac. Otvorite profil, provjerite glavnu kategoriju, telefon i današnje radno vrijeme, a zatim pratite link do web stranice. Ako salon na profilu radi subotom, a na kontakt stranici piše da je zatvoren, potvrdite raspored i ispravite zastarjeli podatak. Zabilježite datum izmjene za kasnije poređenje poziva i klikova.',
       'Search for your business by name in Google Maps. Check the primary category, phone number and today’s hours, then follow the website link. If a salon lists Saturday hours on Maps but its contact page says it is closed, confirm the schedule and correct the outdated entry. Record the change date to compare calls and website clicks later.',
       'Suchen Sie Ihr Unternehmen in Google Maps nach Namen. Prüfen Sie Hauptkategorie, Telefonnummer und die heutigen Öffnungszeiten. Folgen Sie dem Link zur Website. Steht beim Salon auf Google Maps eine Samstagsöffnung, auf der Kontaktseite aber ein Ruhetag, klären Sie die Öffnungszeiten und korrigieren Sie den veralteten Eintrag. Halten Sie das Änderungsdatum für den Vergleich der Anrufe und Websiteklicks fest.'),
@@ -910,7 +949,7 @@ export const pageCopy = {
     ],
   },
   'article-vodjenje-drustvenih-mreza': {
-    title: T('Vođenje društvenih mreža: cijena od 249 KM | Digital X', 'Social Media Management: Cost & Scope (from 249 KM) | Digital X', 'Social-Media-Betreuung: Leistungen & Preis ab 249 KM | Digital X'),
+    title: T('Vođenje društvenih mreža: cijena od 249 KM | Digital X', 'Social Media Management: Costs from 249 KM | Digital X', 'Social-Media-Betreuung: Leistung ab 249 KM | Digital X'),
     desc: T('Šta uključuje vođenje društvenih mreža u BiH i regionu, kako prepoznati prazne objave i šta dobijate od 249 KM (≈ €127)/mj. Zatražite plan rada.',
       'What professional social media management includes, typical market prices, and what you get from 249 KM (≈ €127)/mo including Reels. Request a plan.',
       'Was seriöse Social-Media-Betreuung umfasst, woran Sie leere Alibi-Posts erkennen und was unser Paket ab 249 KM (≈ 127 €)/Monat bietet. Plan anfragen.'),
@@ -959,9 +998,10 @@ export const pageCopy = {
     ],
   },
   'article-ai-chatbot-vodic': {
-    title: T('AI chatbot za firme: cijena, primjeri i predaja upita | Digital X',
-      'AI Chatbot for Business: Costs, Examples and Human Handoff | Digital X',
-      'KI-Chatbot für Unternehmen: Kosten, Beispiele und Übergabe | Digital X'),
+    updated: '2026-12-03',
+    title: T('AI chatbot za firme: cijena i predaja upita | Digital X',
+      'AI Chatbot for Business: Cost and Handoff | Digital X',
+      'KI-Chatbot für Unternehmen: Kosten und Übergabe | Digital X'),
     desc: T('Kako chatbot odgovara iz vašeg cjenovnika i kada upit preuzima čovjek. Postavka od 490 KM, održavanje od 149 KM mjesečno.',
       'See how a business chatbot answers from your price list and hands custom requests to a person. Setup from 490 KM and maintenance from 149 KM per month.',
       'So beantwortet ein KI-Chatbot Fragen anhand Ihrer Preisliste und übergibt Sonderfälle an Ihr Team. Einrichtung ab 490 KM, Wartung ab 149 KM pro Monat.'),
@@ -974,7 +1014,7 @@ export const pageCopy = {
       [T('Može li AI chatbot raditi na hrvatskom, bosanskom, srpskom, engleskom i njemačkom?', 'Does the AI chatbot support Bosnian, Croatian, English and German?', 'Spricht der KI-Chatbot Deutsch, Englisch sowie Bosnisch/Kroatisch/Serbisch?'),
         T('Da. Asistent automatski prepoznaje jezik kojim mu se posjetilac obrati i odgovara prirodno na BHS jezicima, engleskom ili njemačkom — idealno za turizam, klinike i izvozne tvrtke.', 'Yes. The assistant automatically replies in the visitor’s language across Bosnian/Croatian/Serbian, English and German — ideal for clinics, tourism and exporters.', 'Ja. Der Assistent erkennt die Sprache des Besuchers automatisch und antwortet flüssig auf Deutsch, Englisch sowie Bosnisch/Kroatisch/Serbisch.')],
       [T('Šta ako chatbot pogriješi ili izmisli popust koji ne nudimo?', 'Can the chatbot invent discounts or wrong prices?', 'Kann der Chatbot Rabatte oder falsche Preise halluzinieren?'),
-        T('Sistem postavljamo s ograničenjem na odobreni katalog i zaštitnim pravilima: ako podatak nije u bazi, bot ne nagađa nego uzima kontakt za vaš tim.', 'We lock responses to your approved knowledge base with strict output guards: if an answer is outside scope, it never guesses and instead captures contact details.', 'Wir begrenzen Antworten strikt auf Ihre freigegebene Wissensbasis: Fehlt eine Information, rät der Bot nicht, sondern nimmt Kontaktdaten für Ihr Team auf.')],
+        T('Odgovori se zasnivaju na odobrenom katalogu. Ako cijena nedostaje ili je potreban popust, asistent treba proslijediti upit timu. Prije objave provjerite oba slučaja u probnom razgovoru.', 'Answers use your approved catalogue. If a price is missing or a discount needs approval, the assistant should refer the customer to your team. Test both cases before launch.', 'Grundlage ist Ihr freigegebener Katalog. Fehlt ein Preis oder braucht ein Rabatt eine Freigabe, soll der Assistent die Anfrage an Ihr Team übergeben. Testen Sie beide Fälle vor dem Start.')],
       [T('Na kojim sve kanalima može raditi AI prodajni asistent?', 'Which channels can the AI assistant connect to?', 'Auf welchen Kanälen kann der KI-Assistent eingesetzt werden?'),
         T('Primarno na vašoj web stranici i web shopu, a prema dogovorenom obimu povezuje se i s WhatsAppom, Instagram porukama, kalendarom ili CRM-om.', 'Primarily on your website or online shop, with optional connections to WhatsApp, Instagram DMs, booking calendars and CRM by agreed scope.', 'Primär auf Ihrer Website oder im Onlineshop sowie nach vereinbartem Umfang angebunden an WhatsApp, Instagram, Kalender oder CRM.')],
       [T('Koliko vremena treba da se AI chatbot postavi na postojeću stranicu?', 'How long does it take to deploy an AI chatbot on our existing site?', 'Wie lange dauert die Einbindung auf einer bestehenden Website?'),
@@ -982,8 +1022,9 @@ export const pageCopy = {
     ],
   },
   'article-ai-automatizacija-vodic': {
+    updated: '2026-12-03',
     title: T('AI automatizacija poslovanja: vodič i cijene | Digital X', 'AI Business Automation Guide: 6 Workflows & Costs | Digital X', 'KI-Automatisierung im Unternehmen: 6 Workflows | Digital X'),
-    desc: T('Šest AI automatizacija koje štede sate rada: upiti, termini, CRM, recenzije i izvještaji. Prvi workflow od 349 KM (≈ €178). Zatražite besplatan plan.',
+    desc: T('Automatizacija poslovnih procesa na šest primjera. Odaberite prvi proces, provjerite predaju timu i izračunajte uštedu vremena. Prvi workflow od 349 KM.',
       'Six AI automations that save hours for small businesses: lead replies, reminders, reviews, CRM sync and reports. First workflow from 349 KM (≈ €178).',
       'Sechs KI-Automatisierungen, die im Alltag Stunden sparen: Anfragen, Termine, Bewertungen, CRM und Berichte. Erster Workflow ab 349 KM (≈ 178 €).'),
     answer: T('AI automatizacija poslovanja povezuje vaše postojeće alate (web forme, e-mail, kalendar, WhatsApp/SMS, tabele i CRM) tako da se repetitivni zadaci izvršavaju u sekundi bez ručnog prepisivanja. Prvi prioritetni proces (Automation Starter) postavljamo za 5 do 7 dana po početnoj cijeni od 349 KM jednokratno.',

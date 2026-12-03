@@ -85,10 +85,10 @@ test('English local SEO article gets natural, defensible copy', () => {
 
 test('GrowthOS and cinematic pages receive focused titles and descriptions', () => {
   const growth = enhanceSecondLayerHtml(doc('<h1>GrowthOS</h1>'), '/de/growthos.html');
-  assert.match(growth, /<title>GrowthOS Business-App nach Maß \| CRM, Automatisierung &amp; KI \| Digital X<\/title>/);
+  assert.match(growth, /<title>GrowthOS: CRM und Automatisierung nach Maß \| Digital X<\/title>/);
   assert.match(growth, /maßgeschneiderten Business-App/);
 
   const cinematic = enhanceSecondLayerHtml(doc('<h1>Cinematic</h1>'), '/en/cinematic-digitalx/');
-  assert.match(cinematic, /<title>Digital X Cinematic Websites \| 3D Scroll &amp; Premium Web Experiences<\/title>/);
+  assert.match(cinematic, /<title>Cinematic Websites and 3D Scroll Design \| Digital X<\/title>/);
   assert.match(cinematic, /scroll-driven storytelling/);
 });

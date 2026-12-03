@@ -524,7 +524,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
     eyebrow: 'DIGITAL X · ČINJENICE',
     title: 'Digital X: činjenice o agenciji, usluge i cijene | Digital X',
     h1: 'Digital X u činjenicama: ko smo, šta radimo i koliko košta',
-    desc: 'Provjerene činjenice o Digital X Marketing iz Sarajeva: adresa, kontakt, jezici, područje rada, usluge i početne cijene u KM. Jedna stranica za brz i tačan odgovor.',
+    desc: 'Digital X Marketing u Sarajevu: adresa, kontakt, jezici, područje rada, usluge i početne cijene u KM. Pronađite podatke o agenciji na jednom mjestu.',
     keywords: ['digital x', 'digital x marketing', 'digital x sarajevo', 'digitalna agencija sarajevo', 'marketing agencija sarajevo'],
     answer: 'Digital X Marketing je digitalna agencija iz Sarajeva (Patriotske lige bb) koja izrađuje web stranice i web shopove, radi SEO i vidljivost u AI odgovorima, vodi Google i Meta kampanje i uvodi AI asistente i automatizacije. Radi na bosanskom, hrvatskom, srpskom, engleskom i njemačkom. Cijene kreću od 199 KM za landing stranicu.',
     sections: [

@@ -81,10 +81,10 @@ const PRODUCT_DEPTH = {
 const META = {
   '/growthos.html': ['GrowthOS poslovna aplikacija po mjeri | CRM, automatizacija i AI | Digital X', 'GrowthOS povezuje CRM, projekte, automatizacije, izvještaje, portal za klijente i AI znanje u poslovnu aplikaciju prilagođenu stvarnom procesu firme.'],
   '/en/growthos.html': ['GrowthOS Custom Business App | CRM, Automation & AI | Digital X', 'Explore GrowthOS, a custom business app that connects CRM, projects, automation, reports, client portal and AI knowledge in one workflow.'],
-  '/de/growthos.html': ['GrowthOS Business-App nach Maß | CRM, Automatisierung & KI | Digital X', 'GrowthOS verbindet CRM, Projekte, Automatisierungen, Berichte, Kundenportal und KI-Wissen in einer maßgeschneiderten Business-App.'],
+  '/de/growthos.html': ['GrowthOS: CRM und Automatisierung nach Maß | Digital X', 'GrowthOS verbindet CRM, Projekte, Automatisierungen, Berichte, Kundenportal und KI-Wissen in einer maßgeschneiderten Business-App.'],
   '/cinematic-digitalx/': ['Cinematic web stranice | 3D scroll iskustva | Digital X', 'Cinematic web stranice sa scroll-driven storytellingom, premium interakcijama, SEO spremnom strukturom i razvojem po mjeri.'],
-  '/en/cinematic-digitalx/': ['Digital X Cinematic Websites | 3D Scroll & Premium Web Experiences', 'Award-style cinematic websites with scroll-driven storytelling, premium interaction, SEO-ready structure and custom development by Digital X.'],
-  '/de/cinematic-digitalx/': ['Digital X Cinematic Websites | 3D-Scroll & Premium-Web-Erlebnisse', 'Cinematic Websites mit scrollgetriebenem Storytelling, Premium-Interaktionen, SEO-tauglicher Struktur und individueller Entwicklung von Digital X.'],
+  '/en/cinematic-digitalx/': ['Cinematic Websites and 3D Scroll Design | Digital X', 'Award-style cinematic websites with scroll-driven storytelling, premium interaction, SEO-ready structure and custom development by Digital X.'],
+  '/de/cinematic-digitalx/': ['Cinematic Websites mit 3D-Scroll | Digital X', 'Cinematic Websites mit scrollgetriebenem Storytelling, Premium-Interaktionen, SEO-tauglicher Struktur und individueller Entwicklung von Digital X.'],
 };
 
 const SECOND_LAYER_PATHS = new Set([

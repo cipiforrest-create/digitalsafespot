@@ -79,6 +79,11 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  if(p.id!=='home'&&$('#main').text().includes('EYNNA Hair')&&!$('#main a[href="https://eynna-hair.ba/"]').length)$('#main').append('<p class="source-link"><a href="https://eynna-hair.ba/" target="_blank" rel="noopener">EYNNA Hair — službena stranica ↗</a></p>');
  const canonical=`https://digital-x-marketing.com${p.production}`;
  const copy=pageCopy[p.id]||{};
+ const updated=copy.updated||UPDATED_DATE;
+ if(copy.updated){
+  const label=new Intl.DateTimeFormat('bs',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(updated));
+  $('.editorial-provenance time').attr('datetime',updated).text(label);
+ }
  const title=p.id==='home'?'DIGITAL X — Infrastruktura za rast':copy.title?.[0]||searchTitles[p.id]||`${p.name}${p.id.startsWith('product-')?' — cijena i obim':''} | DIGITAL X`;
  // Prefer curated search descriptions from seo-copy.mjs; fall back to source article meta description or intro.
  const sourceArticle=posts.find(x=>'article-'+x.id===p.id);
@@ -98,7 +103,7 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  const schema={'@context':'https://schema.org','@graph':[
   {'@type':'Organization','@id':'https://digital-x-marketing.com/#organization',name:'Digital X',legalName:'Digital X Marketing',url:'https://digital-x-marketing.com/',email:'marketing@digital-x-marketing.com',telephone:'+387644383566',logo:'https://digital-x-marketing.com/assets/icon-512.png',founder:{'@type':'Organization',name:'Digital X'},publishingPrinciples:EDITORIAL_POLICY_URL,hasMerchantReturnPolicy:returnPolicy,sameAs:[...SAME_AS],address:{'@type':'PostalAddress',streetAddress:'Patriotske lige bb',addressLocality:'Sarajevo',postalCode:'71000',addressCountry:'BA'},geo:BUSINESS_GEO,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'17:00'}],priceRange:'199 KM - 3490 KM'},
   ...(p.id==='home'?[]:[{'@type':'WebSite','@id':'https://digital-x-marketing.com/#website',name:'Digital X',url:'https://digital-x-marketing.com/',publisher:{'@id':'https://digital-x-marketing.com/#organization'},inLanguage:'bs'}]),
-  {'@type':'WebPage','@id':canonical+'#page',url:canonical,name:title,description,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},about:{'@id':'https://digital-x-marketing.com/#organization'},dateModified:UPDATED_DATE,inLanguage:'bs'},
+  {'@type':'WebPage','@id':canonical+'#page',url:canonical,name:title,description,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},about:{'@id':'https://digital-x-marketing.com/#organization'},dateModified:updated,inLanguage:'bs'},
   ...(p.id==='home'?[]:[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Digital X',item:'https://digital-x-marketing.com/'},{'@type':'ListItem',position:2,name:p.name,item:canonical}]}]),
   ...(p.faq?.length?[{'@type':'FAQPage',mainEntity:p.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]:[]),
   ...(p.pillar&&!['work','services','about','eynna','star','designer','blog','contact','pricing','shop','examples'].includes(p.id)&&!p.id.startsWith('article-')&&!p.id.startsWith('product-')&&!p.id.startsWith('shop-')?[{'@type':'Service','@id':canonical+'#service',name:p.name,url:canonical,image:socialImage,description:p.intro,provider:{'@id':'https://digital-x-marketing.com/#organization'},areaServed:['BA','HR','RS','ME','DE','AT','CH'],...serviceOffer(p,canonical)}]:[])
@@ -115,7 +120,7 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  }
  if(article){
   const datePublished=articlePublishedDate(article);
-  schema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:article.title,description,image:[socialImage],datePublished,dateModified:UPDATED_DATE,inLanguage:'bs',author:{'@id':'https://digital-x-marketing.com/#organization'},publisher:{'@id':'https://digital-x-marketing.com/#organization'},publishingPrinciples:EDITORIAL_POLICY_URL,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},mainEntityOfPage:canonical});
+  schema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:article.title,description,image:[socialImage],datePublished,dateModified:updated,inLanguage:'bs',author:{'@id':'https://digital-x-marketing.com/#organization'},publisher:{'@id':'https://digital-x-marketing.com/#organization'},publishingPrinciples:EDITORIAL_POLICY_URL,isPartOf:{'@id':'https://digital-x-marketing.com/#website'},mainEntityOfPage:canonical});
  }
  // HowTo only where the guide itself publishes numbered steps: the steps are read from the article's own list.
  const steps=article&&howToSteps[article.id]?howTo(article,howToSteps[article.id]):null;

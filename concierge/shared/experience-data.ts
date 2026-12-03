@@ -396,14 +396,14 @@ export const posts = [
     "id": "ai-chatbot-vodic",
     "url": "/blog/ai-chatbot-vodic.html",
     "title": "AI chatbot za firme i tvrtke: šta radi i koliko košta",
-    "description": "Radnik koji ne spava — šta je i koliko košta.",
+    "description": "Kako provjeriti odgovore i predaju upita prije objave.",
     "meta": "AI · 5 min"
   },
   {
     "id": "ai-automatizacija-vodic",
     "url": "/blog/ai-automatizacija-vodic.html",
     "title": "AI automatizacija poslovanja: šta se može automatizovati",
-    "description": "Šest automatizacija koje se najbrže isplate.",
+    "description": "Šest primjera i računica za prvi probni proces.",
     "meta": "Automatizacija · 5 min"
   },
   {

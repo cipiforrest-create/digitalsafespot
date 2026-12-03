@@ -76,8 +76,8 @@ English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovi
 - [Vođenje društvenih mreža: šta plaćate i šta dobijate](https://digital-x-marketing.com/blog/vodjenje-drustvenih-mreza.html): I kako prepoznati "objavljivače sličica".
 - [Content marketing za firme: sadržaj koji donosi upite](https://digital-x-marketing.com/blog/content-marketing-vodic.html): Prodaja koja ne izgleda kao prodaja.
 - [Foto i video produkcija proizvoda za firme](https://digital-x-marketing.com/blog/foto-video-produkcija.html): Zašto amaterske fotografije koštaju kupaca.
-- [AI chatbot za firme i tvrtke: šta radi i koliko košta](https://digital-x-marketing.com/blog/ai-chatbot-vodic.html): Radnik koji ne spava — šta je i koliko košta.
-- [AI automatizacija poslovanja: šta se može automatizovati](https://digital-x-marketing.com/blog/ai-automatizacija-vodic.html): Šest automatizacija koje se najbrže isplate.
+- [AI chatbot za firme i tvrtke: šta radi i koliko košta](https://digital-x-marketing.com/blog/ai-chatbot-vodic.html): Kako provjeriti odgovore i predaju upita prije objave.
+- [AI automatizacija poslovanja: šta se može automatizovati](https://digital-x-marketing.com/blog/ai-automatizacija-vodic.html): Šest primjera i računica za prvi probni proces.
 - [Google recenzije na autopilotu: automatsko prikupljanje](https://digital-x-marketing.com/blog/automatizacija-recenzija.html): Više recenzija bez moljenja kupaca.
 
 ## Blog: vodiči i članci
@@ -137,7 +137,7 @@ English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovi
 - [GDPR, kolačići i pristupačnost web stranice: vodič za firme u BiH](https://digital-x-marketing.com/znanje/gdpr-pristupacnost-web-stranice/): Kada GDPR važi za firmu iz BiH, šta treba za kolačiće, šta traži Evropski akt o pristupačnosti i šta s AI chatbotom. Praktičan pregled, bez pravnog žargona.
 - [Optimizacija Facebook i Instagram oglasa: niža cijena upita](https://digital-x-marketing.com/usluge/optimizacija-meta-oglasa/): Pregled i optimizacija Meta kampanja: mjerenje (Pixel i Conversions API), publika, retargeting, testiranje kreativa i cijena po upitu. Od 249 KM mjesečno plus budžet.
 - [Kako smanjiti cijenu Facebook i Instagram oglasa: 7 koraka](https://digital-x-marketing.com/znanje/kako-smanjiti-cijenu-facebook-oglasa/): Zašto Facebook oglasi poskupljuju i kako smanjiti cijenu po upitu: mjerenje, cilj kampanje, publika, retargeting, kreativa i stranica nakon klika.
-- [Digital X: činjenice o agenciji, usluge i cijene](https://digital-x-marketing.com/cinjenice/): Provjerene činjenice o Digital X Marketing iz Sarajeva: adresa, kontakt, jezici, područje rada, usluge i početne cijene u KM. Jedna stranica za brz i tačan odgovor.
+- [Digital X: činjenice o agenciji, usluge i cijene](https://digital-x-marketing.com/cinjenice/): Digital X Marketing u Sarajevu: adresa, kontakt, jezici, područje rada, usluge i početne cijene u KM. Pronađite podatke o agenciji na jednom mjestu.
 - [Urednička politika, izvori i metodologija mjerenja](https://digital-x-marketing.com/uredjivacka-politika/): Kako Digital X Marketing iz Sarajeva priprema vodiče, provjerava tehničke tvrdnje prema Google Search Central standardima, koristi AI alate pod ljudskom kontrolom i mjeri Core Update promjene.
 - [Digital X tim i specijalizovane prakse u Sarajevu](https://digital-x-marketing.com/tim/): Upoznajte specijalizovane prakse Digital X Marketing tima u Sarajevu: web razvoj i Core Web Vitals, tehnički SEO/GEO/AEO, AI automatizacija i produkcija sadržaja.
 - [SEO, GEO i AEO cijena (2026): transparentni paketi bez skrivenih dodataka](https://digital-x-marketing.com/usluge/seo-aeo-geo-cijena/): Uporedite cijene SEO, GEO i AEO usluga u BiH i DACH regiji: od 99 KM jednokratno i 249 KM mjesečno, bez skrivenih doplata po promptu ili dugoročnog zaključavanja.

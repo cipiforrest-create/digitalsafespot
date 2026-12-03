@@ -177,7 +177,7 @@ export const localizedGuides = [
     de: {
       crumbs: [['Branchen', '/de/industrije/'], ['Zahnmedizin', '/de/industrije/stomatologija/']],
       eyebrow: 'BRANCHEN · ZAHNMEDIZIN',
-      title: 'Website für Zahnarztpraxen: Vertrauen vor dem ersten Anruf | Digital X',
+      title: 'Website für Zahnarztpraxen: Inhalte und Kontakt | Digital X',
       h1: 'Website für Zahnarztpraxen: Vertrauen vor dem ersten Anruf aufbauen',
       desc: 'Websites und lokales SEO für Zahnarztpraxen: Leistungen, Ärzteteam, Standort, Bewertungen und einfache Terminanfrage. Cinematic-Website mit KI-Assistent 499 KM.',
       keywords: ['zahnarzt website', 'zahnarztpraxis marketing', 'lokales seo zahnarzt'],

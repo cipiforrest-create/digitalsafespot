@@ -158,6 +158,7 @@
       "Da li svaka stranica treba video?",
       "Možemo li koristiti postojeće materijale?",
       "Koliko košta cinematic web stranica?",
+      "Kako odabrati prvi kadar za cinematic web stranicu?",
       "Da li animacije usporavaju stranicu?",
       "Da li Google može pročitati cinematic stranicu?",
       "Za koje djelatnosti cinematic web daje najbolji učinak?"
@@ -329,6 +330,7 @@
       "Prikazujete li ovdje moje stvarne rezultate?",
       "Možete li garantovati AI preporuku?",
       "Koliko pitanja i platformi pratite u jednom ciklusu?",
+      "Kako se iz izvještaja vidi razlika između spominjanja i citiranja?",
       "Zašto AI asistenti daju različite odgovore različitim ljudima?",
       "Šta radite kada vidimo da AI navodi netačne podatke o firmi?"
     ],
@@ -1123,7 +1125,8 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Šta je uključeno?",
-      "Mogu li prilagoditi paket?"
+      "Mogu li prilagoditi paket?",
+      "Šta pripremiti za probni razgovor s asistentom?"
     ],
     "links": [
       "shop-ai",
@@ -1315,7 +1318,8 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Šta je uključeno?",
-      "Mogu li prilagoditi paket?"
+      "Mogu li prilagoditi paket?",
+      "Šta trebamo pripremiti prije početka izrade?"
     ],
     "links": [
       "shop-web",
@@ -1339,7 +1343,8 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Šta je uključeno?",
-      "Mogu li prilagoditi paket?"
+      "Mogu li prilagoditi paket?",
+      "Kada je jedna landing stranica dovoljna?"
     ],
     "links": [
       "shop-web",
@@ -1363,7 +1368,8 @@
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",
     "questions": [
       "Šta je uključeno?",
-      "Mogu li prilagoditi paket?"
+      "Mogu li prilagoditi paket?",
+      "Koji paket odgovara mojoj stranici?"
     ],
     "links": [
       "shop-web",
@@ -1560,7 +1566,7 @@
     "id": "article-lokalni-seo-google-mapa",
     "preview": "/blog/lokalni-seo-google-mapa.html",
     "production": "/blog/lokalni-seo-google-mapa.html",
-    "title": "Google Maps za firme: kako provjeriti lokalnu vidljivost | Digital X",
+    "title": "Google Maps za firme: provjera vidljivosti | Digital X",
     "description": "Top 3 na mapi dobijaju većinu poziva.",
     "primaryIntent": "Lokalni SEO: kako biti među prvima na Google mapi",
     "secondaryKeywords": [
@@ -1685,8 +1691,8 @@
     "id": "article-ai-chatbot-vodic",
     "preview": "/blog/ai-chatbot-vodic.html",
     "production": "/blog/ai-chatbot-vodic.html",
-    "title": "AI chatbot za firme: cijena, primjeri i predaja upita | Digital X",
-    "description": "Radnik koji ne spava — šta je i koliko košta.",
+    "title": "AI chatbot za firme: cijena i predaja upita | Digital X",
+    "description": "Kako provjeriti odgovore i predaju upita prije objave.",
     "primaryIntent": "AI chatbot za firme i tvrtke: šta radi i koliko košta",
     "secondaryKeywords": [
       "AI chatbot za firme i tvrtke: šta radi i koliko košta",
@@ -1713,7 +1719,7 @@
     "preview": "/blog/ai-automatizacija-vodic.html",
     "production": "/blog/ai-automatizacija-vodic.html",
     "title": "AI automatizacija poslovanja: vodič i cijene | Digital X",
-    "description": "Šest automatizacija koje se najbrže isplate.",
+    "description": "Šest primjera i računica za prvi probni proces.",
     "primaryIntent": "AI automatizacija poslovanja: šta se može automatizovati",
     "secondaryKeywords": [
       "AI automatizacija poslovanja: šta se može automatizovati",

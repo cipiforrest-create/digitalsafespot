@@ -189,7 +189,7 @@ export const localizedServices = [
     de: {
       crumbs: [['Fakten über Digital X', '/de/cinjenice/']],
       eyebrow: 'DIGITAL X · FAKTEN',
-      title: 'Digital X Fakten: Agentur, Leistungen & Einstiegspreise | Digital X',
+      title: 'Digital X in Zahlen und Fakten: Leistungen und Preise',
       h1: 'Digital X in Fakten: wer wir sind, was wir tun und was es kostet',
       desc: 'Überprüfbare Fakten über Digital X Marketing in Sarajevo: Adresse, Kontakt, Sprachen, Einsatzgebiet, Leistungen und Einstiegspreise in KM und EUR.',
       keywords: ['digital x fakten', 'digital x marketing sarajevo', 'digitalagentur bosnien preise'],
