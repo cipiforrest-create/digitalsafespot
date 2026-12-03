@@ -4,7 +4,7 @@ import { writeGeneratedFile } from './write-generated-file.mjs';
 import {dirname} from 'node:path';
 import {createRequire} from 'node:module';
 import {load} from 'cheerio';
-import {NOINDEX_PATHS,filterGscSitemap} from '../lib/gsc-indexing.mjs';
+import {NOINDEX_PATHS,filterGscSitemap,removeHreflangLinks} from '../lib/gsc-indexing.mjs';
 import {enhanceServiceHtml,isServicePath,replaceLegacyServiceLinks,sourcePathForService} from '../lib/service-seo.mjs';
 import {addResponsiveImageCandidates,normalizeHeadingHierarchy,removeEmptyHeadings} from '../lib/site-seo.mjs';
 import {enhanceStructuredDataHtml} from '../lib/structured-data-fixes.mjs';
@@ -160,7 +160,10 @@ for(const file of htmlFiles('public')){
  // Merged pages: link straight to the page that replaced them.
  for(const [moved,target] of movedPageEntries())html=html.replaceAll(`href="${moved}"`,`href="${target}"`).replaceAll(`href="${origin}${moved}"`,`href="${origin}${target}"`);
  for(const lang of ['en','de'])for(const [legacy,clean] of localizedLegacy)html=html.replaceAll(`"/${lang}/${legacy}`,`"/${lang}/${clean}`).replaceAll(`${origin}/${lang}/${legacy}`,`${origin}/${lang}/${clean}`);
- if(!/^\/(en|de)\//.test(rel)&&!isLegacyRedirectPath(rel)&&!NOINDEX_PATHS.has(prettyPath)&&!/<link[^>]+hreflang=/i.test(html)&&existsSync(`public/en${rel}`)&&existsSync(`public/de${rel}`)){
+ // Category archives have at most one indexable locale. Excluded pages cannot form reciprocal clusters.
+ if(NOINDEX_PATHS.has(prettyPath)||staticNoindexExtras.has(prettyPath)||/^\/(?:(?:en|de)\/)?shop\/category\//.test(prettyPath)){
+  html=removeHreflangLinks(html);
+ }else if(!isExcludedFromSitemap(prettyPath)&&!/^\/(en|de)\//.test(rel)&&!/<link[^>]+hreflang=/i.test(html)&&existsSync(`public/en${rel}`)&&existsSync(`public/de${rel}`)){
   const pretty=prettyPath;
   const links=[['bs',pretty],['en',`/en${pretty}`],['de',`/de${pretty}`],['x-default',pretty]].map(([l,p])=>`<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('\n');
   html=html.replace(/<\/head>/i,`${links}\n</head>`);
