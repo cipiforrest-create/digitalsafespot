@@ -1,4 +1,14 @@
-const SITE_ORIGIN = 'https://digital-x-marketing.com';
+import {
+  CATEGORY_LABELS,
+  GMC_PRODUCTS,
+  SITE_ORIGIN,
+  formatDisplayBam,
+  formatDisplayEur,
+  minorToBamMajor,
+  minorToEurMajor,
+  productDetailsForLocale,
+} from './gmc-catalog.mjs';
+import { DIGITAL_SHIPPING_DETAILS, SERVICE_COUNTRIES, merchantReturnPolicy } from './entity-profile.mjs';
 
 const PRODUCT_GUIDES = {
   'web-presence': '/blog/koliko-kosta-web-stranica-bih.html',
@@ -13,6 +23,9 @@ const PRODUCT_GUIDES = {
   'speed-optimization': '/blog/brzina-sajta.html',
   'content-system': '/blog/content-marketing-vodic.html',
   'digital-partner': '/o-nama.html',
+  'smart-website-launch': '/blog/koliko-kosta-web-stranica-bih.html',
+  'landing-starter': '/blog/landing-stranica-vodic.html',
+  'site-care': '/blog/odrzavanje-sigurnost-vodic.html',
 };
 
 const PRODUCT_DEPTH = {
@@ -75,6 +88,21 @@ const PRODUCT_DEPTH = {
     bs: ['Za firme kojima ne treba još jedan izolovan projekat nego kontinuirano poboljšavanje weba, vidljivosti, sadržaja i automatizacije.', 'Prioritetni backlog, redovni ciklusi isporuke i jedan pregled šta trenutno najviše utiče na rast ili operativnu efikasnost.', 'Svaki ciklus počinje izborom nekoliko mjerljivih prioriteta umjesto paralelnog rada na svemu.', 'Predaja je kontinuirana: završeni taskovi, rezultati, otvoreni rizici i sljedeći prioritet su uvijek vidljivi.'],
     en: ['For businesses that do not need another isolated project, but ongoing improvement across web, visibility, content and automation.', 'A prioritized backlog, regular delivery cycles and one view of what currently matters most for growth or operating efficiency.', 'Each cycle starts by choosing a small number of measurable priorities instead of working on everything at once.', 'Delivery is continuous: completed work, outcomes, open risks and the next priority remain visible.'],
     de: ['Für Unternehmen, die kein weiteres Einzelprojekt, sondern kontinuierliche Verbesserung von Web, Sichtbarkeit, Content und Automation benötigen.', 'Priorisierter Backlog, regelmäßige Lieferzyklen und ein gemeinsamer Blick auf die aktuell wichtigsten Wachstums- oder Effizienzhebel.', 'Jeder Zyklus startet mit wenigen messbaren Prioritäten statt mit paralleler Arbeit an allem.', 'Die Lieferung ist kontinuierlich: erledigte Aufgaben, Ergebnisse, offene Risiken und der nächste Schwerpunkt bleiben sichtbar.'],
+  },
+  'smart-website-launch': {
+    bs: ['Za hotele, klinike, restorane i brendove koji žele upečatljiv prvi utisak i trenutan odgovor na upite 24/7.', 'Cinematic web stranica do pet responzivnih stranica uz uključen AI Lead Assistant tokom prva tri mjeseca rada.', 'Nakon kratkog briefa i prijema vaših materijala gradimo vizuelni tok, čist HTML, SEO osnovu i bazu odobrenih odgovora asistenta.', 'Predaja u roku 7–14 radnih dana uključuje objavljenu stranicu na vašoj domeni, aktiviranog asistenta i trajno vlasništvo nad kodom.'],
+    en: ['For hotels, clinics, hospitality and ambitious brands that want standout visual impact paired with 24/7 enquiry intake.', 'A custom cinematic website of up to five responsive pages with the AI Lead Assistant included for the first three months.', 'Once approved copy and visuals arrive, we build the scroll experience, clean indexable HTML, SEO baseline and grounded assistant answers.', 'Handover within 7–14 business days includes the live site on your domain, tested assistant escalation and full ownership of all files.'],
+    de: ['Für Hotels, Praxen, Gastronomie und Marken, die einen starken ersten Eindruck mit 24/7-Anfragenannahme verbinden möchten.', 'Eine individuelle Cinematic Website mit bis zu fünf responsiven Seiten inklusive KI-Lead-Assistent für die ersten drei Monate.', 'Nach Eingang Ihrer freigegebenen Inhalte erstellen wir Scroll-Erlebnis, sauberes HTML, Basis-SEO und geprüfte Assistent-Antworten.', 'Die Übergabe in 7–14 Werktagen umfasst die veröffentlichte Website auf Ihrer Domain, getestete Übergaben und volles Eigentum.'],
+  },
+  'landing-starter': {
+    bs: ['Za firme koje pokreću Google ili Meta oglase za jednu konkretnu uslugu, akciju ili proizvod.', 'Jedna fokusirana odredišna stranica s prodajnim tekstom, brzim mobilnim prikazom, kontakt formom i osnovnim on-page SEO-om.', 'Izdvajamo glavnu ponudu, prigovore kupaca i poziv na akciju kako posjetilac ne bi lutao kroz suvišne menije.', 'Predaja u roku 3–7 radnih dana uključuje objavljenu landing stranicu testiranu na telefonu i spremnu za mjerenje konverzija.'],
+    en: ['For businesses running Google or Meta ad campaigns around one specific service, promotion or product launch.', 'One focused conversion landing page with structured sales copy, fast mobile layout, lead capture form and basic on-page SEO.', 'We isolate the core value proposition, proof points and single CTA so paid ad traffic never gets lost in complex menus.', 'Handover within 3–7 business days delivers a mobile-tested page ready for GA4 and Meta Pixel conversion tracking.'],
+    de: ['Für Unternehmen, die Google- oder Meta-Kampagnen für genau eine Leistung, Aktion oder Produkteinführung schalten.', 'Eine fokussierte Zielseite mit strukturiertem Verkaufstext, schnellem Mobildesign, Anfrageformular und Basis-SEO.', 'Wir bündeln Nutzenversprechen, Vertrauenssignale und einen klaren Call-to-Action ohne ablenkende Hauptnavigation.', 'Die Übergabe in 3–7 Werktagen liefert eine mobil geprüfte Landingpage bereit für GA4- und Meta-Conversion-Tracking.'],
+  },
+  'site-care': {
+    bs: ['Za firme koje žele sigurnu, ažurnu i stalno dostupnu web stranicu bez brige o tehničkim kvarovima.', 'Redovna sigurnosna ažuriranja, automatski dnevni backup izvan servera, 24/7 nadzor dostupnosti i sitne mjesečne izmjene sadržaja.', 'Po aktivaciji provjeravamo trenutno stanje sajta, SSL certifikat i kontakt forme, te uključujemo dnevne kopije i monitoring.', 'Svaki mjesec dobijate miran rad stranice, brzu obnovu u slučaju kvara i fleksibilnost nadogradnje na AI ili automatizacijski paket.'],
+    en: ['For businesses that want a secure, up-to-date and continuously monitored website without worrying about technical downtime.', 'Scheduled security updates, automated daily off-server backups, 24/7 uptime checks and minor monthly text or photo edits.', 'Upon activation we audit current site health, SSL certificates and form delivery before enabling automated backups and alerts.', 'Ongoing monthly care keeps your site protected with same-day backup recovery and easy upgrades to AI or automation upkeep.'],
+    de: ['Für Unternehmen, die eine sichere, aktuelle und überwachte Website ohne Sorge vor technischen Ausfällen wünschen.', 'Regelmäßige Sicherheitsupdates, tägliche externe Backups, 24/7-Monitoring sowie kleine monatliche Text- oder Bildänderungen.', 'Beim Start prüfen wir Systemzustand, SSL-Zertifikat und Kontaktformulare und aktivieren tägliche Sicherungen samt Alarmierung.', 'Laufende Betreuung sichert schnellen Backup-Restore im Ernstfall sowie jederzeit mögliche Upgrades für KI- und Workflow-Pflege.'],
   },
 };
 
@@ -144,8 +172,95 @@ function replaceMeta(html, title, description) {
 
 function productStyle() {
   return `<style id="dx-second-layer-style">
-.dx-product-depth{max-width:1180px;margin:0 auto;padding:68px 24px}.dx-product-depth h2{margin:0 0 12px;font-size:clamp(1.8rem,4vw,3rem);line-height:1.08}.dx-product-depth>p{max-width:76ch;opacity:.78;line-height:1.7}.dx-product-depth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.dx-product-depth article{padding:22px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:16px;background:color-mix(in srgb,currentColor 4%,transparent)}.dx-product-depth h3{margin:0 0 8px;font-size:1rem}.dx-product-depth article p{margin:0;line-height:1.65;opacity:.82}.dx-product-depth-link{margin-top:22px}.dx-product-depth-link a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:720px){.dx-product-depth{padding:52px 20px}.dx-product-depth-grid{grid-template-columns:1fr}}
+.dx-product-depth,.dx-product-specs{max-width:1180px;margin:0 auto;padding:64px 24px}.dx-product-depth h2,.dx-product-specs h2{margin:0 0 12px;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.08}.dx-product-depth>p,.dx-product-specs>p{max-width:76ch;opacity:.82;line-height:1.7}.dx-product-depth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.dx-product-depth article,.dx-specs-card{padding:24px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:18px;background:color-mix(in srgb,currentColor 4%,transparent)}.dx-product-depth h3,.dx-specs-card h3{margin:0 0 10px;font-size:1.05rem}.dx-product-depth article p{margin:0;line-height:1.65;opacity:.84}.dx-product-depth-link{margin-top:22px}.dx-product-depth-link a,.dx-specs-policy a{color:inherit;text-decoration:underline;text-underline-offset:3px}.dx-specs-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:26px;align-items:start}.dx-specs-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}.dx-specs-meta li{font-size:.78rem;letter-spacing:.04em;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);opacity:.88}.dx-specs-highlights{margin:12px 0 0;padding-left:18px;display:grid;gap:8px;line-height:1.6;opacity:.9}.dx-specs-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.94rem}.dx-specs-table th,.dx-specs-table td{text-align:left;padding:10px 8px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);vertical-align:top}.dx-specs-table th{width:38%;opacity:.74;font-weight:600}.dx-order-box{display:grid;gap:12px}.dx-order-price{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:700;line-height:1.15}.dx-order-sub{font-size:.9rem;opacity:.78;margin:0}.dx-order-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;background:#f5f7fa;color:#050608;border:1px solid #f5f7fa;transition:opacity .18s ease}.dx-order-cta:hover{opacity:.9}.dx-specs-policy{font-size:.86rem;opacity:.78;line-height:1.6;margin:4px 0 0}@media(max-width:860px){.dx-specs-layout{grid-template-columns:1fr}}@media(max-width:720px){.dx-product-depth,.dx-product-specs{padding:48px 20px}.dx-product-depth-grid{grid-template-columns:1fr}}
 </style>`;
+}
+
+function buildProductSpecs(id, locale) {
+  const meta = GMC_PRODUCTS[id];
+  if (!meta) return '';
+  const details = productDetailsForLocale(id, locale);
+  const categoryName = CATEGORY_LABELS[meta.category]?.[locale] || meta.category;
+  const returnHref = localizePath('/otkazivanje-povrat.html', locale);
+  const checkoutHref = `${localizePath('/checkout/', locale)}?sku=${encodeURIComponent(meta.gmcId)}`;
+  const priced = meta.priceMinor !== null;
+  const bamText = priced ? formatDisplayBam(meta.priceMinor) : null;
+  const eurText = priced ? formatDisplayEur(meta.priceMinor, locale) : null;
+
+  const ui = {
+    bs: {
+      heading: 'Specifikacija paketa i direktna narudžba',
+      intro: 'Standardni obim isporuke, identifikatori proizvoda, uslovi povrata i direktno online naručivanje po objavljenoj cijeni.',
+      brand: 'Brend: Digital X',
+      stock: priced ? 'Status: Na stanju' : 'Status: Po obimu projekta',
+      highlightsTitle: 'Ključne stavke uključene u paket',
+      tableCaption: 'Tehničke i isporučne specifikacije paketa',
+      specCol: 'Stavka',
+      valCol: 'Vrijednost',
+      orderTitle: priced ? 'Standardni paket — fiksna cijena' : 'Individualna procjena obima',
+      pricePrimary: priced ? bamText : 'Procjena po zahtjevu',
+      priceSecondary: priced ? `Ekvivalent po fiksnom kursu (1 EUR = 1,95583 KM): ${eurText} · Digitalna isporuka: 0,00 KM` : 'Fiksna ponuda po fazama nakon pregleda zahtjeva · Digitalna isporuka: 0,00 KM',
+      cta: priced ? `Naruči paket (${bamText}) →` : 'Zatražite procjenu projekta ↓',
+      ctaHref: priced ? checkoutHref : '#strategy',
+      policy: 'Povrat i otkazivanje: 15 dana za odustanak kod ugovora na daljinu / puni povrat prije početka rada u skladu s dokumentom',
+      policyLink: 'Otkazivanje, povrat i reklamacije',
+    },
+    en: {
+      heading: 'Package specifications & direct online order',
+      intro: 'Published standard scope, Merchant product identifiers, delivery terms and direct online checkout with zero hidden shipping fees.',
+      brand: 'Brand: Digital X',
+      stock: priced ? 'Availability: In Stock' : 'Availability: Custom Scoped',
+      highlightsTitle: 'Key deliverables included in this package',
+      tableCaption: 'Technical and delivery package specifications',
+      specCol: 'Attribute',
+      valCol: 'Specification',
+      orderTitle: priced ? 'Standard package — published price' : 'Tailored milestone estimate',
+      pricePrimary: priced ? `${eurText} (${bamText})` : 'Custom estimate by scope',
+      priceSecondary: priced ? `Fixed BAM-to-EUR currency board rate (1 EUR = 1.95583 BAM) · Digital delivery: €0.00` : 'Fixed milestone proposal after requirements review · Digital delivery: €0.00',
+      cta: priced ? `Order Package (${eurText}) →` : 'Request Project Estimate ↓',
+      ctaHref: priced ? checkoutHref : '#strategy',
+      policy: 'Returns & cancellation: 15-day statutory cancellation window / full refund before work starts under our',
+      policyLink: 'Cancellation, Returns & Refunds Policy',
+    },
+    de: {
+      heading: 'Paketspezifikationen & direkte Online-Bestellung',
+      intro: 'Veröffentlichter Standardumfang, Produktkennungen, Lieferbedingungen und direkter Online-Bestellweg ohne versteckte Versandkosten.',
+      brand: 'Marke: Digital X',
+      stock: priced ? 'Verfügbarkeit: Auf Lager' : 'Verfügbarkeit: Nach Projektumfang',
+      highlightsTitle: 'Wichtige enthaltene Leistungsbausteine',
+      tableCaption: 'Technische Angaben und Lieferbedingungen',
+      specCol: 'Merkmal',
+      valCol: 'Angabe',
+      orderTitle: priced ? 'Standardpaket — veröffentlichter Preis' : 'Individuelle Phasenkalkulation',
+      pricePrimary: priced ? `${eurText} (${bamText})` : 'Preis auf Anfrage nach Umfang',
+      priceSecondary: priced ? `Fester Währungskurs (1 EUR = 1,95583 KM) · Digitale Bereitstellung: 0,00 €` : 'Festpreisangebot nach Anforderungsprüfung · Digitale Bereitstellung: 0,00 €',
+      cta: priced ? `Paket bestellen (${eurText}) →` : 'Projektkalkulation anfragen ↓',
+      ctaHref: priced ? checkoutHref : '#strategy',
+      policy: 'Widerruf & Stornierung: 15 Tage Rücktrittsfrist / volle Erstattung vor Arbeitsbeginn gemäß',
+      policyLink: 'Stornierung, Rücktritt & Rückerstattung',
+    },
+  }[locale];
+
+  const highlights = (meta.highlights[locale] || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+  const rows = details.map((d) => `<tr><th scope="row">${escapeHtml(d.name)}</th><td>${escapeHtml(d.value)}</td></tr>`).join('');
+
+  return `<section class="dx-product-specs" id="dx-product-specs" aria-labelledby="dx-product-specs-title">
+<h2 id="dx-product-specs-title">${escapeHtml(ui.heading)}</h2><p>${escapeHtml(ui.intro)}</p>
+<div class="dx-specs-layout">
+<div class="dx-specs-card">
+<ul class="dx-specs-meta"><li>SKU / MPN: ${escapeHtml(meta.gmcId)}</li><li>${escapeHtml(ui.brand)}</li><li>${escapeHtml(categoryName)}</li><li>${escapeHtml(ui.stock)}</li></ul>
+<h3>${escapeHtml(ui.highlightsTitle)}</h3>
+<ul class="dx-specs-highlights">${highlights}</ul>
+<table class="dx-specs-table"><caption class="sr-only">${escapeHtml(ui.tableCaption)}</caption><thead><tr><th scope="col">${escapeHtml(ui.specCol)}</th><th scope="col">${escapeHtml(ui.valCol)}</th></tr></thead><tbody>${rows}</tbody></table>
+</div>
+<div class="dx-specs-card dx-order-box">
+<h3>${escapeHtml(ui.orderTitle)}</h3>
+<div class="dx-order-price">${escapeHtml(ui.pricePrimary)}</div>
+<p class="dx-order-sub">${escapeHtml(ui.priceSecondary)}</p>
+<a class="dx-order-cta" href="${ui.ctaHref}">${escapeHtml(ui.cta)}</a>
+<p class="dx-specs-policy">${escapeHtml(ui.policy)} <a href="${returnHref}">${escapeHtml(ui.policyLink)}</a>.</p>
+</div>
+</div></section>`;
 }
 
 function buildProductDepth(id, locale) {
@@ -172,14 +287,95 @@ function buildProductDepth(id, locale) {
 </div><p class="dx-product-depth-link"><a href="${guide}">${labels[5]} →</a></p></section>`;
 }
 
+function eurShippingDetails() {
+  return {
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: '0.00', currency: 'EUR' },
+    shippingDestination: SERVICE_COUNTRIES.map((addressCountry) => ({ '@type': 'DefinedRegion', addressCountry })),
+    deliveryTime: DIGITAL_SHIPPING_DETAILS.deliveryTime,
+  };
+}
+
+function enrichProductJsonLd(html, id, locale, pathname) {
+  const meta = GMC_PRODUCTS[id];
+  if (!meta || meta.priceMinor === null) return html;
+  const canonical = `${SITE_ORIGIN}${pathname}`;
+  const checkoutUrl = `${SITE_ORIGIN}${localizePath('/checkout/', locale)}?sku=${meta.gmcId}`;
+  const bamPrice = minorToBamMajor(meta.priceMinor).toFixed(2);
+  const eurPrice = minorToEurMajor(meta.priceMinor).toFixed(2);
+  const returnPol = merchantReturnPolicy(locale);
+  const details = productDetailsForLocale(id, locale).map((d) => ({
+    '@type': 'PropertyValue',
+    name: d.name,
+    value: d.value,
+  }));
+  const images = meta.images.map((src) => `${SITE_ORIGIN}${src}`);
+  const categoryName = CATEGORY_LABELS[meta.category]?.[locale] || meta.category;
+
+  const bamOffer = {
+    '@type': 'Offer',
+    url: canonical,
+    priceCurrency: 'BAM',
+    price: bamPrice,
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    checkoutPageURLTemplate: checkoutUrl,
+    shippingDetails: DIGITAL_SHIPPING_DETAILS,
+    hasMerchantReturnPolicy: returnPol,
+    ...(meta.monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: bamPrice, priceCurrency: 'BAM', unitCode: 'MON' } } : {}),
+  };
+
+  const eurOffer = {
+    '@type': 'Offer',
+    url: canonical,
+    priceCurrency: 'EUR',
+    price: eurPrice,
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    checkoutPageURLTemplate: checkoutUrl,
+    shippingDetails: eurShippingDetails(),
+    hasMerchantReturnPolicy: returnPol,
+    ...(meta.monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: eurPrice, priceCurrency: 'EUR', unitCode: 'MON' } } : {}),
+  };
+
+  return html.replace(/<script\b([^>]*\bdata-page-schema\b[^>]*)>([\s\S]*?)<\/script>/i, (full, attrs, rawJson) => {
+    try {
+      const parsed = JSON.parse(rawJson.trim());
+      if (!Array.isArray(parsed['@graph'])) return full;
+      parsed['@graph'] = parsed['@graph'].map((node) => {
+        if (node?.['@type'] !== 'Product') return node;
+        return {
+          ...node,
+          name: meta.name[locale] || node.name,
+          description: meta.gmcDescription[locale] || node.description,
+          image: images,
+          sku: meta.gmcId,
+          mpn: meta.mpn,
+          productID: meta.gmcId,
+          category: categoryName,
+          brand: { '@type': 'Brand', name: 'Digital X' },
+          audience: { '@type': 'BusinessAudience', audienceType: 'Small and Medium Businesses (B2B)' },
+          additionalProperty: details,
+          offers: locale === 'bs' ? bamOffer : [eurOffer, bamOffer],
+        };
+      });
+      return `<script${attrs}>${JSON.stringify(parsed).replaceAll('<', '\\u003c')}</script>`;
+    } catch {
+      return full;
+    }
+  });
+}
+
 function enhanceProduct(html, pathname) {
   const id = productId(pathname);
   if (!id || !PRODUCT_DEPTH[id]) return html;
   const locale = localeForPath(pathname);
-  let out = stripBlockById(html, 'section', 'dx-product-depth');
+  let out = stripBlockById(html, 'section', 'dx-product-specs');
+  out = stripBlockById(out, 'section', 'dx-product-depth');
   out = stripBlockById(out, 'style', 'dx-second-layer-style');
   out = insertBeforeHeadClose(out, productStyle());
-  out = insertBeforeMainClose(out, buildProductDepth(id, locale));
+  out = insertBeforeMainClose(out, `${buildProductSpecs(id, locale)}\n${buildProductDepth(id, locale)}`);
+  out = enrichProductJsonLd(out, id, locale, pathname);
   return out;
 }
 
@@ -262,7 +458,6 @@ export function shouldEnhanceSecondLayerPath(pathname) {
 export function enhanceSecondLayerHtml(source, pathname) {
   if (typeof source !== 'string' || !shouldEnhanceSecondLayerPath(pathname)) return source;
   let html = source;
-  const locale = localeForPath(pathname);
 
   if (pathname === '/en/shop/' || pathname.startsWith('/en/shop/product/')) html = cleanEnglishShop(html);
   if (pathname === '/de/shop/' || pathname.startsWith('/de/shop/product/')) html = cleanGermanShop(html);

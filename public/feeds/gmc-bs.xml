@@ -1,0 +1,906 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Digital X Shop — Katalog paketa za Bosnu i Hercegovinu (BS / BAM)</title>
+    <link>https://digital-x-marketing.com/shop/</link>
+    <description>Zvanični Google Merchant Center katalog Digital X digitalnih i softverskih paketa u KM (BAM).</description>
+    <item>
+      <g:id>DX-WEB-SMART</g:id>
+      <g:title>Digital X Smart Website Launch — Cinematic web do 5 stranica + AI asistent (3 mj.)</g:title>
+      <g:description>Digitalni paket po principu ključ u ruke: izrada brze, mobilno prilagođene cinematic web stranice do pet stranica uz uključen AI Lead Assistant tokom prva tri mjeseca. Uključuje strukturu ponude, čist indeksabilan HTML, tehnički SEO, Schema.org strukturirane podatke, kontakt forme i predaju vlasništva. Planirana isporuka iznosi 7 do 14 radnih dana nakon prijema odobrenog sadržaja.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/smart-website-launch/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-WEB-SMART</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/media/review-2026/product-smart-website-launch.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-branding.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ai-chatbot.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>499.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-SMART</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>yes</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Web i E-commerce &gt; Cinematic web stranica + AI asistent</g:product_type>
+      <g:product_highlight>Cinematic web stranica do 5 responzivnih stranica spremna za mobilne i desktop uređaje</g:product_highlight>
+      <g:product_highlight>Uključen AI Lead Assistant za 24/7 prijem i kvalifikaciju upita prva 3 mjeseca</g:product_highlight>
+      <g:product_highlight>Čist indeksabilan HTML, osnovni tehnički SEO, Schema.org i kontakt forme</g:product_highlight>
+      <g:product_highlight>Plan isporuke 7–14 radnih dana nakon prijema sadržaja i materijala</g:product_highlight>
+      <g:product_highlight>Trajno vlasništvo klijenta nad domenom, kodom i objavljenom stranicom</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>7–14 radnih dana nakon prijema materijala</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratni paket (fiksna cijena)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-PREMIUM</g:id>
+      <g:title>Digital X Premium web prisustvo — Izrada poslovne web stranice, mobilni dizajn i SEO</g:title>
+      <g:description>Standardni digitalni paket za izradu poslovne prezentacijske web stranice za firme, ordinacije, kancelarije i uslužne djelatnosti. Obuhvata sadržajnu arhitekturu, moderan mobilni i desktop dizajn, brzo učitavanje, osnovni tehnički SEO, postavljanje analitike (GA4 uz saglasnost) i jasne putanje do upita ili poziva, uz uputstvo za osnovne izmjene.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/web-presence/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-WEB-PREMIUM</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-web.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-branding.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-speed.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>449.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-PREMIUM</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Web i E-commerce &gt; Poslovna prezentacijska web stranica</g:product_type>
+      <g:product_highlight>Strukturisana poslovna web stranica s jasnim prikazom usluga i kontakata</g:product_highlight>
+      <g:product_highlight>Responzivni Mobile-First dizajn optimizovan za brzo učitavanje</g:product_highlight>
+      <g:product_highlight>Uključeni osnovni tehnički SEO, meta oznake, sitemap i Schema.org podaci</g:product_highlight>
+      <g:product_highlight>Testirane kontakt forme i mjerenje ključnih konverzija u skladu sa saglasnošću</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>7–14 radnih dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratni standardni paket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-LANDING</g:id>
+      <g:title>Digital X Landing stranica — Fokusirana prodajna stranica s copyjem i kontakt formom</g:title>
+      <g:description>Namjenski digitalni paket za izradu jedne fokusirane odredišne (landing) stranice spremne za Google Ads, Meta Ads i direktne kampanje. Uključuje pisanje strukturisanog prodajnog teksta (naslov, prednosti, dokazi, ponuda), mobilno prilagođen dizajn bez odvraćanja pažnje, brzu kontakt formu, osnovni on-page SEO i pripremu događaja konverzije.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/landing-starter/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-WEB-LANDING</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/media/review-2026/product-landing-starter.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-landing.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-branding.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>199.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-LANDING</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Web i E-commerce &gt; Kampanjska landing stranica</g:product_type>
+      <g:product_highlight>Jedna fokusirana odredišna stranica usklađena s konkretnom ponudom ili oglasom</g:product_highlight>
+      <g:product_highlight>Uključen strukturisan prodajni copy, dizajn i prilagodba za mobilne telefone</g:product_highlight>
+      <g:product_highlight>Brza kontakt forma i dugmad za poziv spremni za praćenje konverzija</g:product_highlight>
+      <g:product_highlight>Osnovni on-page SEO, čisti meta podaci i brza isporuka za 3–7 radnih dana</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>3–7 radnih dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratni start paket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-ECOM</g:id>
+      <g:title>Digital X E-commerce Launch — Izrada web shopa do 50 proizvoda, naplata i dostava</g:title>
+      <g:description>Kompletan digitalni paket za pokretanje online prodavnice spremne za prodaju. Obuhvata strukturu kategorija, unos do 50 početnih proizvoda s varijantama i galerijama, podešavanje korpe, dostave i načina plaćanja (pouzeće, predračun i kartični procesor klijenta), tehnički e-commerce SEO, Product Schema.org podatke, testne narudžbe i obuku tima za upravljanje katalogom.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/ecommerce-launch/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-WEB-ECOM</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/portfolio-commerce.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/page-shop.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/category-web.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2490.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-ECOM</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Web i E-commerce &gt; Kompletan web shop sistem</g:product_type>
+      <g:product_highlight>Kompletna online trgovina s kategorijama i unosom do 50 početnih proizvoda</g:product_highlight>
+      <g:product_highlight>Podešena korpa, pravila dostave, stranice povrata i integracija plaćanja</g:product_highlight>
+      <g:product_highlight>Čisti Product i Offer strukturirani podaci spremni za Google i Merchant Center</g:product_highlight>
+      <g:product_highlight>Testirane narudžbe na mobitelu i desktopu uz praktičnu obuku vašeg tima</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>14–28 radnih dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratni e-commerce paket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>flagship</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-CARE</g:id>
+      <g:title>Digital X Održavanje stranice — Tehnička sigurnost, dnevni backup i 24/7 nadzor (1 mj.)</g:title>
+      <g:description>Jednomjesečni paket osnovnog tehničkog održavanja i zaštite poslovne web stranice bez dugoročne ugovorne obaveze. Obuhvata redovna sigurnosna ažuriranja sistema, dnevne rezervne kopije (off-site backup), 24/7 nadzor dostupnosti i SSL certifikata, provjeru ispravnosti kontakt formi te sitne mjesečne izmjene teksta ili slika (dostupne i nadogradnje uz AI asistenta ili automatizacije).</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/site-care/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-WEB-CARE</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/media/review-2026/product-site-care.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-maintenance.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-speed.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>49.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-CARE</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Web i E-commerce &gt; Tehničko održavanje i sigurnost weba</g:product_type>
+      <g:product_highlight>Redovna sigurnosna ažuriranja sistema i kontrola tehničke stabilnosti sajta</g:product_highlight>
+      <g:product_highlight>Automatske dnevne rezervne kopije (backup) izvan glavnog servera</g:product_highlight>
+      <g:product_highlight>24/7 nadzor dostupnosti domene, SSL certifikata i ispravnosti kontakt formi</g:product_highlight>
+      <g:product_highlight>Uključene sitne mjesečne izmjene sadržaja bez dugoročne ugovorne obaveze</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>Aktivacija u roku 1–2 radna dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Mjesečni ciklus bez ugovorne obaveze</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-commerce</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-GROWTH-SPEED</g:id>
+      <g:title>Digital X Speed optimizacija — Ubrzanje web stranice, Core Web Vitals i izvještaj</g:title>
+      <g:description>Jednokratni tehnički paket za ubrzanje postojeće web stranice bez promjene dizajna. Uključuje uvodno mjerenje uskih grla (LCP, INP, CLS), konverziju i kompresiju slika u WebP format, uklanjanje blokirajućih skripti i neiskorištenog koda, podešavanje keširanja i preload pravila, provjeru mobilne stabilnosti te dokumentovan izvještaj prije i poslije zahvata.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/speed-optimization/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-GROWTH-SPEED</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/blog-web-cost-v2.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-speed.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-maintenance.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>99.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-GROWTH-SPEED</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Vidljivost i rast &gt; Core Web Vitals i ubrzanje sajta</g:product_type>
+      <g:product_highlight>Tehnička dijagnostika i mjerenje brzine prije i poslije optimizacije</g:product_highlight>
+      <g:product_highlight>Optimizacija slika (WebP), fontova, skripti i pravila keširanja</g:product_highlight>
+      <g:product_highlight>Poboljšanje stabilnosti prikaza (CLS) i odziva na mobilnim uređajima</g:product_highlight>
+      <g:product_highlight>Zadržava postojeći vizuelni identitet uz isporuku za 2–5 radnih dana</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>2–5 radnih dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratni tehnički paket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Vidljivost &amp; rast</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-GROWTH-SEO</g:id>
+      <g:title>Digital X SEO · GEO · AEO paket — Tehnički SEO, Google Mape i AI struktura (1 mj.)</g:title>
+      <g:description>Jednomjesečni strukturisani paket za organsku vidljivost na Google pretrazi, Google Mapama i u AI odgovorima bez dugoročnog vezivanja ugovorom. Uključuje tehnički SEO pregled i popravke indeksiranja, usklađivanje Google Business profila, AEO formatiranje samostalnih odgovora, implementaciju JSON-LD Schema.org grafa i jasan izvještaj iz Google Search Consolea i GA4.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/seo-aeo/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-GROWTH-SEO</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-seo.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-local-seo.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-aeo.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>249.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-GROWTH-SEO</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Vidljivost i rast &gt; SEO, GEO i AEO optimizacija</g:product_type>
+      <g:product_highlight>Tehnički SEO pregled, popravka metapodataka, kanonskih URL-ova i sitemapa</g:product_highlight>
+      <g:product_highlight>Usklađivanje Google Business profila i lokalnih NAP signala za Google Mape</g:product_highlight>
+      <g:product_highlight>AEO struktura odgovora i JSON-LD Schema.org podaci usklađeni s tekstom</g:product_highlight>
+      <g:product_highlight>Transparentan mjesečni izvještaj iz Search Consolea bez ugovornog vezivanja</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>30-dnevni ciklus isporuke (prvi tehnički paket u 5 radnih dana)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>1-mjesečni paket bez ugovorne obaveze</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Vidljivost &amp; rast</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-GROWTH-ADS</g:id>
+      <g:title>Digital X Kampanje za rast — Postavka i vođenje Google i Meta oglasa uz tracking (1 mj.)</g:title>
+      <g:description>Jednomjesečni paket za profesionalno postavljanje, praćenje konverzija i optimizaciju Google Ads ili Meta Ads (Facebook/Instagram) kampanja na vašem vlastitom oglasnom nalogu. Uključuje plan strukture kampanje, izradu oglasnih poruka i vizuala, provjeru odredišne stranice, podešavanje GA4/GTM/Pixel događaja uz Consent Mode v2 te izvještaj o upitima (medijski budžet plaća se direktno platformi).</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/growth-campaigns/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-GROWTH-ADS</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-growth.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ads.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-social.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>249.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-GROWTH-ADS</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Vidljivost i rast &gt; Google i Meta oglasne kampanje</g:product_type>
+      <g:product_highlight>Kompletna struktura Google Search ili Meta (Facebook/Instagram) kampanja</g:product_highlight>
+      <g:product_highlight>Priprema oglasnih tekstova, vizuala i pregled odredišne landing stranice</g:product_highlight>
+      <g:product_highlight>Verifikacija GA4, Google Tag Manager i Pixel konverzija uz Consent Mode v2</g:product_highlight>
+      <g:product_highlight>Nalozi ostaju u vašem vlasništvu, bez ugovorne obaveze na 12 mjeseci</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>Postavka kampanje u 3–5 radnih dana + 30 dana optimizacije</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>1-mjesečni paket upravljanja (medijski budžet odvojeno)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Vidljivost &amp; rast</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-CONTENT-SYS</g:id>
+      <g:title>Digital X Sistem sadržaja — Mjesečni plan objava, copy, vizuali i Reels video (1 mj.)</g:title>
+      <g:description>Jednomjesečni produkcijski paket sadržaja za brendove i firme koje žele dosljedan nastup na društvenim mrežama i webu. Obuhvata izradu mjesečnog uredničkog kalendara prema pitanjima kupaca, pisanje prodajnih opisa (copy), dizajn brendiranih vizuala, montažu kratkih vertikalnih Reels video formata, organizovan proces odobravanja i pregled rezultata na kraju ciklusa.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/content-system/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-CONTENT-SYS</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-content.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-content.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-photo-video.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>249.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-CONTENT-SYS</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Sadržaj i brend &gt; Urednički sistem sadržaja i kratki video</g:product_type>
+      <g:product_highlight>Strukturisan 30-dnevni urednički kalendar vezan za vašu ponudu i pitanja kupaca</g:product_highlight>
+      <g:product_highlight>Pisanje tekstova (copy) i dizajn vizuala usklađenih s identitetom brenda</g:product_highlight>
+      <g:product_highlight>Uključena obrada i formatiranje kratkih vertikalnih videa (Reels / Shorts)</g:product_highlight>
+      <g:product_highlight>Jasan proces odobravanja materijala i pregled učinka na kraju mjeseca</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>Urednički kalendar u 5 radnih dana + 30-dnevna produkcija</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>1-mjesečni paket sadržaja bez ugovorne obaveze</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Sadržaj &amp; brend</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-BRAND-PARTNER</g:id>
+      <g:title>Digital X Digitalni partner — Integrisani mjesečni sprint za web, SEO, sadržaj i AI</g:title>
+      <g:description>Sveobuhvatni jednomjesečni digitalni sprint paket za firme i e-commerce brendove kojima treba jedan odgovoran tim za web razvoj, SEO/GEO/AEO vidljivost, kampanje, produkciju sadržaja i AI automatizaciju. Svaki 30-dnevni ciklus počinje prioritetnim backlogom s mjerljivim isporukama, redovnim sedmičnim pregledima i potpunom transparentnošću završenih zadataka.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/digital-partner/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-BRAND-PARTNER</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/custom-project-planning.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/page-about.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/category-growth.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>899.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-BRAND-PARTNER</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>yes</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Sadržaj i brend &gt; Integrisani web, SEO, oglasi i AI sistem</g:product_type>
+      <g:product_highlight>Jedan multidisciplinarni tim za web, SEO/AEO, oglase, sadržaj i automatizaciju</g:product_highlight>
+      <g:product_highlight>Prioritetni 30-dnevni backlog s unaprijed potvrđenim isporukama</g:product_highlight>
+      <g:product_highlight>Uključene kontinuirane tehničke nadogradnje sajta, analitike i konverzija</g:product_highlight>
+      <g:product_highlight>Redovni pregledi napretka i fleksibilna saradnja mjesec za mjesec</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>Kickoff i prioritetni backlog u 3 radna dana + 30-dnevni sprint</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>1-mjesečni integrisani sprint paket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Sadržaj &amp; brend</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>flagship</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-AUTO-STARTER</g:id>
+      <g:title>Digital X Automation Starter — Implementacija poslovnog workflowa za upite i CRM</g:title>
+      <g:description>Jednokratni paket za mapiranje, razvoj i testiranje jednog prioritetnog automatizovanog radnog toka u vašoj firmi u roku od 5 do 7 radnih dana. Povezuje postojeće alate (web forme, e-mail, kalendar, tabele, obavijesti ili CRM) uz kontrolu grešaka, pravila ljudske potvrde za osjetljive korake i pisano uputstvo za vaš tim.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/workflow-starter/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-AUTO-STARTER</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/automation-workflows.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ai-automation.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/reception-handoff.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>349.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-AUTO-STARTER</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Automatizacija &gt; Poslovni CRM i workflow paket</g:product_type>
+      <g:product_highlight>Jedan kompletan automatizovan proces od ulaznog okidača do zapisa u CRM-u ili zadatka</g:product_highlight>
+      <g:product_highlight>Povezuje vaše postojeće alate bez potrebe za zamjenom softvera</g:product_highlight>
+      <g:product_highlight>Ugrađena kontrola grešaka, ponovni pokušaji i tačke za ljudsko odobrenje</g:product_highlight>
+      <g:product_highlight>Isporuka za 5–7 radnih dana uz testirane scenarijima i uputstvo za tim</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>5–7 radnih dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratni softverski paket automatizacije</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Automatizacija</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-AUTO-REVIEW</g:id>
+      <g:title>Digital X Sistem recenzija — Automatski zahtjev i praćenje Google recenzija klijenata</g:title>
+      <g:description>Softverski paket za automatsko i potpuno usklađeno prikupljanje recenzija stvarnih klijenata nakon završene usluge ili isporuke. Uključuje povezivanje okidača završene usluge, personalizovane predloške poruka s direktnim Google Business linkom, pravila vremena slanja bez spamovanja, mogućnost ručnog izuzeća te evidenciju poslanih zahtjeva u skladu s Google pravilima.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/review-engine/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-AUTO-REVIEW</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/blog-aeo.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-reviews.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/reception-handoff.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>199.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-AUTO-REVIEW</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; Automatizacija &gt; Softverski sistem za Google recenzije</g:product_type>
+      <g:product_highlight>Automatski šalje personalizovan zahtjev za recenziju nakon obavljene usluge</g:product_highlight>
+      <g:product_highlight>Direktan link na vaš Google Business profil uz pravila slanja bez spama</g:product_highlight>
+      <g:product_highlight>100% usklađeno s Google pravilima — bez zabranjenog filtriranja ocjena</g:product_highlight>
+      <g:product_highlight>Brza postavka u 3–5 radnih dana uz šablone poruka i pregled rezultata</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>3–5 radnih dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratna postavka sistema (+ opcionalno održavanje)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Automatizacija</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-AI-CONCIERGE</g:id>
+      <g:title>Digital X AI prodajni asistent — 24/7 AI Concierge za web stranicu i kvalifikaciju upita</g:title>
+      <g:description>Implementacijski paket za postavljanje AI prodajnog asistenta na vašu web stranicu ili web shop koji 24/7 odgovara isključivo iz vašeg odobrenog cjenovnika, usluga i pravila poslovanja na pet jezika (BS/HR/SR, EN, DE). Uključuje strukturisanje baze znanja, zaštitu od izmišljanja cijena, kvalifikaciju potreba kupca i predaju preglednog sažetka prodajnom timu.</g:description>
+      <g:link>https://digital-x-marketing.com/shop/product/ai-concierge/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/checkout/?sku=DX-AI-CONCIERGE</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/blog-ai-assistant.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ai-chatbot.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/reception-handoff.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>490.00 BAM</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-AI-CONCIERGE</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Softver i digitalni paketi &gt; AI sistemi &gt; AI prodajni asistent za web stranicu</g:product_type>
+      <g:product_highlight>Odgovara kupcima 24/7 na pet jezika isključivo iz vaše odobrene baze ponude</g:product_highlight>
+      <g:product_highlight>Automatska zaštita od izmišljanja cijena, popusta i neprovjerenih obećanja</g:product_highlight>
+      <g:product_highlight>Kvalifikuje upit posjetioca i predaje strukturisan sažetak vašem timu</g:product_highlight>
+      <g:product_highlight>Isporuka za 5–10 radnih dana s testiranim scenarijima i fallback pravilima</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Način isporuke</g:attribute_name>
+        <g:attribute_value>Elektronska digitalna isporuka i predaja pristupa (0,00 KM)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Planirani rok</g:attribute_name>
+        <g:attribute_value>5–10 radnih dana</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Model obračuna</g:attribute_name>
+        <g:attribute_value>Jednokratna implementacija (+ opcionalno održavanje)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Podržani jezici</g:attribute_name>
+        <g:attribute_value>Bosanski, hrvatski, srpski, engleski i njemački</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Isporuka i obim</g:section_name>
+        <g:attribute_name>Vlasništvo i predaja</g:attribute_name>
+        <g:attribute_value>Klijent zadržava 100% vlasništva nad domenom, kodom i nalozima</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>BA</g:country>
+        <g:service>Digitalna isporuka (BiH)</g:service>
+        <g:price>0.00 BAM</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>AI sistemi</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>BAM</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+  </channel>
+</rss>

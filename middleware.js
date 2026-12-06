@@ -62,7 +62,7 @@ function next() {
 export const config = {
   runtime: "edge",
   matcher: [
-    "/((?!api/|assets/|media/|fonts/|css/|js/|lib/|cinematic-shared/|_vercel/|.*\\.(?:png|jpg|jpeg|webp|avif|gif|svg|ico|woff2?|ttf|mp4|webm|pdf)$).*)",
+    "/((?!api/|feeds/|assets/|media/|fonts/|css/|js/|lib/|cinematic-shared/|_vercel/|.*\\.(?:png|jpg|jpeg|webp|avif|gif|svg|ico|woff2?|ttf|mp4|webm|pdf)$).*)",
   ],
 };
 

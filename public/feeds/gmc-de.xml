@@ -1,0 +1,1257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Digital X Shop — DACH Produktdaten-Feed (DE / EUR)</title>
+    <link>https://digital-x-marketing.com/de/shop/</link>
+    <description>Offizieller Google Merchant Center Produktdaten-Feed für Digital X Website-, E-Commerce-, SEO/AEO- und KI-Pakete (EUR).</description>
+    <item>
+      <g:id>DX-WEB-SMART</g:id>
+      <g:title>Digital X Smart Website Launch — Cinematic Website bis 5 Seiten + KI-Lead-Assistent</g:title>
+      <g:description>Schlüsselfertiges Website- und KI-Paket von Digital X: individuelle Cinematic Website mit bis zu fünf responsiven Seiten inklusive KI-Lead-Assistent für die ersten drei Monate. Enthält klare Seitenarchitektur, sauberes indexierbares HTML, technisches Basis-SEO, Schema.org-Daten, Kontaktformulare und vollständige Eigentumsübergabe innerhalb von 7 bis 14 Werktagen nach Inhaltseingang.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/smart-website-launch/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-WEB-SMART</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/media/review-2026/product-smart-website-launch.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-branding.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ai-chatbot.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>255.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-SMART</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>yes</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Web &amp; E-Commerce &gt; Cinematic Website + KI-Assistent</g:product_type>
+      <g:product_highlight>Responsive Cinematic Website mit bis zu 5 Seiten für Smartphone und Desktop</g:product_highlight>
+      <g:product_highlight>Inklusive KI-Lead-Assistent für 24/7-Anfragenannahme in den ersten 3 Monaten</g:product_highlight>
+      <g:product_highlight>Sauberes indexierbares HTML, technisches Basis-SEO, Schema.org und Anfrageformulare</g:product_highlight>
+      <g:product_highlight>Geplante Umsetzung in 7–14 Werktagen nach Bereitstellung der Inhalte</g:product_highlight>
+      <g:product_highlight>Vollständiges Kundeneigentum an Domain, Website-Dateien und Analyse-Konten</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>7–14 Werktage nach Inhaltseingang</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmaliges Komplettpaket (Festpreis)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-Commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-PREMIUM</g:id>
+      <g:title>Digital X Premium-Webauftritt — Unternehmenswebsite-Paket mit Mobile-UX &amp; Basis-SEO</g:title>
+      <g:description>Standardpaket zur Erstellung einer professionellen Unternehmenswebsite für Firmen, Praxen, Kanzleien und Dienstleister. Umfasst klare Angebotsstruktur, responsives Mobile-First-Design, schnelle Ladezeiten, technisches Basis-SEO, datenschutzkonformes Analyse-Setup, geprüfte Kontaktwege sowie eine Übergabedokumentation.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/web-presence/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-WEB-PREMIUM</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-web.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-branding.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-speed.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>230.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-PREMIUM</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Web &amp; E-Commerce &gt; Unternehmenswebsite-Paket</g:product_type>
+      <g:product_highlight>Strukturierte Unternehmenswebsite mit klarer Leistungsdarstellung und Kontaktwegen</g:product_highlight>
+      <g:product_highlight>Responsives Mobile-First-Design mit Fokus auf schnelle Ladezeiten</g:product_highlight>
+      <g:product_highlight>Inklusive technischem Basis-SEO, Metadaten, Sitemap und Schema.org-Auszeichnung</g:product_highlight>
+      <g:product_highlight>Geprüfte Anfrageformulare, Telefon-Links und einwilligungskonformes Tracking</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>7–14 Werktage</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmaliges Standardpaket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-Commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-LANDING</g:id>
+      <g:title>Digital X Kampagnen-Landingpage — Verkaufsstarke Zielseite mit Copy &amp; Anfrageformular</g:title>
+      <g:description>Fokussiertes Landingpage-Paket von Digital X für Google-Ads-, Meta-Ads- und Angebotskampagnen. Enthält strukturierten Verkaufstext, ablenkungsfreies Mobile-First-Layout, schnelle Ladezeit, geprüftes Anfrageformular, Basis-SEO-Metadaten sowie Vorbereitung für GA4- und Meta-Pixel-Conversion-Events.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/landing-starter/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-WEB-LANDING</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/media/review-2026/product-landing-starter.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-landing.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-branding.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>102.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-LANDING</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Web &amp; E-Commerce &gt; Kampagnen-Landingpage-Paket</g:product_type>
+      <g:product_highlight>Zielgerichtete Landingpage für genau ein Kernangebot oder eine Werbekampagne</g:product_highlight>
+      <g:product_highlight>Inklusive strukturiertem Verkaufstext und mobilem Conversion-Layout</g:product_highlight>
+      <g:product_highlight>Integriertes Anfrageformular und Anruf-Buttons vorbereitet für Conversion-Tracking</g:product_highlight>
+      <g:product_highlight>Basis-SEO-Metadaten und schnelle Bereitstellung in 3–7 Werktagen</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>3–7 Werktage</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmaliges Starterpaket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-Commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-ECOM</g:id>
+      <g:title>Digital X E-Commerce Launch — Kompletter Onlineshop bis 50 Produkte, Checkout &amp; Versand</g:title>
+      <g:description>Schlüsselfertiges Onlineshop-Paket von Digital X inklusive Kategorienstruktur, Einrichtung von bis zu 50 Startprodukten mit Varianten und Galerien, Warenkorb- und Checkout-Konfiguration, Versand- und Zahlungsanbindung, Product-Schema.org-Daten, vollständigen Testbestellungen sowie praxisnaher Admin-Schulung für Ihr Team.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/ecommerce-launch/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-WEB-ECOM</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/portfolio-commerce.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/page-shop.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/category-web.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1273.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-ECOM</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Web &amp; E-Commerce &gt; Schlüsselfertiges Onlineshop-Paket</g:product_type>
+      <g:product_highlight>Vollständiger Onlineshop mit Kategoriestruktur und bis zu 50 Startprodukten</g:product_highlight>
+      <g:product_highlight>Eingerichteter Warenkorb, Versandregeln, Rückgaberichtlinien und Zahlungs-Checkout</g:product_highlight>
+      <g:product_highlight>Sauberes Product- und Offer-Schema.org für Google Suche und Shopping</g:product_highlight>
+      <g:product_highlight>Geprüfte Testbestellungen auf Mobilgeräten und Desktop inklusive Admin-Schulung</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>14–28 Werktage</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmaliges Onlineshop-Komplettpaket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-Commerce</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>flagship</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-WEB-CARE</g:id>
+      <g:title>Digital X Website-Wartung Basis — Sicherheitsupdates, tägliche Backups &amp; Monitoring (1 M)</g:title>
+      <g:description>Einmonatiges Basispaket für technische Website-Wartung und Sicherheit von Digital X ohne langfristige Vertragsbindung. Umfasst regelmäßige Sicherheitsupdates, tägliche externe Backups, 24/7-Erreichbarkeits- und SSL-Überwachung, Funktionsprüfung der Kontaktformulare sowie kleine monatliche Text- oder Bildanpassungen.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/site-care/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-WEB-CARE</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/media/review-2026/product-site-care.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-maintenance.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-speed.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>25.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-WEB-CARE</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Web &amp; E-Commerce &gt; Website-Sicherheit &amp; Wartungspaket</g:product_type>
+      <g:product_highlight>Regelmäßige Sicherheitsupdates und laufende Prüfung der technischen Stabilität</g:product_highlight>
+      <g:product_highlight>Automatische tägliche externe Backups für schnelle Wiederherstellung</g:product_highlight>
+      <g:product_highlight>24/7-Monitoring von Erreichbarkeit, SSL-Zertifikat und Kontaktformularen</g:product_highlight>
+      <g:product_highlight>Kleine monatliche Inhaltsanpassungen inklusive — monatlich flexibel kündbar</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>Aktivierung innerhalb von 1–2 Werktagen</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>1-Monats-Wartungszyklus (ohne Bindung)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Web &amp; E-Commerce</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-GROWTH-SPEED</g:id>
+      <g:title>Digital X Speed-Optimierung — Ladezeit-Beschleunigung, Core Web Vitals &amp; Prüfbericht</g:title>
+      <g:description>Einmaliges technisches Performance-Paket von Digital X zur Beschleunigung Ihrer bestehenden Website ohne Designänderung. Umfasst Vorab-Messung der Core Web Vitals (LCP, INP, CLS), WebP-Bildoptimierung, Bereinigung blockierender Skripte, Caching-Konfiguration, mobile Layout-Stabilisierung sowie einen Vorher/Nachher-Bericht.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/speed-optimization/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-GROWTH-SPEED</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/blog-web-cost-v2.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-speed.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-maintenance.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>51.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-GROWTH-SPEED</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>318</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Sichtbarkeit &amp; Wachstum &gt; Ladezeit- &amp; Core-Web-Vitals-Paket</g:product_type>
+      <g:product_highlight>Dokumentierte Vorher/Nachher-Messung der Core Web Vitals (LCP, INP, CLS)</g:product_highlight>
+      <g:product_highlight>WebP-Bildkomprimierung, Font-Preloading, Skript-Bereinigung und Caching</g:product_highlight>
+      <g:product_highlight>Behebt mobile Layout-Verschiebungen ohne Änderung Ihres bestehenden Designs</g:product_highlight>
+      <g:product_highlight>Schnelle Umsetzung in 2–5 Werktagen inklusive technischem Abschlussbericht</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>2–5 Werktage</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmaliges Technik-Optimierungspaket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Sichtbarkeit &amp; Wachstum</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-GROWTH-SEO</g:id>
+      <g:title>Digital X SEO-, GEO- &amp; AEO-Paket — Technisches SEO, Google Maps &amp; Schema-Setup (1 M)</g:title>
+      <g:description>Einmonatiges strukturiertes SEO-, GEO- und AEO-Leistungspaket von Digital X ohne langfristige Vertragsbindung. Enthält technisches SEO- und Indexierungs-Audit, Optimierung des Google-Unternehmensprofils, AEO-Antwortblöcke, validiertes JSON-LD-Schema.org-Markup sowie einen transparenten Search-Console- und GA4-Bericht.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/seo-aeo/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-GROWTH-SEO</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-seo.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-local-seo.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-aeo.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>127.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-GROWTH-SEO</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Sichtbarkeit &amp; Wachstum &gt; SEO-, GEO- &amp; AEO-Optimierungspaket</g:product_type>
+      <g:product_highlight>Technisches SEO-Audit für Indexierung, Metadaten, Canonicals und XML-Sitemaps</g:product_highlight>
+      <g:product_highlight>Abstimmung von Google-Unternehmensprofil und lokalen NAP-Signalen für Maps</g:product_highlight>
+      <g:product_highlight>Klare AEO-Antwortstruktur und validierte JSON-LD-Schema.org-Daten</g:product_highlight>
+      <g:product_highlight>Nachvollziehbarer Monatsbericht aus Search Console &amp; GA4 ohne Vertragsbindung</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>30-Tage-Lieferzyklus (Technik-Audit in 5 Werktagen)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>1-Monats-Leistungspaket (ohne Bindung)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Sichtbarkeit &amp; Wachstum</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-GROWTH-ADS</g:id>
+      <g:title>Digital X Wachstumskampagnen — Google- &amp; Meta-Ads-Setup, Creatives &amp; Tracking (1 M)</g:title>
+      <g:description>Einmonatiges Paket für Aufbau, Conversion-Tracking und Optimierung von Google-Ads- und Meta-Ads-Kampagnen (Facebook/Instagram) in Ihrem eigenen Werbekonto ohne Vertragsbindung. Enthält Kampagnenarchitektur, Anzeigentexte und Creatives, Zielseiten-Check, Consent-Mode-v2-Tracking sowie einen transparenten Ergebnisbericht (Mediabudget direkt an Plattform).</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/growth-campaigns/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-GROWTH-ADS</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-growth.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ads.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-social.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>127.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-GROWTH-ADS</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Sichtbarkeit &amp; Wachstum &gt; Google- &amp; Meta-Kampagnenpaket</g:product_type>
+      <g:product_highlight>Klare Kampagnenstruktur für Google Search oder Meta (Facebook/Instagram)</g:product_highlight>
+      <g:product_highlight>Inklusive Anzeigentexten, Creative-Aufbereitung und Zielseiten-Prüfung</g:product_highlight>
+      <g:product_highlight>Geprüftes GA4-, Tag-Manager- und Pixel-Tracking mit Consent Mode v2</g:product_highlight>
+      <g:product_highlight>Werbekonten bleiben vollständig in Ihrem Eigentum — ohne Jahresbindung</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>Kampagnen-Setup in 3–5 Werktagen + 30-Tage-Zyklus</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>1-Monats-Kampagnenpaket (Werbebudget direkt an Plattform)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Sichtbarkeit &amp; Wachstum</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-CONTENT-SYS</g:id>
+      <g:title>Digital X Content-System — Redaktionsplan, Copywriting, Visuals &amp; Reels-Paket (1 M)</g:title>
+      <g:description>Einmonatiges Content-Produktionspaket von Digital X für Unternehmen, die einen konsistenten Markenauftritt ohne leere Seiten wünschen. Liefert einen strukturierten 30-Tage-Redaktionsplan, kaufnahe Texte, gebrandete Grafiken, fertig geschnittene vertikale Reels-Kurzvideos, klaren Freigabeablauf und Monatsauswertung.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/content-system/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-CONTENT-SYS</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/service-content.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-content.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-photo-video.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>127.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-CONTENT-SYS</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Content &amp; Marke &gt; Monatliches Content- &amp; Reels-System</g:product_type>
+      <g:product_highlight>Strukturierter 30-Tage-Redaktionsplan entlang Ihrer Angebote und Kundenfragen</g:product_highlight>
+      <g:product_highlight>Individuelles Copywriting und konsistentes visuelles Markendesign</g:product_highlight>
+      <g:product_highlight>Kanalgerecht aufbereitete vertikale Kurzvideos für Reels und Shorts</g:product_highlight>
+      <g:product_highlight>Klarer Freigabeprozess und übersichtliche Auswertung am Monatsende</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>Redaktionsplan in 5 Werktagen + 30-Tage-Paket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>1-Monats-Content-Paket (ohne Bindung)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Content &amp; Marke</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-BRAND-PARTNER</g:id>
+      <g:title>Digital X Digitaler Partner — Integrierter Monats-Sprint für Web, SEO/AEO, Content &amp; KI</g:title>
+      <g:description>Ganzheitliches 30-Tage-Digitalpaket von Digital X, das Webentwicklung, SEO/GEO/AEO-Sichtbarkeit, Kampagnen, Content-Produktion und KI-Automatisierung in einem verantwortlichen Team vereint. Gesteuert über einen priorisierten monatlichen Backlog mit klaren Lieferergebnissen, regelmäßigen Reviews und vollem Eigentum an allen Ergebnissen.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/digital-partner/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-BRAND-PARTNER</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/custom-project-planning.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/page-about.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/category-growth.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>460.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-BRAND-PARTNER</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>yes</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Content &amp; Marke &gt; Integriertes Web-, SEO- &amp; KI-Sprintpaket</g:product_type>
+      <g:product_highlight>Ein verantwortliches Team für Web, SEO/AEO, Kampagnen, Content und KI</g:product_highlight>
+      <g:product_highlight>Priorisierter 30-Tage-Backlog mit klar definierten Lieferergebnissen</g:product_highlight>
+      <g:product_highlight>Laufende Weiterentwicklung von Website, Tracking und Automatisierungen inklusive</g:product_highlight>
+      <g:product_highlight>Transparente Sprint-Dokumentation ohne mehrjährige Vertragsbindung</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>Kickoff &amp; Backlog in 3 Werktagen + 30-Tage-Sprint</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>1-Monats-Komplettsprint über alle Disziplinen</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Content &amp; Marke</g:custom_label_0>
+      <g:custom_label_1>monthly_cycle</g:custom_label_1>
+      <g:custom_label_2>flagship</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-AUTO-STARTER</g:id>
+      <g:title>Digital X Automation Starter — Schlüsselfertiger Geschäfts-Workflow für Leads &amp; CRM</g:title>
+      <g:description>Einmaliges Workflow-Automatisierungspaket von Digital X mit Bereitstellung in 5 bis 7 Werktagen. Analysiert, baut und testet einen priorisierten Prozess zwischen Webformularen, E-Mail, Kalender, Tabellen, Team-Benachrichtigungen oder CRM – inklusive Fehlerprotokollierung, Freigabepunkten und Betriebsanleitung.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/workflow-starter/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-AUTO-STARTER</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/automation-workflows.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ai-automation.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/reception-handoff.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>178.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-AUTO-STARTER</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Automatisierung &gt; CRM- &amp; Prozess-Workflow-Paket</g:product_type>
+      <g:product_highlight>Ein durchgängiger Workflow vom Auslöser bis zum CRM-Eintrag oder Task</g:product_highlight>
+      <g:product_highlight>Verbindet Ihre vorhandenen Tools ohne aufwendigen Softwarewechsel</g:product_highlight>
+      <g:product_highlight>Integrierte Fehlerbehandlung, Wiederholungslogik und menschliche Freigabepunkte</g:product_highlight>
+      <g:product_highlight>Bereitstellung in 5–7 Werktagen inklusive Testszenarien und Team-Anleitung</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>5–7 Werktage</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmaliges Workflow-Implementierungspaket</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Automatisierung</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-AUTO-REVIEW</g:id>
+      <g:title>Digital X Bewertungssystem — Automatischer Workflow für Google-Kundenbewertungen</g:title>
+      <g:description>Schlüsselfertige Einrichtung eines regelkonformen Systems für Google-Kundenbewertungen durch Digital X (ohne verbotenes Review-Gating). Verbindet abgeschlossene Termine oder Bestellungen mit zeitgesteuerten, persönlichen Nachrichten inklusive direktem Google-Bewertungslink, Abmeldemöglichkeit und Rücklaufübersicht.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/review-engine/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-AUTO-REVIEW</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/blog-aeo.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-reviews.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/reception-handoff.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>102.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-AUTO-REVIEW</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; Automatisierung &gt; Automatisches Kundenbewertungs-System</g:product_type>
+      <g:product_highlight>Versendet automatisch freundliche Bewertungsanfragen nach erbrachter Leistung</g:product_highlight>
+      <g:product_highlight>Direkter Link zum Google-Unternehmensprofil mit Timing- und Opt-out-Regeln</g:product_highlight>
+      <g:product_highlight>100 % richtlinienkonform — kein verbotenes Filtern kritischer Stimmen</g:product_highlight>
+      <g:product_highlight>Einrichtung in 3–5 Werktagen inklusive Nachrichtenvorlagen und Übersicht</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>3–5 Werktage</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmalige Systemeinrichtung (Wartung optional)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>Automatisierung</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>entry</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+    <item>
+      <g:id>DX-AI-CONCIERGE</g:id>
+      <g:title>Digital X KI-Verkaufsassistent (AI Concierge) — 24/7-Website-Assistent &amp; Lead-Qualifizierung</g:title>
+      <g:description>Schlüsselfertiges Implementierungspaket für einen KI-Verkaufsassistenten auf Ihrer Website oder im Onlineshop. Beantwortet Besucherfragen 24/7 in fünf Sprachen (Deutsch, Englisch, BKS) strikt anhand Ihrer freigegebenen Preislisten und Regeln – inklusive Wissensstrukturierung, Preis-Schutzregeln, Lead-Qualifizierung und Übergabe an Ihr Team.</g:description>
+      <g:link>https://digital-x-marketing.com/de/shop/product/ai-concierge/</g:link>
+      <g:checkout_link_template>https://digital-x-marketing.com/de/checkout/?sku=DX-AI-CONCIERGE</g:checkout_link_template>
+      <g:image_link>https://digital-x-marketing.com/assets/images/blog-ai-assistant.webp</g:image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/blog-ai-chatbot.webp</g:additional_image_link>
+      <g:additional_image_link>https://digital-x-marketing.com/media/review-2026/reception-handoff.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>251.00 EUR</g:price>
+      <g:brand>Digital X</g:brand>
+      <g:mpn>DX-AI-CONCIERGE</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>new</g:condition>
+      <g:adult>no</g:adult>
+      <g:is_bundle>no</g:is_bundle>
+      <g:google_product_category>5300</g:google_product_category>
+      <g:product_type>Software &amp; Digitale Pakete &gt; KI-Systeme &gt; KI-Verkaufs- &amp; Anfrageassistent für Websites</g:product_type>
+      <g:product_highlight>Antwortet 24/7 in fünf Sprachen strikt auf Basis Ihrer freigegebenen Daten</g:product_highlight>
+      <g:product_highlight>Integrierte Prüfregeln verhindern erfundene Preise oder falsche Zusagen</g:product_highlight>
+      <g:product_highlight>Qualifiziert Anfragen und übergibt strukturierte Zusammenfassungen ans Team</g:product_highlight>
+      <g:product_highlight>Bereitstellung in 5–10 Werktagen inklusive Testszenarien und Übergaberegeln</g:product_highlight>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Bereitstellungsart</g:attribute_name>
+        <g:attribute_value>Elektronische digitale Bereitstellung und vollständige Übergabe (0,00 €)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Geplanter Zeitrahmen</g:attribute_name>
+        <g:attribute_value>5–10 Werktage</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Abrechnungsmodell</g:attribute_name>
+        <g:attribute_value>Einmalige KI-Assistent-Einrichtung (Wartung optional)</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Unterstützte Sprachen</g:attribute_name>
+        <g:attribute_value>Deutsch, Englisch, Bosnisch, Kroatisch und Serbisch</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:section_name>Lieferung &amp; Umfang</g:section_name>
+        <g:attribute_name>Eigentum &amp; Übergabe</g:attribute_name>
+        <g:attribute_value>Kunde behält 100 % Eigentum an Domain, Daten und Konten</g:attribute_value>
+      </g:product_detail>
+      <g:shipping_label>digital_delivery</g:shipping_label>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:service>Elektronische Bereitstellung</g:service>
+        <g:price>0.00 EUR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>0</g:min_transit_time>
+        <g:max_transit_time>1</g:max_transit_time>
+      </g:shipping>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:excluded_destination>Free_local_listings</g:excluded_destination>
+      <g:excluded_destination>Local_inventory_ads</g:excluded_destination>
+      <g:custom_label_0>KI-Systeme</g:custom_label_0>
+      <g:custom_label_1>one_time</g:custom_label_1>
+      <g:custom_label_2>core</g:custom_label_2>
+      <g:custom_label_3>EUR</g:custom_label_3>
+      <g:custom_label_4>gmc_enriched_2026</g:custom_label_4>
+    </item>
+  </channel>
+</rss>

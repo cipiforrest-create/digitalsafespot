@@ -16,6 +16,8 @@ import {localizePage} from './localize-pages.mjs';
 import {GBP_MAP_URL,SOCIAL_PROFILES,ORGANIZATION_ID,WEBSITE_ID,ROBOTS_INDEX_CONTENT} from '../lib/entity-profile.mjs';
 import {znanjePages} from './znanje/build.mjs';
 import {publishLocalizedZnanje} from './znanje/localize.mjs';
+import {publishCheckoutPages} from './checkout-pages.mjs';
+import {publishGmcFeeds} from './gmc-feeds.mjs';
 const {offers,products}=createRequire(import.meta.url)('../.concierge/catalogue.cjs');
 const origin='https://digital-x-marketing.com';
 const routes=[{id:'home',production:'/'},...offers];
@@ -99,11 +101,12 @@ for(const servicePath of ['/usluge/izrada-web-stranica/','/usluge/google-busines
  }
 }
 // Preserve existing translations and legacy URLs in the sitemap; add all published canonical pages.
+publishCheckoutPages();
 const localizedZnanjeUrls=publishLocalizedZnanje(localizedRoutes);
 const sitemap=load(filterGscSitemap(readFileSync('sitemap.xml','utf8')),{xmlMode:true});
 const urls=new Set([...sitemap('loc').map((i,e)=>sitemap(e).text()).get(),...routes.flatMap(p=>['','/en','/de'].map(prefix=>origin+prefix+p.production)),...znanjePages.map(p=>origin+p.path),...localizedZnanjeUrls]);
 const lastmod=new Map(znanjePages.map(p=>[origin+p.path,p.lastmod]));
-const staticNoindexExtras=new Set(['/en/uslovi.html','/de/uslovi.html']);
+const staticNoindexExtras=new Set(['/en/uslovi.html','/de/uslovi.html','/checkout/','/en/checkout/','/de/checkout/']);
 const isExcludedFromSitemap=p=>isLegacyRedirectPath(p)||NOINDEX_PATHS.has(p)||staticNoindexExtras.has(p)||/^\/(?:(?:en|de)\/)?ai-concierge-preview(?:\/|$)/.test(p);
 // Only indexable 200 URLs: exclude redirected legacy URLs, NOINDEX_PATHS, localized terms, and /ai-concierge-preview/.
 const inSitemap=p=>!isExcludedFromSitemap(p)&&(isServicePath(p)||existsSync('public'+p+(p.endsWith('/')?'index.html':'')));
@@ -171,6 +174,7 @@ for(const file of htmlFiles('public')){
  if(html!==before)writeGeneratedFile(file,html);
 }
 console.log(`Published ${routes.length} canonical pages and updated sitemap.`);
+publishGmcFeeds();
 // llms.txt: a plain-text summary for AI assistants, built from the same catalogue as the pages so facts never drift.
 const eurApprox=minor=>`≈ €${Math.round((minor/100)/1.95583).toLocaleString('en-US')}`;
 const kmPrice=p=>p.priceMinor==null?'procjena po zahtjevu':`${p.id==='smart-website-launch'?'':'od '}${(p.priceMinor/100).toLocaleString('bs-BA')} KM (${eurApprox(p.priceMinor)}, ${p.billing})`;
