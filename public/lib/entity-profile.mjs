@@ -18,8 +18,9 @@ export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@DigitalXMarketingSa
 export const INSTAGRAM_URL = 'https://www.instagram.com/digitalxmarketing.ba';
 export const WHATSAPP_URL = 'https://api.whatsapp.com/send/?phone=387644383566&text&type=phone_number&app_absent=0';
 export const FACEBOOK_PAGE_URL = 'https://www.facebook.com/digitalxmarketing.ba/';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/digital-x-marketing-sarajevo';
 
-// Profiles shown to visitors (footers, /cinjenice/, llms.txt). GitHub and Threads stay in SAME_AS only.
+// Profiles shown to visitors (footers, /cinjenice/, llms.txt). GitHub, LinkedIn and Threads stay in SAME_AS only.
 export const SOCIAL_PROFILES = Object.freeze([
   Object.freeze({ name: 'Instagram', url: INSTAGRAM_URL }),
   Object.freeze({ name: 'Facebook', url: FACEBOOK_PAGE_URL }),
@@ -29,6 +30,7 @@ export const SOCIAL_PROFILES = Object.freeze([
 export const SAME_AS = Object.freeze([
   INSTAGRAM_URL,
   FACEBOOK_PAGE_URL,
+  LINKEDIN_URL,
   'https://www.threads.com/@digitalxmarketing.ba',
   YOUTUBE_CHANNEL_URL,
   'https://github.com/cipiforrest-create',
