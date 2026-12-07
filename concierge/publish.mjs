@@ -114,7 +114,17 @@ writeGeneratedFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><
 // Site-wide link hygiene on the published HTML: point internal links straight at the final URL instead of a 301,
 // and give Bosnian pages that have EN/DE translations the reciprocal hreflang set their translations already carry.
 const localizedLegacy=[['landing-seo.html','usluge/seo-aeo-geo/'],['landing-ai.html','usluge/ai-automatizacija/']];
-const localizedLandingPaths = new Map([['/landing-web.html','/landing-web.html'], ['/usluge/izrada-web-stranica/','/landing-web.html'], ...localizedLegacy.map(([from,to])=>['/'+from,'/'+to])]);
+const localizedLandingPaths = new Map([
+ ['/landing-web.html','/landing-web.html'],
+ ['/usluge/izrada-web-stranica/','/landing-web.html'],
+ ['/usluge/izrada-web-stranica/sarajevo/','/landing-web.html'],
+ ['/usluge/ai-chatbot-za-web-stranicu/','/shop/product/ai-concierge/'],
+ ['/usluge/redizajn-web-stranice/','/usluge/x-convert/'],
+ ['/usluge/optimizacija-brzine-sajta/','/shop/product/speed-optimization/'],
+ ['/usluge/optimizacija-meta-oglasa/','/usluge/meta-ads/'],
+ ['/usluge/google-business-profile/','/usluge/lokalni-seo-sarajevo/'],
+ ...localizedLegacy.map(([from,to])=>['/'+from,'/'+to])
+]);
 const htmlFiles=dir=>readdirSync(dir).flatMap(name=>{const f=`${dir}/${name}`;return statSync(f).isDirectory()?htmlFiles(f):f.endsWith('.html')?[f]:[];});
 for(const file of htmlFiles('public')){
  if(/^public\/cinematic-(?!digitalx)/.test(file))continue;
@@ -131,13 +141,14 @@ for(const file of htmlFiles('public')){
  }
  if (/^\/(?:(?:en|de)\/)?privatnost\.html$/.test(prettyPath)) {
   const $ = load(html);
+  $('script[data-privacy-schema]').remove();
   const canonical = origin + prettyPath;
   const page = {
    '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: $('h1').first().text().trim(),
    inLanguage: fileLang || 'bs', dateModified: '2026-07-28',
    isPartOf: {'@id': WEBSITE_ID}, publisher: {'@id': ORGANIZATION_ID},
   };
-  $('head').append(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[page]}).replaceAll('<','\\u003c')}</script>`);
+  $('head').append(`<script type="application/ld+json" data-privacy-schema>${JSON.stringify({'@context':'https://schema.org','@graph':[page]}).replaceAll('<','\\u003c')}</script>`);
   html = $.html();
  }
  // Bake PRODUCT_DEPTH and second-layer enrichment onto static /shop/product/* pages across BS, EN and DE.
@@ -149,12 +160,15 @@ for(const file of htmlFiles('public')){
   html=html.replace(/\s*<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi,'');
   html=html.replace(/<\/head>/i,'<meta name="robots" content="noindex,follow">\n</head>');
  }
- // On EN/DE pages a legacy Bosnian landing link should land on the same-language page, not the Bosnian one.
+ // On EN/DE pages, point Bosnian links at the same-language copy whenever a localized target exists.
  if(fileLang)html=html.replace(/<a\b[^>]*>/gi,tag=>{
   if(/\s(?:hreflang|lang)\s*=/i.test(tag))return tag;
   return tag.replace(/(\shref\s*=\s*["'])(https:\/\/digital-x-marketing\.com)?(\/[^"'?#]*)(?=["'?#])/i,(match,prefix,host,path)=>{
+   if(/^\/(?:en|de)(?:\/|$)/.test(path)||/^\/cinematic-(?!digitalx)/.test(path)||/^\/(?:assets|media|fonts|css|js|api|feeds)\//.test(path))return match;
    const target=localizedLandingPaths.get(path);
-   return target?`${prefix}${host||''}/${fileLang}${target}`:match;
+   if(target)return `${prefix}${host||''}/${fileLang}${target}`;
+   const localizedFile=`public/${fileLang}${path}${path.endsWith('/')?'index.html':''}`;
+   return existsSync(localizedFile)?`${prefix}${host||''}/${fileLang}${path}`:match;
   });
  });
  // Team, editorial and legal links on EN/DE pages go to the same-language copy (the switcher keeps its Bosnian link).

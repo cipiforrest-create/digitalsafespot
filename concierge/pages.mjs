@@ -125,6 +125,12 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  // HowTo only where the guide itself publishes numbered steps: the steps are read from the article's own list.
  const steps=article&&howToSteps[article.id]?howTo(article,howToSteps[article.id]):null;
  if(steps)schema['@graph'].push({'@type':'HowTo',name:howToSteps[article.id],inLanguage:'bs',step:steps.map((text,i)=>({'@type':'HowToStep',position:i+1,text}))});
+ const videoMeta={
+  cinematic:{src:'/assets/primjeri/penthouse/tour.mp4',poster:'/media/live/cinematic-penthouse.jpg',name:'Cinematic Penthouse — video obilazak interaktivne web prezentacije',duration:'PT24S'},
+  examples:{src:'/assets/primjeri/penthouse/tour.mp4',poster:'/media/live/cinematic-penthouse.jpg',name:'Cinematic Penthouse — video obilazak interaktivne web prezentacije',duration:'PT24S'},
+  video:{src:'/assets/primjeri/watch/macro.mp4',poster:'/media/live/cinematic-watch.webp',name:'Makro video prikaz detalja proizvoda za web i Reels kampanje',duration:'PT15S'}
+ }[p.id];
+ if(videoMeta)schema['@graph'].push({'@type':'VideoObject','@id':canonical+'#video',name:videoMeta.name,description:'Kratki video isječak iz našeg interaktivnog prikaza: glatko kadriranje prostora i proizvoda bez blokiranja učitavanja stranice.',thumbnailUrl:[`${previewOrigin}${videoMeta.poster}`],uploadDate:'2026-09-11T09:00:00+02:00',duration:videoMeta.duration,contentUrl:`${previewOrigin}${videoMeta.src}`,embedUrl:canonical});
  $('head').append(`<script type="application/ld+json" data-page-schema>${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`);
  $('meta[name=robots]').attr('content',ROBOTS_INDEX_CONTENT);
  if(p.id==='home')homeHead($);

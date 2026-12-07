@@ -337,6 +337,50 @@
       "statusCode": 301
     },
     {
+      "source": "/promocije/smart-website-launch",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/shop/product/smart-website-launch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/promocije/smart-website-launch/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/shop/product/smart-website-launch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/primjeri-web-stranica/:slug(halcyon|deepsea)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/primjeri-web-stranica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/primjeri-web-stranica/:slug(halcyon|deepsea)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
+        }
+      ],
+      "destination": "https://digital-x-marketing.com/primjeri-web-stranica/",
+      "statusCode": 301
+    },
+    {
       "source": "/",
       "has": [
         {
