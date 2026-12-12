@@ -1,3 +1,4 @@
+import {reducedMotionQuery} from './motion';
 // Homepage story controller: maps scroll to the three-act X Deck timeline, drives the copy for each act and hosts
 // the live 3D deck. Without WebGL (or on very constrained devices) the same scroll story runs over still renders.
 import {checkpointTravel,glide,storyPosition,storyTimeline,storyTotal,type StoryPosition} from '../shared/cinema-timeline';
@@ -23,7 +24,7 @@ export function mountCinemaStory(section:HTMLElement,signal:AbortSignal){
  const states=[...section.querySelectorAll<HTMLElement>('[data-cinema-state]')];
  const groups=[0,1,2].map(i=>[...section.querySelectorAll<HTMLElement>(`[data-world-nodes="${i}"] [data-world-node]`)]);
  const seeks=[...section.querySelectorAll<HTMLAnchorElement>('[data-cinema-seek]')];
- const reduced=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:720px)');
+ const reduced=reducedMotionQuery,mobile=matchMedia('(max-width:720px)');
  // Chrome skips a MediaQueryList 'change' event when .matches was read after the change but before the event. So the
  // event comes from a separate query nothing reads, and the preference is also re-checked wherever the loop reads it.
  let motion=reduced.matches;const checkMotion=()=>{if(reduced.matches!==motion)mode();};
@@ -147,7 +148,7 @@ export function mountCinemaStory(section:HTMLElement,signal:AbortSignal){
   schedule();
  },{signal});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else schedule();},{signal});
- const motionWatch=matchMedia('(prefers-reduced-motion:reduce)');motionWatch.addEventListener('change',checkMotion);signal.addEventListener('abort',()=>motionWatch.removeEventListener('change',checkMotion),{once:true});
+ const motionWatch=reducedMotionQuery;motionWatch.addEventListener('change',checkMotion);signal.addEventListener('abort',()=>motionWatch.removeEventListener('change',checkMotion),{once:true});
  signal.addEventListener('abort',()=>{stopped=true;cancelAnimationFrame(raf);observer.disconnect();ro.disconnect();deck?.dispose();states.forEach(s=>{s.hidden=false;s.inert=false;});},{once:true});
  section.dataset.world=deckState;if(deckState==='fallback')ready();mode();
 }

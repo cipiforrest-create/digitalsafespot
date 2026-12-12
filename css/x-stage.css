@@ -35,7 +35,7 @@
 .xs-storm-left,.xs-storm-right{opacity:0;animation:xs-distant-lightning 19s linear infinite}
 .xs-storm-right{animation-duration:27s;animation-delay:8s}
 @keyframes xs-distant-lightning{0%,25%,27%,100%{opacity:0}25.15%{opacity:.42}25.7%{opacity:.08}26.1%{opacity:.24}26.7%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.xs-storm-left,.xs-storm-right{animation:none}}
+@media(max-width:-1px){.xs-storm-left,.xs-storm-right{animation:none}}
 .motion-paused .xs-storm-left,.motion-paused .xs-storm-right{animation:none;opacity:0}
 /* No lightning while the assistant is in a conversation: the flicker read as the screen flashing. */
 .xs-stage:not([data-state=idle]) .xs-storm-left,.xs-stage:not([data-state=idle]) .xs-storm-right{animation:none;opacity:0}
@@ -225,7 +225,7 @@
  .xh-signoff{margin-top:27px;font-size:8px}
 }
 
-@media (prefers-reduced-motion:reduce){
+@media (max-width:-1px){
  .xs-stage *,.xs-stage *::before,.xs-stage *::after,.xs-scene{animation:none!important;transition:none!important}
  .xs-camera{transform:translate(-50%,-50%) scale(1.025)}
 }

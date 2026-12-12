@@ -1,9 +1,10 @@
+import {prefersReducedMotion} from './motion';
 import {ui} from './page-language';
 // Production journey frames/pacing; compressed preload, bounded decoding, fractional blending.
 export function mountCinematic(section:HTMLElement,signal:AbortSignal){
  const canvas=section.querySelector<HTMLCanvasElement>('canvas')!,ctx=canvas.getContext('2d'),slider=section.querySelector<HTMLInputElement>('input')!;
  if(!ctx)return;
- const small=matchMedia('(max-width:720px)').matches,count=small?180:360,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const small=matchMedia('(max-width:720px)').matches,count=small?180:360,reduced=prefersReducedMotion();
  const blobs=new Map<number,Blob>(),decoded=new Map<number,ImageBitmap>(),decoding=new Set<number>();
  const coarse=new Set(Array.from({length:24},(_,i)=>Math.round(i*(count-1)/23)));
  // Fetch order: 24 evenly spaced keyframes first, then whatever lies nearest the playhead (ahead of it first).
