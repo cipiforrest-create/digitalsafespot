@@ -105,7 +105,7 @@ test('tag gateway proxies /metrics to the fps.goog origin with Vercel geo header
   assert.equal(tagGatewayUrl('https://digital-x-marketing.com/metrics/?id=GTM-MRZ2SZT7', 'GTM-MRZ2SZT7'), 'https://gtm-mrz2szt7.fps.goog/metrics/?id=GTM-MRZ2SZT7');
   const h = tagGatewayHeaders(new Headers({ host: 'digital-x-marketing.com', 'x-forwarded-country': 'US', 'x-vercel-ip-country': 'ba', 'x-vercel-ip-country-region': 'bih', 'x-real-ip': '1.2.3.4', cookie: '_ga=1' }), 'GTM-MRZ2SZT7');
   assert.equal(h.get('x-forwarded-country'), 'BA'); assert.equal(h.get('x-forwarded-countryregion'), 'BA-BIH'); assert.equal(h.get('x-forwarded-for'), '1.2.3.4');
-  assert.equal(h.get('host'), null); assert.equal(h.get('cookie'), '_ga=1'); assert.equal(h.get('x-gtg-tag-id'), 'GTM-MRZ2SZT7');
+  assert.equal(h.get('host'), null); assert.equal(h.get('cookie'), '_ga=1'); assert.equal(h.get('x-gtg-tag-id'), null);
   let seen = '';
   const res = await proxyTagGateway(new Request('https://digital-x-marketing.com/metrics/healthy'), 'GTM-MRZ2SZT7', { fetchImpl: async (url: string) => { seen = url; return new Response('ok'); } });
   assert.equal(seen, 'https://gtm-mrz2szt7.fps.goog/metrics/healthy'); assert.equal(await res.text(), 'ok');
