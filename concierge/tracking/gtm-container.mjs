@@ -17,7 +17,7 @@ const T = (key, value) => ({ type: 'TEMPLATE', key, value: String(value) });
 const B = (key, value) => ({ type: 'BOOLEAN', key, value: String(Boolean(value)) });
 const row = (k1, v1, k2, v2) => ({ type: 'MAP', map: [T(k1, v1), T(k2, v2)] });
 const table = (key, pairs, k1 = 'parameter', k2 = 'parameterValue') => ({ type: 'LIST', key, list: pairs.map(([a, b]) => row(k1, a, k2, b)) });
-const INIT = '2147483643'; // built-in "Initialization - All Pages"
+const INIT = '2147479573'; // built-in "Initialization - All Pages"
 
 export function buildContainer(ids = IDS) {
   const variables = [], triggers = [], tags = [];
