@@ -206,7 +206,7 @@ function Pe(t, o) {
   } };
 }
 function ze(t, o) {
-  let e = document.querySelector("#journey"), r = e.querySelector("#world"), n = r.querySelector("img"), l = r.querySelector("canvas"), c = r.querySelector(".scene-film"), i = c.firstElementChild, s = [...e.querySelectorAll(".act")], h = [...e.querySelectorAll(".chap-nav div a")], p = e.querySelector("#motion"), f = e.querySelector("#radovi"), v = matchMedia("(prefers-reduced-motion: reduce)"), y = matchMedia("(max-width:740px)"), m = new URLSearchParams(location.search).get("world"), E = new AbortController(), M = [], A = /* @__PURE__ */ new Set(), x = [copy.scene1, copy.scene2, copy.scene3], a = v.matches, u = false, S = false, b = m === "0", w = null, D = false, C = false, P = 0, z = -1, q = 0, _ = -1, ae = 0, ie = 0, J = [], he = [], O = Pe(r, (g, T) => w?.select(g, T ?? (g === 2 ? q : null)));
+  let e = document.querySelector("#journey"), r = e.querySelector("#world"), n = r.querySelector("img"), l = r.querySelector("canvas"), c = r.querySelector(".scene-film"), i = c.firstElementChild, s = [...e.querySelectorAll(".act")], h = [...e.querySelectorAll(".chap-nav div a")], p = e.querySelector("#motion"), f = e.querySelector("#radovi"), v = matchMedia("(prefers-reduced-motion: reduce)"), y = matchMedia("(max-width:740px)"), m = new URLSearchParams(location.search).get("world"), E = new AbortController(), M = [], A = /* @__PURE__ */ new Set(), x = [copy.scene1, copy.scene2, copy.scene3], a = v.matches || e.classList.contains("journey--flat"), u = false, S = false, b = m === "0", w = null, D = false, C = false, P = 0, z = -1, q = 0, _ = -1, ae = 0, ie = 0, J = [], he = [], O = Pe(r, (g, T) => w?.select(g, T ?? (g === 2 ? q : null)));
   function B() {
     u && !P && !document.hidden && (P = requestAnimationFrame(Oe));
   }
@@ -286,7 +286,7 @@ function ze(t, o) {
   p.addEventListener("click", () => {
     a = !a, N();
   }), v.addEventListener("change", () => {
-    a = v.matches, N();
+    a = v.matches || e.classList.contains("journey--flat"), N();
   });
   let ve = new IntersectionObserver(([g]) => {
     u = g.isIntersecting, N(), u && _e();
