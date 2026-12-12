@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 test('published routes, concierge controls and free audit download survive recovery',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.emulateMedia({reducedMotion:'reduce'});
- await page.route('https://www.googletagmanager.com/**',r=>r.fulfill({body:''}));
+ await page.route('**/metrics/**',r=>r.fulfill({body:'',contentType:'text/javascript'}));await page.route('**/api/capi',r=>r.fulfill({json:{ok:true}}));
  await page.route('**/api/concierge/session',r=>r.fulfill({json:{leadConfigured:false}}));
  await page.route('**/api/concierge/chat',r=>r.fulfill({contentType:'text/event-stream',body:'event: delta\ndata: {"text":"Test odgovora"}\n\nevent: done\ndata: {}\n\n'}));
  await page.route('**/api/concierge/audit',r=>r.fulfill({contentType:'text/event-stream',body:'event: result\ndata: '+JSON.stringify({url:'https://example.com/',finalUrl:'https://example.com/',checkedAt:new Date().toISOString(),checks:[{id:'title',title:'Naslov',status:'found',severity:'good',weight:1,category:'Tehnička osnova',evidence:'Naslov postoji.',recommendation:'',url:'https://example.com/'}],limitations:['Provjeren javni HTML.']})+'\n\n'}));
@@ -12,7 +12,6 @@ test('published routes, concierge controls and free audit download survive recov
  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://digital-x-marketing.com/');
  await page.locator('.desktop-nav a[href="/usluge/"]').click();await expect(page).toHaveURL(/\/usluge\/$/);
  await page.locator('.brand').first().click();await expect(page).toHaveURL(/\/$/);await expect(page.locator('body')).toHaveAttribute('data-page','home');
- expect(await page.locator('#concierge-gtm').count()).toBe(0);
  await page.locator('[data-text]').first().click();await expect(page.locator('#conversation')).toBeVisible();
  await page.locator('#close-conversation').click();
  await page.locator('[data-audit]').first().click();
@@ -37,7 +36,7 @@ test('published routes, concierge controls and free audit download survive recov
  expect(await page.evaluate(() => localStorage.getItem('dx-consent'))).toBe('analytics');
  const consent = await page.evaluate(() => (window.dataLayer || []).map(entry => entry as IArguments).filter(e => e[0] === 'consent' && e[1] === 'update').at(-1)?.[2]);
  expect(consent).toMatchObject({analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
- await expect(page.locator('#concierge-gtm')).toHaveCount(1);await page.locator('[data-audit]').first().click();
+ await expect(page.locator('script[src="/metrics/?id=GTM-MRZ2SZT7"]')).toHaveCount(1);await page.locator('[data-audit]').first().click();
  expect(await page.evaluate(()=>window.dataLayer?.some(e=>'event' in e&&e.event==='cta_click'&&e.interaction==='concierge_audit_open'))).toBe(true);
  expect(errors).toEqual([]);
 });

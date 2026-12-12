@@ -88,21 +88,20 @@ test("legacy pages load Vercel Analytics and Speed Insights through their publis
   }
 });
 
-test("published pages use the current GTM container through the consent runtime or page markup", () => {
-  const id = "GTM-5JT2X695";
+test("every published page carries one first-party tracking head for the current GTM container", () => {
+  const id = "GTM-MRZ2SZT7";
   const runtime = "/ai-concierge-preview/assets/main.js";
   const bundle = read("public" + runtime);
-  assert.deepEqual(bundle.match(/GTM-[A-Z0-9]+/g), [id]);
+  // The concierge runtime no longer loads its own container; the head does, through /metrics.
+  assert.deepEqual(bundle.match(/GTM-[A-Z0-9]+/g) || [], []);
   for (const file of publishedHtml) {
     const html = read("public/" + file);
-    const inline = html.match(/GTM-[A-Z0-9]+/g) || [];
-    if (html.includes(`src="${runtime}"`) || /location\.replace/.test(html)) {
-      assert.deepEqual(inline, [], file);
-    } else if (/^cinematic-[^/\\]+[/\\]/.test(file) && inline.length === 0) {
-      assert.doesNotMatch(html, /googletagmanager\.com/, file);
-    } else {
-      assert.deepEqual(inline, [id, id], file);
-    }
+    if (!/<head[\s>]/i.test(html)) continue;
+    assert.equal((html.match(/<!-- dx-tracking-head -->/g) || []).length, 1, file);
+    assert.doesNotMatch(html, /GTM-5JT2X695/, file);
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtm\.js/, file);
+    assert.match(html, new RegExp(`'/metrics/\\?id='\\+i[\\s\\S]*'${id}'`), file);
+    assert.match(html, /<script src="\/js\/dx-tracking\.js" defer><\/script>/, file);
   }
 });
 

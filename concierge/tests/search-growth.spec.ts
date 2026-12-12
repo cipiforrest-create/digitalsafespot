@@ -1,26 +1,23 @@
 import { test, expect } from '@playwright/test';
 
-test('analytics-only consent survives navigation to a knowledge page', async ({ page }) => {
-  await page.route('https://www.googletagmanager.com/**', route => route.fulfill({ body: '' }));
+test('every visitor is measured: granted defaults, no cookie bar, GTM through the first-party gateway', async ({ page }) => {
+  await page.route('**/metrics/**', route => route.fulfill({ body: '', contentType: 'text/javascript' }));
+  await page.route('**/api/capi', route => route.fulfill({ json: { ok: true } }));
   await page.goto('/kontakt.html');
-  await page.locator('#dx-consent-bar [data-consent="analytics"]').click();
   await page.goto('/znanje/koliko-kosta-seo-optimizacija-bih/');
-  expect(await page.evaluate(() => localStorage.getItem('dx-consent'))).toBe('analytics');
-  const updates = await page.evaluate(() => (window.dataLayer || []).map(entry => entry as IArguments)
-    .filter(entry => entry[0] === 'consent' && entry[1] === 'update').map(entry => entry[2]));
-  expect(updates.length).toBeGreaterThan(0);
-  for (const update of updates) {
-    expect(update.analytics_storage).toBe('granted');
-    expect(update.ad_storage).not.toBe('granted');
-    expect(update.ad_personalization).not.toBe('granted');
-    expect(update.ad_user_data).not.toBe('granted');
-  }
-  await expect(page.locator('.dx-consent')).toHaveCount(0);
+  const defaults = await page.evaluate(() => (window.dataLayer || []).map(entry => entry as IArguments)
+    .filter(entry => entry[0] === 'consent' && entry[1] === 'default').map(entry => entry[2]));
+  expect(defaults).toHaveLength(1);
+  expect(defaults[0]).toMatchObject({ analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+  await expect(page.locator('.dx-consent, #dx-consent-bar')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (window.dataLayer || []).some(e => 'event' in e && e.event === 'page_view' && typeof e.event_id === 'string'))).toBe(true);
+  await page.mouse.wheel(0, 200);
+  await expect(page.locator('script[src="/metrics/?id=GTM-MRZ2SZT7"]')).toHaveCount(1);
 });
 
 test('one lead event follows confirmed delivery and contains no submitted contact fields', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('dx-consent', 'analytics'));
-  await page.route('https://www.googletagmanager.com/**', route => route.fulfill({ body: '' }));
+  await page.route('**/metrics/**', route => route.fulfill({ body: '', contentType: 'text/javascript' }));
+  await page.route('**/api/capi', route => route.fulfill({ json: { ok: true } }));
   await page.route('**/api/concierge/session', route => route.fulfill({ json: { leadConfigured: true } }));
   let result = 'received';
   const ids: string[] = [];

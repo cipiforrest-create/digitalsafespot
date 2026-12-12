@@ -2,6 +2,9 @@
 // The Consent Mode DEFAULT (denied) is set inline in <head> before GTM loads.
 // This file only renders the first-visit choice and updates consent on click.
 (function () {
+  // The cookie bar only exists in strict-consent mode (NEXT_PUBLIC_STRICT_CONSENT=1). By default the site
+  // measures every visitor, as the owner decided on 12 Dec 2026 (see docs/gtm-tracking-setup.md).
+  if (!window.__dxStrictConsent) return;
   var KEY = "dx-consent";
   var locale = document.documentElement.lang || "bs";
   var copy = locale === "en" ? {
