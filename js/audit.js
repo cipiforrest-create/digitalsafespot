@@ -27,7 +27,7 @@ form.addEventListener('submit', async e => {
     body: JSON.stringify({ izvor: 'audit-alat', url, kontakt: email, email, consent: 'on', vrijeme: new Date().toISOString() }) })
     .then(function (response) {
       if (!response.ok) return;
-      if (window.DXTracking) window.DXTracking.generateLead({ formSource: 'website_audit_form', leadSource: 'website' });
+      if (window.DXTracking) window.DXTracking.trackLead({ formSource: 'website_audit_form', leadSource: 'website', email: email });
       else {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'generate_lead', form_source: 'website_audit_form', lead_source: 'website', value: 1, currency: 'BAM', page_location: location.origin + location.pathname });

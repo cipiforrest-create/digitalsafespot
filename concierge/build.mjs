@@ -14,6 +14,8 @@ for (const name of readdirSync('ai-concierge-preview/assets')) {
   if (name.endsWith('.js')) rmSync(`ai-concierge-preview/assets/${name}`, { force: true });
 }
 if (existsSync('concierge/client/main.ts')) await build({ entryPoints: ['concierge/client/main.ts'], outdir: 'ai-concierge-preview/assets', bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
+// First-party tracker (concierge/tracking) -> /js/dx-tracking.js, loaded by the tracking head on every page.
+await build({ entryPoints: ['concierge/tracking/browser.ts'], outfile: 'js/dx-tracking.js', bundle: true, format: 'iife', target: ['es2020'], minify: true, legalComments: 'none' });
 for (const name of ['session', 'chat', 'audit', 'brief', 'execution']) {
   if (existsSync(`concierge/server/${name}.ts`)) await build({ entryPoints: [`concierge/server/${name}.ts`], outfile: `.concierge/${name}.cjs`, bundle: true, platform: 'node', format: 'cjs', target: 'node24', packages: 'external' });
 }
@@ -50,5 +52,7 @@ for (const entry of readdirSync('.', { withFileTypes: true })) {
 // separate concierge landing page. The classic index.html stays in the repo as the source of the homepage's
 // search and social head (visual-pages.mjs) and is no longer published.
 await import('./publish.mjs');
+// One tracking head (Consent Mode v2 + GTM via /metrics + /js/dx-tracking.js) on every published page.
+await import('./tracking/inject.mjs');
 // Last: sitemap <lastmod> from the final published pages (publish.mjs still rewrites links after writing the sitemap).
 await import('./sitemap-lastmod.mjs');

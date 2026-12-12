@@ -186,7 +186,8 @@ function mountConsentControls(){
   if(!allowAll){allowAll=text('button','','button primary');allowAll.type='button';allowAll.dataset.consent='all';actions.append(allowAll);}
   allowAll.textContent=ui('Dozvoli sve','Allow all','Alle erlauben');allowAll.hidden=false;
  }
- if(!getConsent()&&!location.pathname.startsWith('/ai-concierge-preview')&&!document.getElementById('dx-consent-bar')){
+ // The cookie bar only exists in strict-consent mode; by default every visitor is measured (lib/tracking-head.mjs).
+ if(window.__dxStrictConsent&&!getConsent()&&!location.pathname.startsWith('/ai-concierge-preview')&&!document.getElementById('dx-consent-bar')){
   const bar=text('aside','','dx-consent-bar');bar.id='dx-consent-bar';bar.setAttribute('data-nosnippet','');
   bar.setAttribute('aria-label',ui('Postavke kolačića','Cookie preferences','Cookie-Einstellungen'));
   const copy=text('p',ui('Koristimo nužne kolačiće za rad stranice te opcionalnu analitiku i mjerenje kampanja uz vašu saglasnost.','We use essential cookies for site operation and optional analytics and campaign measurement with your consent.','Wir verwenden notwendige Cookies für den Betrieb sowie optionale Analyse- und Kampagnenmessung mit Ihrer Einwilligung.'));

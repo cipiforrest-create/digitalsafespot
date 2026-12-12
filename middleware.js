@@ -30,6 +30,7 @@ import {
 } from "./lib/service-seo.mjs";
 import { enhanceStructuredDataHtml } from "./lib/structured-data-fixes.mjs";
 import { enhancePerformanceHtml } from "./lib/performance-html.mjs";
+import { isTagGatewayPath, proxyTagGateway } from "./lib/tag-gateway.mjs";
 import {
   canonicalHostTarget,
   cleanShopQueryTarget,
@@ -40,6 +41,9 @@ import {
 } from "./lib/routing-policy.mjs";
 
 const RAW_QUERY = "__dx_seo_raw";
+// Public IDs (not secrets); keep in step with lib/tracking-head.mjs DEFAULT_TRACKING.
+const GTM_ID = "GTM-MRZ2SZT7";
+const TAG_GATEWAY_PATH = "/metrics";
 const HTML_ROUTES = new Set(htmlRouteList);
 const CONTINUE_REQUEST = { headers: { "x-middleware-next": "1" } };
 const CINEMATIC_ENGINE_VERSION = "20260910-2fd6fd2";
@@ -62,6 +66,8 @@ function next() {
 export const config = {
   runtime: "edge",
   matcher: [
+    "/metrics",
+    "/metrics/:path*",
     "/((?!api/|feeds/|assets/|media/|fonts/|css/|js/|lib/|cinematic-shared/|_vercel/|.*\\.(?:png|jpg|jpeg|webp|avif|gif|svg|ico|woff2?|ttf|mp4|webm|pdf)$).*)",
   ],
 };
@@ -311,6 +317,9 @@ async function enhanceSitemapRequest(request) {
 export default async function middleware(request) {
   const requestUrl = new URL(request.url);
   const pathname = requestUrl.pathname;
+
+  // Google tag gateway (first-party GTM/GA4/Ads): before redirects, so /metrics is never rewritten.
+  if (isTagGatewayPath(pathname, TAG_GATEWAY_PATH)) return proxyTagGateway(request, GTM_ID, { gatewayPath: TAG_GATEWAY_PATH });
 
   // Internal source request: continue to the deployment's original static/rewrite handler.
   if (requestUrl.searchParams.get(RAW_QUERY) === "1") return next();

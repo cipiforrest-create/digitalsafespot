@@ -196,8 +196,9 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     try {
       const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       if (res.ok) {
+        // Conversion only after the lead endpoint confirmed success. Wait for GTM so the redirect does not drop it.
         if (window.DXTracking) {
-          window.DXTracking.generateLead({ formSource: data.izvor, leadSource: 'website' });
+          await window.DXTracking.trackLead({ formSource: data.izvor, leadSource: 'website', email: data.email || (/@/.test(data.kontakt || '') ? data.kontakt : undefined), phone: data.telefon || data.phone || (/^[+\d][\d\s/-]{5,}$/.test(data.kontakt || '') ? data.kontakt : undefined), name: data.ime || data.name, service: data.usluga || data.service }).catch(function () {});
         } else {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'generate_lead', form_source: data.izvor, lead_source: 'website', value: 1, currency: 'BAM', page_location: location.origin + location.pathname });
