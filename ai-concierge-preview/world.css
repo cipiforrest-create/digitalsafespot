@@ -26,7 +26,7 @@
 .world-loader-bar i{display:block;height:100%;background:#f1f7fc;transform:scaleX(var(--load,0));transform-origin:left;transition:transform .2s ease}
 .world-loader [data-load-value]{font-size:10px;letter-spacing:.2em;color:#8391a8}
 
-@media(prefers-reduced-motion:no-preference){
+@media(min-width:0px){
  .cinema-screen .world-canvas{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .7s ease}
  .cinema-story[data-world=on][data-ready] .cinema-screen .world-canvas{opacity:1}
  /* The live world owns motion at the checkpoints: the CSS drift would misregister film and WebGL layers. */
@@ -48,7 +48,7 @@
 }
 
 /* Desktop and tablet: nodes are placed on their calibrated 3D anchors (--nx/--ny, stage pixels). */
-@media(prefers-reduced-motion:no-preference) and (min-width:721px){
+@media(min-width:0px) and (min-width:721px){
  .cinema-story[data-enhanced] .world-nodes{position:absolute;inset:0;margin:0;display:block;pointer-events:none;z-index:3}
  .cinema-story[data-enhanced] .world-node{position:absolute;left:0;top:0;width:0;height:0;transform:translate3d(var(--nx,-999px),var(--ny,-999px),0);transition:opacity .45s ease}
  /* Every label sits on a small dark plate, so it stays readable over bright glass, beams and floor glow. */
@@ -84,7 +84,7 @@
  /* The X statement sits over live light columns: same quiet plate as the labels. */
  .cinema-story[data-enhanced] .cinema-statement{padding:10px 14px 10px 18px;background:#010204b3;border-radius:0 7px 7px 0;backdrop-filter:blur(4px)}
 }
-@media(prefers-reduced-motion:no-preference) and (min-width:721px) and (max-width:1100px){
+@media(min-width:0px) and (min-width:721px) and (max-width:1100px){
  .cinema-story[data-enhanced] .world-node a{max-width:170px;padding:4px 6px}
  .cinema-story[data-enhanced] .world-node strong{font-size:10px}
  .cinema-story[data-enhanced] .world-node strong+span{font-size:11px}
@@ -113,7 +113,7 @@
  .world-node strong+span{font-size:10px}
  .converge-triad{grid-template-columns:1fr;gap:8px;margin-top:14px}
 }
-@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+@media(max-width:720px) and (min-width:0px){
  .world-hint{top:12px;bottom:auto;font-size:9px;letter-spacing:.14em;padding:6px 11px}
  /* Services appear as two-by-two bubbles on the checkpoint's second screen (the Engine: pillars, then modules). */
  .cinema-story[data-enhanced] .world-nodes{display:none;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0;padding:0;overflow:visible;opacity:1;visibility:visible;transition:none}
@@ -143,7 +143,7 @@
  .cinema-story[data-enhanced] .converge-triad span{display:none}
  .cinema-story[data-enhanced] .converge-triad strong{font-size:9px;letter-spacing:.1em}
 }
-@media(prefers-reduced-motion:reduce){
+@media(max-width:-1px){
  .world-canvas,.world-loader{display:none!important}
 }
 
@@ -151,10 +151,10 @@
 .cinema-story [data-cinema-state="2"] .cinema-system-heading{opacity:var(--cinema-heading-opacity,1)}
 
 /* The live scene renders on a transparent canvas over the page background; phones veil the copy area beneath it. */
-@media(prefers-reduced-motion:no-preference){
+@media(min-width:0px){
  .cinema-story[data-enhanced][data-world=on],.cinema-story[data-enhanced][data-world=on] .cinema-screen{background:transparent}
  .cinema-shell:has(.cinema-story[data-enhanced][data-world=on]){background:transparent}
 }
-@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+@media(max-width:720px) and (min-width:0px){
  .cinema-story[data-enhanced][data-world=on] .cinema-stage{background:linear-gradient(180deg,#03030300 0,#03030300 calc(var(--band) - 40px),#030303d9 calc(var(--band) + 30px),#030303d9 100%)}
 }

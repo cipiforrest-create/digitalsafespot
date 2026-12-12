@@ -2,7 +2,7 @@
 // small and dim, near ones large and bright). Columns never move sideways; the digits keep flipping as they fall.
 export function mountAmbient(signal:AbortSignal){
  const canvas=document.querySelector<HTMLCanvasElement>('#matrix-background'),ctx=canvas?.getContext('2d',{alpha:false});
- if(!canvas||!ctx||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ if(!canvas||!ctx)return;
  const mobile=innerWidth<768,LEVELS=8,BASE=40,PAD=14,CELL=BASE+PAD*2,DIM=.62;
  // Sprite atlas: '0' and '1' at eight brightness levels, drawn once.
  const atlas=document.createElement('canvas');atlas.width=CELL*LEVELS;atlas.height=CELL*2;const ax=atlas.getContext('2d')!;

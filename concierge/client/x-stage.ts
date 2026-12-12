@@ -1,8 +1,9 @@
+import {prefersReducedMotion} from './motion';
 // X Stage controller. The animation lives in /css/x-stage.css; this module only feeds it numbers:
 // measured voice levels (--xs-in visitor, --xs-level assistant), a decaying pulse per streamed text
 // chunk, pointer parallax and an offscreen pause so the loops never run while the stage is out of view.
 import {voiceLabel,type VoiceState} from './voice-state';
-const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced=prefersReducedMotion;
 class XStage{
  private input=0;private output=0;private pulse=0;private frame=0;private pointer=0;private px=0;private py=0;
  // Raw meter readings jump every audio frame; the stage eases toward them so the light swells instead of strobing.

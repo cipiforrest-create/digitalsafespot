@@ -1,8 +1,8 @@
 // Brain galaxy: a spiral of stars that assembles into a brain. Topic clusters sit in its regions as
 // tinted nebulae, connected by filaments that carry beads of light. Scroll flies the camera cluster
 // to cluster; drag rotates. Plain WebGL, no dependencies. The brain shape is a point cloud rebuilt
-// from three reference views (concierge/znanje/brain-points.py). Without WebGL or with reduced
-// motion the section becomes a static grid.
+// from three reference views (concierge/znanje/brain-points.py). Without WebGL the section becomes a
+// static grid.
 (() => {
   const section = document.querySelector('[data-galaxy]');
   const dataNode = document.getElementById('galaxy-data');
@@ -16,7 +16,7 @@
   const staticMode = () => section.classList.add('is-static');
   const ASSETS = '/media/znanje/';
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return staticMode();
+  // Runs for every visitor, including reduced-motion browsers (owner's choice); only missing WebGL falls back.
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, powerPreference: 'high-performance' });
   if (!gl) return staticMode();
 

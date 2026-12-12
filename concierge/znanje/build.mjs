@@ -173,7 +173,7 @@ ${clusters.map(panel).join('')}
     crumbs([['Digital X', '/'], ['Blog', '/blog/']]),
     faqSchema(hubFaq),
   ];
-  return page({ path: '/blog/', title: 'Blog: vodiči za web, SEO, AI i marketing | Digital X', desc: 'Besplatni vodiči Digital X: izrada web stranica, web shop, SEO, AEO i GEO, Google i Meta oglasi, društvene mreže i AI automatizacija — u sedam povezanih koraka.', keywords: ['digitalni marketing vodič', 'izrada web stranica', 'seo optimizacija', 'aeo geo', 'ai automatizacija'], image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, scripts: '<script src="/znanje/assets/galaxy.js" defer></script>', bodyClass: 'is-hub' });
+  return page({ path: '/blog/', title: 'Blog: vodiči za web, SEO, AI i marketing | Digital X', desc: 'Besplatni vodiči Digital X: izrada web stranica, web shop, SEO, AEO i GEO, Google i Meta oglasi, društvene mreže i AI automatizacija — u sedam povezanih koraka.', keywords: ['digitalni marketing vodič', 'izrada web stranica', 'seo optimizacija', 'aeo geo', 'ai automatizacija'], image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, scripts: '<script src="/znanje/assets/galaxy.js" defer></script><script src="/znanje/assets/rain.js" defer></script>', bodyClass: 'is-hub' });
 }
 
 // City landing pages (/usluge/izrada-web-stranica/<grad>/) reuse the guide layout with local content.
