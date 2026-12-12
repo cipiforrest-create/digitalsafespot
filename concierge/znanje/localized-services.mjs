@@ -213,8 +213,8 @@ export const localizedServices = [
     en: {
       crumbs: [['Services', '/en/usluge/'], ['Web design', '/en/usluge/web-dizajn/']],
       eyebrow: 'WEB DESIGN · SARAJEVO & BIH',
-      title: 'Web Design Sarajevo & Bosnia: Packages From 199 KM | Digital X',
-      h1: 'Web design in Sarajevo and Bosnia: modern websites with transparent pricing',
+      title: 'Mobile and Desktop Web Design From 199 KM | Digital X',
+      h1: 'Web design for mobile and desktop',
       desc: 'Web design for businesses in BiH and DACH: landing page from 199 KM, business website from 449 KM, cinematic web with AI assistant 499 KM, online shop from 2,490 KM.',
       keywords: ['web design sarajevo', 'website design bosnia', 'web design pricing'],
       serviceName: 'Web design',
@@ -231,8 +231,8 @@ export const localizedServices = [
     de: {
       crumbs: [['Leistungen', '/de/usluge/'], ['Webdesign', '/de/usluge/web-dizajn/']],
       eyebrow: 'WEBDESIGN · SARAJEVO & BIH',
-      title: 'Webdesign Sarajevo & Bosnien: Pakete ab 199 KM | Digital X',
-      h1: 'Webdesign in Sarajevo und Bosnien: moderne Websites mit klaren Preisen',
+      title: 'Webdesign für Smartphone und Desktop ab 199 KM | Digital X',
+      h1: 'Webdesign für Smartphones und Computer',
       desc: 'Webdesign für Unternehmen in BiH und DACH: Landingpage ab 199 KM, Unternehmenswebsite ab 449 KM, Cinematic-Website mit KI-Assistent 499 KM, Onlineshop ab 2.490 KM.',
       keywords: ['webdesign sarajevo', 'website erstellen bosnien', 'webdesign preise'],
       serviceName: 'Webdesign',

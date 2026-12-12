@@ -156,9 +156,10 @@ for(const file of htmlFiles('public')){
   html=enhanceSecondLayerHtml(html,prettyPath);
  }
  // Bake <meta name="robots" content="noindex,follow"> onto NOINDEX_PATHS (+ /en/uslovi.html, /de/uslovi.html).
- if(NOINDEX_PATHS.has(prettyPath)||staticNoindexExtras.has(prettyPath)){
+ const noindex=NOINDEX_PATHS.has(prettyPath)||staticNoindexExtras.has(prettyPath)||prettyPath.startsWith('/ai-concierge-preview/');
+ if(noindex){
   html=html.replace(/\s*<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi,'');
-  html=html.replace(/<\/head>/i,'<meta name="robots" content="noindex,follow">\n</head>');
+  html=html.replace(/\s*<\/head>/i,'\n<meta name="robots" content="noindex,follow">\n</head>');
  }
  // On EN/DE pages, point Bosnian links at the same-language copy whenever a localized target exists.
  if(fileLang)html=html.replace(/<a\b[^>]*>/gi,tag=>{
@@ -178,7 +179,7 @@ for(const file of htmlFiles('public')){
  for(const [moved,target] of movedPageEntries())html=html.replaceAll(`href="${moved}"`,`href="${target}"`).replaceAll(`href="${origin}${moved}"`,`href="${origin}${target}"`);
  for(const lang of ['en','de'])for(const [legacy,clean] of localizedLegacy)html=html.replaceAll(`"/${lang}/${legacy}`,`"/${lang}/${clean}`).replaceAll(`${origin}/${lang}/${legacy}`,`${origin}/${lang}/${clean}`);
  // Category archives have at most one indexable locale. Excluded pages cannot form reciprocal clusters.
- if(NOINDEX_PATHS.has(prettyPath)||staticNoindexExtras.has(prettyPath)||/^\/(?:(?:en|de)\/)?shop\/category\//.test(prettyPath)){
+ if(noindex||/^\/(?:(?:en|de)\/)?shop\/category\//.test(prettyPath)){
   html=removeHreflangLinks(html);
  }else if(!isExcludedFromSitemap(prettyPath)&&!/^\/(en|de)\//.test(rel)&&!/<link[^>]+hreflang=/i.test(html)&&existsSync(`public/en${rel}`)&&existsSync(`public/de${rel}`)){
   const pretty=prettyPath;
@@ -216,7 +217,7 @@ const llmsContent=[
  '## Početne cijene',
  ...products.map(p=>`- [${p.name}](${origin}/shop/product/${p.id}/): ${kmPrice(p)}. ${p.summary}`),'',
  '## Usluge',
- `- [Izrada web stranica Sarajevo i BiH](${origin}/usluge/izrada-web-stranica/): Profesionalna izrada web stranica od 449 KM (≈ €230) za 7–14 radnih dana.`,
+ `- [Izrada web stranica za firme u BiH](${origin}/usluge/izrada-web-stranica/): Profesionalna izrada web stranica od 449 KM (≈ €230) za 7–14 radnih dana.`,
  group(p=>p.production.startsWith('/usluge/')||['concierge','launch'].includes(p.id)),'',
  '## Vodiči',group(p=>p.id.startsWith('article-')),'',
  '## Blog: vodiči i članci',...znanjePages.map(p=>`- [${p.title}](${origin+p.path}): ${p.desc}`),'',
