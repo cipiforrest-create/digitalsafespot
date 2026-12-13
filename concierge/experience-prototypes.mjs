@@ -34,6 +34,10 @@ export const prototypeTranslations=[
  T('Šta se promijenilo','What changed','Was sich geändert hat'),
  T('Naslov kaže šta nudite i gdje, prije nego posjetilac skrola.','The headline says what you offer and where, before the visitor scrolls.','Die Überschrift sagt, was Sie anbieten und wo, bevor der Besucher scrollt.'),
  T('Sljedeći korak je vidljiv odmah, bez traženja kontakta.','The next step is visible at once, without hunting for contact details.','Der nächste Schritt ist sofort sichtbar, ohne nach Kontaktdaten zu suchen.'),
+ T('Šta uključuje?','What is included?','Was ist enthalten?'),
+ T('Pitanja o paketu','Questions about the package','Fragen zum Paket'),
+ T('od','from','ab'),
+ T('na mjesec','per month','pro Monat'),
  T('Isti sadržaj, jasniji redoslijed. Nema obećanja koja ne možemo dokazati.','The same content in a clearer order. No promises we cannot prove.','Derselbe Inhalt in klarerer Reihenfolge. Keine Versprechen, die wir nicht belegen können.'),
 ];
 
@@ -53,14 +57,31 @@ function xMark(cls){
   +`<circle class="glint" cx="50" cy="50" r="3"/></svg>`;
 }
 
-// Answer Signal: wraps the existing answer-first lead without changing its text (the build's price guard reads it).
+// Answer Signal (SEO mockup): the hero becomes the marble X (rendered in Blender, tools/blender/render-x-hero.py) on
+// the left and two questions on the right. The existing answer-first lead stays word for word (the build's price
+// guard reads it); a large price line is lifted out of that same text so it can never disagree with it. The three
+// features from the old hero card move into the second answer, so nothing on the page is lost.
+const X_HERO={crossing:[.4958,.5119],src:'/ai-concierge-preview/media/x-signal-v1/x-hero'};
+const digitColumn=(seed,n)=>Array.from({length:n},(_,i)=>((seed*7+i*i*3+i)%5<2?'1':'0')).join(' ');
 export function addAnswerSignal($){
- const answer=$('.answer-lead').first();
- if(!answer.length)return;
- answer.attr('id','odgovor-cijena').attr('tabindex','-1');
- answer.wrap('<div class="signal-stage" data-signal-ask data-progress="0"></div>');
- answer.before(`${xMark('signal-x')}<a class="signal-question" href="#odgovor-cijena" data-signal-question="price" aria-controls="odgovor-cijena">${QUESTION}</a>`);
- answer.after('<svg class="signal-line" aria-hidden="true" focusable="false"><line pathLength="1"/><circle r="3"/></svg>');
+ const hero=$('.offer-hero').first(),answer=$('.answer-lead').first();
+ if(!hero.length||!answer.length)return;
+ const text=answer.find('p').last().text(),price=text.match(/(\d[\d.]*)\s*KM/)?.[1];
+ const features=hero.find('.feature-switch button').map((_,b)=>$(b).attr('data-feature')).get();
+ hero.find('.visual-stage').remove();
+ hero.addClass('signal-hero').attr('data-signal-ask','').attr('data-progress','0');
+ const [cx,cy]=X_HERO.crossing;
+ hero.prepend(`<div class="signal-art" aria-hidden="true" style="--cx:${cx*100}%;--cy:${cy*100}%">`
+  +`<div class="signal-digits">${[3,8,1,6,4,9,2].map((s,i)=>`<span style="--i:${i}" data-d="${digitColumn(s,14)}"></span>`).join('')}</div>`
+  +`<img class="signal-x" data-signal-x data-crossing="${cx},${cy}" src="${X_HERO.src}-1400.webp" srcset="${X_HERO.src}-760.webp 760w, ${X_HERO.src}-1400.webp 1400w" sizes="(max-width:760px) 78vw, 48vw" width="1400" height="1600" alt="" fetchpriority="high" decoding="async">`
+  +`<span class="signal-flare"></span></div>`);
+ answer.attr('id','odgovor-cijena').attr('tabindex','-1').attr('data-signal-panel','price').addClass('signal-panel');
+ if(price)answer.find('.eyebrow').first().after(`<p class="signal-price"><span>od</span> <strong>${price} KM</strong> <span>na mjesec</span></p>`);
+ answer.before(`<div class="signal-tabs" role="group" aria-label="Pitanja o paketu">`
+  +`<a class="signal-question" href="#odgovor-cijena" data-signal-question="price" aria-controls="odgovor-cijena">${QUESTION}</a>`
+  +(features.length?`<a class="signal-question" href="#odgovor-ukljuceno" data-signal-question="includes" aria-controls="odgovor-ukljuceno">Šta uključuje?</a>`:'')+`</div>`);
+ if(features.length)answer.after(`<div class="answer-lead signal-panel" id="odgovor-ukljuceno" tabindex="-1" data-signal-panel="includes"><p class="eyebrow">Šta dobijate</p><ul class="signal-list">${features.map(f=>`<li>${f}</li>`).join('')}</ul></div>`);
+ hero.append('<svg class="signal-line" aria-hidden="true" focusable="false"><line pathLength="1"/><circle r="4"/></svg>');
 }
 
 // Silver Studio: two versions of the same (fictional) page, both real HTML. Reuses the site's before/after slider

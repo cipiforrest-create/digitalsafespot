@@ -219,8 +219,9 @@ function mountJourney(talk, openService) {
   const alt = [copy.scene1, copy.scene2, copy.scene3], sheets = [];
   const links = Pe(world, (act, node) => deck?.select(act, node ?? (act === 2 ? selected : null)));
   // The visitor's pause is shared with every other effect through body.motion-paused and the 'concierge:motion'
-  // event (concierge/client/motion-policy.ts). Reduced motion always wins over a resume.
-  let userPaused = document.body.classList.contains("motion-paused");
+  // event (concierge/client/motion-policy.ts). Reduced motion starts the journey paused; the visitor's own
+  // "Pokreni" click overrides it for this page (as before the shared pause existed).
+  let userPaused = document.body.classList.contains("motion-paused"), override = false;
   let paused = userPaused || reduced.matches, visible = false, loading = false, deck = null, deckEvents;
   let fallback = new URLSearchParams(location.search).get("world") === "0" || navigator.connection?.saveData === true;
   let frame = 0, last = 0, position = null, current = -1, checkpoint = -1, selected = 0;
@@ -346,8 +347,8 @@ function mountJourney(talk, openService) {
     deck?.pause(!live);
   }
   function sync() {
-    toggle.setAttribute("aria-pressed", String(userPaused));
-    toggle.textContent = userPaused ? copy.resume : copy.pause;
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.textContent = paused ? copy.resume : copy.pause;
     journey.dataset.motion = paused ? "off" : "on";
     position = null;
     if (paused || !visible || document.hidden) {
@@ -357,16 +358,15 @@ function mountJourney(talk, openService) {
     } else void loadDeck();
     schedule();
   }
+  const recompute = () => { paused = userPaused || (reduced.matches && !override); sync(); };
   toggle.addEventListener("click", () => {
-    document.body.classList.toggle("motion-paused", !userPaused);
-    document.dispatchEvent(new Event("concierge:motion"));
+    if (!paused) { document.body.classList.add("motion-paused"); document.dispatchEvent(new Event("concierge:motion")); return; }
+    override = true;
+    if (userPaused) { document.body.classList.remove("motion-paused"); document.dispatchEvent(new Event("concierge:motion")); }
+    else recompute();
   }, {signal});
-  document.addEventListener("concierge:motion", () => {
-    userPaused = document.body.classList.contains("motion-paused");
-    paused = userPaused || reduced.matches;
-    sync();
-  }, {signal});
-  reduced.addEventListener("change", () => { paused = userPaused || reduced.matches; sync(); }, {signal});
+  document.addEventListener("concierge:motion", () => { userPaused = document.body.classList.contains("motion-paused"); recompute(); }, {signal});
+  reduced.addEventListener("change", () => { override = false; recompute(); }, {signal});
   phone.addEventListener("change", () => { disposeDeck(); resizeWorld(); sync(); }, {signal});
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

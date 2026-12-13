@@ -9,6 +9,38 @@ test.describe('Answer Signal',()=>{
   test.skip(await page.locator('[data-signal-ask]').count()===0,'build without DX_SIGNAL=1');
   await page.locator('[data-signal-ask][data-ready]').waitFor();
  });
+ test('a question neither re-renders the page nor scrolls when its answer is in view',async({page})=>{
+  const stage=await page.locator('[data-signal-ask]').elementHandle();
+  await expect(page.locator('[data-signal-ask]')).toHaveAttribute('data-progress','1');
+  const y=await page.evaluate(()=>scrollY);
+  await page.locator('[data-signal-question="includes"]').click();
+  await page.waitForTimeout(600);
+  expect(await stage!.evaluate(n=>n.isConnected)).toBe(true);
+  expect(await page.evaluate(()=>scrollY)).toBe(y);
+  await expect(page).not.toHaveURL(/#odgovor/);
+ });
+ test('the price answer reveals on its own when the hero is in view',async({page})=>{
+  await expect(page.locator('[data-signal-ask]')).toHaveAttribute('data-progress','1');
+  await expect(page.locator('[data-signal-question="price"]')).toHaveAttribute('aria-current','true');
+  await expect(page.locator('.signal-price')).toContainText('249 KM');
+ });
+ test('the second question swaps answers and redraws the line',async({page})=>{
+  const stage=page.locator('[data-signal-ask]');
+  await expect(stage).toHaveAttribute('data-progress','1');
+  const y1=Number(await stage.getAttribute('data-end-y'));
+  await page.locator('[data-signal-question="includes"]').click();
+  await expect(page.locator('#odgovor-ukljuceno')).toBeVisible();
+  await expect(page.locator('#odgovor-cijena')).toBeHidden();
+  await expect(page.locator('#odgovor-ukljuceno li')).toHaveCount(3);
+  await expect(stage).toHaveAttribute('data-progress','1');
+  expect(Number(await stage.getAttribute('data-end-y'))).not.toBe(y1);
+  await page.locator('[data-signal-question="price"]').click();
+  await expect(page.locator('#odgovor-cijena')).toBeVisible();
+ });
+ test('one high-priority image and one h1',async({page})=>{
+  await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveCount(1);
+ });
  test('price question points at the unchanged answer',async({page})=>{
   const answer=page.locator('#odgovor-cijena');const before=await answer.textContent();
   await page.locator('[data-signal-question="price"]').click();
@@ -68,9 +100,10 @@ test.describe('Answer Signal',()=>{
   await context.close();
  });
  test('EN and DE carry translated questions',async({page})=>{
-  for(const [lang,text] of [['en','How much does it cost?'],['de','Was kostet das?']]){
+  for(const [lang,text,inc] of [['en','How much does it cost?','What is included?'],['de','Was kostet das?','Was ist enthalten?']]){
    await page.goto('/'+lang+url);
    await expect(page.locator('[data-signal-question="price"]')).toHaveText(text);
+   await expect(page.locator('[data-signal-question="includes"]')).toHaveText(inc);
   }
  });
 });

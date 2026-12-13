@@ -77,3 +77,26 @@ test('save-data fetches no film frames until the visitor asks',async({page})=>{
  await page.locator('[data-film-chapter="1"]').click();
  await expect.poll(()=>frames).toBeGreaterThan(0);
 });
+
+// Windows with "Animation effects" off reports reduced motion. The site starts still, but the visitor's own
+// "Pokreni" starts the 3D journey, and the film shows a still frame with an honest message instead of an empty canvas.
+test('reduced motion: the journey button starts the 3D on request',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/');
+ await page.locator('#journey').scrollIntoViewIfNeeded();
+ const journey=page.locator('#journey');
+ await expect(journey).toHaveAttribute('data-motion','off');
+ await expect(page.locator('#motion')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#motion').click();
+ await expect(journey).toHaveAttribute('data-motion','on');
+ await expect(page.locator('#motion')).toHaveAttribute('aria-pressed','false');
+});
+test('reduced motion: the film shows one still frame and says why',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const frames:string[]=[];page.on('request',r=>{if(r.url().includes('/media/frames/journey/'))frames.push(r.url());});
+ await page.goto('/usluge/cinematic-web-stranice/');
+ await page.locator('[data-film-loading]').scrollIntoViewIfNeeded();
+ await expect(page.locator('[data-film-loading]')).toContainText('Animacije su isključene');
+ await expect.poll(()=>frames.length).toBe(1);
+ await expect(page.locator('.sequence-section canvas')).toHaveAttribute('data-frame',/\d/);
+});

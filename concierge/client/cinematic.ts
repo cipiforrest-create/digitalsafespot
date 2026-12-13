@@ -18,6 +18,7 @@ export function mountCinematic(section:HTMLElement,signal:AbortSignal){
   for(const i of coarse)if(pendingFetch.has(i)){pendingFetch.delete(i);return i;}const at=playhead*(count-1);let best=-1,score=Infinity;for(const i of pendingFetch){const s=i>=at-1?i-at:(at-i)*3;if(s<score){score=s;best=i;}}if(best>=0)pendingFetch.delete(best);return best;}
  let alive=true,started=false,visible=false,raf=0,playhead=0,target=0,last=0,manual=false,drawn=-1,revision=0,drawRevision=-1,uiAt=0,workersDone=0,shown=-1,heading=1;
  const clamp=(v:number)=>Math.max(0,Math.min(1,v));
+ const frameUrl=(i:number)=>`/media/frames/journey/r2/${small?'sm':'lg'}/frame_${String(i+1).padStart(4,'0')}.webp`;
  const status=section.querySelector<HTMLElement>('[data-film-loading]');
  function decode(index:number){
   const blob=blobs.get(index);if(!alive||!blob||decoded.has(index)||decoding.has(index)||decoding.size>=6)return;
@@ -26,10 +27,15 @@ export function mountCinematic(section:HTMLElement,signal:AbortSignal){
    wake();
   }).catch(()=>{blobs.delete(index);}).finally(()=>{decoding.delete(index);wake();});
  }
- async function worker(){while(alive&&pendingFetch.size){const index=nextFetch();if(index<0)break;try{const response=await fetch(`/media/frames/journey/r2/${small?'sm':'lg'}/frame_${String(index+1).padStart(4,'0')}.webp`,{signal,cache:'force-cache'});if(!response.ok)continue;const blob=await response.blob();if(!alive)return;blobs.set(index,blob);if(visible&&Math.abs(index-playhead*(count-1))<8)decode(index);if(status&&(blobs.size%6===0||blobs.size===count))status.textContent=blobs.size===count?ui('Film spreman','Film ready','Film bereit'):`${ui('Priprema filma','Loading film','Film wird geladen')} · ${Math.round(blobs.size/count*100)}%`;section.dataset.preloaded=String(blobs.size);}catch{if(signal.aborted)return;}}
+ async function worker(){while(alive&&pendingFetch.size){const index=nextFetch();if(index<0)break;try{const response=await fetch(frameUrl(index),{signal,cache:'force-cache'});if(!response.ok)continue;const blob=await response.blob();if(!alive)return;blobs.set(index,blob);if(visible&&Math.abs(index-playhead*(count-1))<8)decode(index);if(status&&(blobs.size%6===0||blobs.size===count))status.textContent=blobs.size===count?ui('Film spreman','Film ready','Film bereit'):`${ui('Priprema filma','Loading film','Film wird geladen')} · ${Math.round(blobs.size/count*100)}%`;section.dataset.preloaded=String(blobs.size);}catch{if(signal.aborted)return;}}
   workersDone++;if(workersDone===6&&alive&&status&&blobs.size<count)status.textContent=ui('Dio filma nije dostupan. Istražite dostupne kadrove klizačem.','Part of the film is unavailable. Explore the available frames with the slider.','Ein Teil des Films ist nicht verfügbar. Mit dem Regler können Sie die verfügbaren Bilder ansehen.');
  }
  function start(){if(started)return;started=true;for(let i=0;i<6;i++)void worker();}
+ // Reduced motion: no film download, but one still frame instead of an empty canvas. A chapter or the slider
+ // (seek) still loads the rest on request.
+ function poster(){if(started||blobs.size||saveData)return;const i=Math.round(target*(count-1));pendingFetch.delete(i);
+  void fetch(frameUrl(i),{signal,cache:'force-cache'}).then(r=>r.ok?r.blob():null).then(b=>{if(b&&alive){blobs.set(i,b);decode(i);}}).catch(()=>{});
+  if(status)status.textContent=ui('Animacije su isključene u postavkama uređaja. Odaberite poglavlje za pregled kadrova.','Animations are turned off in your device settings. Pick a chapter to view the frames.','Animationen sind in den Geräteeinstellungen ausgeschaltet. Wählen Sie ein Kapitel, um die Bilder anzusehen.');}
  function measure(){
   const rect=section.getBoundingClientRect();
   top=rect.top+scrollY;travel=Math.max(1,rect.height-innerHeight);
@@ -80,6 +86,6 @@ export function mountCinematic(section:HTMLElement,signal:AbortSignal){
  preload.observe(section);
  motion.addEventListener('change',()=>{reduced=motion.matches;manual=false;resize();if(visible&&canDownloadOptional(readMotion()))start();},{signal});
  // Under Save-Data the film downloads nothing until the visitor asks for it (slider or chapter button: seek() starts).
- const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;document.body.classList.toggle('film-visible',visible);if(visible){last=0;measure();if(canDownloadOptional(readMotion()))start();else if(saveData&&!started&&status)status.textContent=ui('Film je pauziran radi uštede podataka. Odaberite poglavlje ili pomjerite klizač.','Film paused to save data. Pick a chapter or move the slider.','Film pausiert, um Daten zu sparen. Wählen Sie ein Kapitel oder bewegen Sie den Regler.');}else{cancelAnimationFrame(raf);raf=0;}},{rootMargin:'0px'});observer.observe(section);
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;document.body.classList.toggle('film-visible',visible);if(visible){last=0;measure();if(canDownloadOptional(readMotion()))start();else if(reduced)poster();else if(saveData&&!started&&status)status.textContent=ui('Film je pauziran radi uštede podataka. Odaberite poglavlje ili pomjerite klizač.','Film paused to save data. Pick a chapter or move the slider.','Film pausiert, um Daten zu sparen. Wählen Sie ein Kapitel oder bewegen Sie den Regler.');}else{cancelAnimationFrame(raf);raf=0;}},{rootMargin:'0px'});observer.observe(section);
  resize();signal.addEventListener('abort',()=>{alive=false;layout.disconnect();observer.disconnect();preload.disconnect();cancelAnimationFrame(raf);decoded.forEach(i=>i.close());decoded.clear();blobs.clear();pendingFetch.clear();document.body.classList.remove('film-visible');},{once:true});
 }

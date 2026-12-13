@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {load} from 'cheerio';
+import {writeGeneratedFile} from './write-generated-file.mjs';
 import {enhanceVisualPage,homeHead,visualSrc} from './visual-pages.mjs';
 import {BUSINESS_GEO,DIGITAL_SHIPPING_DETAILS,EDITORIAL_POLICY_URL,ROBOTS_INDEX_CONTENT,SAME_AS,merchantReturnPolicy} from '../lib/entity-profile.mjs';
 const require=createRequire(import.meta.url);
@@ -147,11 +148,11 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
 }
 mkdirSync('concierge/.reports',{recursive:true});writeFileSync('concierge/.reports/page-map.json',JSON.stringify(report,null,2));
 writeFileSync('concierge/.reports/sitemap-production-draft.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${report.map(p=>`<url><loc>https://digital-x-marketing.com${p.production}</loc></url>`).join('')}</urlset>`);
-writeFileSync('lib/concierge-routes.json',JSON.stringify(report.map(p=>p.production)));
+writeGeneratedFile('lib/concierge-routes.json',JSON.stringify(report.map(p=>p.production)));
 const inventory=[];function walk(path){for(const e of readdirSync(path,{withFileTypes:true})){if(['node_modules','public','concierge','ai-concierge-preview'].includes(e.name)||e.name.startsWith('.'))continue;const file=path+'/'+e.name;if(e.isDirectory())walk(file);else if(e.name.endsWith('.html')){const $=load(readFileSync(file,'utf8'));inventory.push({file,title:$('title').text(),canonical:$('link[rel=canonical]').attr('href'),robots:$('meta[name=robots]').attr('content')||'',h1:$('h1').map((_,n)=>$(n).text()).get(),schema:$('script[type="application/ld+json"]').length});}}}walk('.');writeFileSync('concierge/.reports/existing-route-inventory.json',JSON.stringify(inventory,null,2));
 // Pages published as /name.html: their slashless and slash twins (/name, /name/) have no file and would 404,
 // so the edge middleware sends them to the canonical .html URL in one hop (lib/routing-policy.mjs).
 const conciergePaths=new Set(report.map(p=>p.production.replace(/\/$/,'')));
 const htmlRoutes=[...new Set(inventory.map(r=>{try{return new URL(r.canonical||'').pathname;}catch{return '';}}).filter(path=>/^\/[^?#]+\.html$/.test(path)&&!/\/(?:index|404)\.html$/.test(path)))].filter(path=>{const stem=path.slice(0,-5);return !conciergePaths.has(stem)&&!existsSync('.'+stem+'/index.html');}).sort();
-writeFileSync('lib/html-routes.json',JSON.stringify(htmlRoutes));
+writeGeneratedFile('lib/html-routes.json',JSON.stringify(htmlRoutes));
 console.log(`Generated ${report.length} protected preview pages; inventoried ${inventory.length} existing HTML routes.`);
