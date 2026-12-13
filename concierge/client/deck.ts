@@ -17,6 +17,8 @@ export type DeckHost={
  canvas:HTMLCanvasElement;screen:HTMLElement;stage:HTMLElement;small:boolean;
  centeredCamera?:boolean;orbAnchorAtBead?:boolean;orbGroundLight?:number;
  panelNames?:string[];
+ /** Which service icon each act-3 panel shows (panel order L-top, L-mid, L-bottom, R-bottom, R-mid, R-top); defaults to its own index. */
+ panelIcons?:number[];
  /** Stage-pixel anchors for the spatial service links of checkpoint `cp`. */
  place(cp:number,pts:NodePlacement[]):void;
  /** The scene picked a service (hover, tap or click) or released it. */
@@ -379,7 +381,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  });
  disposables.push({dispose:()=>isles.forEach(isle=>isle.arc.geometry.dispose())});
 
- const drawPanels=()=>isles.forEach((isle,i)=>{drawPanel(isle.context,i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;});
+ const drawPanels=()=>isles.forEach((isle,i)=>{drawPanel(isle.context,host.panelIcons?.[i]??i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;});
  drawPanels();document.fonts?.ready.then(()=>{if(!stopped){drawPanels();wake();}});
  // ---- the chrome pedestal under the orb (act 1) and the shaft of light that falls on it ----
  const chromeMat=keep(new MeshPhysicalMaterial({color:new Color(0xdfe4ea).multiplyScalar(ground),metalness:1,roughness:lerp(.56,.09,ground),clearcoat:ground,clearcoatRoughness:lerp(.42,.05,ground),envMapIntensity:1.15*ground}));
@@ -684,8 +686,8 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
    isle.faceMat.opacity=plateOut*(out<.9?.75+.25*Math.sin(time*30+i):1);isle.edgeMat.opacity=plateOut*(.45+.55*isle.level);isle.haloMat.opacity=plateOut*(.12+.4*isle.level);
    isle.arcMat.uniforms.uDraw.value=smooth((out-.2)/.8);isle.arcMat.uniforms.uTime.value=time;isle.arcMat.uniforms.uOn.value=isle.level;
    // The selected plate plays its miniature; the rest show their icon.
-   if(isle.level>.05){isle.clock+=dt;drawPanel(isle.context,i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='live';}
-   else if(isle.showing==='live'){drawPanel(isle.context,i,panelNames[i]||'',0,0,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='icon';}
+   if(isle.level>.05){isle.clock+=dt;drawPanel(isle.context,host.panelIcons?.[i]??i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='live';}
+   else if(isle.showing==='live'){drawPanel(isle.context,host.panelIcons?.[i]??i,panelNames[i]||'',0,0,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='icon';}
   });
 
   // ---- beam from the orb to the selected service ----

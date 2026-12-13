@@ -12,7 +12,7 @@
   const labelLayer = section.querySelector('.g-labels');
   const panels = [...section.querySelectorAll('.g-panel')];
   const railLinks = [...section.querySelectorAll('.g-rail a')];
-  const clusters = JSON.parse(dataNode.textContent).clusters;
+  const galaxyData = JSON.parse(dataNode.textContent), clusters = galaxyData.clusters, articleLinks = galaxyData.links || [];
   const staticMode = () => section.classList.add('is-static');
   const ASSETS = '/media/znanje/';
 
@@ -188,8 +188,19 @@ void main(){float t=texture2D(uTex,vUv).r;float a=t*vA*uMix*uMix;gl_FragColor=ve
       }
     }
     nodes.forEach(n => thread(cores[n.k], n.p, 0.05, colors[n.k], 0.9, n.k, true));
-    for (let k = 1; k < cores.length; k++) thread(cores[0], cores[k], 0.12, [0.86, 0.9, 1], 0.6, -2, true);
-    [[1, 2], [1, 3], [2, 4], [3, 4], [3, 7], [4, 7], [1, 5], [2, 6], [5, 3], [6, 4], [5, 7], [6, 7]].forEach(([a, b]) => thread(cores[a], cores[b], 0.2, mulS(add(colors[a], colors[b]), 0.5), 0.45, -2, true));
+    // One thread per link an article makes to another article on the map (built from the articles' own text), so
+    // the web between topics is real internal linking. Repeated links between the same pair fan out with more bend.
+    const seen = new Map();
+    articleLinks.forEach(([from, to, count]) => {
+      const a = nodes[from], b = nodes[to];
+      if (!a || !b) return;
+      const pair = Math.min(from, to) + ':' + Math.max(from, to);
+      for (let i = 0; i < count; i++) {
+        const nth = seen.get(pair) || 0; seen.set(pair, nth + 1);
+        const same = a.k === b.k, col = same ? colors[a.k] : mulS(add(colors[a.k], colors[b.k]), 0.5);
+        thread(a.p, b.p, (same ? 0.04 : 0.14) + nth * 0.06, col, same ? 0.75 : 0.6, same ? a.k : -2, true);
+      }
+    });
     for (let i = 0, guard = 0; i < AXONS && guard < 20000 && surface.length; guard++) {
       const a = surface[Math.floor(rand() * surface.length)], b = surface[Math.floor(rand() * surface.length)], d = len(sub(a, b));
       if (d < 0.22 || d > 0.62) continue;

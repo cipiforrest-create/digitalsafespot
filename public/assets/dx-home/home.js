@@ -265,6 +265,8 @@ function mountJourney(talk, openService) {
       deck = createDeck({
         canvas, screen: world, stage: world, small: phone.matches,
         orbGroundLight: .2, centeredCamera: true, orbAnchorAtBead: true,
+        // Customer path reads 01–03 down the left column and 04–06 down the right: find, understand, answer | enquire, book, result.
+        panelIcons: [1, 0, 2, 5, 3, 4],
         panelNames: phone.matches ? [...world.querySelectorAll(".spatial-links:last-of-type strong")].map(el => el.textContent.trim()) : [],
         place: links.place, hover: links.hover, talk, fail: useFallback,
         open: (act, index) => { if (act === 2) openService(index); }

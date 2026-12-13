@@ -70,8 +70,8 @@ test('journey tabs: orb, X Core and the customer path point to their pages',asyn
   ['Cinematic web stranice','/usluge/cinematic-web-stranice/'],['Naši radovi','/projekti/']]);
  expect(await read(1)).toEqual([['Društvene mreže','/usluge/drustvene-mreze/'],['Google profil firme','/usluge/google-business-profile/'],
   ['Web shop','/usluge/izrada-web-shopa/'],['Foto i video sadržaj','/usluge/produkcija-sadrzaja/']]);
- // Panel order follows the deck's icons (web, search, assistant, automation, enquiry, analytics); the list reads 01–06.
- expect((await read(2)).map(r=>r[0])).toEqual(['02 Razumije ponudu','01 Pronađe vas','03 Dobije odgovor','05 Zakaže termin','04 Pošalje upit','06 Vi vidite rezultat']);
+ // Panels sit L-top, L-mid, L-bottom, R-bottom, R-mid, R-top, so the left column reads 01–03 and the right 04–06 top to bottom.
+ expect((await read(2)).map(r=>r[0])).toEqual(['01 Pronađe vas','02 Razumije ponudu','03 Dobije odgovor','06 Vi vidite rezultat','05 Zakaže termin','04 Pošalje upit']);
  await expect(page.locator('#sistemi .modules a')).toHaveText(['01 Pronađe vas','02 Razumije ponudu','03 Dobije odgovor','04 Pošalje upit','05 Zakaže termin','06 Vi vidite rezultat']);
  // The default direction (web) marks steps 02 and 04; switching to growth marks 01 and 06.
  await expect(page.locator('#sistemi .modules a.selected')).toHaveText(['02 Razumije ponudu','04 Pošalje upit']);

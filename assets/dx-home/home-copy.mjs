@@ -22,12 +22,12 @@ export function getDirections(locale, root) {
   }
   const [growth, automation] = otherDirections[locale];
   return {
-    web: direction('web', [0, 4], [
+    web: direction('web', [1, 5], [
       text('#path-title'), text('#path-desc'),
       Array.from(root.querySelectorAll('#path-steps li'), li => li.textContent.trim()), text('#system-note'),
     ], text('#goal-copy')),
-    growth: direction('growth', [1, 5], growth),
-    auto: direction('auto', [2, 3, 4], automation),
+    growth: direction('growth', [0, 3], growth),
+    auto: direction('auto', [2, 5, 4], automation),
   };
 }
 
