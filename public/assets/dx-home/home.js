@@ -34,10 +34,13 @@ function Ee(t) {
   return l.textContent = "/ 100", r.append(n, l), o.append(e, r), ke(e, t), o;
 }
 function Se(t) {
+  let painted = false;
   let o = t.querySelector("canvas"), e = t.querySelector("b"), r = matchMedia("(prefers-reduced-motion: reduce)"), n = 72, l = null, c = 0, i = 0, s = 1, h = null;
   function p(m) {
     n = Math.min(100, Math.max(0, m));
     let E = Math.round(n);
+    if (t.getAttribute("aria-valuenow") === String(E) && painted) return;
+    painted = true;
     e.textContent = String(E), t.setAttribute("aria-valuenow", String(E)), ke(o, E);
   }
   function f() {
@@ -189,7 +192,7 @@ function Pe(t, o) {
         return;
       }
       let [w, D] = Ce[x][S], C = u.x - (w ? l - i - s : i + s), P = u.y - D * c, z = r[x][S].firstElementChild;
-      z.style.width = Math.hypot(C, P).toFixed(1) + "px", z.style.transform = "rotate(" + Math.atan2(P, C).toFixed(4) + "rad)";
+      z.style.transform = `rotate(${Math.atan2(P, C).toFixed(4)}rad) scaleX(${Math.hypot(C, P).toFixed(1)})`;
     });
   }
   function M() {
@@ -205,102 +208,186 @@ function Pe(t, o) {
     n === x && (f = a, v());
   } };
 }
-function ze(t, o) {
-  let e = document.querySelector("#journey"), r = e.querySelector("#world"), n = r.querySelector("img"), l = r.querySelector("canvas"), c = r.querySelector(".scene-film"), i = c.firstElementChild, s = [...e.querySelectorAll(".act")], h = [...e.querySelectorAll(".chap-nav div a")], p = e.querySelector("#motion"), f = e.querySelector("#radovi"), v = matchMedia("(prefers-reduced-motion: reduce)"), y = matchMedia("(max-width:740px)"), m = new URLSearchParams(location.search).get("world"), E = new AbortController(), M = [], A = /* @__PURE__ */ new Set(), x = [copy.scene1, copy.scene2, copy.scene3], a = v.matches, u = false, S = false, b = m === "0", w = null, D = false, C = false, P = 0, z = -1, q = 0, _ = -1, ae = 0, ie = 0, J = [], he = [], O = Pe(r, (g, T) => w?.select(g, T ?? (g === 2 ? q : null)));
-  function B() {
-    u && !P && !document.hidden && (P = requestAnimationFrame(Oe));
+function mountJourney(talk, openService) {
+  const journey = d("#journey"), world = d("#world"), projects = d("#radovi");
+  const canvas = world.querySelector("canvas"), poster = world.querySelector("img");
+  const film = world.querySelector(".scene-film"), sprite = film.firstElementChild;
+  const acts = [...journey.querySelectorAll(".act")], captions = acts.map(act => act.querySelector(".act-copy"));
+  const chapters = [...journey.querySelectorAll(".chap-nav div a")], toggle = d("#motion");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width:740px)");
+  const controller = new AbortController(), { signal } = controller;
+  const alt = [copy.scene1, copy.scene2, copy.scene3], sheets = [];
+  const links = Pe(world, (act, node) => deck?.select(act, node ?? (act === 2 ? selected : null)));
+  let paused = reduced.matches, visible = false, loading = false, deck = null, deckEvents;
+  let fallback = new URLSearchParams(location.search).get("world") === "0" || navigator.connection?.saveData === true;
+  let frame = 0, last = 0, position = null, current = -1, checkpoint = -1, selected = 0;
+  let starts = [], heights = [], end = 0, viewport = 0;
+
+  function schedule() {
+    if (visible && !frame && !document.hidden && !signal.aborted) frame = requestAnimationFrame(render);
   }
-  function ge() {
-    if (!(!S || a || M.length)) for (let g = 0; g < 3; g++) {
-      let T = new Image();
-      M.push(T), T.src = "/assets/dx-home/scene-" + (g + 1) + ".webp", T.decode().then(() => {
-        A.add(g), B();
-      }).catch(() => {
-      });
+  function measure() {
+    starts = acts.map(act => act.getBoundingClientRect().top + scrollY);
+    heights = acts.map(act => act.offsetHeight);
+    end = projects.getBoundingClientRect().top + scrollY;
+    viewport = innerHeight;
+    schedule();
+  }
+  function resizeWorld() {
+    deck?.resize(phone.matches);
+    links.resize();
+    measure();
+  }
+  function disposeDeck() {
+    deckEvents?.abort();
+    deck?.dispose();
+    deck = null;
+    links.still();
+  }
+  function useFallback() {
+    fallback = true;
+    disposeDeck();
+    schedule();
+  }
+  async function loadDeck() {
+    if (loading || deck || fallback || paused || signal.aborted || document.hidden) return;
+    loading = true;
+    try {
+      const { createDeck } = await import("/ai-concierge-preview/assets/deck.js");
+      if (signal.aborted || paused || !visible || document.hidden) return;
+      deckEvents = new AbortController();
+      deck = createDeck({
+        canvas, screen: world, stage: world, small: phone.matches,
+        orbGroundLight: .2, centeredCamera: true, orbAnchorAtBead: true,
+        panelNames: phone.matches ? [...world.querySelectorAll(".spatial-links:last-of-type strong")].map(el => el.textContent.trim()) : [],
+        place: links.place, hover: links.hover, talk, fail: useFallback,
+        open: (act, index) => { if (act === 2) openService(index); }
+      }, deckEvents.signal);
+      if (!deck) useFallback();
+      else deck.pause(true);
+    } catch {
+      useFallback();
+    } finally {
+      loading = false;
+      schedule();
     }
   }
-  function se(g) {
-    w && C !== g && (C = g, w.pause(!g));
+  function showSequence(act, progress) {
+    if (!sheets[act]) {
+      const image = new Image();
+      sheets[act] = image;
+      image.onload = schedule;
+      image.src = "/assets/dx-home/scene-" + (act + 1) + ".webp";
+    }
+    const image = sheets[act];
+    if (!image.naturalWidth) return false;
+    const index = Math.round(progress * 23);
+    if (film.dataset.frame !== act + "-" + index) {
+      film.dataset.frame = act + "-" + index;
+      sprite.style.backgroundImage = 'url("' + image.src + '")';
+      sprite.style.backgroundPosition = index % 6 * 20 + "% " + Math.floor(index / 6) * 100 / 3 + "%";
+    }
+    return true;
   }
-  function ce() {
-    b = true, C = false, O.still(), queueMicrotask(() => {
-      w?.dispose(), w = null, B();
+  function render(now) {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    const clamp = x => Math.max(0, Math.min(1, x));
+    // Ease small wheel steps. Large jumps and chapter navigation land immediately.
+    const target = scrollY, dt = last ? Math.min(now - last, 80) : 16;
+    if (paused || position === null || Math.abs(target - position) > viewport * .55) position = target;
+    else position += (target - position) * (1 - Math.exp(-dt / 64));
+    if (Math.abs(target - position) > .5) { last = now; schedule(); }
+    else { position = target; last = 0; }
+    const arrival = clamp((target + viewport - end) / (viewport * .76));
+    projects.style.setProperty("--arrival", String(paused ? 1 : arrival));
+    world.style.opacity = String(paused ? 1 : 1 - arrival * .8);
+    const y = position + viewport * .38;
+    const act = y >= starts[2] ? 2 : y >= starts[1] ? 1 : 0;
+    if (current !== act) {
+      current = act;
+      chapters.forEach((a, index) => a.setAttribute("aria-current", String(index === act)));
+      poster.alt = alt[act];
+    }
+    const segment = ue(phone.matches)[act], fraction = clamp((y - starts[act]) / heights[act]);
+    const run = clamp(fraction / .46), hold = clamp((fraction - .46) / .54);
+    const story = pe(phone.matches, Math.min(segment.end - .001, segment.start + run * segment.run + hold * segment.stop));
+    const active = !paused && arrival < 1;
+    const live = active && !!deck;
+    const sequence = active && fallback && showSequence(act, run);
+    const renderer = live ? "webgl" : sequence ? "sequence" : "static";
+    if (!live && !sequence) {
+      const url = "/ai-concierge-preview/media/deck-v1/act-" + (act + 1) + "-poster-1280.webp";
+      if (poster.getAttribute("src") !== url) poster.src = url;
+    }
+    if (world.dataset.renderer !== renderer) {
+      world.dataset.renderer = renderer;
+      poster.hidden = live || sequence;
+      canvas.hidden = !live;
+      film.hidden = !sequence;
+      if (!live) links.still();
+      else if (story.checkpoint === 2) deck.select(2, selected);
+    }
+    captions.forEach((caption, index) => {
+      const opacity = paused ? 1 : index === act ? clamp(Math.min(fraction, 1 - fraction) / .12) : 0;
+      caption.style.opacity = String(opacity);
+      caption.style.visibility = opacity > .01 ? "visible" : "hidden";
     });
-  }
-  async function _e() {
-    if (!(D || w || b || a || !u)) {
-      D = true;
-      try {
-        let { createDeck: g } = await import("./deck-QAEGIIED.js");
-        if (E.signal.aborted || a || !u) return;
-        if (w = g({ canvas: l, screen: r, stage: r, small: y.matches, orbGroundLight: 0.2, centeredCamera: true, orbAnchorAtBead: true, place: O.place, hover: O.hover, talk: t, fail: ce, open: (T, j) => {
-          T === 2 && o(j);
-        } }, E.signal), !w || b) {
-          ce();
-          return;
-        }
-        w.pause(true), C = false, B();
-      } catch {
-        ce();
-      } finally {
-        D = false;
-      }
+    const next = arrival > .86 ? -1 : paused ? act : story.checkpoint;
+    if (checkpoint !== next) {
+      links.show(next);
+      checkpoint = next;
+      if (next === 2) deck?.select(2, selected);
     }
+    if (live) deck.update(story);
+    deck?.pause(!live);
   }
-  function le() {
-    ae = e.getBoundingClientRect().top + scrollY, ie = f.getBoundingClientRect().top + scrollY, J = s.map((g) => g.getBoundingClientRect().top + scrollY - ae), he = s.map((g) => g.offsetHeight), O.resize(), w?.resize(y.matches), B();
+  function sync() {
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.textContent = paused ? copy.resume : copy.pause;
+    journey.dataset.motion = paused ? "off" : "on";
+    position = null;
+    if (paused || !visible || document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+      deck?.pause(true);
+    } else void loadDeck();
+    schedule();
   }
-  function Oe() {
-    if (P = 0, !u || document.hidden) return;
-    let g = Math.max(0, Math.min(1, (scrollY + innerHeight - ie) / (innerHeight * 0.76)));
-    f.style.setProperty("--arrival", String(a ? 1 : g)), r.style.opacity = String(a ? 1 : 1 - g * 0.8);
-    let T = scrollY - ae + innerHeight * 0.38, j = T >= J[2] ? 2 : T >= J[1] ? 1 : 0;
-    j !== z && (z = j, n.src = "/ai-concierge-preview/media/deck-v1/act-" + (j + 1) + "-poster-1280.webp", n.alt = x[j], h.forEach((V, Ve) => V.setAttribute("aria-current", String(Ve === j))));
-    let Z = ue(y.matches)[j], de = 0.46, be = Math.max(0, Math.min(1, (T - J[j]) / Math.max(1, he[j]))), xe = Math.min(1, be / de), Be = Z.start + xe * Z.run + Math.max(0, (be - de) / (1 - de)) * Z.stop, Q = pe(y.matches, Math.min(Z.end - 1e-3, Be)), ee = g > 0.86 ? -1 : a ? j : Q.checkpoint, Ne = m === "1" || Q.hold || !A.has(j);
-    (Q.hold || m === "1") && _e();
-    let $ = !!w && !b && !a, te = !$ && !a && A.has(j), we = $ ? "webgl" : te ? "sequence" : "static";
-    if (r.dataset.renderer !== we && ($ ? w?.resize(y.matches) : O.still(), r.dataset.renderer = we), n.hidden = $ || te, l.hidden = !$, c.hidden = !te, te) {
-      let V = Math.round(xe * 23);
-      c.dataset.frame !== j + "-" + V && (c.dataset.frame = j + "-" + V, i.style.backgroundImage = 'url("' + M[j].src + '")', i.style.backgroundPosition = V % 6 * 20 + "% " + Math.floor(V / 6) * 100 / 3 + "%");
-    }
-    s.forEach((actEl, idx) => {
-      const copy2 = actEl.querySelector(".act-copy");
-      if (!copy2) return;
-      if (a) {
-        copy2.style.opacity = "1";
-        copy2.style.visibility = "visible";
-      } else if (idx === j) {
-        const op = be < 0.12 ? be / 0.12 : be > 0.88 ? (1 - be) / 0.12 : 1;
-        copy2.style.opacity = String(op);
-        copy2.style.visibility = op > 0.01 ? "visible" : "hidden";
-      } else {
-        copy2.style.opacity = "0";
-        copy2.style.visibility = "hidden";
-      }
-    });
-    ee !== _ && (O.show(ee), _ = ee, ee === 2 && w?.select(2, q)), $ && w.update(Q), se($ && scrollY < ie);
-  }
-  function N() {
-    p.setAttribute("aria-pressed", String(a)), p.textContent = a ? copy.resume : copy.pause, e.dataset.motion = a ? "off" : "on", a && (l.hidden = true, c.hidden = true, n.hidden = false), (a || !u || document.hidden) && se(false), ge(), B();
-  }
-  p.addEventListener("click", () => {
-    a = !a, N();
-  }), v.addEventListener("change", () => {
-    a = v.matches, N();
+  toggle.addEventListener("click", () => { paused = !paused; sync(); }, {signal});
+  reduced.addEventListener("change", () => { paused = reduced.matches; sync(); }, {signal});
+  phone.addEventListener("change", () => { disposeDeck(); resizeWorld(); sync(); }, {signal});
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
   });
-  let ve = new IntersectionObserver(([g]) => {
-    u = g.isIntersecting, N(), u && _e();
-  });
-  ve.observe(e);
-  let ye = new IntersectionObserver(([g]) => {
-    S = g.isIntersecting, ge(), S && _e();
-  }, { rootMargin: "900px 0px" });
-  ye.observe(e);
-  let K = new ResizeObserver(le);
-  return K.observe(e), K.observe(r), K.observe(document.querySelector("#dx-home")), window.addEventListener("resize", le), window.addEventListener("scroll", B, { passive: true }), document.addEventListener("visibilitychange", N), window.addEventListener("pagehide", (g) => {
-    se(false), !g.persisted && (E.abort(), ve.disconnect(), ye.disconnect(), K.disconnect(), cancelAnimationFrame(P), w?.dispose());
-  }), window.addEventListener("pageshow", N), le(), N(), (g) => {
-    q = g, _ === 2 && w?.select(2, g);
+  observer.observe(journey.querySelector(".journey-content"));
+  const size = new ResizeObserver(measure), stageSize = new ResizeObserver(resizeWorld);
+  size.observe(d("#dx-home"));
+  acts.forEach(act => size.observe(act));
+  stageSize.observe(world);
+  window.addEventListener("resize", measure, {signal});
+  window.addEventListener("scroll", schedule, {passive:true, signal});
+  document.addEventListener("visibilitychange", sync, {signal});
+  function destroy() {
+    controller.abort();
+    observer.disconnect();
+    size.disconnect();
+    stageSize.disconnect();
+    cancelAnimationFrame(frame);
+    disposeDeck();
+  }
+  document.addEventListener("concierge:navigated", () => { if (!journey.isConnected) destroy(); }, {signal});
+  window.addEventListener("pagehide", event => {
+    if (event.persisted) deck?.pause(true);
+    else destroy();
+  }, {signal});
+  window.addEventListener("pageshow", sync, {signal});
+  resizeWorld();
+  sync();
+  return index => {
+    selected = index;
+    if (checkpoint === 2) deck?.select(2, index);
   };
 }
 var R = ["web", "growth", "auto"], Fe = ["cinematic", "visibility", "automate"];
@@ -398,7 +485,7 @@ d("#ask").onsubmit = async (t) => {
   }
 };
 He(G);
-var Ue = ze(() => G(directions[U].detail), (t) => {
+var Ue = mountJourney(() => G(directions[U].detail), (t) => {
   const link = document.querySelector('#dx-home [data-module="' + t + '"]');
   if (link) location.assign(link.href);
 }), me = d("#change-path");

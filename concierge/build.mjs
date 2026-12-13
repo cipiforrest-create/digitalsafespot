@@ -13,7 +13,7 @@ mkdirSync('ai-concierge-preview/assets', { recursive: true });
 for (const name of readdirSync('ai-concierge-preview/assets')) {
   if (name.endsWith('.js')) rmSync(`ai-concierge-preview/assets/${name}`, { force: true });
 }
-if (existsSync('concierge/client/main.ts')) await build({ entryPoints: ['concierge/client/main.ts'], outdir: 'ai-concierge-preview/assets', bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
+if (existsSync('concierge/client/main.ts')) await build({ entryPoints: ['concierge/client/main.ts', 'concierge/client/deck.ts'], outdir: 'ai-concierge-preview/assets', bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
 for (const name of ['session', 'chat', 'audit', 'brief', 'execution']) {
   if (existsSync(`concierge/server/${name}.ts`)) await build({ entryPoints: [`concierge/server/${name}.ts`], outfile: `.concierge/${name}.cjs`, bundle: true, platform: 'node', format: 'cjs', target: 'node24', packages: 'external' });
 }

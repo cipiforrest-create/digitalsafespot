@@ -380,6 +380,7 @@ textarea {
   position:absolute;
   inset:0 0 0 35%;
   pointer-events:auto;
+  touch-action:pan-y pinch-zoom;
   overflow:hidden;
 }
 
@@ -1060,12 +1061,12 @@ dialog textarea {
   align-items:flex-start;
   scroll-margin-top:-76svh;
 }
-.act-copy { position:sticky; top:clamp(72px,22svh,220px); }
+.act-copy { position:sticky; top:clamp(164px,22svh,220px); }
 .spatial-links { position:absolute; inset:0; pointer-events:none; }
 .spatial-links[hidden] { display:none; }
 .spatial-item { position:absolute; left:var(--left); top:var(--top); width:var(--card); transform:translateY(-50%); }
 .spatial-item i {
-  position:absolute; top:50%; left:100%; height:1px; transform-origin:left center;
+  position:absolute; top:50%; left:100%; width:1px; height:1px; transform-origin:left center;
   background:linear-gradient(90deg,#9da8a79c,#a7bbb955);
 }
 .spatial-item.right i { left:0; }
@@ -1098,12 +1099,16 @@ dialog textarea {
 @media(prefers-reduced-motion:reduce) {
   .act { min-height:100svh; scroll-margin-top:0; }
   .act-copy { position:static; }
+  .act { padding-top:164px; }
+}
+@media(prefers-reduced-motion:reduce) and (max-width:740px) {
+  .act { padding-top:calc(clamp(165px,37svh,350px) + 133px); }
 }
 
 .spatial-item.on-panel {
   container-type:inline-size;
-  left:var(--px); top:var(--py); width:var(--pw); height:var(--ph);
-  transform:translate(-50%,-50%);
+  left:0; top:0; width:var(--pw); height:var(--ph);
+  transform:translate3d(var(--px),var(--py),0) translate(-50%,-50%);
 }
 .spatial-item.on-panel i,.spatial-item.on-panel a span { display:none; }
 .spatial-item.on-panel a {
@@ -1226,7 +1231,7 @@ dialog textarea {
   }
 }
 }
-.act-copy { transition: opacity 0.15s ease-out; }
+
 @media(max-width:740px) { .spatial-item.on-panel a strong { opacity:0; } }
 @scope (#dx-home) {
   :scope { overflow-x:clip; }
