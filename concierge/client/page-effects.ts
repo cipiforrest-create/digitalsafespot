@@ -5,13 +5,15 @@ import {mountAmbient} from './ambient';
 import {mountDemo} from './demo';
 import {mountXStage} from './x-stage';
 import {setPaused} from './motion-policy';
+import {mountSignalReveal} from './signal-reveal';
+import {mountStudio} from './studio';
 export const exampleIds=['hotel','watch','penthouse','kodent','perfume','sneakers','dentist','deepsea','vanta'] as const;
 let dispose=()=>{};
 export function selectShowcase(id:string){if(!exampleIds.includes(id as typeof exampleIds[number]))return false;const button=document.querySelector<HTMLButtonElement>(`[data-showcase="${id}"]`);if(!button)return false;button.click();return true;}
 export function seekFilm(chapter:number){const section=document.querySelector<HTMLElement>('[data-sequence]');if(!section||!Number.isInteger(chapter)||chapter<0||chapter>5)return false;section.dispatchEvent(new CustomEvent('concierge:film-seek',{detail:chapter/5}));return true;}
 export function mountEffects(){
  dispose();const controller=new AbortController(),{signal}=controller;dispose=()=>controller.abort();
- mountAmbient(signal);mountDemo(signal);mountXStage(signal);const cinema=document.querySelector<HTMLElement>('[data-cinema-story]');if(cinema)mountCinemaStory(cinema,signal);const sequence=document.querySelector<HTMLElement>('[data-sequence]');if(sequence)mountCinematic(sequence,signal);
+ mountAmbient(signal);mountSignalReveal(signal);mountDemo(signal);mountXStage(signal);const cinema=document.querySelector<HTMLElement>('[data-cinema-story]');if(cinema)mountCinemaStory(cinema,signal);const sequence=document.querySelector<HTMLElement>('[data-sequence]');if(sequence)mountCinematic(sequence,signal);
  const cases = document.querySelectorAll('#radovi .case');
  if (cases.length) {
   const reveal = new IntersectionObserver(entries => {
@@ -39,5 +41,6 @@ export function mountEffects(){
   motionToggle.addEventListener('click',()=>setPaused(!document.body.classList.contains('motion-paused')),{signal});
   document.addEventListener('concierge:motion',label,{signal});
  }
+ mountStudio(signal);
  window.addEventListener('pagehide',dispose,{signal,once:true});
 }

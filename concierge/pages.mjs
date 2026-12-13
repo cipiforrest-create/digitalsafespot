@@ -6,6 +6,7 @@ import {BUSINESS_GEO,DIGITAL_SHIPPING_DETAILS,EDITORIAL_POLICY_URL,ROBOTS_INDEX_
 const require=createRequire(import.meta.url);
 const {offers,previewPath,products,posts}=require('../.concierge/catalogue.cjs');
 import {pageCopy,answerLabel} from './seo-copy.mjs';
+import {signalEnabled,studioEnabled,addAnswerSignal,silverStudio} from './experience-prototypes.mjs';
 // Extra FAQ from seo-copy.mjs joins the catalogue FAQ, so it shows on the page and in FAQPage schema alike.
 for(const p of offers)for(const [q,a] of pageCopy[p.id]?.faq||[])if(!p.faq.some(([x])=>x===q[0]))p.faq.push([q[0],a[0]]);
 const template=readFileSync('concierge/template.html','utf8');
@@ -91,6 +92,11 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  $('title').text(title);$('meta[name="description"]').attr('content',description);
  // Answer-first lead: a plain definition with the starting price, right under the hero intro.
  if(copy.answer)$('.offer-intro').first().after(`<div class="answer-lead"><p class="eyebrow">${answerLabel[0]}</p><p>${escape(copy.answer[0])}</p></div>`);
+ // Opt-in X Signal prototypes (concierge/experience-prototypes.mjs); default builds are unchanged.
+ const signalPage=signalEnabled()&&p.id==='visibility',studioPage=studioEnabled()&&p.id==='cinematic';
+ if(signalPage)addAnswerSignal($);
+ if(studioPage)$('.offer-hero').first().after(silverStudio());
+ if(signalPage||studioPage)$('head').append('<link rel="stylesheet" href="/ai-concierge-preview/x-signal.css">');
  const ogType=sourceArticle?'article':'website';
  $('head').append(`<link rel="canonical" href="${canonical}"><meta property="og:type" content="${ogType}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://digital-x-marketing.com/media/poster/journey-beat-2.webp">`);
  const focusKeywords=keywords[p.id]||[p.name,p.id.startsWith('article-')?'Digital X vodič':p.id.startsWith('product-')?'cijena i obim usluge':'digitalne usluge Sarajevo'];
