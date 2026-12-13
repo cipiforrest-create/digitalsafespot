@@ -1453,7 +1453,7 @@
       ]
     },
     {
-      "source": "/ai-concierge-preview/((?!media/|assets/[a-z-]+-[A-Z0-9]{8}\\.js).*)",
+      "source": "/ai-concierge-preview/((?!media/|assets/[a-z-]+-[A-Z0-9]{8}\\.js|assets/(?:main|deck)\\.js).*)",
       "headers": [
         {
           "key": "Permissions-Policy",
@@ -1501,6 +1501,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/ai-concierge-preview/assets/((?:main|deck)\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
