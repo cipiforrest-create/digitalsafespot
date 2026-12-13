@@ -4,6 +4,7 @@ import {mountCinematic} from './cinematic';
 import {mountAmbient} from './ambient';
 import {mountDemo} from './demo';
 import {mountXStage} from './x-stage';
+import {setPaused} from './motion-policy';
 export const exampleIds=['hotel','watch','penthouse','kodent','perfume','sneakers','dentist','deepsea','vanta'] as const;
 let dispose=()=>{};
 export function selectShowcase(id:string){if(!exampleIds.includes(id as typeof exampleIds[number]))return false;const button=document.querySelector<HTMLButtonElement>(`[data-showcase="${id}"]`);if(!button)return false;button.click();return true;}
@@ -31,6 +32,12 @@ export function mountEffects(){
  document.querySelector('[data-close-example]')?.addEventListener('click',()=>{const embed=document.querySelector<HTMLElement>('.cinematic-embed')!;embed.hidden=true;embed.querySelector('iframe')!.removeAttribute('src');},{signal});
  if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let tiltEpoch=0;window.addEventListener('scroll',()=>{tiltEpoch++;},{passive:true,signal});window.addEventListener('resize',()=>{tiltEpoch++;},{signal});document.querySelectorAll<HTMLElement>('[data-tilt]').forEach(node=>{let rect:DOMRect|null=null,epoch=-1;node.addEventListener('pointerenter',()=>{rect=node.getBoundingClientRect();epoch=tiltEpoch;},{signal});node.addEventListener('pointermove',e=>{if(!rect||epoch!==tiltEpoch){rect=node.getBoundingClientRect();epoch=tiltEpoch;}node.style.setProperty('--rx',`${(e.clientY-rect.top-rect.height/2)/rect.height*-5}deg`);node.style.setProperty('--ry',`${(e.clientX-rect.left-rect.width/2)/rect.width*6}deg`);},{signal});node.addEventListener('pointerleave',()=>{rect=null;node.style.setProperty('--rx','0deg');node.style.setProperty('--ry','0deg');},{signal});});}
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('effect-visible',e.isIntersecting)),{rootMargin:'60px'});document.querySelectorAll('.visual-stage,.system-stage,.launch-art,.process-visual').forEach(n=>observer.observe(n));signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
- document.querySelector('[data-motion-toggle]')?.addEventListener('click',e=>{const paused=document.body.classList.toggle('motion-paused');const b=e.currentTarget as HTMLElement;b.setAttribute('aria-pressed',String(paused));b.textContent=paused?ui('Pokreni animacije','Resume animations','Animationen fortsetzen'):ui('Pauziraj animacije','Pause animations','Animationen pausieren');document.dispatchEvent(new Event('concierge:motion'));},{signal});
+ // One pause for every effect: this footer button and the homepage journey's #motion share body.motion-paused.
+ const motionToggle=document.querySelector<HTMLElement>('[data-motion-toggle]');
+ if(motionToggle){
+  const label=()=>{const paused=document.body.classList.contains('motion-paused');motionToggle.setAttribute('aria-pressed',String(paused));motionToggle.textContent=paused?ui('Pokreni animacije','Resume animations','Animationen fortsetzen'):ui('Pauziraj animacije','Pause animations','Animationen pausieren');};
+  motionToggle.addEventListener('click',()=>setPaused(!document.body.classList.contains('motion-paused')),{signal});
+  document.addEventListener('concierge:motion',label,{signal});
+ }
  window.addEventListener('pagehide',dispose,{signal,once:true});
 }

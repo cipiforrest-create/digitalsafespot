@@ -1,4 +1,5 @@
 import {ui} from './page-language';
+import {readMotion,canDownloadOptional} from './motion-policy';
 // Production journey frames/pacing; compressed preload, bounded decoding, fractional blending.
 export function mountCinematic(section:HTMLElement,signal:AbortSignal){
  const canvas=section.querySelector<HTMLCanvasElement>('canvas')!,ctx=canvas.getContext('2d'),slider=section.querySelector<HTMLInputElement>('input')!;
@@ -77,7 +78,8 @@ export function mountCinematic(section:HTMLElement,signal:AbortSignal){
  // Start as the film approaches. The old timer competed with the 3D scene even when the visitor never reached the film.
  const preload=new IntersectionObserver(entries=>{if(!reduced&&!saveData&&entries.some(e=>e.isIntersecting))start();},{rootMargin:'1200px'});
  preload.observe(section);
- motion.addEventListener('change',()=>{reduced=motion.matches;manual=false;resize();if(visible&&!reduced)start();},{signal});
- const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;document.body.classList.toggle('film-visible',visible);if(visible){last=0;measure();if(!reduced)start();}else{cancelAnimationFrame(raf);raf=0;}},{rootMargin:'0px'});observer.observe(section);
+ motion.addEventListener('change',()=>{reduced=motion.matches;manual=false;resize();if(visible&&canDownloadOptional(readMotion()))start();},{signal});
+ // Under Save-Data the film downloads nothing until the visitor asks for it (slider or chapter button: seek() starts).
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;document.body.classList.toggle('film-visible',visible);if(visible){last=0;measure();if(canDownloadOptional(readMotion()))start();else if(saveData&&!started&&status)status.textContent=ui('Film je pauziran radi uštede podataka. Odaberite poglavlje ili pomjerite klizač.','Film paused to save data. Pick a chapter or move the slider.','Film pausiert, um Daten zu sparen. Wählen Sie ein Kapitel oder bewegen Sie den Regler.');}else{cancelAnimationFrame(raf);raf=0;}},{rootMargin:'0px'});observer.observe(section);
  resize();signal.addEventListener('abort',()=>{alive=false;layout.disconnect();observer.disconnect();preload.disconnect();cancelAnimationFrame(raf);decoded.forEach(i=>i.close());decoded.clear();blobs.clear();pendingFetch.clear();document.body.classList.remove('film-visible');},{once:true});
 }
