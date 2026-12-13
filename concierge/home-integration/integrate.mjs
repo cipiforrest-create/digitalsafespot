@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {load} from 'cheerio';
+import {assistantSection, xCoreSection} from './home-v2.mjs';
 
 export function integrateHome(html, content) {
   const $=load(html);
@@ -35,7 +36,10 @@ export function integrateHome(html, content) {
   // Opt-in hero from the X Signal mockup (assets/dx-home/hero-v2.css); a default build is unchanged.
   if (process.env.DX_HOME === '1') {
     $('section.hero').first().addClass('hero-v2');
-    $('head').append(`<style>${readFileSync(new URL('../../assets/dx-home/hero-v2.css', import.meta.url), 'utf8')}</style>`);
+    // X Core (all sizes) and the digital assistant (phones only) follow the hero.
+    $('section.hero').first().after(assistantSection() + xCoreSection());
+    for (const css of ['hero-v2.css', 'home-v2.css'])
+      $('head').append(`<style>${readFileSync(new URL(`../../assets/dx-home/${css}`, import.meta.url), 'utf8')}</style>`);
   }
   return $.html();
 }
