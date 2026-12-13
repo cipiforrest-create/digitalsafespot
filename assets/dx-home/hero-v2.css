@@ -1,0 +1,63 @@
+/* Home hero from the X Signal mockup (built only with DX_HOME=1; concierge/home-integration/integrate.mjs).
+   The marble X stays fully visible: the scene moves right, the goal buttons join the copy column, and the X Signal
+   example shrinks to a compact strip (dial, title, button) in the empty top-right sky. Its three priorities and the
+   dial hint stay in the page (the hint still describes the dial) and appear in the full example report. */
+.hero.hero-v2 .signal-board{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"dial head" "cta cta";gap:10px 14px;align-items:center;
+ width:clamp(236px,19vw,272px);padding:12px 14px;border-color:#6f7372;border-radius:14px;background:linear-gradient(148deg,#202122e6,#0e0f10f0 55%,#141516eb);backdrop-filter:blur(6px)}
+.hero.hero-v2 .signal-board[hidden]{display:none}
+.hero.hero-v2 .signal-board header{grid-area:head;flex-direction:column;align-items:flex-start;gap:5px}
+.hero.hero-v2 .signal-board header strong{font-size:1rem}
+.hero.hero-v2 .signal-board header span{font-size:.56rem}
+.hero.hero-v2 .signal-board .dial-wrap{grid-area:dial}
+.hero.hero-v2 .signal-board .dial{width:86px;margin:0}
+.hero.hero-v2 .signal-board .dial-value b{font-size:1.5rem}
+.hero.hero-v2 .signal-board .dial-value small{font-size:.6rem}
+.hero.hero-v2 .signal-board :is(.dial-tip,h2,.priorities){display:none}
+.hero.hero-v2 .signal-board .silver{grid-area:cta;width:100%;min-height:36px;padding:7px 12px;font-size:.8rem;white-space:nowrap}
+
+@media (min-width:741px){
+ .hero.hero-v2{grid-template-columns:minmax(0,min(41vw,590px));column-gap:0;row-gap:20px}
+ /* Scene to the right and slightly up: the X centres near 59% of the width, clears the copy column, and its base
+    stays above the goal buttons. */
+ .hero.hero-v2 .hero-art{transform:translateX(9vw) translateY(-5.5svh) scale(1.12);transform-origin:50% 30%}
+ .hero.hero-v2:before{background:linear-gradient(90deg,#0a0c0e 0,#0a0c0ee6 24%,#0a0c0e85 36%,transparent 47%),linear-gradient(0deg,#0b0d0e,transparent 15%)}
+ .hero.hero-v2 .hero-copy{grid-area:auto;max-width:100%}
+ .hero.hero-v2 .xh-goals{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .hero.hero-v2 .xh-goal{padding:9px 12px;font-size:.86rem}
+ .hero.hero-v2 .xh-goal svg{width:28px;height:26px;padding-right:7px}
+ .hero.hero-v2 :is(.xh-signoff,.scroll-link){grid-area:auto}
+ .hero.hero-v2 .xh-signoff{display:none}
+}
+/* Wide screens: the strip sits in the empty sky top right; a scan result opens there too, scrolling if long. */
+@media (min-width:1101px){
+ /* grid-area:auto, or the grid cell (not the hero) becomes the containing block of the absolute strip */
+ .hero.hero-v2 .signal-board{grid-area:auto;position:absolute;inset:auto;top:clamp(112px,14svh,140px);right:clamp(20px,2.8vw,56px);transform:none}
+.hero.hero-v2 .result{grid-area:auto;position:absolute;inset:auto;top:clamp(116px,15svh,150px);right:clamp(20px,2.8vw,56px);transform:none;width:clamp(300px,26vw,390px);max-height:calc(100% - 230px);overflow:auto}
+}
+/* Tablets: the strip and any result flow in the copy column. */
+@media (min-width:741px) and (max-width:1100px){
+ /* Narrower screens: a smaller X, pushed further right, so the copy column never covers its arms. */
+ .hero.hero-v2 .hero-art{transform:translateX(17vw) scale(.94);transform-origin:50% 45%}
+ .hero.hero-v2 :is(.signal-board,.result){grid-area:auto;position:relative;inset:auto;transform:none}
+ .hero.hero-v2 .result{width:100%;max-height:none}
+}
+/* Portrait tablets: a tall window would blow the scene up behind the copy, so stack it like a phone:
+   copy, the X in its own band, the strip, then the goals. */
+@media (min-width:741px) and (max-width:1100px) and (orientation:portrait){
+ .hero.hero-v2{display:flex;flex-direction:column;align-items:stretch;gap:22px;min-height:0;padding:120px var(--gutter) 40px}
+ .hero.hero-v2:before{display:none}
+ .hero.hero-v2 .hero-copy{order:0;max-width:600px}
+ .hero.hero-v2 .hero-art{order:1;position:relative;inset:auto;transform:none;width:calc(100% + 2 * var(--gutter));margin:0 calc(-1 * var(--gutter));height:clamp(380px,62vw,600px);z-index:0}
+ .hero.hero-v2 .hero-art:after{content:'';position:absolute;inset:0;background:linear-gradient(#0b0d0e,transparent 16%,transparent 84%,#0b0d0e)}
+ .hero.hero-v2 :is(.signal-board,.result){order:2}
+ .hero.hero-v2 .signal-board{grid-template-areas:"dial head" "dial cta";column-gap:18px}
+ .hero.hero-v2 .signal-board .silver{justify-self:start;width:auto}
+ .hero.hero-v2 .xh-goals{order:3;max-width:600px}
+ .hero.hero-v2 .scroll-link{order:4;position:static}
+}
+/* Phones: copy, the X band, the strip, then the goals. */
+@media (max-width:740px){
+ .hero.hero-v2 .signal-board{position:relative;inset:auto;transform:none;width:100%;order:2;max-height:none;grid-template-areas:"dial head" "dial cta";column-gap:18px}
+ .hero.hero-v2 .signal-board .silver{justify-self:start;width:auto}
+ .hero.hero-v2 .xh-goals{order:3}
+}

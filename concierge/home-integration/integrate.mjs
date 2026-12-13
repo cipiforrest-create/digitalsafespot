@@ -32,5 +32,10 @@ export function integrateHome(html, content) {
   $('head').append('<style>body{font-family:Inter,Arial,sans-serif}#mobile-menu:not([hidden]){display:grid;max-height:calc(100dvh - 96px);overflow:auto}</style>');
   const homeCss = readFileSync(new URL('../../assets/dx-home/home.css', import.meta.url), 'utf8');
   $('head').append(`<style>${homeCss}</style><script type="module" src="/assets/dx-home/home.js"></script>`);
+  // Opt-in hero from the X Signal mockup (assets/dx-home/hero-v2.css); a default build is unchanged.
+  if (process.env.DX_HOME === '1') {
+    $('section.hero').first().addClass('hero-v2');
+    $('head').append(`<style>${readFileSync(new URL('../../assets/dx-home/hero-v2.css', import.meta.url), 'utf8')}</style>`);
+  }
   return $.html();
 }
