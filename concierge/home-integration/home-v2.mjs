@@ -1,6 +1,7 @@
 // Homepage sections from the X Signal mockups, built only with DX_HOME=1 (integrate.mjs):
-//  - X Core: the marble X on its plinth with six module stones (Blender: tools/blender/render-x-core.py). Choosing a
-//    module lights its stone and draws a light path from the X's crossing; the matching note and link show below.
+//  - X Core: the marble X on its plinth with four service stones (Blender: tools/blender/render-x-core.py). Choosing a
+//    stone lights it and draws a light path from the X's crossing; the matching note and link show below. While
+//    nothing moves, digits fall behind the X, light runs along its veins and the chosen path pulses.
 //  - Digital assistant (phones only): the glass orb, two starting points and "Napišite poruku".
 // Visible strings are Bosnian; EN/DE come from homeV2Translations (registered in seo-copy.mjs) or, for labels the
 // homepage already uses, from concierge/locales/reviewed.json.
@@ -9,40 +10,34 @@ import {readFileSync} from 'node:fs';
 const T = (bs, en, de) => [bs, en, de];
 export const CORE_MEDIA = '/ai-concierge-preview/media/home-core-v1';
 
-// Same six modules and destinations as the journey's "Povezani sistemi" chapter.
+// The four service pillars, left to right in the scene (ids match STONES in the render script).
 export const coreModules = [
-  {id: 'web', label: 'Web iskustva', href: '/usluge/cinematic-web-stranice/',
-    note: 'Stranice koje vode posjetioca od prvog dojma do upita.', cta: 'Istražite web iskustva'},
-  {id: 'seo', label: 'SEO · AEO · GEO', href: '/usluge/seo-aeo-geo/',
+  {id: 'ai', label: 'AI i automatizacija', href: '/usluge/ai-automatizacija/',
+    note: 'Odgovori, termini i poslovi koji se ponavljaju rade se sami, a tim dobija vrijeme.', cta: 'Istražite AI i automatizaciju'},
+  {id: 'ads', label: 'Digitalni marketing i oglašavanje', href: '/usluge/digitalne-kampanje/',
+    note: 'Google i Meta kampanje koje mjerimo stvarnim upitima, a ne lajkovima.', cta: 'Istražite digitalni marketing'},
+  {id: 'web', label: 'Web stranice i dizajn', href: '/usluge/x-convert/',
+    note: 'Stranice koje vode posjetioca od prvog dojma do upita.', cta: 'Istražite web stranice'},
+  {id: 'seo', label: 'SEO, GEO i AEO optimizacija i vidljivost', href: '/usluge/seo-aeo-geo/',
     note: 'Da vas pronađu Google i AI asistenti kad kupci pitaju.', cta: 'Istražite SEO'},
-  {id: 'ai', label: 'AI sistemi', href: '/ai-concierge-preview/',
-    note: 'Digitalni asistent koji odgovara na pitanja i vodi do sljedećeg koraka.', cta: 'Istražite AI sisteme'},
-  {id: 'auto', label: 'Automatizacija', href: '/usluge/ai-automatizacija/',
-    note: 'Poslovi koji se ponavljaju rade se sami, a tim dobija vrijeme.', cta: 'Istražite automatizaciju'},
-  {id: 'lead', label: 'Prijem upita', href: '/usluge/x-lead-desk/',
-    note: 'Svaki upit stiže na jedno mjesto, s kontekstom i bez čekanja.', cta: 'Istražite prijem upita'},
-  {id: 'data', label: 'Analitika', href: '/usluge/x-signal/',
-    note: 'Jasni brojevi o tome šta donosi upite, a šta ne.', cta: 'Istražite analitiku'},
 ];
-export const CORE_DEFAULT = 'seo';
-// The front stones stand right below the middle ones, so their labels go beside them (outer side) instead of above.
-const SIDE = {ai: 'left', data: 'right'};
+export const CORE_DEFAULT = 'ai';
 
 export const homeV2Translations = [
-  T('Šest povezanih sistema. Odaberite modul.', 'Six connected systems. Choose a module.', 'Sechs verbundene Systeme. Wählen Sie ein Modul.'),
-  T('Moduli X Core', 'X Core modules', 'X Core Module'),
+  T('Četiri stuba digitalnog rasta. Odaberite jedan.', 'Four pillars of digital growth. Choose one.', 'Vier Säulen für digitales Wachstum. Wählen Sie eine.'),
+  T('Stubovi X Core', 'X Core pillars', 'X Core Säulen'),
+  T('AI i automatizacija', 'AI and automation', 'KI und Automatisierung'),
+  T('Digitalni marketing i oglašavanje', 'Digital marketing and advertising', 'Digitales Marketing und Werbung'),
+  T('Web stranice i dizajn', 'Websites and design', 'Websites und Design'),
+  T('SEO, GEO i AEO optimizacija i vidljivost', 'SEO, GEO and AEO optimisation and visibility', 'SEO-, GEO- und AEO-Optimierung und Sichtbarkeit'),
+  T('Odgovori, termini i poslovi koji se ponavljaju rade se sami, a tim dobija vrijeme.', 'Replies, bookings and repetitive work run on their own, and your team gets time back.', 'Antworten, Termine und wiederkehrende Arbeit laufen von selbst, und Ihr Team gewinnt Zeit.'),
+  T('Google i Meta kampanje koje mjerimo stvarnim upitima, a ne lajkovima.', 'Google and Meta campaigns measured by real enquiries, not likes.', 'Google- und Meta-Kampagnen, gemessen an echten Anfragen statt an Likes.'),
   T('Stranice koje vode posjetioca od prvog dojma do upita.', 'Websites that guide a visitor from first impression to enquiry.', 'Websites, die Besucher vom ersten Eindruck bis zur Anfrage führen.'),
   T('Da vas pronađu Google i AI asistenti kad kupci pitaju.', 'So Google and AI assistants find you when customers ask.', 'Damit Google und KI-Assistenten Sie finden, wenn Kunden fragen.'),
-  T('Digitalni asistent koji odgovara na pitanja i vodi do sljedećeg koraka.', 'A digital assistant that answers questions and leads to the next step.', 'Ein digitaler Assistent, der Fragen beantwortet und zum nächsten Schritt führt.'),
-  T('Poslovi koji se ponavljaju rade se sami, a tim dobija vrijeme.', 'Repetitive work runs on its own, and your team gets time back.', 'Wiederkehrende Arbeit läuft von selbst, und Ihr Team gewinnt Zeit.'),
-  T('Svaki upit stiže na jedno mjesto, s kontekstom i bez čekanja.', 'Every enquiry arrives in one place, with context and without waiting.', 'Jede Anfrage landet an einem Ort, mit Kontext und ohne Warten.'),
-  T('Jasni brojevi o tome šta donosi upite, a šta ne.', 'Clear numbers on what brings enquiries and what does not.', 'Klare Zahlen dazu, was Anfragen bringt und was nicht.'),
-  T('Istražite web iskustva', 'Explore web experiences', 'Web-Erlebnisse entdecken'),
+  T('Istražite AI i automatizaciju', 'Explore AI and automation', 'KI und Automatisierung entdecken'),
+  T('Istražite digitalni marketing', 'Explore digital marketing', 'Digitales Marketing entdecken'),
+  T('Istražite web stranice', 'Explore websites', 'Websites entdecken'),
   T('Istražite SEO', 'Explore SEO', 'SEO entdecken'),
-  T('Istražite AI sisteme', 'Explore AI systems', 'KI-Systeme entdecken'),
-  T('Istražite automatizaciju', 'Explore automation', 'Automatisierung entdecken'),
-  T('Istražite prijem upita', 'Explore enquiry intake', 'Anfrageannahme entdecken'),
-  T('Istražite analitiku', 'Explore analytics', 'Analyse entdecken'),
   T('Kako vam mogu pomoći?', 'How can I help you?', 'Wie kann ich Ihnen helfen?'),
   T('Trebam web stranicu', 'I need a website', 'Ich brauche eine Website'),
   T('Želim više klijenata', 'I want more clients', 'Ich möchte mehr Kunden'),
@@ -64,19 +59,21 @@ export function xCoreSection(info = readCoreInfo()) {
   const srcset = name => `${CORE_MEDIA}/${name}-960.webp 960w, ${CORE_MEDIA}/${name}-1600.webp 1600w`;
   const pins = coreModules.map(m => {
     const s = info.stones[m.id], on = m.id === CORE_DEFAULT;
-    return `<button type="button" class="core-pin" data-core-module="${m.id}" aria-pressed="${on}" aria-controls="core-detail-${m.id}" data-side="${SIDE[m.id] || 'up'}"`
+    return `<button type="button" class="core-pin" data-core-module="${m.id}" aria-pressed="${on}" aria-controls="core-detail-${m.id}"`
       + ` style="--px:${pct(s.pin[0])};--py:${pct(s.pin[1])}" data-pin="${s.pin.join(',')}" data-base="${s.base.join(',')}" data-r="${s.r}">`
       + `<span>${esc(m.label)}</span><i aria-hidden="true"></i></button>`;
   }).join('');
   const details = coreModules.map(m => `<div class="core-detail" id="core-detail-${m.id}" data-core-detail="${m.id}"${m.id === CORE_DEFAULT ? '' : ' hidden'}>`
     + `<p>${esc(m.note)}</p><a class="core-cta" href="${m.href}" target="_self">${esc(m.cta)} <span aria-hidden="true">↗</span></a></div>`).join('');
   return `<section class="x-core-map" id="x-core" data-core aria-labelledby="x-core-title" data-crossing="${info.crossing.join(',')}" data-size="${w},${h}">`
-    + `<div class="core-head"><h2 id="x-core-title">X Core</h2><p>Šest povezanih sistema. Odaberite modul.</p></div>`
+    + `<div class="core-head"><h2 id="x-core-title">X Core</h2><p>Četiri stuba digitalnog rasta. Odaberite jedan.</p></div>`
     + `<div class="core-stage" data-core-stage><div class="core-scene">`
     + `<img class="core-base" src="${CORE_MEDIA}/x-core-1600.webp" srcset="${srcset('x-core')}" sizes="100vw" width="${w}" height="${h}" loading="lazy" decoding="async" alt="">`
+    + `<canvas class="core-digits" aria-hidden="true"></canvas>`
+    + `<div class="core-veins" aria-hidden="true"><i></i></div>`
     + `<img class="core-lit" src="${CORE_MEDIA}/x-core-lit-1600.webp" srcset="${srcset('x-core-lit')}" sizes="100vw" width="${w}" height="${h}" loading="lazy" decoding="async" alt="" aria-hidden="true">`
-    + `<svg class="core-path" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><circle class="core-end" r="7" cx="0" cy="0"/><circle class="core-spark" r="5" cx="0" cy="0"/></svg></div>`
-    + `<div class="core-pins" role="group" aria-label="Moduli X Core">${pins}</div>`
+    + `<svg class="core-path" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><path class="core-flow" pathLength="1" d=""/><circle class="core-end" r="7" cx="0" cy="0"/><circle class="core-spark" r="5" cx="0" cy="0"/></svg></div>`
+    + `<div class="core-pins" role="group" aria-label="Stubovi X Core">${pins}</div>`
     + `</div>`
     + `<div class="core-details" aria-live="polite">${details}</div>`
     + `</section>`;

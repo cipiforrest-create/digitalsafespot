@@ -208,6 +208,8 @@ function Pe(t, o) {
     n === x && (f = a, v());
   } };
 }
+// Share of act 1's transformation already played when the journey appears (rock about 3/4 up, orb starting).
+const ACT1_FROM = .42;
 function mountJourney(talk, openService) {
   const journey = d("#journey"), world = d("#world"), projects = d("#radovi");
   const canvas = world.querySelector("canvas"), poster = world.querySelector("img");
@@ -314,7 +316,8 @@ function mountJourney(talk, openService) {
       poster.alt = alt[act];
     }
     const segment = ue(phone.matches)[act], fraction = clamp((y - starts[act]) / heights[act]);
-    const run = clamp(fraction / .46), hold = clamp((fraction - .46) / .54);
+    // Act 1 starts with the rock and orb already rising: from zero the first screen was empty fog with no orb.
+    const run = act === 0 ? ACT1_FROM + (1 - ACT1_FROM) * clamp(fraction / .46) : clamp(fraction / .46), hold = clamp((fraction - .46) / .54);
     const story = pe(phone.matches, Math.min(segment.end - .001, segment.start + run * segment.run + hold * segment.stop));
     const active = !paused && arrival < 1;
     const live = active && !!deck;
@@ -503,7 +506,7 @@ var Ue = mountJourney(() => G(directions[U].detail), (t) => {
 function re(t, o = false) {
   U = t;
   let e = directions[t];
-  me.value = t, document.querySelectorAll("[data-dir]").forEach((r) => r.setAttribute("aria-pressed", String(r.dataset.dir === t))), d("#goal-copy").textContent = e.goal, d("#path-title").textContent = e.heading, d("#path-desc").textContent = e.detail, d("#path-steps").replaceChildren(...e.steps.map((r) => k("li", r))), d("#system-note").textContent = e.system, document.querySelectorAll("[data-module]").forEach((r, n) => r.classList.toggle("selected", e.modules.includes(n))), Ue(e.modules[0]), o && (d("#smjer").scrollIntoView(), d("#path-title").focus({ preventScroll: true }));
+  me.value = t, document.querySelectorAll("[data-dir]").forEach((r) => r.setAttribute("aria-pressed", String(r.dataset.dir === t))), d("#goal-copy").textContent = e.goal, d("#path-title").textContent = e.heading, d("#path-desc").textContent = e.detail, d("#path-steps").replaceChildren(...e.steps.map((r) => k("li", r))), d("#system-note").textContent = e.system, document.querySelectorAll("[data-module]").forEach((r) => r.classList.toggle("selected", e.modules.includes(Number(r.dataset.module)))), Ue(e.modules[0]), o && (d("#smjer").scrollIntoView(), d("#path-title").focus({ preventScroll: true }));
 }
 document.querySelectorAll("[data-dir]").forEach((t) => {
   t.onclick = () => {

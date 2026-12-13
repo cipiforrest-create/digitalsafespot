@@ -61,3 +61,20 @@ test('the homepage deck follows chapters and releases the stage to the film',asy
  expect(Number(await film.getAttribute('data-decoded'))).toBeLessThanOrEqual(20);
  expect(errors).toEqual([]);
 });
+
+test('journey tabs: orb, X Core and the customer path point to their pages',async({page})=>{
+ await page.goto('/?world=0',{waitUntil:'domcontentloaded'});
+ const navs=page.locator('#world .spatial-links');
+ const read=(i:number)=>navs.nth(i).locator('a').evaluateAll(as=>as.map(a=>[a.querySelector('strong')!.textContent,a.getAttribute('href')]));
+ expect(await read(0)).toEqual([['Digitalni asistent','/ai-concierge-preview/'],['Baza znanja','/usluge/ai-second-brain/'],
+  ['Cinematic web stranice','/usluge/cinematic-web-stranice/'],['Naši radovi','/projekti/']]);
+ expect(await read(1)).toEqual([['Društvene mreže','/usluge/drustvene-mreze/'],['Google profil firme','/usluge/google-business-profile/'],
+  ['Web shop','/usluge/izrada-web-shopa/'],['Foto i video sadržaj','/usluge/produkcija-sadrzaja/']]);
+ // Panel order follows the deck's icons (web, search, assistant, automation, enquiry, analytics); the list reads 01–06.
+ expect((await read(2)).map(r=>r[0])).toEqual(['02 Razumije ponudu','01 Pronađe vas','03 Dobije odgovor','05 Zakaže termin','04 Pošalje upit','06 Vi vidite rezultat']);
+ await expect(page.locator('#sistemi .modules a')).toHaveText(['01 Pronađe vas','02 Razumije ponudu','03 Dobije odgovor','04 Pošalje upit','05 Zakaže termin','06 Vi vidite rezultat']);
+ // The default direction (web) marks steps 02 and 04; switching to growth marks 01 and 06.
+ await expect(page.locator('#sistemi .modules a.selected')).toHaveText(['02 Razumije ponudu','04 Pošalje upit']);
+ await page.locator('#change-path').selectOption('growth');
+ await expect(page.locator('#sistemi .modules a.selected')).toHaveText(['01 Pronađe vas','06 Vi vidite rezultat']);
+});

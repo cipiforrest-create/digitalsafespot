@@ -1,6 +1,8 @@
 /* X Core and the digital assistant (built only with DX_HOME=1; markup: concierge/home-integration/home-v2.mjs,
    behaviour: concierge/client/core-stones.ts). The scene is a Blender render (tools/blender/render-x-core.py): a base
-   image and the same frame with every stone lit; the chosen stone's lit area is revealed through a mask. */
+   image and the same frame with every stone lit; the chosen stone's lit area is revealed through a mask. While the
+   scene is on screen and motion is allowed, digits fall in the sky behind the X (canvas, masked by x-core-sky), light
+   runs along the X's veins (x-core-veins as a mask over a moving band) and a pulse travels the chosen path. */
 @property --lr { syntax:'<number>'; inherits:true; initial-value:0; }
 @property --draw { syntax:'<number>'; inherits:true; initial-value:0; }
 
@@ -18,31 +20,47 @@
   --m:radial-gradient(calc(var(--rx,0) * var(--lr) * 1%) calc(var(--ry,0) * var(--lr) * 1%) at var(--bx,50%) var(--by,50%),#000 50%,#0000 100%);
   -webkit-mask-image:var(--m); mask-image:var(--m);
 }
+.core-digits { position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; opacity:.62;
+  -webkit-mask:url(/ai-concierge-preview/media/home-core-v1/x-core-sky-800.webp) 0 0/100% 100% no-repeat;
+  mask:url(/ai-concierge-preview/media/home-core-v1/x-core-sky-800.webp) 0 0/100% 100% no-repeat; }
+/* The veins: a band of light crosses the X every few seconds, over a faint constant glow. */
+.core-veins { position:absolute; inset:0; overflow:hidden; pointer-events:none; animation:core-breathe 5.2s ease-in-out infinite;
+  -webkit-mask:url(/ai-concierge-preview/media/home-core-v1/x-core-veins-960.webp) 0 0/100% 100% no-repeat;
+  mask:url(/ai-concierge-preview/media/home-core-v1/x-core-veins-960.webp) 0 0/100% 100% no-repeat; }
+.core-veins i { position:absolute; inset:0 -60%; background:linear-gradient(104deg,#ffffff38 0 41%,#fff 49%,#ffffffe6 51%,#ffffff38 59% 100%);
+  transform:translateX(-36%); animation:core-vein-run 6.8s cubic-bezier(.55,0,.35,1) infinite; will-change:transform; }
+@keyframes core-vein-run { 0% { transform:translateX(-38%); } 62%,100% { transform:translateX(38%); } }
+@keyframes core-breathe { 0%,100% { opacity:.78; } 50% { opacity:1; } }
+.core-lit { animation:core-glow 4.6s ease-in-out infinite; }
+@keyframes core-glow { 0%,100% { opacity:1; } 50% { opacity:.8; } }
 .core-path { position:absolute; inset:0; z-index:1; width:100%; height:100%; overflow:visible; pointer-events:none; }
 .core-path path { fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--draw));
   filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 18px #ffffff90); }
 .core-path circle { fill:#fff; opacity:var(--draw); filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 22px #ffffffaa); }
 .core-path .core-spark { opacity:min(1,calc(var(--draw) * 3)); }
+/* Once the path is drawn, a short bright dash runs along it from the X to the stone, and the end dot beats. */
+.core-path .core-flow { stroke-width:5; stroke-dasharray:.07 .93; stroke-dashoffset:.07; opacity:clamp(0,calc((var(--draw) - .9) * 10),1);
+  filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #fff); animation:core-flow 2.8s cubic-bezier(.4,0,.6,1) infinite; }
+@keyframes core-flow { 0% { stroke-dashoffset:.07; } 70%,100% { stroke-dashoffset:-1; } }
+.core-path .core-end { transform-box:fill-box; transform-origin:center; animation:core-beat 2.8s ease-out infinite; }
+@keyframes core-beat { 0%,62% { transform:scale(1); } 72% { transform:scale(1.7); } 100% { transform:scale(1); } }
 .core-stage.still, .core-stage.no-ease { transition:none; }
+/* Idle effects run only on screen and with motion on; without them the scene is the still render. */
+.core-stage:not(.in-view) :is(.core-veins,.core-veins i,.core-lit,.core-flow,.core-end) { animation-play-state:paused; }
+.core-stage.still :is(.core-veins,.core-veins i,.core-lit,.core-flow,.core-end) { animation:none; }
+.core-stage.still .core-digits, .core-stage.still .core-flow { display:none; }
 
 /* Pins: label, ring, stem down to the stone's top. */
 .core-pins { position:absolute; inset:0; z-index:2; }
 .core-pin { position:absolute; left:var(--px); top:var(--py); transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center;
-  padding:0; border:0; background:none; color:#f1f2ef; font:600 clamp(.82rem,1.12vw,1.15rem)/1.2 Inter,sans-serif; white-space:nowrap; cursor:pointer; }
-.core-pin span { padding:6px 11px; border-radius:999px; text-shadow:0 2px 12px #000, 0 0 2px #000; transition:background .2s,color .2s; }
+  padding:0; border:0; background:none; color:#f1f2ef; font:600 clamp(.82rem,1.12vw,1.15rem)/1.2 Inter,sans-serif; cursor:pointer; }
+.core-pin span { width:max-content; max-width:clamp(150px,14vw,250px); padding:6px 12px; border-radius:16px; text-align:center; text-wrap:balance; text-shadow:0 2px 12px #000, 0 0 2px #000; transition:background .2s,color .2s; }
 .core-pin i { position:relative; width:13px; height:13px; margin-top:3px; border:2px solid #f1f2ef; border-radius:50%; background:#07090aaa; }
 .core-pin i:after { content:''; position:absolute; left:50%; top:100%; width:2px; height:clamp(18px,2.6vw,40px); transform:translateX(-50%); background:linear-gradient(#f1f2efdd,#f1f2ef33); }
 .core-pin { padding-bottom:clamp(18px,2.6vw,40px); }
 .core-pin:hover span, .core-pin.is-lit span { background:#0b0d0e99; }
 .core-pin[aria-pressed=true] i, .core-pin.is-lit i { background:#fff; box-shadow:0 0 10px #fff,0 0 24px #ffffffaa; }
 .core-pin[aria-pressed=true] span { background:#f4f5f2; color:#0b0d0e; text-shadow:none; }
-/* Beside the stone: label, ring, then a level stem to the stone's top (left), or the mirror image (right). */
-.core-pin:is([data-side=left],[data-side=right]) { transform:translate(-100%,-50%); flex-direction:row; padding:0 clamp(22px,3vw,48px) 0 0; }
-.core-pin[data-side=right] { transform:translate(0,-50%); flex-direction:row-reverse; padding:0 0 0 clamp(22px,3vw,48px); }
-.core-pin:is([data-side=left],[data-side=right]) i { margin:0 0 0 3px; }
-.core-pin[data-side=right] i { margin:0 3px 0 0; }
-.core-pin:is([data-side=left],[data-side=right]) i:after { left:100%; top:50%; width:clamp(22px,3vw,48px); height:2px; transform:translateY(-50%); background:linear-gradient(90deg,#f1f2efdd,#f1f2ef33); }
-.core-pin[data-side=right] i:after { left:auto; right:100%; background:linear-gradient(270deg,#f1f2efdd,#f1f2ef33); }
 .core-pin:focus-visible { outline:none; }
 .core-pin:focus-visible span { outline:2px solid #f4f5f2; outline-offset:3px; }
 
@@ -54,6 +72,7 @@
 .core-cta:focus-visible { outline:2px solid #f4f5f2; outline-offset:4px; }
 
 @media (prefers-reduced-motion:reduce) { .core-stage, .core-pin span, .core-cta { transition:none; } }
+body.motion-paused .core-stage :is(.core-veins,.core-veins i,.core-lit,.core-flow,.core-end) { animation:none; }
 
 /* Phones: title above, a slightly zoomed scene, then the modules as a 2-column list. */
 @media (max-width:740px) {
@@ -61,10 +80,10 @@
   .x-core-map .core-head { position:relative; inset:auto; }
   .core-scene { width:124%; margin:-6px -12% 0; }
   .core-pins { position:static; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:4px var(--gutter,20px) 0; }
-  .core-pin, .core-pin:is([data-side=left],[data-side=right]) { position:relative; left:auto; top:auto; transform:none; flex-direction:row-reverse; justify-content:flex-end; gap:10px; min-height:48px; padding:0 12px;
+  .core-pin { position:relative; left:auto; top:auto; transform:none; flex-direction:row-reverse; justify-content:flex-end; gap:10px; min-height:48px; padding:0 12px;
     border:1px solid #ffffff3d; border-radius:12px; background:#0b0d0e; white-space:normal; text-align:left; font-size:.92rem; }
-  .core-pin span { padding:0; background:none!important; color:inherit!important; }
-  .core-pin i, .core-pin:is([data-side=left],[data-side=right]) i { flex:none; margin:0; }
+  .core-pin span { width:auto; max-width:none; padding:0; text-align:left; background:none!important; color:inherit!important; }
+  .core-pin i { flex:none; margin:0; }
   .core-pin i:after { display:none; }
   .core-pin[aria-pressed=true] { border-color:#f4f5f2; background:#16191a; }
   .core-details { margin-top:0; padding-top:22px; }

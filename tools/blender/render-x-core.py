@@ -1,11 +1,13 @@
 """Render the homepage X Core scene and the mobile assistant orb from the deck's own models.
 
-Run:  blender -b --python tools/blender/render-x-core.py -- <repo root> <out dir> [core|orb|all]
+Run:  blender -b --python tools/blender/render-x-core.py -- <repo root> <out dir> [core|orb|all|veins]
       (SAMPLES=48 by default; Cycles, GPU when there is one.)
 Uses HERO_x, ROCK_plinth and ROCK_island_1..3 from ai-concierge-preview/media/isle-v1/isle.glb, the lake
 environment for reflections and the fjord backdrop. Writes to <out dir>:
-  x-core-1600.webp / x-core-960.webp          the X on its plinth with six stones on the water
+  x-core-1600.webp / x-core-960.webp          the X on its plinth with four stones on the water
   x-core-lit-1600.webp / x-core-lit-960.webp  the same frame with every stone lit (the page reveals one at a time)
+  x-core-veins-1600.webp / -960.webp           only the X's white veins: white, alpha = vein brightness (the page runs light along them)
+  x-core-sky-800.webp                          alpha mask: the sky above the water minus the X (falling digits go there)
   x-core.json                                  where the X's crossing and each stone's pin and base land (0..1)
   orb-900.webp / orb-540.webp                  a glass orb with a binary X inside, on a rock in the water
 """
@@ -21,10 +23,10 @@ SAMPLES = int(os.environ.get('SAMPLES', '48'))
 media = os.path.join(root, 'ai-concierge-preview', 'media', 'isle-v1')
 os.makedirs(out, exist_ok=True)
 
-# The six modules, as on the homepage: id, x, y (metres; the X stands at the origin, the camera looks along +Y),
-# stone scale, which deck rock to copy.
-STONES = [('web', -2.9, 2.8, .62, 1), ('seo', -4.2, .5, .7, 2), ('ai', -3.3, -1.9, .8, 3),
-          ('auto', 2.9, 2.8, .62, 2), ('lead', 4.2, .5, .7, 3), ('data', 3.3, -1.9, .8, 1)]
+# The four service pillars, left to right as on the homepage: id, x, y (metres; the X stands at the origin, the camera
+# looks along +Y), stone scale, which deck rock to copy. Front stones sit outside the back ones, so no label is above
+# another stone's label.
+STONES = [('ai', -3.9, -1.2, .82, 3), ('ads', -2.6, 2.6, .66, 1), ('web', 2.6, 2.6, .66, 2), ('seo', 3.9, -1.2, .82, 1)]
 
 
 def reset():
@@ -38,21 +40,35 @@ def nodes(m):
     return nt.nodes, nt.links, nt.nodes.new('ShaderNodeOutputMaterial')
 
 
-def marble():
-    """Black marble with white veins that glow a little (same recipe as the SEO page's X)."""
-    m = bpy.data.materials.new('marble'); N, L, outn = nodes(m)
-    bsdf = N.new('ShaderNodeBsdfPrincipled'); tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping')
+def vein_ramp(N, L):
+    """The marble's white veins: white on the vein, black elsewhere (object space, so every pass lines up)."""
+    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping')
     mp.inputs['Scale'].default_value = (1.6, 1.6, 1.6)
     wave = N.new('ShaderNodeTexWave'); wave.wave_type = 'BANDS'; wave.bands_direction = 'DIAGONAL'
     wave.inputs['Scale'].default_value = .55; wave.inputs['Distortion'].default_value = 14.0
     wave.inputs['Detail'].default_value = 9; wave.inputs['Detail Roughness'].default_value = .62
     ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (1, 1, 1, 1)
     ramp.color_ramp.elements[1].position = .006; ramp.color_ramp.elements[1].color = (0, 0, 0, 1)
+    L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs['Vector'], wave.inputs['Vector'])
+    L.new(wave.outputs['Fac'], ramp.inputs['Fac'])
+    return ramp
+
+
+def veins_only():
+    m = bpy.data.materials.new('veins'); N, L, outn = nodes(m)
+    e = N.new('ShaderNodeEmission'); e.inputs['Strength'].default_value = 1
+    L.new(vein_ramp(N, L).outputs['Color'], e.inputs['Color']); L.new(e.outputs['Emission'], outn.inputs['Surface'])
+    return m
+
+
+def marble():
+    """Black marble with white veins that glow a little (same recipe as the SEO page's X)."""
+    m = bpy.data.materials.new('marble'); N, L, outn = nodes(m)
+    bsdf = N.new('ShaderNodeBsdfPrincipled'); ramp = vein_ramp(N, L)
     base = N.new('ShaderNodeMix'); base.data_type = 'RGBA'; base.blend_type = 'ADD'; base.inputs['Factor'].default_value = 1
     base.inputs['A'].default_value = (.012, .013, .015, 1)
     veins = N.new('ShaderNodeMath'); veins.operation = 'MULTIPLY'; veins.inputs[1].default_value = .6
-    L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs['Vector'], wave.inputs['Vector'])
-    L.new(wave.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], base.inputs['B'])
+    L.new(ramp.outputs['Color'], base.inputs['B'])
     L.new(ramp.outputs['Color'], veins.inputs[0]); L.new(base.outputs['Result'], bsdf.inputs['Base Color'])
     bsdf.inputs['Roughness'].default_value = .12; bsdf.inputs['Coat Weight'].default_value = .6
     bsdf.inputs['Coat Roughness'].default_value = .05; bsdf.inputs['Emission Color'].default_value = (1, 1, 1, 1)
@@ -206,6 +222,40 @@ def crossing_from_mask(png):
     return [round(cx / w, 4), round(cy / h, 4)], len(hits)
 
 
+def save_rgba(img, path, quality=85):
+    sc = bpy.context.scene; f = sc.render.image_settings
+    f.file_format = 'WEBP'; f.color_mode = 'RGBA'; f.quality = quality
+    img.save_render(path, scene=sc)
+    f.file_format = 'PNG'
+
+
+def alpha_webp(png, stem, widths):
+    """White pixels whose alpha is the render's brightness: a mask the page can light without a blend mode."""
+    src = bpy.data.images.load(png); w, h = src.size
+    px = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    a = np.clip(px[:, :, :3].max(axis=2), 0, 1)
+    rgba = np.ones((h, w, 4), dtype=np.float32); rgba[:, :, 3] = a
+    for width in widths:
+        im = bpy.data.images.new(stem, w, h, alpha=True, float_buffer=True); im.pixels[:] = rgba.ravel()
+        im.scale(width, round(h * width / w)); save_rgba(im, os.path.join(out, f'{stem}-{width}.webp'))
+
+
+def sky_mask(png, horizon):
+    """Alpha mask for the falling digits: the sky down to just below the horizon, minus the X (so they pass behind it)."""
+    img = bpy.data.images.load(png); w, h = img.size
+    xa = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, 3]  # bottom row first
+    small = 800; sh = round(h * small / w)
+    ys = (np.arange(sh) + .5) / sh * h; xs = (np.arange(small) + .5) / small * w
+    xa = xa[ys.astype(int)][:, xs.astype(int)]
+    grow = np.maximum.reduce([np.roll(np.roll(xa, dy, 0), dx, 1) for dy in (-2, 0, 2) for dx in (-2, 0, 2)])
+    top = 1 - (np.arange(sh) + .5) / sh  # 0 at the top of the picture (rows are bottom first)
+    fade = np.clip((horizon + .04 - top) / .22, 0, 1) * np.clip(top / .06 + .35, 0, 1)
+    alpha = (1 - grow) * fade[:, None]
+    out_img = bpy.data.images.new('sky', small, sh, alpha=True)
+    px = np.ones((sh, small, 4), dtype=np.float32); px[:, :, 3] = alpha
+    out_img.pixels[:] = px.ravel(); save_rgba(out_img, os.path.join(out, 'x-core-sky-800.webp'))
+
+
 def build_core():
     reset()
     keep = {'HERO_x', 'ROCK_plinth', 'ROCK_island_1', 'ROCK_island_2', 'ROCK_island_3'}
@@ -269,6 +319,15 @@ def core():
     sc = bpy.context.scene; sc.render.film_transparent = True; sc.cycles.samples = 4; sc.cycles.use_denoising = False
     render(os.path.join(out, 'x-core-mask.png'))
     info['crossing'], info['crossing_rows'] = crossing_from_mask(os.path.join(out, 'x-core-mask.png'))
+    info['horizon'] = project(cam, (0, 100, water_z))[1]
+    sky_mask(os.path.join(out, 'x-core-mask.png'), info['horizon'])
+    # Veins pass: the X alone, only its vein pattern as light, on black, no tone mapping.
+    x.data.materials.clear(); x.data.materials.append(veins_only())
+    sc.render.film_transparent = False; sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+    sc.cycles.samples = 24; sc.render.image_settings.color_mode = 'RGB'
+    render(os.path.join(out, 'x-core-veins.png'))
+    alpha_webp(os.path.join(out, 'x-core-veins.png'), 'x-core-veins', (1600, 960))
     json.dump(info, open(os.path.join(out, 'x-core.json'), 'w'), indent=1)
     save_webp(os.path.join(out, 'x-core.png'), 'x-core', (1600, 960))
     save_webp(os.path.join(out, 'x-core-lit.png'), 'x-core-lit', (1600, 960))
@@ -329,5 +388,6 @@ def orb():
     print('ORB done')
 
 
+if what == 'veins': alpha_webp(os.path.join(out, 'x-core-veins.png'), 'x-core-veins', (1600, 960))  # redo the mask only
 if what in ('core', 'all'): core()
 if what in ('orb', 'all'): orb()
