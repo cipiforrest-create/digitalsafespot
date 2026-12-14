@@ -12,6 +12,12 @@ export const studioEnabled=()=>process.env.DX_STUDIO!=='0';
 const QUESTION='Koliko košta?';
 
 export const prototypeTranslations=[
+ // Silver Studio teaser on the homepage (studioTeaser below).
+ T("SILVER STUDIO · 3D TRANSFORMACIJA","SILVER STUDIO · 3D TRANSFORMATION","SILVER STUDIO · 3D-TRANSFORMATION"),
+ T("Stara stranica postaje nova, pločicu po pločicu.","An old page becomes a new one, tile by tile.","Aus der alten Seite wird eine neue, Kachel für Kachel."),
+ T("Skrolajte kroz 3D studio i gledajte kako se zastarjela stranica ordinacije pretvara u novu. Skrolajte nazad i vratite je.","Scroll through the 3D studio and watch an outdated clinic website turn into a new one. Scroll back to reverse it.","Scrollen Sie durch das 3D-Studio und sehen Sie, wie aus einer veralteten Praxis-Website eine neue wird. Zurückscrollen kehrt es um."),
+ T("Pokrenite transformaciju","Start the transformation","Transformation starten"),
+ T("Silver Studio: svjetlo prelazi preko stare stranice stomatološke ordinacije i okreće je u novu, tamnu stranicu s online terminima.","Silver Studio: a light passes over an old dental clinic website and turns it into a new, dark site with online booking.","Silver Studio: Ein Lichtstreifen fährt über die alte Website einer Zahnarztpraxis und verwandelt sie in eine neue, dunkle Seite mit Online-Terminbuchung."),
  // Silver Studio, scroll-driven 3D (studio-3d.ts).
  T('Skrolajte i gledajte kako se stara stranica, pločicu po pločicu, pretvara u novu.','Scroll and watch the old page turn into the new one, tile by tile.','Scrollen Sie und sehen Sie, wie sich die alte Seite Kachel für Kachel in die neue verwandelt.'),
  T('Preskočite animaciju','Skip the animation','Animation überspringen'),
@@ -97,6 +103,13 @@ export function addAnswerSignal($){
 // same two pages sit in the site's before/after slider ([data-comparison] in page-effects.ts).
 const STUDIO_MEDIA='/ai-concierge-preview/media/studio-v1/';
 const studioImg=(name,alt,cls)=>`<img class="${cls}" src="${STUDIO_MEDIA}${name}-960.webp" srcset="${STUDIO_MEDIA}${name}-960.webp 960w, ${STUDIO_MEDIA}${name}-1600.webp 1600w" sizes="(max-width:720px) 100vw, 960px" width="1600" height="900" alt="${alt}" loading="lazy" decoding="async">`;
+// Homepage teaser: one real frame of the 3D scene (tools/capture-studio-teaser.mjs) linking to the full experience.
+// target="_self" makes it a full page load, so the studio page brings its own stylesheet (the router only swaps <main>).
+export function studioTeaser(){
+ const img=`<img src="${STUDIO_MEDIA}studio-teaser-1280.webp" srcset="${STUDIO_MEDIA}studio-teaser-760.webp 760w, ${STUDIO_MEDIA}studio-teaser-1280.webp 1280w" sizes="(max-width:760px) 92vw, 58vw" width="1280" height="720" alt="Silver Studio: svjetlo prelazi preko stare stranice stomatološke ordinacije i okreće je u novu, tamnu stranicu s online terminima." loading="lazy" decoding="async">`;
+ return `<a class="studio-teaser" href="/usluge/cinematic-web-stranice/#silver-studio" target="_self"><span class="studio-teaser-art">${img}</span><span class="studio-teaser-copy"><span class="eyebrow">SILVER STUDIO · 3D TRANSFORMACIJA</span><strong class="studio-teaser-title">Stara stranica postaje nova, pločicu po pločicu.</strong><span class="studio-teaser-body">Skrolajte kroz 3D studio i gledajte kako se zastarjela stranica ordinacije pretvara u novu. Skrolajte nazad i vratite je.</span><span class="text-link">Pokrenite transformaciju <span aria-hidden="true">↗</span></span></span></a>`;
+}
+
 export function silverStudio(){
  const beforeAlt='Stara stranica izmišljene stomatološke ordinacije: zbijen meni, pokretni natpis, slika koja se ne učitava i iskačući prozor.';
  const afterAlt='Nova stranica iste ordinacije: jasan naslov, cijene usluga i zakazivanje termina na prvom ekranu.';
