@@ -1,12 +1,11 @@
-// X Signal prototypes (docs/plans/2026-12-13-digital-x-immersive-experience.md). Both are opt-in build flags so a
-// default `npm run build` publishes exactly what it did before:
-//   DX_SIGNAL=1  Answer Signal on the SEO service page (page id "visibility")
-//   DX_STUDIO=1  Silver Studio on the web experiences page (page id "cinematic")
+// X Signal prototypes (docs/plans/2026-12-13-digital-x-immersive-experience.md).
+//   DX_SIGNAL=1  Answer Signal on the SEO service page (page id "visibility"); opt-in, off by default.
+//   Silver Studio on the web experiences page (page id "cinematic") is live; DX_STUDIO=0 builds without it.
 // Visible strings are Bosnian here; EN/DE come from prototypeTranslations (registered in seo-copy.mjs).
 const T=(bs,en,de)=>[bs,en,de];
 
 export const signalEnabled=()=>process.env.DX_SIGNAL==='1';
-export const studioEnabled=()=>process.env.DX_STUDIO==='1';
+export const studioEnabled=()=>process.env.DX_STUDIO!=='0';
 
 // The question reuses the site's existing translation of "Koliko košta?" (renders "How much does it cost?" /
 // "Was kostet das?"), so it is deliberately not in prototypeTranslations.

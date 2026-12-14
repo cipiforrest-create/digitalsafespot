@@ -1,5 +1,5 @@
 import {expect,test} from '@playwright/test';
-// Prototype tests: run against a build made with DX_SIGNAL=1 and DX_STUDIO=1 (see concierge/experience-prototypes.mjs).
+// Prototype tests: Answer Signal needs a build made with DX_SIGNAL=1; Silver Studio is in the default build (see concierge/experience-prototypes.mjs).
 // Without those flags the prototypes are not in the page, and these tests are skipped.
 const url='/usluge/seo-aeo-geo/',studioUrl='/usluge/cinematic-web-stranice/';
 
@@ -112,7 +112,7 @@ test.describe('Silver Studio',()=>{
  // The slider is the fallback (no WebGL, Save-Data, ?studio=0); the 3D scene is covered below.
  test.beforeEach(async({page})=>{
   await page.goto(studioUrl+'?studio=0');
-  test.skip(await page.locator('[data-studio]').count()===0,'build without DX_STUDIO=1');
+  test.skip(await page.locator('[data-studio]').count()===0,'build made with DX_STUDIO=0');
   await page.locator('[data-studio][data-ready]').waitFor();
  });
  test('fallback: buttons and slider switch between before and after',async({page})=>{
@@ -154,7 +154,7 @@ test.describe('Silver Studio 3D',()=>{
  const seek=(page:import('@playwright/test').Page,t:number)=>page.evaluate(t=>{const s=document.querySelector<HTMLElement>('[data-studio-scroll]')!;scrollTo(0,s.getBoundingClientRect().top+scrollY+t*(s.offsetHeight-innerHeight));},t);
  test.beforeEach(async({page})=>{
   await page.goto(studioUrl);
-  test.skip(await page.locator('[data-studio]').count()===0,'build without DX_STUDIO=1');
+  test.skip(await page.locator('[data-studio]').count()===0,'build made with DX_STUDIO=0');
   await page.locator('[data-studio-scroll]').scrollIntoViewIfNeeded();
   await page.locator('[data-studio-stage][data-ready]').waitFor({timeout:20000});
  });
