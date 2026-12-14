@@ -3,6 +3,25 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, cpSync, copyFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import {resolve,dirname} from 'node:path';
+// For visual iteration after a full build, reuse the real bundle settings without
+// republishing thousands of unrelated media files. HTML still requires a full build.
+async function bundleClient(outdir) {
+  await build({ entryPoints: ['concierge/client/main.ts', 'concierge/client/deck.ts'], outdir, bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
+}
+if (process.argv.includes('--preview-shop-assets')) {
+  if (!existsSync('public/shop/index.html') || !existsSync('public/ai-concierge-preview/assets/main.js')) {
+    throw new Error('Run npm run build before refreshing the shop preview.');
+  }
+  const source='ai-concierge-preview', target='public/'+source;
+  await bundleClient(source+'/assets');
+  await stop();
+  // Leave older chunks accessible to already-open tabs until the next clean build.
+  cpSync(source+'/assets',target+'/assets',{recursive:true});
+  cpSync(source+'/media/shop-silver',target+'/media/shop-silver',{recursive:true});
+  copyFileSync(source+'/shop.css',target+'/shop.css');
+  console.log('Shop preview assets built. HTML and catalogue unchanged.');
+  process.exit(0);
+}
 await build({entryPoints:['concierge/shared/catalogue.ts'],outfile:'.concierge/catalogue.cjs',bundle:true,platform:'node',format:'cjs',target:'node24'});
 // The browser bundle navigates with an id -> path map instead of the whole catalogue (concierge/client/routes.ts).
 {const {pageIds,previewPath}=createRequire(import.meta.url)('../.concierge/catalogue.cjs');writeFileSync('concierge/shared/page-routes.json',JSON.stringify(Object.fromEntries(pageIds.map(id=>[id,previewPath(id)])),null,1)+'\n');}
@@ -13,7 +32,7 @@ mkdirSync('ai-concierge-preview/assets', { recursive: true });
 for (const name of readdirSync('ai-concierge-preview/assets')) {
   if (name.endsWith('.js')) rmSync(`ai-concierge-preview/assets/${name}`, { force: true });
 }
-if (existsSync('concierge/client/main.ts')) await build({ entryPoints: ['concierge/client/main.ts', 'concierge/client/deck.ts'], outdir: 'ai-concierge-preview/assets', bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
+if (existsSync('concierge/client/main.ts')) await bundleClient('ai-concierge-preview/assets');
 // First-party tracker (concierge/tracking) -> /js/dx-tracking.js, loaded by the tracking head on every page.
 await build({ entryPoints: ['concierge/tracking/browser.ts'], outfile: 'js/dx-tracking.js', bundle: true, format: 'iife', target: ['es2020'], minify: true, legalComments: 'none' });
 for (const name of ['session', 'chat', 'audit', 'brief', 'execution']) {

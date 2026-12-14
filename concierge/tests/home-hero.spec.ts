@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-// Home hero from the mockup (build with DX_HOME=1): the marble X and its plinth stay clear of the X Signal strip and
+// Home hero from the mockup (default build; skipped with DX_HOME=0): the marble X and its plinth stay clear of the X Signal strip and
 // the goal buttons. Skipped on a default build.
 
 // The visible parts of the X in media/x-stage/environment-1536.webp (1536 x 1024): its four arm tips, the crossing,
@@ -27,7 +27,7 @@ const overlaps=(parts:Rect[],b:{x:number;y:number;width:number;height:number})=>
 
 test.beforeEach(async({page})=>{
  await page.goto('/');
- test.skip(await page.locator('#signal.hero-v2').count()===0,'build without DX_HOME=1');
+ test.skip(await page.locator('#signal.hero-v2').count()===0,'build made with DX_HOME=0');
 });
 
 for(const [w,h] of [[1440,900],[1280,800],[1920,1080],[1200,760],[1024,768],[820,1180]]){

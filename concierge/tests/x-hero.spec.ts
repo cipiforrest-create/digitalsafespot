@@ -36,7 +36,7 @@ test('hero goals, text and audit reach the concierge; the hero follows its state
  await hero.locator('[data-text]').click();await expect(page.locator('#conversation')).toBeVisible();await expect(page.locator('#chat-input')).toBeFocused();await page.locator('#close-conversation').click();
  // The hero's audit is now the X Signal scan (#scan), not a concierge button; the concierge audit dialog opens
  // from the story's visible audit button.
- await page.locator('[data-audit]:visible').first().click();await expect(page.locator('#audit-dialog')).toBeVisible();
+ await page.locator('#cinematic [data-audit]').click();await expect(page.locator('#audit-dialog')).toBeVisible();
  expect(errors).toEqual([]);
 });
 test('the homepage URL serves the indexable 3D homepage, and Back from a page returns to it',async({page})=>{

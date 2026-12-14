@@ -1,4 +1,4 @@
-/* X Core and the digital assistant (built only with DX_HOME=1; markup: concierge/home-integration/home-v2.mjs,
+/* X Core and the digital assistant (on by default, DX_HOME=0 builds without them; markup: concierge/home-integration/home-v2.mjs,
    behaviour: concierge/client/core-stones.ts). The scene is a Blender render (tools/blender/render-x-core.py): a base
    image and the same frame with every stone lit; the chosen stone's lit area is revealed through a mask. While the
    scene is on screen and motion is allowed, digits fall in the sky behind the X (canvas, masked by x-core-sky), light

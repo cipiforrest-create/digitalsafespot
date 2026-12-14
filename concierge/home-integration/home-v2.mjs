@@ -1,4 +1,4 @@
-// Homepage sections from the X Signal mockups, built only with DX_HOME=1 (integrate.mjs):
+// Homepage sections from the X Signal mockups, on by default, DX_HOME=0 builds without them (integrate.mjs):
 //  - X Core: the marble X on its plinth with four service stones (Blender: tools/blender/render-x-core.py). Choosing a
 //    stone lights it and draws a light path from the X's crossing; the matching note and link show below. While
 //    nothing moves, digits fall behind the X, light runs along its veins and the chosen path pulses.
@@ -65,13 +65,13 @@ export function xCoreSection(info = readCoreInfo()) {
   }).join('');
   const details = coreModules.map(m => `<div class="core-detail" id="core-detail-${m.id}" data-core-detail="${m.id}"${m.id === CORE_DEFAULT ? '' : ' hidden'}>`
     + `<p>${esc(m.note)}</p><a class="core-cta" href="${m.href}" target="_self">${esc(m.cta)} <span aria-hidden="true">↗</span></a></div>`).join('');
-  return `<section class="x-core-map" id="x-core" data-core aria-labelledby="x-core-title" data-crossing="${info.crossing.join(',')}" data-size="${w},${h}">`
+  return `<section class="x-core-map" id="x-core-map" data-core aria-labelledby="x-core-title" data-crossing="${info.crossing.join(',')}" data-size="${w},${h}">`
     + `<div class="core-head"><h2 id="x-core-title">X Core</h2><p>Četiri stuba digitalnog rasta. Odaberite jedan.</p></div>`
     + `<div class="core-stage" data-core-stage><div class="core-scene">`
-    + `<img class="core-base" src="${CORE_MEDIA}/x-core-1600.webp" srcset="${srcset('x-core')}" sizes="100vw" width="${w}" height="${h}" loading="lazy" decoding="async" alt="">`
+    + `<img class="core-base" src="${CORE_MEDIA}/x-core-1600.webp" srcset="${srcset('x-core')}" sizes="100vw" width="${w}" height="${h}" loading="lazy" decoding="async" alt="" role="presentation">`
     + `<canvas class="core-digits" aria-hidden="true"></canvas>`
     + `<div class="core-veins" aria-hidden="true"><i></i></div>`
-    + `<img class="core-lit" src="${CORE_MEDIA}/x-core-lit-1600.webp" srcset="${srcset('x-core-lit')}" sizes="100vw" width="${w}" height="${h}" loading="lazy" decoding="async" alt="" aria-hidden="true">`
+    + `<img class="core-lit" src="${CORE_MEDIA}/x-core-lit-1600.webp" srcset="${srcset('x-core-lit')}" sizes="100vw" width="${w}" height="${h}" loading="lazy" decoding="async" alt="" role="presentation" aria-hidden="true">`
     + `<svg class="core-path" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><path class="core-flow" pathLength="1" d=""/><circle class="core-end" r="7" cx="0" cy="0"/><circle class="core-spark" r="5" cx="0" cy="0"/></svg></div>`
     + `<div class="core-pins" role="group" aria-label="Stubovi X Core">${pins}</div>`
     + `</div>`
@@ -84,7 +84,7 @@ const wave = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 export function assistantSection() {
   return `<section class="assistant-intro" id="asistent" aria-labelledby="asistent-title">`
     + `<div class="assistant-copy"><h2 id="asistent-title">Digitalni asistent</h2><p id="asistent-ask">Kako vam mogu pomoći?</p></div>`
-    + `<div class="assistant-orb"><img src="${CORE_MEDIA}/orb-900.webp" srcset="${CORE_MEDIA}/orb-540.webp 540w, ${CORE_MEDIA}/orb-900.webp 900w" sizes="100vw" width="900" height="1300" loading="lazy" decoding="async" alt=""></div>`
+    + `<div class="assistant-orb"><img src="${CORE_MEDIA}/orb-900.webp" srcset="${CORE_MEDIA}/orb-540.webp 540w, ${CORE_MEDIA}/orb-900.webp 900w" sizes="100vw" width="900" height="1300" loading="lazy" decoding="async" alt="" role="presentation"></div>`
     + `<div class="assistant-options" role="group" aria-labelledby="asistent-ask">`
     + `<button type="button" data-goal="website"><span>Trebam web stranicu</span><i aria-hidden="true">→</i></button>`
     + `<button type="button" data-goal="customers"><span>Želim više klijenata</span><i aria-hidden="true">→</i></button>`
