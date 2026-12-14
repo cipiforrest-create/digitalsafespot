@@ -224,7 +224,9 @@ function mountJourney(talk, openService) {
   // event (concierge/client/motion-policy.ts). Reduced motion starts the journey paused; the visitor's own
   // "Pokreni" click overrides it for this page (as before the shared pause existed).
   let userPaused = document.body.classList.contains("motion-paused"), override = false;
-  let paused = userPaused || reduced.matches, visible = false, loading = false, deck = null, deckEvents;
+  // The full-screen 3D story above already plays these acts, so a flat journey (journey--flat) keeps its scene still.
+  const flat = journey.classList.contains("journey--flat");
+  let paused = flat || userPaused || reduced.matches, visible = false, loading = false, deck = null, deckEvents;
   let fallback = new URLSearchParams(location.search).get("world") === "0" || navigator.connection?.saveData === true;
   let frame = 0, last = 0, position = null, current = -1, checkpoint = -1, selected = 0;
   let starts = [], heights = [], end = 0, viewport = 0;
@@ -363,7 +365,7 @@ function mountJourney(talk, openService) {
     } else void loadDeck();
     schedule();
   }
-  const recompute = () => { paused = userPaused || (reduced.matches && !override); sync(); };
+  const recompute = () => { paused = flat || userPaused || (reduced.matches && !override); sync(); };
   toggle.addEventListener("click", () => {
     if (!paused) { document.body.classList.add("motion-paused"); document.dispatchEvent(new Event("concierge:motion")); return; }
     override = true;

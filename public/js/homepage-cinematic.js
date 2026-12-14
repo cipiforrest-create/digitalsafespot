@@ -292,15 +292,19 @@
           body: JSON.stringify(data),
         });
         if (!response.ok) throw new Error('fallback');
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: 'generate_lead',
-          form_source: data.izvor,
-          lead_source: 'website',
-          value: 1,
-          currency: 'BAM',
-          page_location: location.origin + location.pathname,
-        });
+        if (window.DXTracking) {
+          await window.DXTracking.trackLead({ formSource: data.izvor, leadSource: 'website', email: data.email || (/@/.test(data.kontakt || '') ? data.kontakt : undefined), name: data.ime || data.name }).catch(function () {});
+        } else {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'generate_lead',
+            form_source: data.izvor,
+            lead_source: 'website',
+            value: 1,
+            currency: 'BAM',
+            page_location: location.origin + location.pathname,
+          });
+        }
         location.href = '/hvala.html';
       } catch {
         const body = Object.entries(data).map(([key, value]) => `${key}: ${value}`).join('\n');

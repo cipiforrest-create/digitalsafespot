@@ -39,8 +39,10 @@ test('the live deck answers hover, click, drag and the hologram opens the concie
  await expect.poll(async()=>(await stats(story))?.yaw).toBeGreaterThan(.2);await expect(story).toHaveAttribute('data-hint','false');
  // At the X checkpoint the same drag turns the X itself, with no limit.
  await story.locator('[data-cinema-seek="1"]').click();await settled(page);
- await page.mouse.move(700,300);await page.mouse.down();await page.mouse.move(1100,300,{steps:10});await page.mouse.up();
+ await page.mouse.move(700,300);await page.mouse.down();await page.mouse.move(1100,300,{steps:10});
  await expect.poll(async()=>(await stats(story))?.yaw).toBeGreaterThan(2);
+ // Released, the X eases back to its nearest front-facing pose.
+ await page.mouse.up();await expect.poll(async()=>Math.abs((await stats(story))?.yaw??1)).toBeLessThan(.05);
  // Selecting a link the other way round drives the scene.
  await story.locator('[data-cinema-seek="0"]').click();await settled(page);
  await story.locator('[data-world-nodes="0"] a').nth(1).focus();await expect.poll(async()=>(await stats(story))?.active).toEqual([0,1]);

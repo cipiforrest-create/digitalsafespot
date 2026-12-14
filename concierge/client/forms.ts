@@ -127,7 +127,9 @@ export class Forms {
       status.textContent = data.message || '';
       if (['email_sent', 'webhook_accepted', 'delivered'].includes(data.status) && this.trackedSubmissionId !== payload.submissionId) {
         this.trackedSubmissionId = payload.submissionId;
-        track('concierge_lead_handoff', {status: 'accepted'});
+        // Verified success only: the lead endpoint accepted it. Hashed email/name go to GTM and Meta CAPI.
+        if (window.DXTracking) void window.DXTracking.trackLead({formSource: 'ai_concierge', leadSource: 'website', email: payload.email, name: payload.name}).catch(() => undefined);
+        else track('concierge_lead_handoff', {status: 'accepted'});
       }
     } catch(error) { status.textContent=error instanceof Error?error.message:'Upit nije poslan. Preuzmite sažetak ili pokušajte ponovo.';this.offerMail(status); } finally {button.disabled=false;}
   }

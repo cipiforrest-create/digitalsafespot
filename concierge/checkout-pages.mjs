@@ -528,12 +528,14 @@ input,select,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px
     };
     submitBtn.disabled = true;
     submitBtn.textContent = ${JSON.stringify(c.submitting)};
+    let accepted = false;
     try {
-      await fetch('/api/lead', {
+      const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      accepted = res.ok;
     } catch (_) {}
     receiptRef.textContent = ref;
     const subject = 'Order ' + ref + ' — ' + item.sku + ' (' + item.name[LOCALE] + ')';
@@ -551,6 +553,10 @@ input,select,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px
     mailtoBtn.href = 'mailto:marketing@digital-x-marketing.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     receiptBox.hidden = false;
     submitBtn.textContent = '✓ ' + ref;
+    // Conversions only after the order request was confirmed by /api/lead (HTTP 2xx).
+    if (!accepted) return;
+    const orderValue = LOCALE === 'bs' ? item.bam : item.eur;
+    if (window.DXTracking) window.DXTracking.trackLead({ formSource: 'shop_checkout', leadSource: 'website', value: orderValue, service: item.sku, email: payload.email, phone: payload.phone, name: payload.name });
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ ecommerce: null });
     window.dataLayer.push({

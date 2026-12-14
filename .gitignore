@@ -15,6 +15,7 @@ test-results/
 *.7z
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.p12

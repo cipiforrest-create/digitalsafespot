@@ -15,8 +15,9 @@ export function getConsent(): ConsentChoice | null {
     return null;
   }
 }
-function hasConsent() { const v = getConsent(); return v === 'analytics' || v === 'granted' || v === 'all'; }
-declare global { interface Window { dataLayer?: (Record<string, unknown> | IArguments)[] } }
+/** Without strict consent (the default) every visitor is measured; see lib/tracking-head.mjs. */
+function strictConsent() { return Boolean(window.__dxStrictConsent); }
+function hasConsent() { if (!strictConsent()) return true; const v = getConsent(); return v === 'analytics' || v === 'granted' || v === 'all'; }
 // Keep the established Google consent-command queue format used by the existing site.
 let consentBootstrapped = false;
 // eslint-disable-next-line prefer-rest-params
@@ -36,17 +37,19 @@ function consentPayload(choice: ConsentChoice | null) {
 export function ensureConsentDefaults() {
   if (consentBootstrapped) return;
   consentBootstrapped = true;
+  // The tracking head on every page already set the Consent Mode defaults before GTM.
+  if (window.__dxTrackingConfig) return;
   gtag('consent', 'default', { ...consentPayload(null), wait_for_update: 500 });
   const saved = getConsent();
   if (saved) gtag('consent', 'update', consentPayload(saved));
 }
 export function track(event: string, detail: Record<string, string> = {}) { if (!hasConsent()) return; window.dataLayer ||= []; const mapped = event === 'concierge_lead_handoff' ? 'generate_lead' : event === 'concierge_audit_download' ? 'file_download' : 'cta_click'; window.dataLayer.push({ event: mapped, interaction: event, cta_text: event, ...detail, experience: 'digital_x', page_path: location.pathname }); }
-export function trackPage() { if (hasConsent()) gtag('event','page_view',{send_to:'G-TY8M7MTJLN',page_location:location.origin+location.pathname,page_title:document.title}); }
-export function loadAnalytics() { ensureConsentDefaults(); const choice = getConsent(); if (!hasConsent()) return; gtag('consent', 'update', consentPayload(choice)); if (document.getElementById('concierge-gtm')) return; window.dataLayer ||= []; window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); const script = document.createElement('script'); script.id = 'concierge-gtm'; script.async = true; script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5JT2X695'; document.head.append(script); }
+export function trackPage() { if (hasConsent()) void window.DXTracking?.pageView(); }
+// GTM itself is loaded by the tracking head through the first-party gateway (/metrics); this only starts it early.
+export function loadAnalytics() { ensureConsentDefaults(); if (hasConsent()) window.__dxLoadGtm?.(); }
 export function applyConsent(choice: ConsentChoice) {
   ensureConsentDefaults();
   try { localStorage.setItem('dx-consent', choice); } catch { /* Optional storage. */ }
   gtag('consent', 'update', consentPayload(choice));
   if (hasConsent()) loadAnalytics();
-  else if (document.getElementById('concierge-gtm')) location.reload();
 }

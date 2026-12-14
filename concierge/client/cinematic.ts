@@ -1,10 +1,11 @@
+import {reducedMotionQuery} from './motion';
 import {ui} from './page-language';
 import {readMotion,canDownloadOptional} from './motion-policy';
 // Production journey frames/pacing; compressed preload, bounded decoding, fractional blending.
 export function mountCinematic(section:HTMLElement,signal:AbortSignal){
  const canvas=section.querySelector<HTMLCanvasElement>('canvas')!,ctx=canvas.getContext('2d'),slider=section.querySelector<HTMLInputElement>('input')!;
  if(!ctx)return;
- const small=matchMedia('(max-width:720px)').matches,count=small?180:360,motion=matchMedia('(prefers-reduced-motion:reduce)');
+ const small=matchMedia('(max-width:720px)').matches,count=small?180:360,motion=reducedMotionQuery;
  let reduced=motion.matches,top=0,travel=1;
  const saveData=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
  const cacheLimit=small?16:20;

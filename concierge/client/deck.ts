@@ -730,6 +730,8 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  // ---- pointer ----
  const interactive=(target:EventTarget|null)=>target instanceof Element&&!!target.closest('a,button,input,textarea,select,[role=button]');
  function setPointer(e:PointerEvent){
+  // The deck can load under a cursor already on the stage (no pointerenter yet), so measure on first use.
+  if(!pointerBox)measurePointer();
   const r=pointerBox;if(!r||!r.width||!r.height)return;
   pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ndc.copy(pointer);
   pointerInside=Math.abs(pointer.x)<=1&&Math.abs(pointer.y)<=1;
@@ -771,7 +773,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
    if(dragMoved>12)host.dragged?.(story.checkpoint);
    return;
   }
-  if(e.pointerType==='mouse')hoverEvent=e;
+  if(e.pointerType==='mouse'){hoverEvent=e;wake();}
  }
  function onDown(e:PointerEvent){
   if(paused||stopped||!e.isPrimary||interactive(e.target)||(e.pointerType==='mouse'&&e.button!==0))return;
