@@ -13,6 +13,15 @@ export const studioEnabled=()=>process.env.DX_STUDIO==='1';
 const QUESTION='Koliko košta?';
 
 export const prototypeTranslations=[
+ // Silver Studio, scroll-driven 3D (studio-3d.ts).
+ T('Skrolajte i gledajte kako se stara stranica, pločicu po pločicu, pretvara u novu.','Scroll and watch the old page turn into the new one, tile by tile.','Scrollen Sie und sehen Sie, wie sich die alte Seite Kachel für Kachel in die neue verwandelt.'),
+ T('Preskočite animaciju','Skip the animation','Animation überspringen'),
+ T('Stara stranica: devet stavki u meniju, slika koja se ne učitava i prozor koji iskače preko sadržaja.','The old page: nine menu items, an image that won\'t load and a pop-up over the content.','Die alte Seite: neun Menüpunkte, ein Bild, das nicht lädt, und ein Pop-up über dem Inhalt.'),
+ T('Svjetlo prolazi stranicom i okreće je, pločicu po pločicu.','A light passes across the page and turns it over, tile by tile.','Ein Lichtstreifen fährt über die Seite und dreht sie Kachel für Kachel um.'),
+ T('Nova stranica: naslov kaže šta nudite, a termin se zakazuje odmah.','The new page: the headline says what you offer, and an appointment can be booked right away.','Die neue Seite: Die Überschrift sagt, was Sie anbieten, und ein Termin lässt sich sofort buchen.'),
+ T('Isti sadržaj, jasniji redoslijed. Jasniji put do upita.','The same content in a clearer order. A clearer path to an enquiry.','Derselbe Inhalt in klarerer Reihenfolge. Ein klarerer Weg zur Anfrage.'),
+ T('Stara stranica izmišljene stomatološke ordinacije: zbijen meni, pokretni natpis, slika koja se ne učitava i iskačući prozor.','The old page of a fictional dental practice: a crowded menu, a scrolling banner, an image that won\'t load and a pop-up.','Die alte Seite einer erfundenen Zahnarztpraxis: ein überfülltes Menü, ein Laufband, ein Bild, das nicht lädt, und ein Pop-up.'),
+ T('Nova stranica iste ordinacije: jasan naslov, cijene usluga i zakazivanje termina na prvom ekranu.','The new page of the same practice: a clear headline, service prices and appointment booking on the first screen.','Die neue Seite derselben Praxis: eine klare Überschrift, Leistungspreise und Terminbuchung auf dem ersten Bildschirm.'),
  T('SILVER STUDIO · ILUSTRATIVNI PRIMJER','SILVER STUDIO · ILLUSTRATIVE EXAMPLE','SILVER STUDIO · BEISPIEL ZUR VERANSCHAULICHUNG'),
  T('Ista stranica. Jasniji put do upita.','Same page. A clearer path to an enquiry.','Dieselbe Seite. Ein klarerer Weg zur Anfrage.'),
  T('Uporedite dvije verzije iste stranice. Dugmad ili klizač prebacuju između njih.','Compare two versions of the same page. The buttons or the slider switch between them.','Vergleichen Sie zwei Versionen derselben Seite. Die Schaltflächen oder der Regler wechseln zwischen ihnen.'),
@@ -84,29 +93,34 @@ export function addAnswerSignal($){
  hero.append('<svg class="signal-line" aria-hidden="true" focusable="false"><line pathLength="1"/><circle r="4"/></svg>');
 }
 
-// Silver Studio: two versions of the same (fictional) page, both real HTML. Reuses the site's before/after slider
-// ([data-comparison] in page-effects.ts, .before-after styles); the buttons jump to either end.
+// Silver Studio: an outdated (fictional) clinic page turns, tile by tile, into its redesign. With WebGL the section
+// pins and scroll drives a 3D scene (concierge/client/studio-3d.ts); the captions below follow it. Without WebGL the
+// same two pages sit in the site's before/after slider ([data-comparison] in page-effects.ts).
+const STUDIO_MEDIA='/ai-concierge-preview/media/studio-v1/';
+const studioImg=(name,alt,cls)=>`<img class="${cls}" src="${STUDIO_MEDIA}${name}-960.webp" srcset="${STUDIO_MEDIA}${name}-960.webp 960w, ${STUDIO_MEDIA}${name}-1600.webp 1600w" sizes="(max-width:720px) 100vw, 960px" width="1600" height="900" alt="${alt}" loading="lazy" decoding="async">`;
 export function silverStudio(){
- const before=`<div class="studio-page studio-before-page"><div class="studio-nav">${'<i></i>'.repeat(8)}</div>`
-  +`<div class="studio-slides"><i></i><i></i><i></i></div>`
-  +`<p class="studio-big">Dobrodošli na našu web stranicu</p>`
-  +`<p class="studio-copy">Mi smo moderna ordinacija sa dugogodišnjim iskustvom i posvećenim timom koji brine o vama i vašim potrebama.</p>`
-  +`<span class="studio-faint-link">Više informacija</span><p class="studio-footnote">Kontakt informacije nalaze se na dnu stranice.</p></div>`;
- const after=`<div class="studio-page studio-after-page"><div class="studio-nav studio-nav-clean"><i></i><b>Zakažite termin</b></div>`
-  +`<p class="studio-eyebrow">STOMATOLOŠKA ORDINACIJA · SARAJEVO</p>`
-  +`<p class="studio-big">Pregled i čišćenje zuba, termin ove sedmice.</p>`
-  +`<p class="studio-copy">Radno vrijeme, cijene i lokacija na jednom mjestu.</p>`
-  +`<div class="studio-actions"><span class="studio-primary">Zakažite termin</span><span class="studio-secondary">Pozovite ordinaciju</span></div>`
-  +`<div class="studio-chips"><span>Radno vrijeme</span><span>Lokacija</span></div></div>`;
+ const beforeAlt='Stara stranica izmišljene stomatološke ordinacije: zbijen meni, pokretni natpis, slika koja se ne učitava i iskačući prozor.';
+ const afterAlt='Nova stranica iste ordinacije: jasan naslov, cijene usluga i zakazivanje termina na prvom ekranu.';
+ const beats=[
+  'Stara stranica: devet stavki u meniju, slika koja se ne učitava i prozor koji iskače preko sadržaja.',
+  'Svjetlo prolazi stranicom i okreće je, pločicu po pločicu.',
+  'Nova stranica: naslov kaže šta nudite, a termin se zakazuje odmah.',
+  'Isti sadržaj, jasniji redoslijed. Jasniji put do upita.'];
  return `<section class="visual-section silver-studio" id="silver-studio" data-studio data-quiet-zone>`
   +`<p class="eyebrow">SILVER STUDIO · ILUSTRATIVNI PRIMJER</p><h2>Ista stranica. Jasniji put do upita.</h2>`
-  +`<p>Uporedite dvije verzije iste stranice. Dugmad ili klizač prebacuju između njih.</p>`
+  +`<p>Skrolajte i gledajte kako se stara stranica, pločicu po pločicu, pretvara u novu.</p>`
+  +`<a class="studio-skip" href="#studio-notes">Preskočite animaciju</a>`
+  +`<div class="studio-scroll" data-studio-scroll><div class="studio-stage" data-studio-stage>`
+  +`<img class="studio-poster" src="${STUDIO_MEDIA}page-before-960.webp" alt="" width="960" height="540" loading="lazy" decoding="async">`
+  +`<canvas data-studio-canvas aria-hidden="true"></canvas>`
+  +`<ol class="studio-beats">${beats.map((b,i)=>`<li data-beat="${i}"><b>0${i+1}</b><span>${b}</span></li>`).join('')}</ol>`
+  +`<div class="studio-progress" aria-hidden="true"><i></i></div></div></div>`
   +`<div class="studio-switch"><button type="button" data-studio-set="100" aria-pressed="false">Prikaži prije</button><button type="button" data-studio-set="0" aria-pressed="false">Prikaži poslije</button></div>`
   +`<div class="studio-frame"><div class="before-after studio-compare" data-comparison>`
-  +`<div class="studio-layer" inert>${after}</div><div class="comparison-before" inert>${before}</div>`
+  +`${studioImg('page-after',afterAlt,'studio-shot')}<div class="comparison-before">${studioImg('page-before',beforeAlt,'studio-shot')}</div>`
   +`<span class="before-label">PRIJE</span><span class="after-label">POSLIJE</span>${xMark('studio-handle')}`
   +`<label><span class="sr-only">Klizač: prije i poslije</span><input type="range" min="0" max="100" value="50"></label></div></div>`
-  +`<div class="studio-notes"><p class="eyebrow">Šta se promijenilo</p><ol>`
+  +`<div class="studio-notes" id="studio-notes"><p class="eyebrow">Šta se promijenilo</p><ol>`
   +`<li>Naslov kaže šta nudite i gdje, prije nego posjetilac skrola.</li>`
   +`<li>Sljedeći korak je vidljiv odmah, bez traženja kontakta.</li>`
   +`<li>Isti sadržaj, jasniji redoslijed. Nema obećanja koja ne možemo dokazati.</li></ol>`
