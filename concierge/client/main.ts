@@ -218,4 +218,4 @@ document.addEventListener('visibilitychange',()=>{waveform.resume();heroWave.res
 // Page effects (ambient canvas, cinema story, 3D world) start once the hero has painted its largest element (or
 // after 2.5 s), so the first screen never waits for their setup work.
 function afterHeroPaint(run:()=>void){let done=false;const go=()=>{if(done)return;done=true;observer?.disconnect();requestAnimationFrame(()=>setTimeout(run,0));};const observer='PerformanceObserver' in window&&PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')?new PerformanceObserver(go):null;observer?.observe({type:'largest-contentful-paint',buffered:true});setTimeout(go,observer?2500:0);}
-afterHeroPaint(()=>void import('./page-effects').then(m=>m.mountEffects()));
+afterHeroPaint(()=>void import('./page-effects').then(m=>{m.mountEffects();xStageState(lastVoiceState);}));

@@ -14,7 +14,7 @@ test('published routes, concierge controls and free audit download survive recov
  await page.locator('.brand').first().click();await expect(page).toHaveURL(/\/$/);await expect(page.locator('body')).toHaveAttribute('data-page','home');
  await page.locator('[data-text]').first().click();await expect(page.locator('#conversation')).toBeVisible();
  await page.locator('#close-conversation').click();
- await page.locator('[data-audit]').first().click();
+ await page.locator('[data-audit]:visible').first().click();
  await page.getByLabel('Vaša web stranica',{exact:true}).fill('example.com');
  await page.getByRole('button',{name:'Nastavi',exact:true}).click();
  await page.getByLabel('U kojoj djelatnosti poslujete?').fill('Usluge');await page.getByRole('button',{name:'Nastavi',exact:true}).click();
@@ -25,7 +25,8 @@ test('published routes, concierge controls and free audit download survive recov
  await page.keyboard.press('Escape');
  for(const [path,id] of [['/usluge/','services'],['/ai-concierge-preview/','concierge'],['/projekti/eynna-hair-dizajner-perika/','designer']]){
   await page.goto(path);await expect(page.locator('body')).toHaveAttribute('data-page',id);await expect(page.locator('.brand').first()).toHaveAttribute('href','/');
-  await expect(page.locator('meta[name=robots]')).not.toHaveAttribute('content',/noindex/);
+  // /ai-concierge-preview/ is the noindex concierge demo (AGENTS.md, 5236fa0d); the other routes stay indexable.
+  if(id==='concierge')await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',/noindex/);else await expect(page.locator('meta[name=robots]')).not.toHaveAttribute('content',/noindex/);
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://digital-x-marketing.com'+path);
  }
  await expect(page.locator('a[href*="eynna-hair.ba"]').first()).toBeVisible();
@@ -36,7 +37,7 @@ test('published routes, concierge controls and free audit download survive recov
  expect(await page.evaluate(() => localStorage.getItem('dx-consent'))).toBe('analytics');
  const consent = await page.evaluate(() => (window.dataLayer || []).map(entry => entry as IArguments).filter(e => e[0] === 'consent' && e[1] === 'update').at(-1)?.[2]);
  expect(consent).toMatchObject({analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
- await expect(page.locator('script[src="/metrics/?id=GTM-MRZ2SZT7"]')).toHaveCount(1);await page.locator('[data-audit]').first().click();
+ await expect(page.locator('script[src="/metrics/?id=GTM-MRZ2SZT7"]')).toHaveCount(1);await page.locator('[data-audit]:visible').first().click();
  expect(await page.evaluate(()=>window.dataLayer?.some(e=>'event' in e&&e.event==='cta_click'&&e.interaction==='concierge_audit_open'))).toBe(true);
  expect(errors).toEqual([]);
 });
