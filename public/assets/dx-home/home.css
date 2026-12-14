@@ -1242,3 +1242,19 @@ dialog textarea {
     .chap-nav div { flex-wrap:wrap; justify-content:center; gap:6px 10px; }
   }
 }
+/* Phones: the X scene sits behind the hero, between the headline and the free check. The two intro
+   paragraphs and the small note stay in the page and show from 741px up. */
+@scope (#dx-home) {
+  @media(max-width:740px) {
+    .hero { position:relative; isolation:isolate; padding-top:78px; }
+    .hero-art { position:absolute; inset:clamp(118px,15svh,160px) 0 auto; width:auto; height:clamp(300px,52svh,480px); margin:0; z-index:-1; }
+    .hero-art picture, .hero-art img { object-fit:cover; object-position:50% 62%; }
+    .hero-art:after { background:linear-gradient(180deg,#0b0d0e 0%,#0b0d0e00 22%,#0b0d0e00 70%,#0b0d0ed9 90%,#0b0d0e 100%); }
+    .hero-copy { display:flex; flex-direction:column; min-height:calc(100svh - 96px); }
+    .hero h1 { text-shadow:0 2px 24px #000c; }
+    .hero-copy > p, .hero-links > span { display:none; }
+    .hero-copy #scan { margin-top:auto; }
+    .hero-links { margin-top:10px; }
+    .hero-actions { margin-top:12px; }
+  }
+}

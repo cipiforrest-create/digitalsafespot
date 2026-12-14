@@ -161,7 +161,7 @@ export function drawPanel(x:Ctx,index:number,name:string,level:number,t:number,f
  x.globalAlpha=1;x.shadowBlur=0;x.strokeStyle='rgba(220,226,235,.35)';x.lineWidth=1.5;x.beginPath();
  if(compact){x.moveTo(70,120);x.lineTo(PW-70,120);}else{x.moveTo(338,38);x.lineTo(338,PANEL_H-38);}x.stroke();
  // name: up to two lines (three on desktop), letter-spaced
- x.fillStyle=`rgba(244,246,249,${.82+.18*level})`;x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=(compact?2:4)+10*level;x.textBaseline='middle';
+ x.fillStyle=`rgba(244,246,249,${.82+.18*level})`;x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=(compact?0:4)+10*level;x.textBaseline='middle';
  const room=compact?PW-30:262;let size=compact?50:30;x.font=`600 ${size}px ${font}`;(x as Ctx&{letterSpacing:string}).letterSpacing=compact?'1px':'3px';
  const words=name.toUpperCase().split(/\s+/),maxLines=compact?2:3;
  const wrap=()=>{const out:string[]=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>room&&line){out.push(line);line=w;}else line=test;}if(line)out.push(line);return out;};

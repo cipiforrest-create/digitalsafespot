@@ -110,3 +110,12 @@
 
 /* SEO h1 in the hero: kept for search, shown as a quiet eyebrow so the display title carries the screen. Mobile [data-enhanced] eyebrow rule still wins. */
 .hero h1.cinema-eyebrow{font-size:12px;line-height:1.6;letter-spacing:.18em;font-weight:500;color:#9aa6ba;max-width:430px;margin:0 0 14px}
+/* Phones: the scene band starts below the fixed header (6px gap + 52px bar + 6px), so the whole scene stays visible. */
+@media(max-width:720px) and (min-width:0px){
+ .cinema-story{--head:64px;--band:calc((var(--stage-h) - var(--head)) * .48)}
+ .cinema-story[data-enhanced] .cinema-screen,.cinema-story[data-enhanced] .cinema-static-art{top:var(--head)}
+ .cinema-story[data-enhanced] .cinema-state,.cinema-story[data-enhanced] .cinema-state.hero,.cinema-story[data-enhanced] .cinema-systems{padding-top:calc(var(--head) + var(--band) - 16px)}
+}
+@media(max-width:720px) and (max-height:700px) and (min-width:0px){
+ .cinema-story{--band:calc((var(--stage-h) - var(--head)) * .42)}
+}

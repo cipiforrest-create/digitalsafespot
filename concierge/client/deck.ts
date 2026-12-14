@@ -2,7 +2,7 @@
 // a marble X that rises out of the water, and service rocks that surface around it, joined by arcs of light.
 // The backdrop and the stone textures are generated images (ai-concierge-preview/media/isle-v1); everything else is
 // procedural. Every scroll-driven value is a pure function of the story position, so reverse scrolling replays it.
-import {ACESFilmicToneMapping,NeutralToneMapping,AdditiveBlending,AmbientLight,BackSide,BufferAttribute,BufferGeometry,CanvasTexture,Color,CylinderGeometry,DirectionalLight,DoubleSide,EdgesGeometry,ExtrudeGeometry,FogExp2,Group,IcosahedronGeometry,LineBasicMaterial,Matrix4,LineSegments,Mesh,MeshBasicMaterial,MeshPhysicalMaterial,MeshStandardMaterial,MirroredRepeatWrapping,PerspectiveCamera,Plane,PlaneGeometry,PMREMGenerator,PointLight,LineLoop,Points,PointsMaterial,QuadraticBezierCurve3,Quaternion,Raycaster,RepeatWrapping,RingGeometry,Scene,ShaderMaterial,Shape,SphereGeometry,SRGBColorSpace,TextureLoader,TorusGeometry,TubeGeometry,Vector2,Vector3,WebGLRenderer,BoxGeometry,type Material,type Texture} from 'three';
+import {ACESFilmicToneMapping,LinearFilter,NeutralToneMapping,AdditiveBlending,AmbientLight,BackSide,BufferAttribute,BufferGeometry,CanvasTexture,Color,CylinderGeometry,DirectionalLight,DoubleSide,EdgesGeometry,ExtrudeGeometry,FogExp2,Group,IcosahedronGeometry,LineBasicMaterial,Matrix4,LineSegments,Mesh,MeshBasicMaterial,MeshPhysicalMaterial,MeshStandardMaterial,MirroredRepeatWrapping,PerspectiveCamera,Plane,PlaneGeometry,PMREMGenerator,PointLight,LineLoop,Points,PointsMaterial,QuadraticBezierCurve3,Quaternion,Raycaster,RepeatWrapping,RingGeometry,Scene,ShaderMaterial,Shape,SphereGeometry,SRGBColorSpace,TextureLoader,TorusGeometry,TubeGeometry,Vector2,Vector3,WebGLRenderer,BoxGeometry,type Material,type Texture} from 'three';
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -357,8 +357,10 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   const rock=new Mesh(keep(rockGeometry(11+i*3.7,small0?2:3)),rockMat);rock.scale.set(size*1.05,.85*size,size*.9);rig.add(rock);
   const plate=new Group();rig.add(plate);
   const canvas=document.createElement('canvas');canvas.width=small0?PHONE_PANEL_W:PANEL_W;canvas.height=small0?PHONE_PANEL_H:PANEL_H;const context=canvas.getContext('2d')!;
+  // Phones: the panel texture is drawn at 1.5× its layout size and sampled without mipmaps, so the names stay sharp.
+  if(small0){canvas.width*=1.5;canvas.height*=1.5;context.scale(1.5,1.5);}
   const [side,row]=PANEL_SLOTS[i],slot=new Vector3(side*4.35,3.55-row*1.02,.9);
-  const tex=keep(new CanvasTexture(canvas));tex.colorSpace=SRGBColorSpace;
+  const tex=keep(new CanvasTexture(canvas));tex.colorSpace=SRGBColorSpace;if(small0){tex.generateMipmaps=false;tex.minFilter=LinearFilter;}
   const faceMat=keep(new MeshBasicMaterial({map:tex,transparent:true,opacity:0,toneMapped:false,depthWrite:false,fog:false,side:DoubleSide}));
   const face=new Mesh(plateGeometry,faceMat);plate.add(face);
   const edgeMat=keep(new LineBasicMaterial({color:WHITE,transparent:true,opacity:0,fog:false})),edge=new LineSegments(plateEdges,edgeMat);plate.add(edge);
@@ -446,7 +448,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   renderer.toneMapping=NeutralToneMapping;renderer.toneMappingExposure=1.15;}
  // ---- state ----
  let story:StoryPosition|null=null,small=host.small,paused=false,stopped=false,raf=0,lastNow=0,time=0,width=1,height=1;
- let quality=0,qualityLimit=1.5,slow=0,fps=60;
+ let quality=0,qualityLimit=small0?2.5:1.5,slow=0,fps=60;
  let pointerBox:DOMRect|null=null,hoverEvent:PointerEvent|null=null;
  const pointer=new Vector2(0,0),ndc=new Vector2(2,2);let pointerInside=false;
  let hover:[number,number]|null=null,locked:[number,number]|null=null,domActive:[number,number]|null=null,orbHover=false;
@@ -459,7 +461,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  const active=()=>locked??hover??domActive;
  // Bound shaded pixels on high-DPI monitors. Resize targets only when their dimensions change.
  function sizeBuffers(){
-  quality=Math.min(devicePixelRatio||1,qualityLimit,Math.sqrt((small?420000:1100000)/(width*height)));
+  quality=Math.min(devicePixelRatio||1,qualityLimit,Math.sqrt((small?1000000:1100000)/(width*height)));
   renderer.setDrawingBufferSize(width,height,quality);
   composer?.setSize(Math.round(width*quality),Math.round(height*quality));
   if(mirror&&!economy)(water as Reflector).getRenderTarget().setSize(Math.round(width*quality*.4),Math.round(height*quality*.4));

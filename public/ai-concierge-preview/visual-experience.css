@@ -134,3 +134,13 @@ html{scroll-padding-top:110px}
 .studio-teaser-title{font-size:clamp(22px,2.2vw,32px);line-height:1.15;font-weight:700}
 .studio-teaser-body{font-size:14px;line-height:1.7;color:#c9ccd4}
 @media(max-width:760px){.studio-teaser{grid-template-columns:1fr}.studio-teaser-copy{padding:4px 6px 10px}}
+/* Phones: a slimmer header (58px including its top gap) so pinned scenes have room below it. */
+@media(max-width:760px){
+.dx-navigation.navigation,.hero .dx-navigation{top:6px!important;height:52px!important;min-height:52px!important;padding:4px 6px 4px 14px!important;border-radius:14px}
+.dx-navigation .brand-logo{height:29px}
+.dx-navigation .language-nav{padding:2px}
+.dx-navigation .language-nav a{width:27px;height:27px;font-size:10px}
+.dx-navigation .menu-toggle{width:44px;height:44px}
+body:not([data-page=home]){padding-top:58px}
+html{scroll-padding-top:70px}
+}
