@@ -1,14 +1,14 @@
 import {expect,test} from '@playwright/test';
 
-test('journey pause stops every home effect and syncs the footer button',async({page})=>{
+test('the footer button pauses and resumes every home effect',async({page})=>{
  await page.goto('/?world=0',{waitUntil:'domcontentloaded'});
- await page.locator('#journey').scrollIntoViewIfNeeded();
- await page.locator('#motion').click();
+ const toggle=page.locator('[data-motion-toggle]');
+ await toggle.scrollIntoViewIfNeeded();await toggle.click();
  await expect(page.locator('body')).toHaveClass(/motion-paused/);
- await expect(page.locator('[data-motion-toggle]')).toHaveAttribute('aria-pressed','true');
- await page.locator('[data-motion-toggle]').click();
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await toggle.click();
  await expect(page.locator('body')).not.toHaveClass(/motion-paused/);
- await expect(page.locator('#motion')).toHaveAttribute('aria-pressed','false');
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
 });
 
 const service='/usluge/seo-aeo-geo/';
@@ -78,25 +78,22 @@ test('save-data fetches no film frames until the visitor asks',async({page})=>{
  await expect.poll(()=>frames).toBeGreaterThan(0);
 });
 
-// Windows with "Animation effects" off reports reduced motion. The site starts still, but the visitor's own
-// "Pokreni" starts the 3D journey, and the film shows a still frame with an honest message instead of an empty canvas.
-test('reduced motion: the journey button starts the 3D on request',async({page})=>{
+// Windows with "Animation effects" off reports reduced motion. The owner wants the effects for every visitor
+// (concierge/client/motion.ts), so the 3D story and the film play; the footer button still pauses them.
+test('reduced motion: the homepage story still plays and the footer can pause it',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/');
- await page.locator('#journey').scrollIntoViewIfNeeded();
- const journey=page.locator('#journey');
- await expect(journey).toHaveAttribute('data-motion','off');
- await expect(page.locator('#motion')).toHaveAttribute('aria-pressed','true');
- await page.locator('#motion').click();
- await expect(journey).toHaveAttribute('data-motion','on');
- await expect(page.locator('#motion')).toHaveAttribute('aria-pressed','false');
+ await expect(page.locator('[data-cinema-story]')).toHaveAttribute('data-enhanced','');
+ const toggle=page.locator('[data-motion-toggle]');
+ await toggle.scrollIntoViewIfNeeded();await toggle.click();
+ await expect(page.locator('body')).toHaveClass(/motion-paused/);
 });
-test('reduced motion: the film shows one still frame and says why',async({page})=>{
+test('reduced motion: the film still loads and plays',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  const frames:string[]=[];page.on('request',r=>{if(r.url().includes('/media/frames/journey/'))frames.push(r.url());});
  await page.goto('/usluge/cinematic-web-stranice/');
  await page.locator('[data-film-loading]').scrollIntoViewIfNeeded();
- await expect(page.locator('[data-film-loading]')).toContainText('Animacije su isključene');
- await expect.poll(()=>frames.length).toBe(1);
+ await expect.poll(()=>frames.length,{timeout:20000}).toBeGreaterThan(1);
+ await expect(page.locator('[data-film-loading]')).not.toContainText('Animacije su isključene');
  await expect(page.locator('.sequence-section canvas')).toHaveAttribute('data-frame',/\d/);
 });

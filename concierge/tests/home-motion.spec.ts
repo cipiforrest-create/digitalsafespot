@@ -3,7 +3,7 @@ import {expect,test,type Page} from '@playwright/test';
 async function chapter(page:Page,id:string,fraction=.36){
  await page.locator('#'+id).evaluate((act,f)=>{
   const rect=act.getBoundingClientRect();
-  window.scrollTo({top:scrollY+rect.top+rect.height*f,behavior:'instant'});
+  window.scrollTo({top:scrollY+rect.top+rect.height*f-innerHeight*.38,behavior:'instant'});
  },fraction);
  await expect(page.locator('.chap-nav [aria-current=true]')).toHaveAttribute('href','#'+id);
 }
@@ -15,43 +15,29 @@ test.beforeEach(async({page})=>{
  });
 });
 
-test('homepage chapters work without WebGL, pause and respect motion changes',async({page})=>{
- test.setTimeout(90000);
+// The journey is flat since #15: its copy and chapter nav stay, its own boxed 3D scene and pause button do not
+// (the full-screen story above it is covered by cinema-story.spec.ts).
+test('the flat journey follows its chapters with a still, hidden scene and live links',async({page})=>{
  await page.goto('/?world=0',{waitUntil:'domcontentloaded'});
- const world=page.locator('#world'),links=world.locator('.spatial-links:not([hidden]) a');
- await chapter(page,'smjer');
- await expect(world).toHaveAttribute('data-renderer','sequence');
- await expect(links).toHaveCount(4);
- await chapter(page,'sistemi');
- await expect(links).toHaveCount(6);
- await page.locator('#motion').click();
- await expect(world).toHaveAttribute('data-renderer','static');
- await page.locator('#motion').click();
- await expect(world).toHaveAttribute('data-renderer','sequence');
+ const journey=page.locator('#journey');
+ await expect(journey).toHaveClass(/journey--flat/);
+ await expect(journey.locator('.stage')).toBeHidden();await expect(page.locator('#motion')).toBeHidden();
+ for(const id of ['cilj','smjer','sistemi'])await chapter(page,id);
+ await expect(page.locator('#world')).toHaveAttribute('data-renderer','static');
+ // The systems act links each service page (plus an in-page anchor to a case study).
+ expect(await page.locator('#sistemi a[href^="/"]:visible').count()).toBeGreaterThanOrEqual(6);
+ // Reduced motion changes nothing here: the owner wants effects for every visitor (concierge/client/motion.ts).
  await page.emulateMedia({reducedMotion:'reduce'});
  await chapter(page,'cilj',0);
- await expect(world).toHaveAttribute('data-renderer','static');
- await expect(links).toHaveCount(4);
+ await expect(page.locator('#world')).toHaveAttribute('data-renderer','static');
 });
 
-test('the homepage deck follows chapters and releases the stage to the film',async({page})=>{
+test('the film after the journey seeks by chapter without page errors',async({page})=>{
  test.setTimeout(90000);
  const errors:string[]=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?world=1',{waitUntil:'domcontentloaded'});
- await chapter(page,'cilj');
- const world=page.locator('#world');
- await expect(world).toHaveAttribute('data-renderer','webgl',{timeout:30000});
- await chapter(page,'smjer');
- await expect(world.locator('.spatial-links:not([hidden]) a')).toHaveCount(4);
- const box=await world.boundingBox();
- if(!box)throw Error('Missing world');
- await page.mouse.move(box.x+box.width*.4,box.y+box.height*.5);
- await page.mouse.down();
- await page.mouse.move(box.x+box.width*.6,box.y+box.height*.5,{steps:5});
- await page.mouse.up();
- await chapter(page,'sistemi');
- await expect(world.locator('.on-panel a')).toHaveCount(6);
+ for(const id of ['cilj','smjer','sistemi'])await chapter(page,id);
  await page.locator('#cinematic').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
  await page.locator('[data-film-chapter="4"]').click();
  const film=page.locator('#cinematic canvas');

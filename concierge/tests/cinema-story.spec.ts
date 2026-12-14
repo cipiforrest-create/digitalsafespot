@@ -7,8 +7,8 @@ const settled=(page:Page)=>page.waitForFunction(()=>{const s=document.querySelec
 const nodePoint=(story:Locator,cp:number,i:number)=>story.locator(`[data-world-nodes="${cp}"] [data-world-node]`).nth(i).evaluate(n=>{const r=n.getBoundingClientRect();return [r.left,r.top] as [number,number];});
 
 test('three acts hold, reverse and expose real controls',async({page})=>{
- await page.goto(route);const story=page.locator('[data-cinema-story]');await expect(story).toHaveAttribute('data-enhanced','');
- await expect(page.locator('h1')).toHaveText('Digitalna agencija Sarajevo:web, SEO i AI za više upita.');await expect(page.locator('#hero-title')).toHaveText('Digitalni Asistent');await expect(page.locator('#hero-title + p')).toHaveText('Uvijek korak ispred.');
+ await page.goto(route);const story=page.locator('[data-cinema-story]');await expect(story).toHaveAttribute('data-mounted','',{timeout:15000});await expect(story).toHaveAttribute('data-enhanced','');
+ await expect(page.locator('h1')).toHaveText('Digitalna agencija Sarajevo: Otkrijte šta popraviti. Rastite sigurnije.');await expect(page.locator('#hero-title')).toHaveText('Digitalni Asistent');await expect(page.locator('#hero-title + p')).toHaveText('Uvijek korak ispred.');
  // The whole story is a fraction of the film it replaced: under nine screens of scroll.
  expect(await story.evaluate(n=>(n as HTMLElement).offsetHeight/n.querySelector<HTMLElement>('.cinema-stage')!.offsetHeight)).toBeLessThan(9);
  for(const clip of [0,1,2,1,0]){
@@ -64,7 +64,7 @@ test('mobile controls fit, orientation and reload retain the act',async({page})=
  await s.locator('[data-cinema-seek="0"]').click();await expect(page.locator('#orb')).toBeVisible();
 });
 
-test('without WebGL, with reduced motion and without scripts all content and navigation remain',async({page,browser})=>{
+test('without WebGL, with reduced motion and without scripts all content and navigation remain (reduced motion included)',async({page,browser})=>{
  // No live deck: the same scroll story runs over the still renders.
  await page.goto(route+'?world=0');const s=page.locator('[data-cinema-story]');await expect(s).toHaveAttribute('data-world','fallback');await expect(s).toHaveAttribute('data-ready','');
  for(let i=0;i<3;i++){
@@ -72,9 +72,8 @@ test('without WebGL, with reduced motion and without scripts all content and nav
   await expect(art).toBeVisible();await expect.poll(()=>art.evaluate(n=>(n as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(s.locator(`[data-world-nodes="${i}"] a`).first()).toBeVisible();
  }
- await page.emulateMedia({reducedMotion:'reduce'});await expect(s).not.toHaveAttribute('data-enhanced','');
- for(const n of await s.locator('[data-cinema-state]').all())await expect(n).toBeVisible();
- for(const n of await s.locator('.cinema-static-art').all())await expect(n).toBeVisible();
+ // Reduced motion keeps the story: the owner wants the effects for every visitor (concierge/client/motion.ts).
+ await page.emulateMedia({reducedMotion:'reduce'});await expect(s).toHaveAttribute('data-enhanced','');
  const href=await s.locator('.world-system a').nth(2).getAttribute('href');await s.locator('.world-system a').nth(2).click();await expect(page).toHaveURL(new RegExp(href!.replace(/\//g,'\\/')+'$'));await page.goto(route);await expect(page.locator('[data-cinema-story]')).toHaveCount(1);
  const origin=new URL(page.url()).origin,c=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),p=await c.newPage();await p.goto(origin+route);
  for(const n of await p.locator('[data-cinema-state]').all())await expect(n).toBeVisible();
