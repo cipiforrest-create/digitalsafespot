@@ -1,4 +1,4 @@
-// X Core on the homepage (DX_HOME=1; markup: concierge/home-integration/home-v2.mjs, styles: assets/dx-home/home-v2.css).
+// X Core on the homepage (on by default, DX_HOME=0 removes it; markup: concierge/home-integration/home-v2.mjs, styles: assets/dx-home/home-v2.css).
 // Choosing a module reveals its stone in the lit render and draws a light path from the X's crossing to the stone; its
 // note and link show below. Pointing at a stone previews it. Without motion everything appears at once; without this
 // script the HTML already shows the default module's note and link. While the scene is on screen and motion is on,

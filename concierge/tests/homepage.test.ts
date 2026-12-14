@@ -26,7 +26,7 @@ test('canonical pages publish at their public routes, with a distinct concierge 
  assert.deepEqual($('link[rel=alternate][hreflang]').toArray().map(n=>$(n).attr('hreflang')),['bs','en','de','x-default']);
  assert.equal($('h1').length,1);
  assert.equal($('#signal h1').text(),'Digitalna agencija Sarajevo: Otkrijte šta popraviti. Rastite sigurnije.');
- assert.equal($('#signal + .cinema-shell + #usluge + #journey').length,1);assert.equal($('.cinema-shell > [data-cinema-story] [data-cinema-state]').length,4);
+ assert.equal($('#signal + #asistent + #x-core-map + .cinema-shell + #usluge + #journey').length,1);assert.equal($('.cinema-shell > [data-cinema-story] [data-cinema-state]').length,4);
  assert.deepEqual($('#journey .act, #journey .case').map((_,node)=>node.attribs.id).get(),['cilj','smjer','sistemi','eynna','dip']);
  assert.equal($('#dx-home + #cinematic[data-sequence] + .visual-home').length,1);
  assert.equal($('#signal [data-goal]').length,4);

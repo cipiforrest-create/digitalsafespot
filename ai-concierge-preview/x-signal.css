@@ -1,4 +1,4 @@
-/* X Signal prototypes (concierge/experience-prototypes.mjs; built only with DX_SIGNAL=1 / DX_STUDIO=1). */
+/* X Signal prototypes (concierge/experience-prototypes.mjs; on by default; DX_SIGNAL=0 / DX_STUDIO=0 build without them). */
 /* Answer Signal hero (SEO page): Blender-rendered marble X left, questions and answers right, one hairline between. */
 .offer-hero.signal-hero{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:min(4vw,56px);overflow:visible;--sx:0;--ln:0}
 .signal-art{position:relative;align-self:center;margin-left:min(-6vw,-40px);pointer-events:none}

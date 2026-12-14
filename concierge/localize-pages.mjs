@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {load} from 'cheerio';
 import {copyTranslations} from './seo-copy.mjs';
+import {shopTranslations} from './shop-exhibition.mjs';
 
 const origin='https://digital-x-marketing.com';
 const attributes=['alt','title','aria-label','placeholder','data-feature','data-goal-prompt','data-help'];
@@ -67,6 +68,7 @@ const dictionaries=Object.fromEntries(['en','de'].map((lang,index)=>{
  for(const [key,values] of Object.entries(homepageTranslations))cache[key]=values[index];
  for(const [key,values] of Object.entries(extraTranslations))cache[key]=values[index];
  for(const [key,values] of Object.entries(copyTranslations))cache[key]=values[index];
+ for(const [key,values] of Object.entries(shopTranslations))cache[key]=values[index];
  // Symbols, numbers and brand names are not prose. Keep them intact.
  for(const key of Object.keys(cache)){
   if(!/\p{L}/u.test(key)||/^(?:INITIALIZING SIGNAL ENGINE|Cinematic (?:Hotel|Watch|Penthouse|KODENT|Perfume|Sneakers|Dentist|Deepsea|VANTA)$|DIGITAL X$|Digital X$)/.test(key))cache[key]=key;

@@ -1,4 +1,4 @@
-/* Home hero from the X Signal mockup (built only with DX_HOME=1; concierge/home-integration/integrate.mjs).
+/* Home hero from the X Signal mockup (on by default, DX_HOME=0 builds without it; concierge/home-integration/integrate.mjs).
    The marble X stays fully visible: the scene moves right, the goal buttons join the copy column, and the X Signal
    example shrinks to a compact strip (dial, title, button) in the empty top-right sky. Its three priorities and the
    dial hint stay in the page (the hint still describes the dial) and appear in the full example report. */

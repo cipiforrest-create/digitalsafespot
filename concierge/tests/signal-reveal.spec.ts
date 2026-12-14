@@ -1,12 +1,12 @@
 import {expect,test} from '@playwright/test';
-// Prototype tests: Answer Signal needs a build made with DX_SIGNAL=1; Silver Studio is in the default build (see concierge/experience-prototypes.mjs).
+// Prototype tests: Answer Signal and Silver Studio are in the default build (see concierge/experience-prototypes.mjs).
 // Without those flags the prototypes are not in the page, and these tests are skipped.
 const url='/usluge/seo-aeo-geo/',studioUrl='/usluge/cinematic-web-stranice/';
 
 test.describe('Answer Signal',()=>{
  test.beforeEach(async({page})=>{
   await page.goto(url);
-  test.skip(await page.locator('[data-signal-ask]').count()===0,'build without DX_SIGNAL=1');
+  test.skip(await page.locator('[data-signal-ask]').count()===0,'build made with DX_SIGNAL=0');
   await page.locator('[data-signal-ask][data-ready]').waitFor();
  });
  test('a question neither re-renders the page nor scrolls when its answer is in view',async({page})=>{

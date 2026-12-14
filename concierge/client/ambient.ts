@@ -20,6 +20,8 @@ export function mountAmbient(signal:AbortSignal){
  let W=0,H=0,laidW=-1,raf=0,last=0,count=0,drawn=0,frames=0,mid:CanvasGradient|null=null,vig:CanvasGradient|null=null;
  let atlas:HTMLCanvasElement|null=null,state:FieldState|null=null,canvasVisible=true;
  let zones:{top:number;bottom:number}[]=[];
+ // Scrolling quickens the fall a little (up to 1.3x), easing back within half a second of the last scroll.
+ let boost=1,scrolledAt=-1e9;
  const rand=(a:number,b:number)=>a+Math.random()*(b-a);
  // Sprite atlas: '0' and '1' at eight brightness levels. Built only when the rain is first needed.
  function buildAtlas(){
@@ -93,7 +95,8 @@ export function mountAmbient(signal:AbortSignal){
   raf=requestAnimationFrame(tick);
   if(now-drawn<29)return;drawn=now;
   const dt=Math.min(.1,last?(now-last)/1000:.033);last=now;
-  drawFrame(dt);
+  boost+=((now-scrolledAt<240?1.3:1)-boost)*Math.min(1,dt*5);
+  drawFrame(dt*boost);
  }
  function onLayout(){measureZones();if(atlas)resize();syncLoop();}
  measureZones();
@@ -105,7 +108,7 @@ export function mountAmbient(signal:AbortSignal){
  layout.observe(document.body);
  syncLoop();
  window.addEventListener('resize',onLayout,{signal});
- window.addEventListener('scroll',syncLoop,{passive:true,signal});
+ window.addEventListener('scroll',()=>{scrolledAt=performance.now();syncLoop();},{passive:true,signal});
  document.addEventListener('concierge:navigated',onLayout,{signal});
  onMotionChange(()=>{last=0;syncLoop();},signal);
  signal.addEventListener('abort',()=>{stop();layout.disconnect();canvas!.style.removeProperty('opacity');delete canvas!.dataset.state;},{once:true});

@@ -8,6 +8,7 @@ import {setPaused} from './motion-policy';
 import {mountSignalReveal} from './signal-reveal';
 import {mountStudio} from './studio';
 import {mountCoreStones} from './core-stones';
+import {mountShop} from './shop';
 export const exampleIds=['hotel','watch','penthouse','kodent','perfume','sneakers','dentist','deepsea','vanta'] as const;
 let dispose=()=>{};
 export function selectShowcase(id:string){if(!exampleIds.includes(id as typeof exampleIds[number]))return false;const button=document.querySelector<HTMLButtonElement>(`[data-showcase="${id}"]`);if(!button)return false;button.click();return true;}
@@ -44,5 +45,6 @@ export function mountEffects(){
  }
  mountStudio(signal);
  mountCoreStones(signal);
+ mountShop(signal);
  window.addEventListener('pagehide',dispose,{signal,once:true});
 }
