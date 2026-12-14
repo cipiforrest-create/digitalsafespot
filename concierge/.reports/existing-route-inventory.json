@@ -240,15 +240,6 @@
     "schema": 0
   },
   {
-    "file": "./cinematic-kodent/_not-found/index.html",
-    "title": "KODENT | Stomatološka ordinacija Podgorica404: This page could not be found.",
-    "robots": "noindex",
-    "h1": [
-      "404"
-    ],
-    "schema": 0
-  },
-  {
     "file": "./cinematic-kodent/index.html",
     "title": "KODENT | Stomatološka ordinacija Podgorica",
     "robots": "noindex, nofollow",
@@ -256,6 +247,15 @@
       "Prostor zavaš osmijeh."
     ],
     "schema": 1
+  },
+  {
+    "file": "./cinematic-kodent/_not-found/index.html",
+    "title": "KODENT | Stomatološka ordinacija Podgorica404: This page could not be found.",
+    "robots": "noindex",
+    "h1": [
+      "404"
+    ],
+    "schema": 0
   },
   {
     "file": "./cinematic-penthouse/index.html",
@@ -1762,6 +1762,38 @@
       "Digital X tim: prakse za web inženjering, SEO/GEO/AEO i AI automatizaciju"
     ],
     "schema": 1
+  },
+  {
+    "file": "./tools/previews/imgtool/crop.html",
+    "title": "",
+    "robots": "",
+    "h1": [],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/imgtool/patch.html",
+    "title": "",
+    "robots": "",
+    "h1": [],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/studio/option-a.html",
+    "title": "Silver Studio – opcija A (bogatiji prije/poslije)",
+    "robots": "",
+    "h1": [
+      "Ista ordinacija. Potpuno drugačiji utisak."
+    ],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/studio/option-b.html",
+    "title": "Silver Studio – opcija B (3D scena)",
+    "robots": "",
+    "h1": [
+      "Gledajte kako se stara stranica pretvara u novu."
+    ],
+    "schema": 0
   },
   {
     "file": "./uredjivacka-politika/index.html",

@@ -12,9 +12,10 @@ const origin = "https://digital-x-marketing.com";
 // public/ (build output), dot directories (.concierge build cache), ai-concierge-preview/ and concierge/
 // (preview app and its sources), and the generator-owned sections from concierge/znanje/build.mjs and
 // concierge/publish.mjs (znanje, industrije, usluge, projekti, tim, uredjivacka-politika, cinjenice, pojmovnik).
+// tools/ (render scripts and design prototypes) is never published (see excluded in concierge/build.mjs).
 // Single-language cinematic demos are skipped as well (cinematic-digitalx has EN/DE copies and stays in scope).
 const excludedDirectories = new Set([
-  "en", "de", "_preview", "tests", "node_modules", "public", "ai-concierge-preview", "concierge",
+  "en", "de", "_preview", "tests", "tools", "node_modules", "public", "ai-concierge-preview", "concierge",
   "znanje", "industrije", "usluge", "projekti", "tim", "uredjivacka-politika", "cinjenice", "pojmovnik",
   "cinematic-clothes", "cinematic-deepsea", "cinematic-dentist", "cinematic-hotel", "cinematic-penthouse", "cinematic-vanta", "cinematic-watch",
   "cinematic-kodent", "cinematic-perfume", "cinematic-sneakers",

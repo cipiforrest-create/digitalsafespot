@@ -15,6 +15,10 @@ import {drawPanel,PANEL_W,PANEL_H,PHONE_PANEL_W,PHONE_PANEL_H} from './deck-modu
 export type NodePlacement={x:number;y:number;depth:number;side:'left'|'right'|'below'|'above'|'center';w?:number;h?:number};
 export type DeckHost={
  canvas:HTMLCanvasElement;screen:HTMLElement;stage:HTMLElement;small:boolean;
+ centeredCamera?:boolean;orbAnchorAtBead?:boolean;orbGroundLight?:number;
+ panelNames?:string[];
+ /** Which service icon each act-3 panel shows (panel order L-top, L-mid, L-bottom, R-bottom, R-mid, R-top); defaults to its own index. */
+ panelIcons?:number[];
  /** Stage-pixel anchors for the spatial service links of checkpoint `cp`. */
  place(cp:number,pts:NodePlacement[]):void;
  /** The scene picked a service (hover, tap or click) or released it. */
@@ -118,11 +122,12 @@ const WATER_FRAGMENT=`uniform sampler2D tDiffuse;uniform float uTime;uniform flo
 
 export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  let renderer:WebGLRenderer;
- try{renderer=new WebGLRenderer({canvas:host.canvas,antialias:true,alpha:true,powerPreference:'high-performance'});}catch{return null;}
+ try{renderer=new WebGLRenderer({canvas:host.canvas,antialias:host.small,alpha:true,powerPreference:'high-performance'});}catch{return null;}
  renderer.setClearColor(BG,0);renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=SRGBColorSpace;renderer.localClippingEnabled=true;
  const disposables:{dispose():void}[]=[];
  const keep=<T extends {dispose():void}>(x:T)=>{disposables.push(x);return x;};
  const small0=host.small,mirror=!small0;
+ let economy=false;
  const scene=new Scene();scene.fog=new FogExp2(BG,.03);
  let env=environment(renderer);scene.environment=env;disposables.push({dispose:()=>env.dispose()});
  const camera=new PerspectiveCamera(32,1,.1,200);scene.add(camera);
@@ -130,7 +135,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  const moon=new DirectionalLight(MOON,2.4);moon.position.set(1.5,9,-14);scene.add(moon);
  const fill=new DirectionalLight(0xc0c8d4,.85);fill.position.set(-5,4,10);scene.add(fill);
  const orbLight=new PointLight(WHITE,0,6,1.7);scene.add(orbLight);
- const glow=keep(glowTexture());
+ const ground=host.orbGroundLight??1,glow=keep(glowTexture());
 
  // ---- textures ----
  const loader=new TextureLoader(),texture=(file:string,mirrored:boolean,repeat:number)=>{
@@ -162,7 +167,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  if(mirror){
   const r=new Reflector(waterGeometry,{textureWidth:512,textureHeight:512,clipBias:.003,multisample:0,shader:waterShader});
   // The backdrop belongs to the real camera only; keep it out of the mirrored pass.
-  const before=r.onBeforeRender.bind(r);r.onBeforeRender=(...args:Parameters<typeof r.onBeforeRender>)=>{backdrop.visible=false;before(...args);backdrop.visible=true;};
+  const before=r.onBeforeRender.bind(r);r.onBeforeRender=(...args:Parameters<typeof r.onBeforeRender>)=>{if(economy)return;backdrop.visible=false;before(...args);backdrop.visible=true;};
   water=r;waterUniforms=(r.material as ShaderMaterial).uniforms;disposables.push({dispose:()=>r.dispose()});
  }else{
   const m=keep(new ShaderMaterial({uniforms:{...waterShader.uniforms,tDiffuse:{value:null},textureMatrix:{value:new Matrix4()}},vertexShader:WATER_VERTEX,fragmentShader:WATER_FRAGMENT}));
@@ -341,7 +346,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  const plateGeometry=keep(new PlaneGeometry(PLATE_W,PH)),plateEdges=keep(new EdgesGeometry(new BoxGeometry(PLATE_W+.04,PH+.04,.03))),platePick=keep(new BoxGeometry(PLATE_W+.1,PH+.1,.1));
  const arcMats:ShaderMaterial[]=[];
  const panelFont=getComputedStyle(document.body).fontFamily||'system-ui, sans-serif';
- const panelNames=[...host.stage.querySelectorAll('[data-world-nodes="2"] strong')].map(n=>(n.textContent||'').trim());
+ const panelNames=host.panelNames??[...host.stage.querySelectorAll('[data-world-nodes="2"] strong')].map(n=>(n.textContent||'').trim());
  // Arc of light from the heart of the X to the inner edge of its panel.
  function arcGeometry(slot:Vector3,side:number,row:number,scale:number){
   const top=slot.clone().setX(slot.x-side*PLATE_W*.5*scale),from=new Vector3(side*.35,1.05+row*.1,.25),mid=from.clone().lerp(top,.5).setY(Math.max(from.y,top.y)+(small0?.25:.55));
@@ -376,10 +381,10 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  });
  disposables.push({dispose:()=>isles.forEach(isle=>isle.arc.geometry.dispose())});
 
- const drawPanels=()=>isles.forEach((isle,i)=>{drawPanel(isle.context,i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;});
+ const drawPanels=()=>isles.forEach((isle,i)=>{drawPanel(isle.context,host.panelIcons?.[i]??i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;});
  drawPanels();document.fonts?.ready.then(()=>{if(!stopped){drawPanels();wake();}});
  // ---- the chrome pedestal under the orb (act 1) and the shaft of light that falls on it ----
- const chromeMat=keep(new MeshPhysicalMaterial({color:0xdfe4ea,metalness:1,roughness:.09,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.15}));
+ const chromeMat=keep(new MeshPhysicalMaterial({color:new Color(0xdfe4ea).multiplyScalar(ground),metalness:1,roughness:lerp(.56,.09,ground),clearcoat:ground,clearcoatRoughness:lerp(.42,.05,ground),envMapIntensity:1.15*ground}));
  const pedGlowMat=keep(new MeshBasicMaterial({color:WHITE,transparent:true,opacity:0,blending:AdditiveBlending,depthWrite:false,fog:false}));
  const ped=new Group(),pedBase=new Mesh(keep(new CylinderGeometry(1.1,1.12,.245,64)) as BufferGeometry,chromeMat),pedGlow=new Mesh(keep(new BufferGeometry()),pedGlowMat);
  pedBase.geometry.translate(0,.1225,0);ped.add(pedBase,pedGlow);ped.scale.setScalar(PED_S);rig.add(ped);
@@ -433,7 +438,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  // ---- bloom (desktop): only light brighter than the threshold glows — cracks, rings, nodes, beams, the orb's network ----
  const composer=small0?null:new EffectComposer(renderer);
  const bloom=composer?new UnrealBloomPass(new Vector2(256,256),.85,.28,1.7):null;
- if(composer&&bloom){composer.addPass(new RenderPass(scene,camera));composer.addPass(bloom);composer.addPass(new OutputPass());
+ if(composer&&bloom){composer.addPass(new RenderPass(scene,camera));composer.addPass(keep(bloom));composer.addPass(keep(new OutputPass()));keep(composer);
   // The bloom chain does not keep alpha, so the canvas is opaque while it runs (the story has no page layer behind it).
   renderer.setClearColor(BG,1);
   // Tone mapping now runs once over everything (the lake plate included): Neutral keeps everything below the highlights
@@ -441,26 +446,31 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   renderer.toneMapping=NeutralToneMapping;renderer.toneMappingExposure=1.15;}
  // ---- state ----
  let story:StoryPosition|null=null,small=host.small,paused=false,stopped=false,raf=0,lastNow=0,time=0,width=1,height=1;
- let quality=Math.min(devicePixelRatio||1,small?1.5:2),slow=0,fps=60;
+ let quality=0,qualityLimit=1.5,slow=0,fps=60;
+ let pointerBox:DOMRect|null=null,hoverEvent:PointerEvent|null=null;
  const pointer=new Vector2(0,0),ndc=new Vector2(2,2);let pointerInside=false;
  let hover:[number,number]|null=null,locked:[number,number]|null=null,domActive:[number,number]|null=null,orbHover=false;
  let talkPulse=0,isleYaw=0,xYaw=0,xPitch=0,dragging=false,dragX=0,dragY=0,dragMoved=0,downAt:[number,number]|null=null,beamLevel=0,lockMix=0,xFocusMix=0;
- const look=new Vector3(),tilt=new Vector2(),zero2=new Vector2();
+ const inverseRig=new Matrix4(),beamPoint=new Vector3(),look=new Vector3(),tilt=new Vector2(),zero2=new Vector2();
  const stageBox={left:0,top:0,width:1,height:1};
  const lastPlaced:string[]=['','',''];
  const tmpQ=new Quaternion(),raycaster=new Raycaster(),tmp=new Vector3(),tmp2=new Vector3(),tmp3=new Vector3(),up=new Vector3(0,1,0);
 
  const active=()=>locked??hover??domActive;
- function measure(){
-  const s=host.screen.getBoundingClientRect(),g=host.stage.getBoundingClientRect();
-  stageBox.left=s.left-g.left;stageBox.top=s.top-g.top;stageBox.width=s.width;stageBox.height=s.height;
-  width=Math.max(1,s.width);height=Math.max(1,s.height);
+ // Bound shaded pixels on high-DPI monitors. Resize targets only when their dimensions change.
+ function sizeBuffers(){
+  quality=Math.min(devicePixelRatio||1,qualityLimit,Math.sqrt((small?420000:1100000)/(width*height)));
+  renderer.setDrawingBufferSize(width,height,quality);
+  composer?.setSize(Math.round(width*quality),Math.round(height*quality));
+  if(mirror&&!economy)(water as Reflector).getRenderTarget().setSize(Math.round(width*quality*.4),Math.round(height*quality*.4));
  }
  function resize(nextSmall:boolean){
-  small=nextSmall;measure();renderer.setPixelRatio(quality);renderer.setSize(width,height,false);
-  if(composer){composer.setPixelRatio(Math.min(quality,1.5));composer.setSize(width,height);}
-  camera.aspect=width/height;lastPlaced.fill('');layoutPanels();
-  if(mirror)(water as Reflector).getRenderTarget().setSize(Math.round(width*quality*.5),Math.round(height*quality*.5));
+  const s=host.screen.getBoundingClientRect(),g=host.stage===host.screen?s:host.stage.getBoundingClientRect();
+  if(pointerBox)pointerBox=host.canvas.getBoundingClientRect();
+  if(quality&&width===s.width&&height===s.height&&small===nextSmall&&stageBox.left===s.left-g.left&&stageBox.top===s.top-g.top)return;
+  small=nextSmall;stageBox.left=s.left-g.left;stageBox.top=s.top-g.top;stageBox.width=s.width;stageBox.height=s.height;
+  width=Math.max(1,s.width);height=Math.max(1,s.height);
+  sizeBuffers();camera.aspect=width/height;lastPlaced.fill('');layoutPanels();
  }
  function project(v:Vector3,side:NodePlacement['side']):NodePlacement{
   tmp2.copy(v).project(camera);
@@ -524,12 +534,18 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  }
 
  function frame(now:number){
-  const dt=lastNow?Math.min(.05,(now-lastNow)/1000):1/60;lastNow=now;time+=dt;
+  const elapsed=lastNow?(now-lastNow)/1000:1/60,dt=clamp(elapsed,0,.05);lastNow=now;time+=dt;
   const p=story;if(!p)return;
-  // Adaptive quality: step the resolution down when frames run long, never back up (no oscillation).
-  fps=lerp(fps,1/Math.max(dt,.001),.05);
-  if(dt>.03)slow++;else slow=Math.max(0,slow-1);
-  if(slow>45&&quality>1){quality=Math.max(1,quality-.25);slow=0;resize(small);}
+  // Ignore isolated shader compilation stalls. Sustained misses also need a cheaper
+  // render path on 1x displays, where reducing the device pixel ratio alone did nothing.
+  fps=lerp(fps,1/Math.max(elapsed,.001),.05);
+  slow=elapsed>.025?slow+1:Math.max(0,slow-1);
+  if(slow>=12){
+   slow=0;economy=true;waterUniforms.uMirror.value=0;
+   if(bloom)bloom.enabled=false;
+   if(quality>.76){qualityLimit=Math.max(.75,quality*.8);sizeBuffers();}
+  }
+  if(hoverEvent){refreshHover(hoverEvent.target);hoverEvent=null;}
 
   // ---- scroll-driven values ----
   const c=p.clip,run=p.hold?1:p.progress;
@@ -540,12 +556,12 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   // ---- camera ----
   const mix=smooth(run);
   const viewOff=pose(c,mix,closing,camera.aspect,camera.position,look);
-  const sway=pointerInside&&!small?1:0;
-  camera.position.x+=pointer.x*.3*sway;camera.position.y-=pointer.y*.15*sway;
+  tilt.lerp(pointerInside&&!small?pointer:zero2,1-Math.exp(-dt*10));
+  camera.position.x+=tilt.x*.3;camera.position.y-=tilt.y*.15;
   lockMix=lerp(lockMix,locked&&locked[0]===2?1:0,1-Math.exp(-dt*5));
   if(lockMix>.001&&locked){isles[locked[1]].plate.getWorldPosition(tmp);look.lerp(tmp,lockMix*.4);camera.position.lerp(tmp,lockMix*.14);}
   camera.lookAt(look);
-  const off=small?0:viewOff;
+  const off=small||host.centeredCamera?0:viewOff;
   camera.setViewOffset(width,height,-off*width,0,width,height);
   camera.updateMatrixWorld();
 
@@ -560,7 +576,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   glassUniforms.uBackSize.value.set(bw,bh);glassUniforms.uBackY.value=backdrop.position.y;glassUniforms.uFade.value=backFade;
 
   // ---- water, moon, fog ----
-  waterUniforms.uTime.value=time;pathMat.uniforms.uTime.value=time;pathMat.uniforms.uAlpha.value=.35+.15*emerge;
+  waterUniforms.uTime.value=time;pathMat.uniforms.uTime.value=time;pathMat.uniforms.uAlpha.value=(.35+.15*emerge)*lerp(ground,1,grow);
   moon.intensity=1.2+1.2*emerge;ambient.intensity=.12+.08*emerge;
   fogs.forEach((f,i)=>{f.mesh.position.x=f.x+Math.sin(time*.04+i)*2+time*f.speed%8;f.mesh.quaternion.copy(camera.quaternion);f.mesh.visible=fogReady===3;f.mat.opacity=f.base*(1.15-.55*deploy)*(1-.5*closing);});
   dustPoints.rotation.y=time*.01;
@@ -571,6 +587,12 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   centre.scale.set(sx,sy,sz);centre.position.y=surface-.45*sy;
   setRipple(centreRipples[0],c===0&&!p.hold?run/.7:c===1&&!p.hold?run:1,1.6+grow*1.4,0);
   setRipple(centreRipples[1],c===0&&!p.hold?run/.7:c===1&&!p.hold?run:1,1.6+grow*1.4,.3);
+  // Return to the nearest front-facing pose after dragging, including across chapters.
+  if(!dragging){
+   const decay=Math.exp(-dt*4);
+   xYaw=Math.atan2(Math.sin(xYaw),Math.cos(xYaw))*decay;
+   xPitch*=decay;isleYaw*=decay;
+  }
   rig.rotation.y=isleYaw+Math.sin(time*.17)*.025;
 
   // ---- the orb: forms on its rock in act 1, lifts above the X in act 2 ----
@@ -582,7 +604,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   orbUniforms.uTime.value=time;orbUniforms.uAlpha.value=orbOn*(orbHover?1.25:1);orbUniforms.uPulse.value=Math.max(talkPulse,orbHover?.4:0);
   // The ribbons lean toward the cursor, so the orb seems to pay attention.
   const a=active();
-  tilt.lerp(pointerInside&&!small?pointer:zero2,1-Math.exp(-dt*3));
+
   ribbons.rotation.set(-tilt.y*.35,tilt.x*.5+time*.05,0);
   net.rotation.set(-tilt.y*.25,time*.07+tilt.x*.35,0);netLineMat.opacity=orbOn*(.22+.2*talkPulse+(orbHover?.1:0));netNodeMat.opacity=orbOn*(.85+.15*Math.sin(time*2.2));
   orbitUniforms.uAlpha.value=orbOn*(1-.45*lift);
@@ -596,11 +618,11 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   const sink=c===0?0:c===1?smooth(run/.28):1;
   ped.visible=sink<.999;ped.position.y=surface-(PED_H+.06)*sink;ped.rotation.y=time*.05;
   // Kept low: the light under the orb read as a white blow-out on desktop.
-  pedGlowMat.opacity=orbOn*(1-sink)*(.16+.05*Math.sin(time*1.6)+.2*talkPulse+(orbHover?.08:0));
+  pedGlowMat.opacity=ground*orbOn*(1-sink)*(.16+.05*Math.sin(time*1.6)+.2*talkPulse+(orbHover?.08:0));
   shaft.position.set(orb.position.x,orb.position.y+ORB_R*orbScale*.6,orb.position.z);shaft.visible=orbOn>.01&&lift<.99;
   shaftUniforms.uTime.value=time;shaftUniforms.uAlpha.value=orbOn*(1-lift)*(.65+.45*talkPulse);
-  pool.position.y=TOP+.015+PED_H*(1-sink);poolMat.opacity=orbOn*(1-lift)*.06;pool.scale.setScalar((1+grow*.6)*(sink<1?.8:1));
-  orbLight.position.copy(orbHalo.position).y-=.2;orbLight.intensity=orbOn*(.7+talkPulse*1.4)*(1-lift*.55);
+  pool.position.y=TOP+.015+PED_H*(1-sink);poolMat.opacity=ground*orbOn*(1-lift)*.06;pool.scale.setScalar((1+grow*.6)*(sink<1?.8:1));
+  orbLight.position.copy(orbHalo.position).y-=.2;orbLight.intensity=lerp(ground,1,lift)*orbOn*(.7+talkPulse*1.4)*(1-lift*.55);
   // Satellites leave the orb as the checkpoint arrives and return as it releases.
   const launch=c===0&&p.hold?(p.phase.endsWith('_ARRIVAL')?smooth(p.local):p.phase.endsWith('_RELEASE')?1-smooth(p.local):1):0;
   sats.forEach((s,i)=>{
@@ -646,8 +668,8 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   const portalOn=c===2?smooth((deploy-.2)/.6):0;portals.forEach(m=>{m.visible=portalOn>.01;});portalUniforms.uTime.value=time;portalUniforms.uAlpha.value=portalOn*(1-.4*closing);
 
   // ---- service rocks ----
-  rig.updateMatrixWorld(true);
-  const toCam=tmp3.copy(camera.position).applyMatrix4(rig.matrixWorld.clone().invert());
+  rig.updateMatrix();
+  const toCam=tmp3.copy(camera.position).applyMatrix4(inverseRig.copy(rig.matrix).invert());
   isles.forEach((isle,i)=>{
    const out=c===2?smooth((deploy-i*.07)/.55):0,on=a?.[0]===2&&a[1]===i&&c===2&&p.hold?1:0;
    isle.level=lerp(isle.level,on,1-Math.exp(-dt*8));
@@ -664,14 +686,14 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
    isle.faceMat.opacity=plateOut*(out<.9?.75+.25*Math.sin(time*30+i):1);isle.edgeMat.opacity=plateOut*(.45+.55*isle.level);isle.haloMat.opacity=plateOut*(.12+.4*isle.level);
    isle.arcMat.uniforms.uDraw.value=smooth((out-.2)/.8);isle.arcMat.uniforms.uTime.value=time;isle.arcMat.uniforms.uOn.value=isle.level;
    // The selected plate plays its miniature; the rest show their icon.
-   if(isle.level>.05){isle.clock+=dt;drawPanel(isle.context,i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='live';}
-   else if(isle.showing==='live'){drawPanel(isle.context,i,panelNames[i]||'',0,0,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='icon';}
+   if(isle.level>.05){isle.clock+=dt;drawPanel(isle.context,host.panelIcons?.[i]??i,panelNames[i]||'',isle.level,isle.clock,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='live';}
+   else if(isle.showing==='live'){drawPanel(isle.context,host.panelIcons?.[i]??i,panelNames[i]||'',0,0,panelFont,small0);isle.tex.needsUpdate=true;isle.showing='icon';}
   });
 
   // ---- beam from the orb to the selected service ----
   rig.updateMatrixWorld(true);
   orb.getWorldPosition(tmp);
-  const target=a&&p.hold&&a[0]===c&&a[0]!==0?beamTarget(a[0],a[1],new Vector3()):null;
+  const target=a&&p.hold&&a[0]===c&&a[0]!==0?beamTarget(a[0],a[1],beamPoint):null;
   // Leave the orb from its surface on the side facing the target, not from its centre.
   if(target)tmp.addScaledVector(tmp3.copy(target).sub(tmp).normalize(),ORB_R*orbScale*.92);
   beamLevel=lerp(beamLevel,target?1:0,1-Math.exp(-dt*(target?10:6)));
@@ -689,7 +711,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
     tmp3.setFromMatrixColumn(camera.matrixWorld,1);
     placeNodes(0,sats.map((s,i)=>{const upper=SATS[i][1]>0,side=upper?'above':'below',at=anchor(0,i,tmp),n=project(at,side),ry=n.y;
      const edge=project(at.addScaledVector(tmp3,.3*s.group.getWorldScale(tmp2).x),side).y,gap=Math.abs(edge-ry)+10;
-     n.y=ry+(upper?-gap:gap);return n;}));
+     if(!host.orbAnchorAtBead)n.y=ry+(upper?-gap:gap);return n;}));
    }
    else if(c===1)placeNodes(1,X_TIPS.map((_,i)=>{const n=project(anchor(1,i,tmp),'right');n.side=n.x<stageBox.left+stageBox.width*(.5+off)?'left':'right';return n;}));
    else{
@@ -708,7 +730,9 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  // ---- pointer ----
  const interactive=(target:EventTarget|null)=>target instanceof Element&&!!target.closest('a,button,input,textarea,select,[role=button]');
  function setPointer(e:PointerEvent){
-  const r=host.canvas.getBoundingClientRect();
+  // The deck can load under a cursor already on the stage (no pointerenter yet), so measure on first use.
+  if(!pointerBox)measurePointer();
+  const r=pointerBox;if(!r||!r.width||!r.height)return;
   pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ndc.copy(pointer);
   pointerInside=Math.abs(pointer.x)<=1&&Math.abs(pointer.y)<=1;
  }
@@ -740,23 +764,25 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   if(found)host.stage.style.cursor='pointer';else host.stage.style.removeProperty('cursor');
  }
  function onMove(e:PointerEvent){
+  if(paused||stopped||!e.isPrimary)return;
   setPointer(e);
-  if(dragging&&story){
+  if(dragging&&story?.hold){
    const dx=e.clientX-dragX,dy=e.clientY-dragY;dragX=e.clientX;dragY=e.clientY;dragMoved+=Math.abs(dx)+Math.abs(dy);
    if(story.checkpoint===1){xYaw+=dx*.008;xPitch=clamp(xPitch+dy*.004,-.4,.4);}
    else isleYaw=clamp(isleYaw+dx*.004,-.55,.55);
    if(dragMoved>12)host.dragged?.(story.checkpoint);
    return;
   }
-  if(e.pointerType==='mouse')refreshHover(e.target);
+  if(e.pointerType==='mouse'){hoverEvent=e;wake();}
  }
  function onDown(e:PointerEvent){
-  if(interactive(e.target)||(e.pointerType==='mouse'&&e.button!==0))return;
-  setPointer(e);downAt=[e.clientX,e.clientY];
+  if(paused||stopped||!e.isPrimary||interactive(e.target)||(e.pointerType==='mouse'&&e.button!==0))return;
+  measurePointer();hoverEvent=null;dragMoved=0;setPointer(e);downAt=[e.clientX,e.clientY];
   if(story&&story.hold){dragging=true;dragX=e.clientX;dragY=e.clientY;dragMoved=0;}
  }
  function onUp(e:PointerEvent){
-  const tap=downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<8;dragging=false;downAt=null;
+  if(!e.isPrimary||paused||stopped)return;
+  const tap=dragMoved<8&&downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<8;dragging=false;downAt=null;
   if(!tap||interactive(e.target))return;
   setPointer(e);const found=pick();
   if(!found){if(locked){const was=locked;locked=null;host.hover(was[0],null);}return;}
@@ -769,11 +795,16 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   locked=same?null:next;host.hover(next[0],same?null:next[1]);
   if(same&&e.pointerType!=='mouse')hover=null;
  }
+ function measurePointer(){if(!paused&&!stopped)pointerBox=host.canvas.getBoundingClientRect();}
+ host.stage.addEventListener('pointerenter',measurePointer,{signal,passive:true});
+ // The stage stays pinned throughout the interactive checkpoints. Only the
+ // approach can move it under a stationary pointer before the first hold.
+ window.addEventListener('scroll',()=>{if(pointerInside&&story?.clip===0&&!story.hold)measurePointer();},{signal,passive:true});
  host.stage.addEventListener('pointermove',onMove,{signal,passive:true});
  host.stage.addEventListener('pointerdown',onDown,{signal,passive:true});
  window.addEventListener('pointerup',onUp,{signal,passive:true});
  window.addEventListener('pointercancel',()=>{dragging=false;downAt=null;},{signal,passive:true});
- host.stage.addEventListener('pointerleave',()=>{pointerInside=false;orbHover=false;if(!dragging)setHover(null);host.stage.style.removeProperty('cursor');},{signal,passive:true});
+ host.stage.addEventListener('pointerleave',()=>{hoverEvent=null;pointerInside=false;orbHover=false;if(!dragging)setHover(null);host.stage.style.removeProperty('cursor');},{signal,passive:true});
  host.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stopped=true;cancelAnimationFrame(raf);host.fail('context-lost');},{signal});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;lastNow=0;}else wake();},{signal});
 
@@ -781,11 +812,11 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  return {
   update(p){
    // Leaving a checkpoint releases whatever was selected there.
-   if(story&&(story.checkpoint!==p.checkpoint)){if(locked){host.hover(locked[0],null);locked=null;}if(hover){host.hover(hover[0],null);hover=null;}}
+   if(story&&(story.checkpoint!==p.checkpoint)){dragging=false;downAt=null;hoverEvent=null;orbHover=false;if(locked){host.hover(locked[0],null);locked=null;}if(hover){host.hover(hover[0],null);hover=null;}}
    story=p;wake();
   },
   resize,
-  pause(next){paused=next;if(paused){cancelAnimationFrame(raf);raf=0;lastNow=0;}else wake();},
+  pause(next){paused=next;if(paused){dragging=false;downAt=null;hoverEvent=null;pointerInside=false;orbHover=false;setHover(null);cancelAnimationFrame(raf);raf=0;lastNow=0;}else wake();},
   select(cp,node){domActive=node===null?null:[cp,node];},
   stats(){const a=active();return {phase:story?.phase??'',quality,fps:Math.round(fps),active:a?[a[0],a[1]]:null,locked:!!locked,yaw:story?.checkpoint===1?xYaw:isleYaw,power:moon.intensity};},
   frame(){frame(performance.now());},

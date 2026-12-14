@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {load} from 'cheerio';
+import {assistantSection, xCoreSection} from './home-v2.mjs';
 
 export function integrateHome(html, content) {
   const $=load(html);
@@ -44,5 +45,13 @@ export function integrateHome(html, content) {
   if (!homeCss.includes('@scope (#dx-home) to (.cinema-shell) {')) throw new Error('home.css scope se promijenio.');
   const flatCss = '@scope (#dx-home) to (.cinema-shell) {.journey--flat>.stage,.journey--flat #motion{display:none}.journey--flat .act{min-height:auto;scroll-margin-top:0;padding-block:clamp(56px,9svh,112px)}.journey--flat .act-copy{position:static}}';
   $('head').append(`<style>${homeCss}${flatCss}</style><script type="module" src="/assets/dx-home/home.js"></script>`);
+  // Opt-in hero from the X Signal mockup (assets/dx-home/hero-v2.css); a default build is unchanged.
+  if (process.env.DX_HOME === '1') {
+    $('section.hero').first().addClass('hero-v2');
+    // X Core (all sizes) and the digital assistant (phones only) follow the hero.
+    $('section.hero').first().after(assistantSection() + xCoreSection());
+    for (const css of ['hero-v2.css', 'home-v2.css'])
+      $('head').append(`<style>${readFileSync(new URL(`../../assets/dx-home/${css}`, import.meta.url), 'utf8')}</style>`);
+  }
   return $.html();
 }

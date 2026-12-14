@@ -1,6 +1,6 @@
 // Generates the Blog hub (/znanje/) and its guides as static HTML.
 // Runs from the repo root, before the site is copied into public/.
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { writeGeneratedFile } from '../write-generated-file.mjs';
 import { createRequire } from 'node:module';
 import { visualSrc } from '../visual-pages.mjs';
@@ -151,12 +151,40 @@ const guideImages = {
 };
 const guideImage = g => { const src = guideImages[g.slug]; if (!src) throw new Error('No Blog card image for guide ' + g.slug); return src; };
 const galaxyHeadingStyle = 'color:var(--text);font-size:clamp(24px,2.4vw,32px);font-weight:400;line-height:1.14;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance';
+// Galaxy threads: one entry per link written inside an article's own text that points at another article on the
+// map. Template lists (related, "more from this topic", step navigation) are left out, so a line means an author
+// linked one article from another. Returns [fromIndex, toIndex, count] using the order of the galaxy's nodes.
+function articleText(href) {
+  if (href.startsWith('/znanje/')) {
+    const g = guides.find(x => url(x) === href);
+    return g ? g.answer + g.sections.map(s => s[1]).join('') + g.faq.flat().join(' ') : '';
+  }
+  const file = '.' + href;
+  if (!existsSync(file)) throw new Error('Galaxy article not found: ' + href);
+  const html = readFileSync(file, 'utf8');
+  const m = html.match(/<article[^>]*>([\s\S]*?)<\/article>/);
+  return m ? m[1] : '';
+}
+function articleLinks(hrefs) {
+  const index = new Map(hrefs.map((h, i) => [h, i])), counts = new Map();
+  hrefs.forEach((h, i) => {
+    for (const [, raw] of articleText(h).matchAll(/href="([^"]+)"/g)) {
+      const target = raw.replace(/^https?:\/\/(www\.)?digital-x-marketing\.com/, '').split('#')[0].split('?')[0];
+      const j = index.get(target);
+      if (j === undefined || j === i) continue;
+      const key = i + ':' + j;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+  });
+  return [...counts].map(([key, n]) => [...key.split(':').map(Number), n]);
+}
 function hubPage() {
   const byCluster = c => guides.filter(g => g.cluster === c.id);
   const galaxy = { clusters: clusters.map(c => ({ id: c.id, name: c.name, color: c.color, pos: c.pos, nodes: [...byCluster(c).map(g => ({ t: g.title.split(':')[0], h: url(g) })), ...c.blog.map(([h, t]) => ({ t, h }))] })) };
+  galaxy.links = articleLinks(galaxy.clusters.flatMap(c => c.nodes.map(n => n.h)));
   const panel = (c, n) => `<article class="g-panel" id="${c.id}" data-stop="${n + 1}" style="--accent:${c.color}"><p class="eyebrow">KLASTER ${String(n + 1).padStart(2, '0')} / ${String(clusters.length).padStart(2, '0')}</p><div class="g-heading" style="${galaxyHeadingStyle}">${esc(c.name)}</div><p>${esc(c.blurb)}</p><ul>${byCluster(c).map(g => `<li><a href="${url(g)}">${esc(g.title)}</a></li>`).join('')}${c.blog.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul><a class="g-service" href="${c.service[0]}">Usluga: ${esc(c.service[1])} →</a></article>`;
   const body = `<section class="g-scroll" id="galaksija" data-galaxy aria-label="Interaktivna mapa znanja"><div class="g-sticky"><div class="g-bg g-bg-far" aria-hidden="true"></div><div class="g-bg g-bg-near" aria-hidden="true"></div><canvas class="g-canvas" aria-hidden="true"></canvas><div class="g-labels" aria-hidden="true"></div>
-<div class="g-intro g-panel is-active" data-stop="0"><p class="eyebrow">GALAKSIJA ZNANJA</p><div class="g-heading" style="${galaxyHeadingStyle}">Osam tema. Jedan povezan sistem.</div><p class="g-hint">Kliknite veliku zvijezdu teme da priđete bliže i vidite njene članke. Skrolajte da proletite kroz sve teme ili povucite da okrenete mapu.</p><img class="g-poster" src="/media/znanje/znanje-poster.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Mozak sastavljen od zvijezda s osam obojenih klastera tema povezanih nitima svjetlosti"></div>
+<div class="g-intro g-panel is-active" data-stop="0"><p class="eyebrow">GALAKSIJA ZNANJA</p><div class="g-heading" style="${galaxyHeadingStyle}">Osam tema. Jedan povezan sistem.</div><p class="g-hint">Kliknite veliku zvijezdu teme da priđete bliže i vidite njene članke. Svaka linija između malih zvijezda je stvarni link iz jednog članka u drugi. Skrolajte da proletite kroz sve teme ili povucite da okrenete mapu.</p><img class="g-poster" src="/media/znanje/znanje-poster.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Mozak sastavljen od zvijezda s osam obojenih klastera tema povezanih nitima svjetlosti"></div>
 ${clusters.map(panel).join('')}
 <nav class="g-rail" aria-label="Teme">${clusters.map((c, n) => `<a href="#${c.id}" data-go="${n + 1}" style="--accent:${c.color}"><span></span>${esc(c.name)}</a>`).join('')}</nav>
 <a class="g-skip" href="#clanci">Preskočite animaciju ↓</a></div></section>

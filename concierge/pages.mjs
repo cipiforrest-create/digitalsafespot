@@ -1,11 +1,13 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {load} from 'cheerio';
+import {writeGeneratedFile} from './write-generated-file.mjs';
 import {enhanceVisualPage,homeHead,visualSrc} from './visual-pages.mjs';
 import {BUSINESS_GEO,DIGITAL_SHIPPING_DETAILS,EDITORIAL_POLICY_URL,ROBOTS_INDEX_CONTENT,SAME_AS,merchantReturnPolicy} from '../lib/entity-profile.mjs';
 const require=createRequire(import.meta.url);
 const {offers,previewPath,products,posts}=require('../.concierge/catalogue.cjs');
 import {pageCopy,answerLabel} from './seo-copy.mjs';
+import {signalEnabled,studioEnabled,addAnswerSignal,silverStudio} from './experience-prototypes.mjs';
 // Extra FAQ from seo-copy.mjs joins the catalogue FAQ, so it shows on the page and in FAQPage schema alike.
 for(const p of offers)for(const [q,a] of pageCopy[p.id]?.faq||[])if(!p.faq.some(([x])=>x===q[0]))p.faq.push([q[0],a[0]]);
 const template=readFileSync('concierge/template.html','utf8');
@@ -91,6 +93,11 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  $('title').text(title);$('meta[name="description"]').attr('content',description);
  // Answer-first lead: a plain definition with the starting price, right under the hero intro.
  if(copy.answer)$('.offer-intro').first().after(`<div class="answer-lead"><p class="eyebrow">${answerLabel[0]}</p><p>${escape(copy.answer[0])}</p></div>`);
+ // Opt-in X Signal prototypes (concierge/experience-prototypes.mjs); default builds are unchanged.
+ const signalPage=signalEnabled()&&p.id==='visibility',studioPage=studioEnabled()&&p.id==='cinematic';
+ if(signalPage)addAnswerSignal($);
+ if(studioPage)$('.offer-hero').first().after(silverStudio());
+ if(signalPage||studioPage)$('head').append('<link rel="stylesheet" href="/ai-concierge-preview/x-signal.css">');
  const ogType=sourceArticle?'article':'website';
  $('head').append(`<link rel="canonical" href="${canonical}"><meta property="og:type" content="${ogType}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://digital-x-marketing.com/media/poster/journey-beat-2.webp">`);
  const focusKeywords=keywords[p.id]||[p.name,p.id.startsWith('article-')?'Digital X vodič':p.id.startsWith('product-')?'cijena i obim usluge':'digitalne usluge Sarajevo'];
@@ -141,11 +148,11 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
 }
 mkdirSync('concierge/.reports',{recursive:true});writeFileSync('concierge/.reports/page-map.json',JSON.stringify(report,null,2));
 writeFileSync('concierge/.reports/sitemap-production-draft.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${report.map(p=>`<url><loc>https://digital-x-marketing.com${p.production}</loc></url>`).join('')}</urlset>`);
-writeFileSync('lib/concierge-routes.json',JSON.stringify(report.map(p=>p.production)));
+writeGeneratedFile('lib/concierge-routes.json',JSON.stringify(report.map(p=>p.production)));
 const inventory=[];function walk(path){for(const e of readdirSync(path,{withFileTypes:true})){if(['node_modules','public','concierge','ai-concierge-preview'].includes(e.name)||e.name.startsWith('.'))continue;const file=path+'/'+e.name;if(e.isDirectory())walk(file);else if(e.name.endsWith('.html')){const $=load(readFileSync(file,'utf8'));inventory.push({file,title:$('title').text(),canonical:$('link[rel=canonical]').attr('href'),robots:$('meta[name=robots]').attr('content')||'',h1:$('h1').map((_,n)=>$(n).text()).get(),schema:$('script[type="application/ld+json"]').length});}}}walk('.');writeFileSync('concierge/.reports/existing-route-inventory.json',JSON.stringify(inventory,null,2));
 // Pages published as /name.html: their slashless and slash twins (/name, /name/) have no file and would 404,
 // so the edge middleware sends them to the canonical .html URL in one hop (lib/routing-policy.mjs).
 const conciergePaths=new Set(report.map(p=>p.production.replace(/\/$/,'')));
 const htmlRoutes=[...new Set(inventory.map(r=>{try{return new URL(r.canonical||'').pathname;}catch{return '';}}).filter(path=>/^\/[^?#]+\.html$/.test(path)&&!/\/(?:index|404)\.html$/.test(path)))].filter(path=>{const stem=path.slice(0,-5);return !conciergePaths.has(stem)&&!existsSync('.'+stem+'/index.html');}).sort();
-writeFileSync('lib/html-routes.json',JSON.stringify(htmlRoutes));
+writeGeneratedFile('lib/html-routes.json',JSON.stringify(htmlRoutes));
 console.log(`Generated ${report.length} protected preview pages; inventoried ${inventory.length} existing HTML routes.`);

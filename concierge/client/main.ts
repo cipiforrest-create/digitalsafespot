@@ -165,7 +165,8 @@ if(target.dataset.goal){
 }
 if(target.matches('.menu-toggle')){const menu=el('#mobile-menu');menu.hidden=!menu.hidden;target.setAttribute('aria-expanded',String(!menu.hidden));}
 if(target.id==='run-demo')startDemo();if(target.closest('#mobile-menu')){el('#mobile-menu').hidden=true;document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false');}
-if(target instanceof HTMLAnchorElement&&!target.closest('.language-nav')&&!target.target&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){const url=new URL(target.href);const id=pageFromPath(url.pathname);if(url.origin===location.origin&&id){event.preventDefault();tour.pause();minimizePanel();void navigate(id,url.hash).catch(()=>notice('Stranica se nije otvorila. Pokušajte ponovo.'));}}
+// A link whose own handler already acted (e.g. the Answer Signal questions) is not a page navigation.
+if(!event.defaultPrevented&&target instanceof HTMLAnchorElement&&!target.closest('.language-nav')&&!target.target&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){const url=new URL(target.href);const id=pageFromPath(url.pathname);if(url.origin===location.origin&&id){event.preventDefault();tour.pause();minimizePanel();void navigate(id,url.hash).catch(()=>notice('Stranica se nije otvorila. Pokušajte ponovo.'));}}
 });
 document.addEventListener('submit',event=>{const form=event.target as HTMLFormElement;if(!form.matches('[data-inquiry-form]'))return;event.preventDefault();if(!form.reportValidity())return;tour.pause();const data=new FormData(form);recommendation=String(data.get('service')||'');forms.prepareInquiry({name:String(data.get('name')||''),email:String(data.get('email')||''),service:recommendation,objective:String(data.get('objective')||'')});});
 el('#voice-mode').addEventListener('click',()=>void startVoice());el('#text-mode').addEventListener('click',()=>{tour.pause();toText();});el('#stop-voice').addEventListener('click',()=>{tour.pause();toText();});

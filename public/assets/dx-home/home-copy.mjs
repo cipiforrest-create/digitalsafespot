@@ -5,16 +5,16 @@ export function getDirections(locale, root) {
   const title = id => text('#change-path option[value="' + id + '"]');
   const otherDirections = {
     bs: [
-      ['Budite tamo gdje vas traže.', 'Povežite pretragu, kampanju i sadržaj sa stranicom koja odgovara na konkretno pitanje kupca.', ['Pretraga ili kampanja', 'Relevantna stranica', 'Sljedeći korak'], 'Vidljivost i analitika pomažu vam razumjeti kako ljudi dolaze do ponude i gdje nastavljaju.'],
-      ['Od novog upita do vašeg tima.', 'Počnite od jednog zadatka koji se ponavlja. Dogovorimo odgovor, odgovornu osobu i trenutak predaje.', ['Novi upit', 'Odgovor i organizacija', 'Predaja timu'], 'Asistent, automatizacija i prijem upita povezuju dolaznu poruku s osobom koja preuzima posao.'],
+      ['Budite tamo gdje vas traže.', 'Povežite pretragu, kampanju i sadržaj sa stranicom koja odgovara na konkretno pitanje kupca.', ['Pretraga ili kampanja', 'Relevantna stranica', 'Sljedeći korak'], 'Vidljivost radi na koracima 01 i 06: kupac vas pronađe, a vi vidite šta je dovelo do upita.'],
+      ['Od novog upita do vašeg tima.', 'Počnite od jednog zadatka koji se ponavlja. Dogovorimo odgovor, odgovornu osobu i trenutak predaje.', ['Novi upit', 'Odgovor i organizacija', 'Predaja timu'], 'Automatizacija radi na koracima 03 do 05: odgovor, upit i termin idu dalje i kad vi ne stignete.'],
     ],
     en: [
-      ['Reach people where they search.', 'Connect search, campaigns and content to a page that answers a specific customer question.', ['Search or campaign', 'Relevant page', 'Next step'], 'Search visibility and analytics show how people find your offer and what they do next.'],
-      ['From a new enquiry to your team.', 'Start with one recurring task. Together we define the response, who owns it and when to hand it over.', ['New enquiry', 'Response and organisation', 'Handover to your team'], 'The assistant, automation and enquiry intake connect each incoming message with the person who takes it forward.'],
+      ['Reach people where they search.', 'Connect search, campaigns and content to a page that answers a specific customer question.', ['Search or campaign', 'Relevant page', 'Next step'], 'Visibility works on steps 01 and 06: customers find you, and you see what led to the enquiry.'],
+      ['From a new enquiry to your team.', 'Start with one recurring task. Together we define the response, who owns it and when to hand it over.', ['New enquiry', 'Response and organisation', 'Handover to your team'], 'Automation works on steps 03 to 05: the reply, the enquiry and the booking move on even when you are busy.'],
     ],
     de: [
-      ['Seien Sie dort präsent, wo Ihre Kunden suchen.', 'Verbinden Sie Suche, Kampagnen und Inhalte mit einer Seite, die eine konkrete Kundenfrage beantwortet.', ['Suche oder Kampagne', 'Passende Seite', 'Nächster Schritt'], 'Sichtbarkeit und Webanalyse zeigen Ihnen, wie Menschen Ihr Angebot finden und was sie als Nächstes tun.'],
-      ['Von der ersten Anfrage bis zu Ihrem Team.', 'Beginnen Sie mit einer wiederkehrenden Aufgabe. Gemeinsam klären wir, wer antwortet und wann die Übergabe erfolgt.', ['Neue Anfrage', 'Antwort und Zuordnung', 'Übergabe an Ihr Team'], 'Assistent, Automatisierung und Anfrageannahme leiten eingehende Nachrichten an die zuständige Person weiter.'],
+      ['Seien Sie dort präsent, wo Ihre Kunden suchen.', 'Verbinden Sie Suche, Kampagnen und Inhalte mit einer Seite, die eine konkrete Kundenfrage beantwortet.', ['Suche oder Kampagne', 'Passende Seite', 'Nächster Schritt'], 'Sichtbarkeit wirkt bei den Schritten 01 und 06: Kunden finden Sie, und Sie sehen, was zur Anfrage geführt hat.'],
+      ['Von der ersten Anfrage bis zu Ihrem Team.', 'Beginnen Sie mit einer wiederkehrenden Aufgabe. Gemeinsam klären wir, wer antwortet und wann die Übergabe erfolgt.', ['Neue Anfrage', 'Antwort und Zuordnung', 'Übergabe an Ihr Team'], 'Automatisierung wirkt bei den Schritten 03 bis 05: Antwort, Anfrage und Termin laufen weiter, auch wenn Sie keine Zeit haben.'],
     ],
   };
   function direction(id, modules, [heading, detail, steps, system], goal = detail) {
@@ -22,12 +22,12 @@ export function getDirections(locale, root) {
   }
   const [growth, automation] = otherDirections[locale];
   return {
-    web: direction('web', [0, 4], [
+    web: direction('web', [1, 5], [
       text('#path-title'), text('#path-desc'),
       Array.from(root.querySelectorAll('#path-steps li'), li => li.textContent.trim()), text('#system-note'),
     ], text('#goal-copy')),
-    growth: direction('growth', [1, 5], growth),
-    auto: direction('auto', [2, 3, 4], automation),
+    growth: direction('growth', [0, 3], growth),
+    auto: direction('auto', [2, 5, 4], automation),
   };
 }
 

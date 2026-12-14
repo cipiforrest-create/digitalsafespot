@@ -2,6 +2,8 @@
 // Every string is [Bosnian, English, German]; localize-pages.mjs reads the translations from here,
 // so new copy never needs a separate entry in locales/reviewed.json.
 // Prices must match the shop catalogue (public/llms.txt). Never promise rankings or AI mentions.
+import {prototypeTranslations} from './experience-prototypes.mjs';
+import {homeV2Translations} from './home-integration/home-v2.mjs';
 
 const T = (bs, en, de) => [bs, en, de];
 
@@ -1446,6 +1448,8 @@ export const copyTranslations = (() => {
     for (const r of t.rows) for (const cell of r) put(cell);
   }
   for (const t of uiTranslations) put(t);
+  for (const t of prototypeTranslations) put(t);
+  for (const t of homeV2Translations) put(t);
   for (const step of visualSteps) put(step);
   for (const title of postTitleTriples) {
     put(title);
