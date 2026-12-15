@@ -29,6 +29,22 @@ export const cities = [
 <tr><th>${a('/shop/product/ecommerce-launch/', 'E-commerce Launch')}</th><td>Web shop s kategorijama, plaćanjem, dostavom i obukom</td><td>od 2.490 KM</td></tr>
 <tr><th>${a('/shop/product/site-care/', 'Održavanje')}</th><td>Ažuriranja, sigurnosne kopije i tehnička podrška</td><td>od 49 KM mjesečno</td></tr></tbody></table></div>
 <p>Šira slika tržišnih cijena i od čega se razlike sastoje je u vodiču ${a('/blog/koliko-kosta-web-stranica-bih.html', 'koliko košta web stranica u BiH')}.</p>`],
+      ['Radovi za firme iz Sarajeva', `<p>Ovo su stvarni klijenti, a za svaki projekat možete otvoriti studiju. Ne navodimo rast prodaje ili posjeta, jer za to nemamo objavljene podatke.</p>
+<ul><li><strong>${a('/projekti/eynna-hair/', 'EYNNA Hair')}</strong> — web shop za perike, ekstenzije i toppere, s pregledom modela, dužina i nijansi.</li>
+<li><strong>${a('/projekti/eynna-hair-dizajner-perika/', 'Dizajner perika')}</strong> — konfigurator koji kupca vodi kroz izbor i timu šalje jasan sažetak.</li>
+<li><strong>${a('/projekti/star-parfimerija/', 'STAR Parfimerija')}</strong> — cinematic prezentacija brenda i proizvoda.</li></ul>
+<p>Ostale klijente pogledajte na stranici ${a('/projekti/', 'projekti')}.</p>`],
+      ['Koji paket odgovara vašoj firmi', `<ul><li><strong>Jedna usluga ili kampanja.</strong> Dovoljna je landing stranica. Širi sajt možete dodati kasnije.</li>
+<li><strong>Više usluga i stalni klijenti.</strong> Ordinaciji, kancelariji ili servisu treba web prisustvo, gdje svaka usluga ima svoje objašnjenje.</li>
+<li><strong>Mnogo istih pitanja.</strong> Ako tim stalno odgovara na cijene, termine i uslove, Smart Website Launch uključuje asistenta prva tri mjeseca.</li>
+<li><strong>Prodaja proizvoda.</strong> Tada vam treba ${a('/usluge/izrada-web-shopa/', 'web shop')} s plaćanjem, dostavom i pravilima povrata.</li>
+<li><strong>Stranicu već imate.</strong> Ponekad je dovoljan ${a('/usluge/redizajn-web-stranice/', 'redizajn')} ili ${a('/usluge/optimizacija-brzine-sajta/', 'ubrzanje')}. Prvo pokrenite ${a('/usluge/x-signal/', 'besplatnu analizu')}.</li></ul>`],
+      ['Šta pripremiti prije prvog sastanka', `<ul><li>Popis usluga i cijena ili raspon cijena koji smijete objaviti.</li>
+<li>Tačan naziv firme, adresu, telefon i radno vrijeme, jednako napisane kao na Google profilu.</li>
+<li>Fotografije prostora, tima ili proizvoda. Ako ih nemate, dogovaramo fotografisanje.</li>
+<li>Tri pitanja koja vam kupci najčešće postavljaju.</li>
+<li>Pristup domeni i postojećoj stranici, ako postoje.</li></ul>
+<p>Rok od 7 do 14 radnih dana za Smart Website Launch počinje kad dobijemo sadržaj, pa priprema najviše utiče na datum objave. Domena, hosting i budžet za oglase nisu dio cijene izrade.</p>`],
       ['Kako izgleda saradnja', `<ol><li><strong>Razgovor.</strong> Uživo u Sarajevu ili online: cilj stranice, usluge, konkurencija i rok.</li>
 <li><strong>Pisana ponuda.</strong> Popis stranica, šta je uključeno, cijena i rok.</li>
 <li><strong>Sadržaj i dizajn.</strong> Tekstovi i fotografije, pa dizajn prvo za mobitel. Po potrebi organizujemo ${a('/usluge/fotografija-proizvoda/', 'fotografisanje')} na lokaciji.</li>

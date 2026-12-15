@@ -27,9 +27,33 @@ export const landings = [
 <p>Detalji paketa su na stranici ${a('/shop/product/ecommerce-launch/', 'E-commerce Launch')}.</p>`],
       ['Shopify, WooCommerce ili po mjeri', `<p>Nema jedne platforme koja je najbolja za sve. Razlike, troškove i ograničenja objašnjavamo u vodiču ${a('/znanje/wordpress-shopify-ili-custom/', 'WordPress, Shopify ili custom')}.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Platforma</th><th scope="col">Najbolje za</th><th scope="col">Prednost u BiH</th></tr></thead><tbody>
-<tr><th scope="row">WooCommerce (WordPress)</th><td>Većinu trgovina u BiH s lokalnim dostavama i karticama</td><td>Fleksibilnost, lokalni platni procesori (Monri/PikPay/banke), bez mjesečne provizije platforme</td></tr>
+<tr><th scope="row">WooCommerce (WordPress)</th><td>Većinu trgovina u BiH s lokalnim dostavama i karticama</td><td>Fleksibilnost, dodaci za domaće platne procesore, bez mjesečne pretplate na platformu</td></tr>
 <tr><th scope="row">Shopify</th><td>Brendove koji prodaju i u EU/dijaspori i žele minimalno održavanje</td><td>Stabilan hosting, brz checkout, jednostavno upravljanje zalihama</td></tr>
 <tr><th scope="row">Custom / Next.js</th><td>Specifične B2B kataloge, konfiguratore i ERP integracije</td><td>Maksimalna brzina, prilagođen tok narudžbe i potpuna kontrola</td></tr></tbody></table></div>`],
+      ['Kartice, pouzeće i uplata na račun', `<p>Većini trgovina u BiH trebaju najmanje dva načina plaćanja. Svaki ima svoju pripremu, a kartice traže najviše vremena jer čekate ugovore.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Način plaćanja</th><th scope="col">Šta vam treba</th><th scope="col">Ko naplaćuje naknadu</th></tr></thead><tbody>
+<tr><th scope="row">Kartica</th><td>Ugovor s platnim procesorom i bankom, te jasno istaknuti uslovi kupovine, povrat i podaci firme</td><td>Procesor i banka</td></tr>
+<tr><th scope="row">Pouzeće</th><td>Ugovor s kurirskom službom i potvrda narudžbe prije slanja</td><td>Kurirska služba</td></tr>
+<tr><th scope="row">Uplata na račun</th><td>Predračun i rok do kojeg čuvate robu</td><td>Banka</td></tr></tbody></table></div>
+<p>Ugovore sklapa vaša firma, a novac ide direktno vama. Prije izbora platforme provjerite ima li procesor gotov dodatak za nju. Monri, na primjer, <a href="https://monri.ba/proizvodi/online-placanja/" target="_blank" rel="noopener">navodi dodatke za WooCommerce, Shopify, Magento, PrestaShop i Shopware</a>. Više o naplati i isporuci je u vodiču ${a('/znanje/web-shop-placanje-dostava-bih/', 'plaćanje i dostava u web shopu')}.</p>`],
+      ['Fiskalni račun, PDV i povrat: provjerite prije objave', `<ul>
+<li><strong>Fiskalizacija u Federaciji BiH.</strong> Važeći <a href="https://fuzip.gov.ba/wp-content/uploads/2022/10/Zakon_o_fiskalnim_sistemima_sl_novine_fbih_broj_81_2009-6.pdf" target="_blank" rel="noopener">Zakon o fiskalnim sistemima</a> traži evidentiranje svakog prometa, bez obzira na način plaćanja. Novi <a href="https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2026/Zakon_fisk_transak%20-%20BOS.pdf" target="_blank" rel="noopener">Zakon o fiskalizaciji transakcija</a> usvojen je 2026. i počinje se primjenjivati najkasnije 18 mjeseci od mjeseca stupanja na snagu. Za kupovinu ugovorenu i plaćenu u internet prodavnici dozvoljava račun u digitalnom obliku.</li>
+<li><strong>Fiskalizacija u Republici Srpskoj.</strong> <a href="https://www.paragraf.ba/propisi/republika-srpska/zakon-o-fiskalizaciji.html" target="_blank" rel="noopener">Zakon o fiskalizaciji</a> traži da se svaki promet evidentira nezavisno od načina plaćanja, uključujući primljene avanse. Brčko distrikt ima vlastiti propis.</li>
+<li><strong>PDV.</strong> Prag za obaveznu registraciju <a href="https://www.uino.gov.ba/portal/bs/novosti/prag-za-ulazak-u-sistem-pdv-a-povecan-na-100-000-km/" target="_blank" rel="noopener">povećan je na 100.000 KM</a> oporezivog prometa, navodi Uprava za indirektno oporezivanje.</li>
+<li><strong>Pravo na odustanak.</strong> Kupac na daljinu može odustati u roku od 15 dana od prijema proizvoda, uz određene izuzetke, prema <a href="https://fuzip.gov.ba/wp-content/uploads/2022/10/Zakon_o_zastiti_potrosaca_u_bih_sl_glasnik_bih_broj_25_10.pdf" target="_blank" rel="noopener">Zakonu o zaštiti potrošača u BiH</a> (član 47). Ako ga o tome ne obavijestite, rok je tri mjeseca.</li></ul>
+<p>Propise smo provjerili 15. decembra 2026. Ovo nije porezni ni pravni savjet. Prije prve prodaje pitajte knjigovođu kada se izdaje račun za karticu, pouzeće i povrat.</p>`],
+      ['Kako izgleda izrada', `<ol><li><strong>Katalog i pravila.</strong> Prvo popisujemo kategorije, varijante, zone dostave, načine plaćanja i pravila povrata.</li>
+<li><strong>Dizajn i prototip.</strong> Vidite stranicu proizvoda, korpu i naplatu na mobitelu prije nego što krene razvoj.</li>
+<li><strong>Razvoj i unos.</strong> Paket uključuje do 50 početnih proizvoda, korpu, dostavu, plaćanje i osnovnu analitiku.</li>
+<li><strong>Testne narudžbe.</strong> Prolazimo cijelu kupovinu na mobitelu i računaru, uključujući poruku kupcu i povrat.</li>
+<li><strong>Obuka i objava.</strong> Vaš tim uči dodati proizvod, promijeniti cijenu i obraditi narudžbu. Trgovina zatim ide uživo.</li></ol>
+<p>Planirani rok paketa je 14–28 radnih dana. Ugovor s bankom ne zavisi od nas, pa ga pokrenite čim odaberete procesora.</p>`],
+      ['Šta nije u početnoj cijeni', `<ul><li><strong>Domena, hosting ili pretplata na platformu.</strong></li>
+<li><strong>Naknade procesora, banke i kurirske službe.</strong> Plaćate ih direktno njima.</li>
+<li><strong>Fotografisanje i unos više od 50 proizvoda.</strong></li>
+<li><strong>Posebne integracije</strong>, na primjer s ERP-om ili skladištem.</li>
+<li><strong>Budžet za oglase</strong> nakon objave.</li></ul>
+<p>Stavke koje vam trebaju navodimo u ponudi prije početka. Ostale cijene su u ${a('/cjenovnik/', 'cjenovniku')}.</p>`],
       ['Prije prve narudžbe', `<ol><li><strong>Asortiman.</strong> Popis proizvoda, varijanti i cijena u tabeli.</li>
 <li><strong>Fotografije.</strong> Dobre fotografije prodaju više od opisa. Po potrebi radimo ${a('/usluge/fotografija-proizvoda/', 'fotografisanje proizvoda')}.</li>
 <li><strong>Plaćanje i dostava.</strong> Ugovor s bankom ili procesorom plaćanja i dogovor s dostavnom službom.</li>
@@ -39,7 +63,8 @@ export const landings = [
     ],
     faq: [
       ['Koliko košta izrada web shopa?', 'Kod Digital X paket E-commerce Launch kreće od 2.490 KM. Cijena zavisi od broja proizvoda, načina plaćanja, integracija i dizajna, a potvrđujemo je pisano prije početka.'],
-      ['Koliko traje izrada web shopa?', 'Zavisi od asortimana i od toga koliko su spremni proizvodi, fotografije i ugovori za plaćanje i dostavu. Rok potvrđujemo u ponudi i dijelimo posao u faze.'],
+      ['Koliko traje izrada web shopa?', 'Planirani rok paketa E-commerce Launch je 14–28 radnih dana. Stvarni rok zavisi od toga koliko su spremni proizvodi, fotografije i ugovori za plaćanje i dostavu, pa ga potvrđujemo u ponudi.'],
+      ['Treba li mi fiskalni račun i za narudžbu plaćenu karticom?', 'U pravilu da. Važeći propisi u Federaciji BiH i Republici Srpskoj traže evidentiranje prometa bez obzira na način plaćanja. Izuzetke i trenutak izdavanja računa provjerite s knjigovođom.'],
       ['Možete li prebaciti postojeću trgovinu?', 'Da. Prenosimo proizvode i za stare adrese postavljamo preusmjerenja kako ne biste izgubili pozicije na Googleu.'],
       ['Ko je vlasnik trgovine?', 'Vi. Domena, nalozi i podaci ostaju na vašoj firmi.'],
     ],

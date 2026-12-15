@@ -172,6 +172,8 @@ for(const file of htmlFiles('public')){
    return existsSync(localizedFile)?`${prefix}${host||''}/${fileLang}${path}`:match;
   });
  });
+ // A Bosnian-only service can map onto the localized page itself: drop that self-link from the package's service links.
+ if(fileLang)html=html.replace(/<div class="package-service"[^>]*>[\s\S]*?<\/div><\/div>/,block=>block.replace(/<a\b[^>]*\shref="([^"]*)"[^>]*>[\s\S]*?<\/a>/g,(tag,href)=>href===prettyPath?'':tag));
  // Team, editorial and legal links on EN/DE pages go to the same-language copy (the switcher keeps its Bosnian link).
  if(fileLang)html=localizeTrustLinks(html,fileLang,p=>existsSync('public'+p+(p.endsWith('/')?'index.html':'')));
  html=replaceLegacyServiceLinks(html);
