@@ -47,7 +47,7 @@ export const pageCopy = {
     ],
   },
   visibility: {
-    updated: '2026-12-03',
+    updated: '2026-12-15',
     title: T('SEO optimizacija Sarajevo, AEO i GEO od 249 KM | Digital X', 'SEO, AEO & GEO Optimization from €127/mo | Digital X', 'SEO-, AEO- & GEO-Optimierung ab 127 €/Monat | Digital X'),
     desc: T('SEO, AEO i GEO optimizacija u Sarajevu i BiH: tehnička osnova, lokalni SEO i struktura za Google i AI odgovore od 249 KM (≈ €127)/mj. Zatražite analizu.',
       'SEO, AEO and GEO optimization for Google Maps, Search and AI answers: technical SEO, schema & content from €127/mo (249 KM). Run a free website audit.',
@@ -107,6 +107,7 @@ export const pageCopy = {
     ],
   },
   automate: {
+    updated: '2026-12-15',
     title: T('AI automatizacija poslovanja od 349 KM (5–7 dana) | Digital X', 'AI Business Automation from €178 (5–7 Days) | Digital X', 'KI-Automatisierung für Unternehmen ab 178 € | Digital X'),
     desc: T('AI automatizacija poslovanja u Sarajevu, BiH i regionu: upiti, termini, CRM i recenzije. Automation Starter od 349 KM (≈ €178) za 5–7 dana. Zakažite demo.',
       'AI business automation for leads, bookings, CRM and Google reviews. First priority workflow live in 5–7 days from €178 (349 KM). Book a free demo.',
@@ -629,7 +630,7 @@ export const pageCopy = {
     ],
   },
   'product-web-presence': {
-    title: T('Izrada prezentacijske web stranice od 449 KM | Digital X', 'Business Website Package from €230 | Digital X Shop', 'Unternehmenswebsite-Paket ab 230 € | Digital X Shop'),
+    title: T('Premium web prisustvo: paket od 449 KM | Digital X Shop', 'Premium Web Presence: Package from €230 | Digital X Shop', 'Premium-Webauftritt: Paket ab 230 € | Digital X Shop'),
     desc: T('Premium web prisustvo za firme: jasna struktura usluga, mobilni dizajn, brzo učitavanje, osnovni SEO i kontakt forma od 449 KM (≈ €230) jednokratno.',
       'Premium Web Presence for businesses: clear service pages, mobile-first design, fast loading, foundational SEO and lead flow from €230 (449 KM).',
       'Premium-Webauftritt für Unternehmen: klare Leistungsstruktur, mobiles Design, schnelle Ladezeit, Basis-SEO und Kontaktfluss ab 230 € (449 KM).'),
@@ -654,7 +655,7 @@ export const pageCopy = {
     ],
   },
   'product-ecommerce-launch': {
-    title: T('E-commerce Launch: izrada web shopa od 2.490 KM | Digital X', 'E-commerce Launch: Online Shop from €1,273 | Digital X', 'E-Commerce Launch: Onlineshop ab 1.273 € | Digital X Shop'),
+    title: T('E-commerce Launch: paket do 50 proizvoda | Digital X Shop', 'E-commerce Launch: Online Shop from €1,273 | Digital X', 'E-Commerce Launch: Onlineshop ab 1.273 € | Digital X Shop'),
     desc: T('Kompletna izrada web shopa do 50 proizvoda: kategorije, kartično i pouzeće plaćanje, dostava i obuka tima od 2.490 KM (≈ €1.273) jednokratno.',
       'Complete online shop build up to 50 products: categories, card & COD checkout, shipping setup and team training from €1,273 (2,490 KM) one-off.',
       'Kompletter Onlineshop bis 50 Produkte: Kategorien, Karten- und Nachnahmezahlung, Versandanbindung und Teamschulung ab 1.273 € (2.490 KM) einmalig.'),
@@ -1249,6 +1250,90 @@ export const pageTables = {
   },
 };
 
+// Extra explanatory sections on commercial pages, rendered by extraSections() in visual-pages.mjs.
+// They only restate scope that the shop packages already publish; open points are settled in the written quote.
+export const pageSections = {
+  visibility: [{
+    id: 'mjesec-rada',
+    eyebrow: T('MJESEC PO MJESEC', 'MONTH BY MONTH', 'MONAT FÜR MONAT'),
+    heading: T('Šta se radi nakon što kažete da.', 'What happens after you say yes.', 'Was nach Ihrer Zusage passiert.'),
+    intro: T('Prvo popravljamo ono što sprečava Google da pročita stranicu. Tek tada ima smisla pisati novi sadržaj.', 'We first fix whatever stops Google from reading the site. Only then does new content make sense.', 'Zuerst beheben wir, was Google am Lesen der Website hindert. Erst danach lohnen sich neue Inhalte.'),
+    items: [
+      [T('Početak: tehnički paket', 'Start: the technical package', 'Start: das Technikpaket'),
+        T('U prvih pet radnih dana isporučujemo prvi tehnički paket: naslove i opise, kanonske adrese, mapu sajta i greške zbog kojih se stranice ne indeksiraju.', 'Within the first five working days we deliver the first technical package: titles and descriptions, canonical URLs, the sitemap and errors that keep pages out of the index.', 'In den ersten fünf Arbeitstagen liefern wir das erste Technikpaket: Titel und Beschreibungen, Canonical-URLs, Sitemap und Fehler, die eine Indexierung verhindern.')],
+      [T('Zatim: stranice koje prodaju', 'Then: the pages that sell', 'Danach: die Seiten, die verkaufen'),
+        T('Biramo stranice usluga prema potražnji i stanju sajta. Svaka dobija jasan odgovor, cijenu ili uslov, česta pitanja i linkove prema povezanim uslugama.', 'We choose service pages by demand and the state of the site. Each one gets a clear answer, a price or condition, common questions and links to related services.', 'Wir wählen Leistungsseiten nach Nachfrage und Zustand der Website. Jede erhält eine klare Antwort, Preis oder Bedingung, häufige Fragen und Links zu verwandten Leistungen.')],
+      [T('Paralelno: Google Business profil', 'Alongside: the Google Business Profile', 'Parallel: das Google-Unternehmensprofil'),
+        T('Usklađujemo naziv, adresu, telefon, kategorije i usluge, tako da profil, stranica i strukturirani podaci govore isto.', 'We align the name, address, phone, categories and services so that the profile, the website and the structured data all say the same thing.', 'Wir gleichen Name, Adresse, Telefon, Kategorien und Leistungen ab, damit Profil, Website und strukturierte Daten dasselbe aussagen.')],
+      [T('Kraj ciklusa: izvještaj', 'End of the cycle: the report', 'Ende des Zyklus: der Bericht'),
+        T('Dobijate popis urađenog, podatke iz Search Consolea i prijedlog sljedećeg koraka. Saradnja traje od mjeseca do mjeseca, bez ugovornog vezivanja.', 'You receive a list of completed work, Search Console data and a suggested next step. The work runs month to month with no lock-in contract.', 'Sie erhalten eine Liste der erledigten Arbeiten, Daten aus der Search Console und einen Vorschlag für den nächsten Schritt. Die Zusammenarbeit läuft monatlich ohne Vertragsbindung.')],
+    ],
+  }, {
+    id: 'mjerenje-i-granice',
+    eyebrow: T('MJERENJE I GRANICE', 'MEASUREMENT AND LIMITS', 'MESSUNG UND GRENZEN'),
+    heading: T('Šta mjerimo, a šta niko ne može obećati.', 'What we measure, and what nobody can promise.', 'Was wir messen und was niemand versprechen kann.'),
+    items: [
+      [T('Google pretraga', 'Google Search', 'Google-Suche'),
+        T('Pratimo klikove, prikaze, prosječnu poziciju i upite po stranici u Search Consoleu. Poredimo jednake periode, jer kratki skokovi ne znače mnogo.', 'We track clicks, impressions, average position and queries per page in Search Console. We compare equal periods, because short spikes mean little.', 'Wir verfolgen Klicks, Impressionen, durchschnittliche Position und Suchanfragen je Seite in der Search Console. Wir vergleichen gleiche Zeiträume, denn kurze Ausschläge sagen wenig aus.')],
+      [T('Upiti kupaca', 'Customer enquiries', 'Kundenanfragen'),
+        T('Pozive, poruke i poslane obrasce pratimo u analitici kad je mjerenje ispravno postavljeno i posjetilac je dao saglasnost za kolačiće.', 'Calls, messages and submitted forms are tracked in analytics once measurement is set up correctly and the visitor has accepted cookies.', 'Anrufe, Nachrichten und gesendete Formulare erfassen wir in der Analyse, sobald die Messung korrekt eingerichtet ist und Besucher den Cookies zugestimmt haben.')],
+      [T('AI odgovori', 'AI answers', 'KI-Antworten'),
+        T('Bilježimo pitanje, alat, datum i izvor koji je naveden. AI odgovori se mijenjaju od korisnika do korisnika, pa jedan snimak ekrana nije dokaz vidljivosti.', 'We record the question, tool, date and cited source. AI answers differ from user to user, so a single screenshot is not proof of visibility.', 'Wir notieren Frage, Tool, Datum und genannte Quelle. KI-Antworten unterscheiden sich je nach Nutzer, deshalb belegt ein einzelner Screenshot keine Sichtbarkeit.')],
+      [T('Šta nam treba od vas', 'What we need from you', 'Was wir von Ihnen brauchen'),
+        T('Pristup stranici, Search Consoleu, analitici i Google Business profilu, te jedna osoba koja potvrđuje cijene i činjenice prije objave.', 'Access to the website, Search Console, analytics and the Google Business Profile, plus one person who confirms prices and facts before anything is published.', 'Zugang zu Website, Search Console, Analyse und Google-Unternehmensprofil sowie eine Person, die Preise und Fakten vor der Veröffentlichung bestätigt.')],
+    ],
+  }],
+  automate: [{
+    id: 'primjeri-tokova',
+    eyebrow: T('PRIMJERI RADNIH TOKOVA', 'WORKFLOW EXAMPLES', 'WORKFLOW-BEISPIELE'),
+    heading: T('Kako automatizacija izgleda u praksi.', 'What automation looks like in practice.', 'Wie Automatisierung in der Praxis aussieht.'),
+    intro: T('Ovo su tipični tokovi, a ne rezultati klijenata. Automation Starter pokriva jedan od njih.', 'These are typical workflows, not client results. Automation Starter covers one of them.', 'Das sind typische Abläufe, keine Kundenergebnisse. Automation Starter deckt einen davon ab.'),
+    items: [
+      [T('Upit s web stranice', 'A website enquiry', 'Anfrage über die Website'),
+        T('Posjetilac pošalje obrazac. Sistem provjeri podatke, upiše kontakt u CRM, otvori zadatak i obavijesti osobu koja je zadužena za tu uslugu.', 'A visitor submits a form. The system checks the details, adds the contact to the CRM, opens a task and notifies the person responsible for that service.', 'Ein Besucher sendet ein Formular. Das System prüft die Angaben, legt den Kontakt im CRM an, erstellt eine Aufgabe und benachrichtigt die zuständige Person.')],
+      [T('Termin i podsjetnik', 'Appointment and reminder', 'Termin und Erinnerung'),
+        T('Potvrđen termin ide u kalendar, a klijent dobija podsjetnik. Ako otkaže, tim odmah vidi slobodan termin.', 'A confirmed appointment goes into the calendar and the client gets a reminder. If they cancel, the team sees the free slot straight away.', 'Ein bestätigter Termin kommt in den Kalender und der Kunde erhält eine Erinnerung. Bei einer Absage sieht das Team den freien Termin sofort.')],
+      [T('Zahtjev za recenziju', 'Review request', 'Bewertungsanfrage'),
+        T('Kad označite uslugu kao završenu, klijent dobija kratku poruku s direktnim linkom na vaš Google profil. Pitamo sve klijente jednako i ne nudimo nagrade.', 'When you mark a job as complete, the client gets a short message with a direct link to your Google profile. Every client is asked the same way and no reward is offered.', 'Sobald Sie eine Leistung als erledigt markieren, erhält der Kunde eine kurze Nachricht mit direktem Link zu Ihrem Google-Profil. Alle Kunden werden gleich gefragt, ohne Belohnung.')],
+      [T('Sažetak za tim', 'A summary for the team', 'Zusammenfassung für das Team'),
+        T('AI pripremi kratak sažetak dužeg upita i predloži odgovor. Čovjek ga pročita, po potrebi ispravi i tek onda pošalje.', 'AI prepares a short summary of a longer enquiry and drafts a reply. A person reads it, corrects it if needed and only then sends it.', 'Die KI fasst eine längere Anfrage kurz zusammen und entwirft eine Antwort. Ein Mensch liest sie, korrigiert sie bei Bedarf und sendet sie erst dann.')],
+    ],
+  }, {
+    id: 'priprema-i-troskovi',
+    eyebrow: T('PRIPREMA I TROŠKOVI', 'PREPARATION AND COSTS', 'VORBEREITUNG UND KOSTEN'),
+    heading: T('Šta pripremate vi i gdje nastaju dodatni troškovi.', 'What you prepare and where extra costs arise.', 'Was Sie vorbereiten und wo Zusatzkosten entstehen.'),
+    items: [
+      [T('Opis sadašnjeg postupka', 'A description of today’s process', 'Beschreibung des heutigen Ablaufs'),
+        T('Dovoljno je da nam pokažete kako posao danas izgleda, ko ga radi i gdje najčešće zapne. Mapu procesa pravimo mi.', 'Simply show us how the work is done today, who does it and where it usually gets stuck. We draw up the process map.', 'Es genügt, wenn Sie uns zeigen, wie die Arbeit heute abläuft, wer sie macht und wo es meist hakt. Die Prozesskarte erstellen wir.')],
+      [T('Pristupi i odgovorna osoba', 'Access and a responsible person', 'Zugänge und eine verantwortliche Person'),
+        T('Treba nam pristup alatima koje povezujemo i osoba koja odlučuje šta sistem smije uraditi sam, a šta mora čekati potvrdu.', 'We need access to the tools we connect and one person who decides what the system may do on its own and what must wait for approval.', 'Wir benötigen Zugang zu den verbundenen Tools und eine Person, die entscheidet, was das System selbst tun darf und was auf Freigabe wartet.')],
+      [T('Pretplate na alate', 'Tool subscriptions', 'Tool-Abonnements'),
+        T('CRM, kalendar, SMS, telefonija i AI modeli mogu imati vlastitu cijenu, često prema potrošnji. Te stavke i ko ih plaća navodimo u ponudi prije početka.', 'A CRM, calendar, SMS, telephony and AI models can carry their own price, often based on usage. The quote lists these items and who pays them before we start.', 'CRM, Kalender, SMS, Telefonie und KI-Modelle können eigene Kosten verursachen, oft nach Verbrauch. Diese Posten und wer sie bezahlt, stehen vor dem Start im Angebot.')],
+      [T('Kada automatizacija nije prvi korak', 'When automation is not the first step', 'Wann Automatisierung nicht der erste Schritt ist'),
+        T('Ako se postupak mijenja svake sedmice ili ga niko ne može opisati, prvo ga treba pojednostaviti. Automatizovan nered samo brže pravi greške.', 'If the process changes every week or nobody can describe it, simplify it first. Automating a mess only produces mistakes faster.', 'Wenn sich der Ablauf jede Woche ändert oder niemand ihn beschreiben kann, sollte er zuerst vereinfacht werden. Automatisiertes Chaos erzeugt nur schneller Fehler.')],
+    ],
+  }],
+  pricing: [{
+    id: 'sta-nije-ukljuceno',
+    eyebrow: T('BEZ IZNENAĐENJA', 'NO SURPRISES', 'KEINE ÜBERRASCHUNGEN'),
+    heading: T('Šta nije uključeno u početnu cijenu.', 'What the starting price does not include.', 'Was der Startpreis nicht enthält.'),
+    intro: T('Ovo su troškovi koje plaćate drugima ili birate naknadno. Prije početka ih navodimo u pisanoj ponudi.', 'These are costs you pay to others or choose later. We list them in the written quote before work starts.', 'Das sind Kosten, die Sie an Dritte zahlen oder später wählen. Wir nennen sie vor dem Start im schriftlichen Angebot.'),
+    items: [
+      [T('Domena i hosting', 'Domain and hosting', 'Domain und Hosting'),
+        T('Plaćaju se odvojeno od izrade, obično jednom godišnje. Domena i nalozi ostaju na vašoj firmi.', 'Paid separately from the build, usually once a year. The domain and accounts stay in your company’s name.', 'Werden getrennt von der Erstellung bezahlt, meist einmal jährlich. Domain und Konten laufen auf Ihr Unternehmen.')],
+      [T('Budžet za oglase', 'Advertising budget', 'Werbebudget'),
+        T('Vođenje kampanja je naša usluga. Novac za oglase uplaćujete direktno Googleu ili Meti sa svog naloga.', 'Campaign management is our service. You pay the ad spend directly to Google or Meta from your own account.', 'Die Kampagnenbetreuung ist unsere Leistung. Das Werbebudget zahlen Sie direkt über Ihr eigenes Konto an Google oder Meta.')],
+      [T('AI asistent nakon trećeg mjeseca', 'The AI assistant after month three', 'KI-Assistent nach dem dritten Monat'),
+        T('Uz Smart Website Launch asistent je uključen prva tri mjeseca. Zatim ga možete isključiti ili nastaviti uz održavanje od 149 KM mjesečno. Stranica ostaje vaša u oba slučaja.', 'Smart Website Launch includes the assistant for the first three months. After that you can switch it off or continue with maintenance at 149 KM a month. The website stays yours either way.', 'Bei Smart Website Launch ist der Assistent in den ersten drei Monaten enthalten. Danach können Sie ihn abschalten oder mit Wartung für 149 KM pro Monat fortführen. Die Website gehört in beiden Fällen Ihnen.')],
+      [T('Dodatni zahtjevi', 'Additional requests', 'Zusätzliche Wünsche'),
+        T('Nove funkcije i integracije izvan potvrđenog obima dogovaramo posebno. Ništa se ne radi ni ne naplaćuje prije vaše potvrde.', 'New features and integrations outside the confirmed scope are agreed separately. Nothing is built or charged before you confirm it.', 'Neue Funktionen und Integrationen außerhalb des bestätigten Umfangs vereinbaren wir gesondert. Ohne Ihre Bestätigung wird nichts umgesetzt oder berechnet.')],
+    ],
+  }],
+};
+
+// One line on each package page that points to the full service page.
+export const productServiceIntro = T('Ovaj paket je dio šire usluge. Postupak, pripremu i česta pitanja pročitajte ovdje:', 'This package is part of a wider service. Read about the process, preparation and common questions here:', 'Dieses Paket gehört zu einer größeren Leistung. Ablauf, Vorbereitung und häufige Fragen finden Sie hier:');
+
 export const answerLabel = T('KRATAK ODGOVOR', 'SHORT ANSWER', 'KURZE ANTWORT');
 
 // UI, heading, breadcrumb, alt, deep-link and blog-article strings added or updated in Slice 3.
@@ -1359,6 +1444,7 @@ const uiTranslations = [
   // Blog article meta timestamps & updated related/inline links in blog/*.html
   T('novembar 2026.', 'November 2026', 'November 2026'),
   T('decembar 2026.', 'December 2026', 'Dezember 2026'),
+  T('15. decembar 2026.', '15 December 2026', '15. Dezember 2026'),
   T('7. decembar 2026.', '7 December 2026', '7. Dezember 2026'),
   T('Vodič · Društvene mreže (SMM) · ažurirano', 'Guide · Social media (SMM) · updated', 'Leitfaden · Social Media (SMM) · aktualisiert'),
   T('Vodič · AI automatizacija · ažurirano', 'Guide · AI automation · updated', 'Leitfaden · KI-Automatisierung · aktualisiert'),
@@ -1447,6 +1533,11 @@ export const copyTranslations = (() => {
     for (const h of t.headers) put(h);
     for (const r of t.rows) for (const cell of r) put(cell);
   }
+  for (const t of Object.values(pageSections).flat()) {
+    put(t.eyebrow); put(t.heading); put(t.intro);
+    for (const [h, b] of t.items) { put(h); put(b); }
+  }
+  put(productServiceIntro);
   for (const t of uiTranslations) put(t);
   for (const t of prototypeTranslations) put(t);
   for (const t of homeV2Translations) put(t);
