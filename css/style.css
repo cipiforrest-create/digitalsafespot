@@ -881,3 +881,4 @@ p.reveal,.container.narrow p{max-width:72ch}
 }
 /* Small phones: logo, language switch and menu button share 320px. */
 @media(max-width:360px){.nav-in{padding-inline:10px;gap:8px}.nav-in .burger{margin-left:0}.nav-in .language-switcher{margin:0 0 0 auto}}
+@media(max-width:480px){h1,h2{overflow-wrap:break-word;hyphens:auto}}
