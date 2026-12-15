@@ -50,7 +50,8 @@ export const cluster2Guides = [
 <tr><th scope="row">Jedno sjedište + online rad po BiH</th><td>1 lokalna stranica sjedišta + 1 nacionalni hub usluge</td><td><code>LocalBusiness</code> za sjedište + <code>areaServed</code> za BiH/DACH</td></tr>
 <tr><th scope="row">Više fizičkih poslovnica</th><td>Posebna stranica po poslovnici s jedinstvenim timom i slikama</td><td>Zaseban <code>LocalBusiness</code> + zaseban Google Business Profile</td></tr>
 <tr><th scope="row">Postojeće tanke gradske stranice</th><td>Trajni <code>301</code>/<code>308</code> redirect na glavni hub + uklanjanje iz sitemapa</td><td>Konsolidacija signala bez gubitka postojećih linkova</td></tr></tbody></table></div>`],
-      ['Kako pokriti Banju Luku, Mostar, Tuzlu i Zenicu na jednoj stranici', `<p>Umjesto duplih URL-ova, na glavnoj stranici usluge dodajte jasnu sekciju o načinu saradnje na daljinu, rokovima isporuke, lokalnim platnim procesorima i stvarnim studijama slučaja iz različitih gradova. Time korisnik i AI pretraživači dobijaju jedan autoritativan izvor umjesto pet slabih kopija.</p>`],
+      ['Kako pokriti Banju Luku, Mostar, Tuzlu i Zenicu na jednoj stranici', `<p>Umjesto duplih URL-ova, na glavnoj stranici usluge dodajte jasnu sekciju o načinu saradnje na daljinu, rokovima isporuke, lokalnim platnim procesorima i stvarnim studijama slučaja iz različitih gradova. Time korisnik i AI pretraživači dobijaju jedan autoritativan izvor umjesto pet slabih kopija.</p>
+<p>Ako ciljate i kupce u dijaspori, umjesto gradskih kopija napravite jezične verzije, kako opisujemo u vodiču <a href="/znanje/visejezicna-web-stranica-bih-dijaspora/">višejezična web stranica za BiH i dijasporu</a>.</p>`],
     ],
     faq: [
       ['Da li brisanje tankih gradskih stranica smanjuje promet?', 'Ako se stare adrese trajno preusmjere (301/308) na jaku glavnu stranicu usluge i uklone iz sitemapa, autoritet se konsoliduje na jednom URL-u i smanjuje rizik od doorway filtera.'],
@@ -112,7 +113,8 @@ export const cluster2Guides = [
 <li><strong>Core Web Vitals (LCP ≤ 2,5 s, INP &lt; 200 ms, CLS &lt; 0,1).</strong> Za ubrzanje pogledajte ${a('/usluge/optimizacija-brzine-sajta/', 'Speed optimizaciju od 99 KM')}.</li>
 <li><strong>Dva ili više pasusa od 40–80 riječi.</strong> Nedostaje na 55,1% sajtova.</li>
 <li><strong>Vidljivo autorstvo i kontakt putanja.</strong> Povežite stranicu s timom, metodologijom i jasnim kontaktom.</li></ol>`],
-      ['Šta popraviti prvo ako imate ograničen budžet', `<p>Prvo riješite blokatore indeksiranja (redirect petlje, <code>noindex</code> greške, canonical i sitemap), zatim brzinu učitavanja (${a('/shop/product/speed-optimization/', 'Speed optimizacija od 99 KM')}), a potom strukturu H1/H2 odgovora i JSON-LD entitete. Za kompletnu provjeru pokrenite ${a('/usluge/x-signal/', 'besplatnu X Signal analizu')} ili pogledajte ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO pakete')}.</p>`],
+      ['Šta popraviti prvo ako imate ograničen budžet', `<p>Prvo riješite blokatore indeksiranja (redirect petlje, <code>noindex</code> greške, canonical i sitemap), zatim brzinu učitavanja (${a('/shop/product/speed-optimization/', 'Speed optimizacija od 99 KM')}), a potom strukturu H1/H2 odgovora i JSON-LD entitete. Za kompletnu provjeru pokrenite ${a('/usluge/x-signal/', 'besplatnu X Signal analizu')} ili pogledajte ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO pakete')}.</p>
+<p>Da li www i HTTP adrese vode na glavnu domenu u jednom skoku, provjerite naredbom iz vodiča <a href="/znanje/preusmjerenja-www-http-301-308/">koliko skokova do vaše početne stranice</a>.</p>`],
     ],
     faq: [
       ['Koliko košta tehničko čišćenje i ubrzanje postojećeg sajta?', 'Kod Digital X jednokratna Speed optimizacija i tehničko čišćenje kreću od 99 KM uz izvještaj prije i poslije, dok kontinuirani SEO · GEO · AEO paket kreće od 249 KM mjesečno.'],

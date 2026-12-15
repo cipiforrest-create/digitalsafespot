@@ -296,3 +296,36 @@ test('Cluster 5 AI Automation, Second Brain & GA4 Consent Mode guides publish in
   }
 });
 
+
+test('Cluster 6 evidence guides (packages, cinematic review, multilingual, redirects) publish in BS, EN and DE with images, schema and cross-links', () => {
+  const sitemap = read('/sitemap.xml');
+  const cluster6 = [
+    ['/znanje/premium-web-ili-smart-website-launch/', 'cluster6-web-packages-cover.webp', 'cluster6-first-year-cost-diagram.webp'],
+    ['/znanje/cinematic-web-brzina-pristupacnost/', 'cluster6-cinematic-review-cover.webp', 'cluster6-motion-contract-diagram.webp'],
+    ['/znanje/visejezicna-web-stranica-bih-dijaspora/', 'cluster6-multilingual-cover.webp', 'cluster6-hreflang-map-diagram.webp'],
+    ['/znanje/preusmjerenja-www-http-301-308/', 'cluster6-redirects-cover.webp', 'cluster6-redirect-hops-diagram.webp'],
+  ];
+  for (const [route, cover, diagram] of cluster6) {
+    for (const prefix of ['', '/en', '/de']) {
+      const full = `${prefix}${route}`;
+      assert.ok(existsSync(`public${full}index.html`), `missing ${full}`);
+      assert.ok(sitemap.includes(`https://digital-x-marketing.com${full}<`), `sitemap missing ${full}`);
+      const html = read(`${full}index.html`);
+      assert.match(html, /max-snippet:-1/, `${full} max-snippet:-1`);
+      assert.match(html, new RegExp(`<link rel="preload" as="image" href="/media/znanje/${cover}"`), `${full} preload`);
+      assert.match(html, new RegExp(`class="guide-cover"[\\s\\S]*?/media/znanje/${cover}`), `${full} cover`);
+      assert.match(html, new RegExp(`class="guide-figure"[\\s\\S]*?/media/znanje/${diagram}`), `${full} diagram`);
+      for (const code of ['bs', 'en', 'de', 'x-default']) assert.match(html, new RegExp(`hreflang="${code}"`), `${full} hreflang ${code}`);
+      assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${full} one h1`);
+      const nodes = schemas(html);
+      const article = nodes.find(n => n['@type'] === 'Article');
+      assert.ok(article && Array.isArray(article.image) && article.image.length === 2, `${full} Article ImageObject array`);
+      assert.ok(nodes.some(n => n['@type'] === 'FAQPage' && n.mainEntity.length >= 5), `${full} FAQPage`);
+      assert.ok(existsSync(`public/media/znanje/${cover.replace('.webp', '-768.webp')}`), `${full} small cover`);
+    }
+  }
+  // Each new guide is linked from inside at least one older guide's text, not only from template lists.
+  for (const [from, to] of [['/znanje/tehnicki-seo-audit-checklist/', 'preusmjerenja-www-http-301-308'], ['/znanje/core-web-vitals-optimizacija-brzine/', 'cinematic-web-brzina-pristupacnost'], ['/znanje/lokalni-seo-vise-gradova-bih/', 'visejezicna-web-stranica-bih-dijaspora'], ['/znanje/izrada-web-stranica-vodic/', 'premium-web-ili-smart-website-launch']]) {
+    assert.match(read(`${from}index.html`), new RegExp(`href="/znanje/${to}/"`), `${from} links ${to}`);
+  }
+});

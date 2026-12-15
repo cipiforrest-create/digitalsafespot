@@ -5,6 +5,7 @@ import { cluster2Guides } from './cluster2.mjs';
 import { cluster3Guides } from './cluster3.mjs';
 import { cluster4Guides } from './cluster4.mjs';
 import { cluster5Guides } from './cluster5.mjs';
+import { cluster6Guides } from './cluster6.mjs';
 export const origin = 'https://digital-x-marketing.com';
 export const published = '2026-11-21';
 
@@ -141,8 +142,10 @@ export const guides = [
       ['Šta svaka poslovna stranica mora imati', `<ul><li>Jasan naslov koji u jednoj rečenici kaže šta radite i za koga.</li><li>Kontakt vidljiv na svakoj stranici — telefon, forma, WhatsApp.</li><li>Dokaz: radovi, recenzije, brojevi s izvorom.</li><li>Stranicu za svaku uslugu, ne jednu stranicu „Usluge“ za sve.</li><li>Odgovore na česta pitanja — pomažu i ljudima i ${a('/znanje/seo-aeo-geo-razlika/', 'AI pretrazi')}.</li><li>Brzo učitavanje. ${a('/blog/brzina-sajta.html', 'Spor sajt tiho gubi posjetioce')}.</li><li>Politiku privatnosti i postavke kolačića.</li></ul>`],
       ['Šta pripremiti prije početka', `<p>Projekti najčešće kasne zbog sadržaja. Prije prvog sastanka pripremite: opis usluga i cijena (makar okvirno), fotografije prostora, tima ili proizvoda, logo u dobroj rezoluciji, pristup domeni ako je imate i tri stranice koje vam se sviđaju uz objašnjenje zašto.</p>`],
       ['Koliko košta i koliko traje', `<p>Cijena prati obim. Kod Digital X ${a('/shop/product/landing-starter/', 'landing stranica')} kreće od 199 KM, ${a('/shop/product/web-presence/', 'prezentacijska stranica')} od 449 KM, a ${a('/shop/product/smart-website-launch/', 'Smart Website Launch')} — cinematic web do pet stranica s AI asistentom prva tri mjeseca — košta 499 KM uz plan isporuke 7–14 radnih dana. Detaljno poređenje tržišnih raspona je u vodiču ${a('/blog/koliko-kosta-web-stranica-bih.html', 'koliko košta web stranica u BiH')}.</p>
-<p>Nakon objave računajte na ${a('/blog/odrzavanje-sigurnost-vodic.html', 'održavanje')}: ažuriranja, sigurnosne kopije i sitne izmjene.</p>`],
-      ['Obična ili cinematic stranica?', `<p>Klasična stranica je dovoljna kad kupac već zna šta traži. ${a('/usluge/cinematic-web-stranice/', 'Cinematic web stranica')} — film koji se kreće dok skrolate — ima smisla kad prodajete iskustvo: hotel, nekretninu, premium proizvod, ordinaciju. Pogledajte ${a('/primjeri-web-stranica/', 'primjere po branšama')} i procijenite sami.</p>`],
+<p>Nakon objave računajte na ${a('/blog/odrzavanje-sigurnost-vodic.html', 'održavanje')}: ažuriranja, sigurnosne kopije i sitne izmjene.</p>
+<p>Ako birate između paketa od 449 KM i 499 KM, pogledajte <a href="/znanje/premium-web-ili-smart-website-launch/">poređenje Premium web prisustva i Smart Website Launcha</a>, s računicom za prvu godinu.</p>`],
+      ['Obična ili cinematic stranica?', `<p>Klasična stranica je dovoljna kad kupac već zna šta traži. ${a('/usluge/cinematic-web-stranice/', 'Cinematic web stranica')} — film koji se kreće dok skrolate — ima smisla kad prodajete iskustvo: hotel, nekretninu, premium proizvod, ordinaciju. Pogledajte ${a('/primjeri-web-stranica/', 'primjere po branšama')} i procijenite sami.</p>
+<p>Šta provjeriti da cinematic stranica ostane brza i pristupačna, pokazujemo na primjeru vlastitog sajta u vodiču <a href="/znanje/cinematic-web-brzina-pristupacnost/">cinematic web bez kazne</a>.</p>`],
     ],
     faq: [
       ['Koliko traje izrada web stranice?', 'Landing stranica nekoliko dana, prezentacijska stranica jednu do tri sedmice, web shop ili aplikacija više sedmica. Rok najviše zavisi od toga koliko brzo stignu tekstovi i fotografije.'],
@@ -515,6 +518,7 @@ export const guides = [
   ...cluster3Guides,
   ...cluster4Guides,
   ...cluster5Guides,
+  ...cluster6Guides,
 ];
 
 export const hubFaq = [

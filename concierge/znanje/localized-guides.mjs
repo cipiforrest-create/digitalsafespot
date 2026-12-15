@@ -3,6 +3,7 @@ import { cluster2Localized } from './cluster2-localized.mjs';
 import { cluster3Localized } from './cluster3-localized.mjs';
 import { cluster4Localized } from './cluster4-localized.mjs';
 import { cluster5Localized } from './cluster5-localized.mjs';
+import { cluster6Localized } from './cluster6-localized.mjs';
 
 export const localizedGuides = [
   {
@@ -320,4 +321,5 @@ export const localizedGuides = [
   ...cluster3Localized,
   ...cluster4Localized,
   ...cluster5Localized,
+  ...cluster6Localized,
 ];
