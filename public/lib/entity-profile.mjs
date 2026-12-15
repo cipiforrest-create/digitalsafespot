@@ -37,6 +37,13 @@ export const SAME_AS = Object.freeze([
   GBP_MAP_URL,
 ]);
 
+// Tells search engines which "Digital X" this is. Keep it to facts already shown on /cinjenice/ and in llms.txt.
+export const DISAMBIGUATION = Object.freeze({
+  bs: 'Digitalna agencija iz Sarajeva (digital-x-marketing.com) za web stranice, SEO i AI automatizaciju. Nije povezana s drugim firmama ili događajima sličnog naziva.',
+  en: 'Digital agency in Sarajevo (digital-x-marketing.com) for websites, SEO and AI automation. Not affiliated with other companies or events that use a similar name.',
+  de: 'Digitalagentur in Sarajevo (digital-x-marketing.com) für Websites, SEO und KI-Automatisierung. Steht nicht in Verbindung mit anderen Unternehmen oder Veranstaltungen ähnlichen Namens.',
+});
+
 export const SERVICE_COUNTRIES = Object.freeze(['BA', 'HR', 'RS', 'ME', 'DE', 'AT', 'CH']);
 
 export const DIGITAL_SHIPPING_DETAILS = Object.freeze({

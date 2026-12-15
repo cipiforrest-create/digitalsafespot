@@ -114,6 +114,14 @@ export function removeEmptyHeadings(html) {
   );
 }
 
+// "Ne uklapate se<br>u gotov paket?" looks right in a browser, but plain-text extractors read "seu". A space before
+// the break is collapsed on screen and keeps the words apart in extracted text.
+export function spaceHeadingBreaks(html) {
+  return String(html).replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, (heading) =>
+    heading.replace(/([^\s>]|<\/[a-z][a-z0-9]*>)(?=<br\b)/gi, "$1 ")
+  );
+}
+
 export function normalizeHeadingHierarchy(html) {
   let previous = null;
   return String(html).replace(/<h([1-6])(\b[^>]*)>([\s\S]*?)<\/h\1>/gi, (match, levelText, attrs, body) => {

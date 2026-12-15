@@ -6,8 +6,8 @@ import {createRequire} from 'node:module';
 import {load} from 'cheerio';
 import {NOINDEX_PATHS,filterGscSitemap,removeHreflangLinks} from '../lib/gsc-indexing.mjs';
 import {enhanceServiceHtml,isServicePath,replaceLegacyServiceLinks,sourcePathForService} from '../lib/service-seo.mjs';
-import {addResponsiveImageCandidates,normalizeHeadingHierarchy,removeEmptyHeadings} from '../lib/site-seo.mjs';
-import {enhanceStructuredDataHtml} from '../lib/structured-data-fixes.mjs';
+import {addResponsiveImageCandidates,normalizeHeadingHierarchy,removeEmptyHeadings,spaceHeadingBreaks} from '../lib/site-seo.mjs';
+import {addEntityDisambiguation,enhanceStructuredDataHtml} from '../lib/structured-data-fixes.mjs';
 import {enhancePerformanceHtml} from '../lib/performance-html.mjs';
 import {enhanceSecondLayerHtml,shouldEnhanceSecondLayerPath} from '../lib/second-layer.mjs';
 import {isLegacyRedirectPath,localizeTrustLinks,movedPageEntries,movedPageTarget} from '../lib/routing-policy.mjs';
@@ -186,6 +186,8 @@ for(const file of htmlFiles('public')){
   const links=[['bs',pretty],['en',`/en${pretty}`],['de',`/de${pretty}`],['x-default',pretty]].map(([l,p])=>`<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('\n');
   html=html.replace(/<\/head>/i,`${links}\n</head>`);
  }
+ // Last, so translation keys above still match the source markup.
+ html=addEntityDisambiguation(spaceHeadingBreaks(html),prettyPath);
  if(html!==before)writeGeneratedFile(file,html);
 }
 console.log(`Published ${routes.length} canonical pages and updated sitemap.`);
