@@ -18,6 +18,7 @@ import {
   addResponsiveImageCandidates,
   enhanceSiteHtml,
   normalizeHeadingHierarchy,
+  spaceHeadingBreaks,
   removeEmptyHeadings,
   shouldEnhanceSitePath,
 } from "./lib/site-seo.mjs";
@@ -97,6 +98,7 @@ function finalizeHtml(html, pathname) {
   let enhanced = replaceLegacyServiceLinks(html);
   enhanced = removeEmptyHeadings(enhanced);
   enhanced = normalizeHeadingHierarchy(enhanced);
+  enhanced = spaceHeadingBreaks(enhanced);
   enhanced = addResponsiveImageCandidates(enhanced);
   enhanced = enhanceStructuredDataHtml(enhanced, pathname);
   enhanced = enhancePerformanceHtml(enhanced);

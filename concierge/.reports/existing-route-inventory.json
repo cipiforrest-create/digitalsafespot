@@ -1764,38 +1764,6 @@
     "schema": 1
   },
   {
-    "file": "./tools/previews/imgtool/crop.html",
-    "title": "",
-    "robots": "",
-    "h1": [],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/imgtool/patch.html",
-    "title": "",
-    "robots": "",
-    "h1": [],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/studio/option-a.html",
-    "title": "Silver Studio – opcija A (bogatiji prije/poslije)",
-    "robots": "",
-    "h1": [
-      "Ista ordinacija. Potpuno drugačiji utisak."
-    ],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/studio/option-b.html",
-    "title": "Silver Studio – opcija B (3D scena)",
-    "robots": "",
-    "h1": [
-      "Gledajte kako se stara stranica pretvara u novu."
-    ],
-    "schema": 0
-  },
-  {
     "file": "./uredjivacka-politika/index.html",
     "title": "Urednička politika, izvori i metodologija mjerenja | Digital X",
     "canonical": "https://digital-x-marketing.com/uredjivacka-politika/",
@@ -1962,6 +1930,16 @@
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "AI u maloj firmi: gdje umjetna inteligencija stvarno štedi vrijeme"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/cinematic-web-brzina-pristupacnost/index.html",
+    "title": "Cinematic web bez kazne: 4 problema s našeg sajta | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/cinematic-web-brzina-pristupacnost/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Cinematic web bez kazne za brzinu i pristupačnost: 4 problema koja smo našli na vlastitom sajtu"
     ],
     "schema": 1
   },
@@ -2216,6 +2194,26 @@
     "schema": 1
   },
   {
+    "file": "./znanje/premium-web-ili-smart-website-launch/index.html",
+    "title": "Web za 449 ili 499 KM: koji paket odabrati? | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/premium-web-ili-smart-website-launch/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za 449 ili 499 KM: Premium web prisustvo ili Smart Website Launch?"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/preusmjerenja-www-http-301-308/index.html",
+    "title": "WWW, HTTP i 301/308 preusmjerenja: provjera | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/preusmjerenja-www-http-301-308/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Koliko skokova do vaše početne stranice? WWW, HTTP i 301/308 preusmjerenja"
+    ],
+    "schema": 1
+  },
+  {
     "file": "./znanje/redizajn-web-stranice-bez-gubitka-seo/index.html",
     "title": "Redizajn web stranice bez gubitka SEO pozicija: 301 mapa i provjera | Digital X",
     "canonical": "https://digital-x-marketing.com/znanje/redizajn-web-stranice-bez-gubitka-seo/",
@@ -2262,6 +2260,16 @@
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Tehnički SEO audit u 15 minuta: 10 grešaka koje najčešće koče BiH web stranice"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/visejezicna-web-stranica-bih-dijaspora/index.html",
+    "title": "Web stranica na BS, EN i DE za BiH i dijasporu | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/visejezicna-web-stranica-bih-dijaspora/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Višejezična web stranica za BiH i dijasporu: kako smo postavili bosanski, engleski i njemački"
     ],
     "schema": 1
   },
