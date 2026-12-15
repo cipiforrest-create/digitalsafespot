@@ -102,3 +102,14 @@ for(const path of ['/en/','/en/growthos.html','/de/privatnost.html','/de/landing
   for(const sel of ['.nav-in .burger','.breadcrumbs','main h1']){const el=page.locator(sel).first();if(await el.count()&&await el.isVisible()){const b=await el.boundingBox();expect(b!.x+b!.width).toBeLessThanOrEqual(320);}}
  });
 }
+
+for(const [width,height] of [[320,568],[393,852],[740,360]])test(`the blog galaxy card stays below the header at ${width}x${height}`,async({page})=>{
+  await page.setViewportSize({width,height});await page.goto('/blog/');
+  await page.evaluate(()=>{const s=document.querySelector<HTMLElement>('.g-scroll')!,n=document.querySelectorAll('.g-panel').length;window.scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*2/(n-1),behavior:'instant'});});
+  const card=page.locator('.g-panel.is-active[data-stop="2"]');await expect(card).toBeVisible();
+  // Wait out the card's slide-in before measuring it.
+  await page.waitForTimeout(900);
+  const box=(await card.boundingBox())!,skip=(await page.locator('.g-skip').boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(76);
+  expect(box.y+box.height).toBeLessThanOrEqual(skip.y);
+});
