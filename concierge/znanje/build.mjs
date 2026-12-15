@@ -148,6 +148,10 @@ const guideImages = {
   'ai-recepcionar-i-automatizacija-upita': Z + 'cluster5-ai-receptionist-cover.webp',
   'ai-second-brain-baza-znanja-firme': Z + 'cluster5-second-brain-cover.webp',
   'ga4-consent-mode-v2-mjerenje-konverzija': Z + 'cluster5-ga4-consent-cover.webp',
+  'premium-web-ili-smart-website-launch': Z + 'cluster6-web-packages-cover.webp',
+  'cinematic-web-brzina-pristupacnost': Z + 'cluster6-cinematic-review-cover.webp',
+  'visejezicna-web-stranica-bih-dijaspora': Z + 'cluster6-multilingual-cover.webp',
+  'preusmjerenja-www-http-301-308': Z + 'cluster6-redirects-cover.webp',
 };
 const guideImage = g => { const src = guideImages[g.slug]; if (!src) throw new Error('No Blog card image for guide ' + g.slug); return src; };
 const galaxyHeadingStyle = 'color:var(--text);font-size:clamp(24px,2.4vw,32px);font-weight:400;line-height:1.14;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance';
