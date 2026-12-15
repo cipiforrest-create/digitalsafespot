@@ -1,6 +1,37 @@
 import {pageFromPath,previewPath,type PageId} from './routes';
 import {trackPage} from './dom';
 let navigation:AbortController|null=null;
+// A <main> swap leaves <head> alone, so styles only one page uses (shop.css, x-signal.css, the homepage's inline sheets)
+// must be exchanged with it: without shop.css the 3D shop fell back to its natural size and stretched phones to 1920px.
+// The homepage's inlined copies of the shared sheets are scoped to the homepage (integrate.mjs), so they never stand in for
+// the real files: inline styles are matched by their text, links by their address.
+type Sheet=HTMLLinkElement|HTMLStyleElement;
+const sheets=(head:ParentNode)=>[...head.querySelectorAll<Sheet>('link[rel="stylesheet"],style')];
+const sheetKey=(n:Sheet)=>n.tagName==='STYLE'?n.textContent||'':n.getAttribute('href')||'';
+// Only styles that came with the served page are ever removed; anything a script adds later (the consent banner) stays.
+const served=new Set<Sheet>(sheets(document.head));
+async function prepareStyles(next:Document,signal:AbortSignal){
+  const wanted=sheets(next.head),keep=new Set(wanted.map(sheetKey)),present=new Set(sheets(document.head).map(sheetKey));
+  // New sheets download with a media query that never matches, so the page being left is not restyled while they load.
+  const added=wanted.filter(n=>!present.has(sheetKey(n))).map(n=>{const node=document.importNode(n,true);return{node,media:node.getAttribute('media')};});
+  const discard=()=>added.forEach(({node})=>node.remove());
+  try{
+    await Promise.all(added.map(({node})=>new Promise<void>((resolve,reject)=>{
+      node.media='not all';
+      if(node.tagName!=='LINK'){document.head.append(node);resolve();return;}
+      const timer=setTimeout(()=>reject(new Error('Stylesheet timed out')),8000);
+      const done=(end:()=>void)=>()=>{clearTimeout(timer);end();};
+      node.addEventListener('load',done(resolve),{once:true});
+      node.addEventListener('error',done(()=>reject(new Error('Stylesheet unavailable'))),{once:true});
+      signal.addEventListener('abort',done(()=>reject(new DOMException('Aborted','AbortError'))),{once:true});
+      document.head.append(node);
+    })));
+  }catch(error){discard();throw error;}
+  return{discard,apply(){
+    for(const {node,media} of added){if(media===null)node.removeAttribute('media');else node.media=media;served.add(node);}
+    for(const node of served)if(!keep.has(sheetKey(node))){node.remove();served.delete(node);}
+  }};
+}
 export async function navigate(id:PageId,hash='',push=true):Promise<boolean>{
   if(document.querySelector('dialog[open]'))return false;
   const locale=document.documentElement.lang;const path=(locale==='en'||locale==='de'?`/${locale}`:'')+previewPath(id);navigation?.abort();const controller=new AbortController();navigation=controller;
@@ -21,7 +52,11 @@ export async function navigate(id:PageId,hash='',push=true):Promise<boolean>{
       next.querySelectorAll('script').forEach(n=>n.remove());
       // Crossfade the page swap where supported instead of a hard cut while the concierge keeps talking.
       // The swap runs once: if the browser is not rendering (a background tab), it falls back to a plain swap.
-      let swapped=false;const swap=()=>{if(swapped)return;swapped=true;document.querySelector('main#main')!.replaceWith(document.importNode(next,true));};
+      let styles:Awaited<ReturnType<typeof prepareStyles>>;
+      try{styles=await prepareStyles(doc,controller.signal);}
+      catch{if(controller.signal.aborted)return false;if(push)location.assign(path+hash);else location.replace(path+hash);return true;}
+      if(controller.signal.aborted){styles.discard();return false;}
+      let swapped=false;const swap=()=>{if(swapped)return;swapped=true;styles.apply();document.querySelector('main#main')!.replaceWith(document.importNode(next,true));};
       const start=(document as Document&{startViewTransition?:(update:()=>void)=>{updateCallbackDone:Promise<void>}}).startViewTransition;
       if(start&&document.visibilityState==='visible'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)await Promise.race([start.call(document,swap).updateCallbackDone.catch(()=>undefined),new Promise(resolve=>setTimeout(resolve,400))]);
       swap();
