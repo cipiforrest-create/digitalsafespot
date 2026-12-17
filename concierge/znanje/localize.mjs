@@ -245,6 +245,7 @@ export function publishLocalizedZnanje(localizedRoutes) {
         [`/${lang}/industrije/`, UI[lang].industries],
         [`/${lang}/usluge/seo-aeo-geo-cijena/`, lang === 'de' ? 'SEO-, GEO- & AEO-Preise' : 'SEO, GEO & AEO pricing'],
         [`/${lang}/usluge/lokalni-seo-sarajevo/`, lang === 'de' ? 'Lokales SEO Sarajevo' : 'Local SEO Sarajevo'],
+        [`/${lang}/usluge/digitalni-marketing-sarajevo/`, lang === 'de' ? 'Digitales Marketing Sarajevo' : 'Digital marketing Sarajevo'],
       ].map(([href, label]) => `<a class="text-link" href="${href}">${esc(label)} <span aria-hidden="true">↗</span></a>`).join('');
       $('#strategy').before(`<section class="visual-section deep-links" id="in-depth-guides"><h2>${heading}</h2><div class="service-links">${links}</div></section>`);
       writeGeneratedFile(blogFile, $.html());

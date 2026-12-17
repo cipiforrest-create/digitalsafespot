@@ -35,14 +35,11 @@
     "slashless_2023_spam_redirect_hops": 2
   },
   "verified_crawl_after_final_build": {
-    "total_html_files_in_public": 470,
-    "indexable_html_files": 367,
+    "total_html_files_in_public": 473,
+    "indexable_html_files": 370,
     "noindex_html_files": 103,
-    "sitemap_url_count": 349,
-    "homepage_html_bytes_local": 267249,
-    "images_missing_alt": 0,
-    "images_missing_width_height": 0,
-    "jsonld_blocks": 453,
+    "sitemap_url_count": 352,
+    "jsonld_blocks": 456,
     "jsonld_parse_errors": 0,
     "offer_schema_errors": 0,
     "stupska_bb_occurrences": 0,
@@ -50,9 +47,6 @@
     "sitemap_descriptions_over_160_chars_decoded": 0,
     "sitemap_noindex_leak": 0,
     "broken_or_non_reciprocal_hreflang_on_sitemap": 0,
-    "en_blog_links_to_znanje": 27,
-    "de_blog_links_to_znanje": 27,
-    "localized_znanje_zero_body_inlinks": 0,
     "preview_bs_en_de_noindex_count": 3,
     "preview_bs_en_de_hreflang_count": 0,
     "seo_intelligence_in_public": false

@@ -1329,6 +1329,22 @@ export const pageSections = {
         T('Nove funkcije i integracije izvan potvrđenog obima dogovaramo posebno. Ništa se ne radi ni ne naplaćuje prije vaše potvrde.', 'New features and integrations outside the confirmed scope are agreed separately. Nothing is built or charged before you confirm it.', 'Neue Funktionen und Integrationen außerhalb des bestätigten Umfangs vereinbaren wir gesondert. Ohne Ihre Bestätigung wird nichts umgesetzt oder berechnet.')],
     ],
   }],
+  'social-management': [{
+    id: 'paketi-i-obim',
+    eyebrow: T('MJESEČNI PAKETI I OBIM', 'MONTHLY PACKAGES AND SCOPE', 'MONATSPAKETE UND UMFANG'),
+    heading: T('Šta je uključeno u mjesečnu saradnju za mreže.', 'What is included in monthly social media work.', 'Was in der monatlichen Social-Media-Betreuung enthalten ist.'),
+    intro: T('Broj objava, snimanje i budžet za oglase potvrđujemo pisano prije početka. Ispod su objavljeni početni modeli.', 'We confirm post volume, filming logistics and any ad budget in writing before starting. Below are our published starting tiers.', 'Beitragszahl, Drehplanung und Werbebudget bestätigen wir vorab schriftlich. Unten stehen unsere veröffentlichten Einstiegsmodelle.'),
+    items: [
+      [T('Sistem sadržaja — od 249 KM mjesečno', 'Content System — from 249 KM a month', 'Content-System — ab 249 KM im Monat'),
+        T('Urednički plan, teme prema pitanjima kupaca, dizajn objava i kratkih Reels/TikTok formata, tekstovi, pregled prije objave i mjesečni izvještaj o upitima i posjeti.', 'Editorial plan, buyer-focused topics, branded post visuals and short Reels/TikTok formats, caption copy, pre-publishing approval and monthly reporting on enquiries and visits.', 'Redaktionsplan, kundennahe Themen, Design für Beiträge und Reels/TikTok-Formate, Texte, Freigabe vorab und Monatsbericht zu Anfragen und Besuchern.')],
+      [T('Kampanje za rast — od 249 KM mjesečno + budžet', 'Growth Campaigns — from 249 KM a month + budget', 'Wachstumskampagnen — ab 249 KM im Monat + Budget'),
+        T('Postavka i vođenje Meta (Instagram/Facebook) kampanja, testiranje kreativa i mjerenje upita. Budžet za oglase uplaćujete direktno Meti sa svog računa.', 'Setup and management of Meta (Instagram/Facebook) ad campaigns, creative testing and conversion tracking. You pay the ad spend directly to Meta from your own account.', 'Aufbau und Betreuung von Meta-Kampagnen (Instagram/Facebook), Kreativtests und Conversion-Messung. Das Werbebudget zahlen Sie direkt über Ihr Konto an Meta.')],
+      [T('Digitalni partner — od 899 KM mjesečno', 'Digital Partner — from 899 KM a month', 'Digital Partner — ab 899 KM im Monat'),
+        T('Povezano vođenje društvenih mreža, plaćenih kampanja, SEO/AEO/GEO vidljivosti i kontinuiranog unapređenja web stranice u jednom mjesečnom ritmu.', 'Coordinated management of social media, paid campaigns, SEO/AEO/GEO visibility and ongoing website conversion improvements in one monthly rhythm.', 'Koordinierte Betreuung von Social Media, bezahlten Kampagnen, SEO/AEO/GEO-Sichtbarkeit und fortlaufender Website-Optimierung in einem Monatsrhythmus.')],
+      [T('Šta potvrđujemo pisano prije početka', 'What we confirm in writing before starting', 'Was wir vor dem Start schriftlich bestätigen'),
+        T('Tačan mjesečni broj objava i Reels videa, ko snima sirovi materijal, dinamiku odobrenja i eventualne dodatne troškove produkcije potvrđujemo prije prvog rada. Ne obećavamo viralan doseg ni fiksni povrat na oglase.', 'Exact monthly post and Reels counts, raw footage responsibilities, approval schedules and any extra production costs are confirmed in writing before work begins. We never promise viral reach or guaranteed ROAS.', 'Die genaue Monatsanzahl an Beiträgen und Reels, Zuständigkeiten für Rohmaterial, Freigabeabläufe und eventuelle Zusatzkosten legen wir vorab schriftlich fest. Wir versprechen weder virale Reichweite noch garantierten ROAS.')],
+    ],
+  }],
 };
 
 // One line on each package page that points to the full service page.

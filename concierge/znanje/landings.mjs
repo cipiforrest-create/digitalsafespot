@@ -159,7 +159,40 @@ ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
       ['Treba li mi web stranica za lokalni SEO?', 'Profil može raditi i bez nje, ali stranica s posebnom stranicom za svaku uslugu pomaže Googleu da vas poveže s više pretraga i daje kupcu više razloga da vas izabere.'],
       ['Da li radite i lokalni SEO izvan Sarajeva?', 'Da, za firme u cijeloj BiH. Princip je isti, a sadržaj i podaci prilagođavaju se gradu i području koje firma pokriva.'],
     ],
-    related: [['/usluge/seo-aeo-geo/', 'SEO optimizacija Sarajevo, AEO i GEO'], ['/usluge/google-business-profile/', 'Google Business Profile optimizacija'], ['/znanje/sta-je-seo-optimizacija/', 'Šta je SEO optimizacija i koliko košta']],
+    related: [['/usluge/seo-aeo-geo/', 'SEO optimizacija Sarajevo, AEO i GEO'], ['/usluge/google-business-profile/', 'Google Business Profile optimizacija'], ['/usluge/digitalni-marketing-sarajevo/', 'Digitalni marketing Sarajevo'], ['/znanje/sta-je-seo-optimizacija/', 'Šta je SEO optimizacija i koliko košta']],
+  },
+  {
+    path: '/usluge/digitalni-marketing-sarajevo/',
+    crumbs: [['Usluge', '/usluge/'], ['Digitalni marketing Sarajevo', '/usluge/digitalni-marketing-sarajevo/']],
+    eyebrow: 'DIGITALNI MARKETING · SARAJEVO',
+    title: 'Digitalni marketing Sarajevo: web, SEO i oglasi | Digital X',
+    h1: 'Digitalni marketing u Sarajevu: web, SEO, oglasi i AI u jednom sistemu',
+    desc: 'Digitalni marketing u Sarajevu: web od 199 KM, SEO · GEO · AEO od 249 KM/mj, Google i Meta oglasi i AI automatizacija. Zatražite pisani plan.',
+    keywords: ['digitalni marketing sarajevo', 'digitalna agencija sarajevo', 'marketing agencija sarajevo', 'online marketing sarajevo', 'digitalni marketing bih'],
+    service: { name: 'Digitalni marketing Sarajevo', serviceType: 'Digital marketing agency', areaServed: [{ '@type': 'City', name: 'Sarajevo' }, { '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['SEO · GEO · AEO', 249, 'mjesečno'], ['Sistem sadržaja', 249, 'mjesečno'], ['Kampanje za rast', 249, 'mjesečno'], ['Digitalni partner', 899, 'mjesečno']] },
+    answer: 'Digitalni marketing u Sarajevu kod Digital X (Digital X d.o.o., Patriotske lige bb) spaja web stranicu (od 199 KM, 449 KM ili 499 KM), SEO · GEO · AEO (od 249 KM mjesečno), Google i Meta oglašavanje (od 249 KM mjesečno uz budžet), vođenje mreža (od 249 KM mjesečno) i AI automatizaciju (od 490 KM), ili cjelovito partnerstvo od 899 KM mjesečno.',
+    sections: [
+      ['Kanali i objavljene početne cijene', `<p>Umjesto odvojenih izvođača koji ne dijele podatke, spajamo web stranicu, pretragu, oglase i praćenje upita. Sve cijene ispod su objavljene početne vrijednosti u KM, a konačan obim potvrđujemo pisano prije početka.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Usluga / paket</th><th scope="col">Početna cijena</th><th scope="col">Glavni fokus</th></tr></thead><tbody>
+<tr><th scope="row">${a('/usluge/izrada-web-stranica/sarajevo/', 'Web stranice i Smart Website Launch')}</th><td>od 199 KM / 449 KM / 499 KM</td><td>Brza stranica, struktura ponude i konverzija upita</td></tr>
+<tr><th scope="row">${a('/usluge/seo-aeo-geo/', 'SEO · GEO · AEO')} i ${a('/usluge/lokalni-seo-sarajevo/', 'Lokalni SEO')}</th><td>od 249 KM mjesečno</td><td>Google pretraga, Google Business Profile i AI odgovori</td></tr>
+<tr><th scope="row">${a('/usluge/google-ads/', 'Google')} i ${a('/usluge/meta-ads/', 'Meta oglasi')}</th><td>od 249 KM mjesečno + budžet</td><td>Kampanje za upite i prodaju s mjerenjem konverzija</td></tr>
+<tr><th scope="row">${a('/usluge/drustvene-mreze/', 'Vođenje društvenih mreža')}</th><td>od 249 KM mjesečno</td><td>Plan objava, Reels/TikTok formati, vizual i izvještaj</td></tr>
+<tr><th scope="row">${a('/usluge/ai-automatizacija/', 'AI automatizacija i asistenti')}</th><td>od 490 KM</td><td>Prijem upita, podsjetnici, recenzije i povezivanje CRM-a</td></tr>
+<tr><th scope="row">${a('/shop/product/digital-partner/', 'Digitalni partner')}</th><td>od 899 KM mjesečno</td><td>Koordiniran web, SEO, oglasi i sadržaj za firme koje rastu</td></tr></tbody></table></div>`],
+      ['Lokalna izvedba u Sarajevu i stvarni projekti', `<p>Radimo za uslužne firme, ordinacije, klinike, restorane, hotele i web shopove iz Sarajeva i cijele BiH, kao i za izvozne firme usmjerene na DACH tržište. Sjedište nam je na adresi Patriotske lige bb, Sarajevo. Primjere stvarnih implementacija možete pregledati u studijama slučaja ${a('/projekti/eynna-hair/', 'EYNNA Hair')} i ${a('/projekti/star-parfimerija/', 'Star Parfimerija')}.</p>`],
+      ['Kako počinje saradnja bez skrivenih uslova', `<ol><li><strong>Provjera trenutnog stanja.</strong> Pregledamo postojeći sajt (ili pokrenemo besplatnu ${a('/usluge/x-signal/', 'X Signal analizu')}), Google Business profil i kanale koje već koristite.</li>
+<li><strong>Pisana ponuda s jasnim granicama.</strong> Navodimo koje su stavke uključene, šta nije uključeno (domena, hosting i novac za oglase koji uplaćujete direktno Googleu ili Meti sa svog naloga) i ko potvrđuje materijale prije objave.</li>
+<li><strong>Mjerenje upita i prodaje.</strong> Pratimo pozive, obrasce, poruke i pretrage u Search Consoleu i GA4 analitici kada je data saglasnost za mjerenje.</li></ol>`],
+      ['Šta ne obećavamo', `<p>Ne prodajemo garantovano prvo mjesto na Googleu, garantovan povrat na oglasni budžet niti izmišljene statistike rasta. Rezultat zavisi od ponude, tržišta, konkurencije i budžeta za oglase, dok mi garantujemo tehničku urednost, dogovoreni obim rada i iskren mjesečni izvještaj. Pregled svih paketa nalazi se na ${a('/cjenovnik/', 'cjenovniku')}.</p>`],
+    ],
+    faq: [
+      ['Koliko košta digitalni marketing za firmu u Sarajevu?', 'Mjesečne usluge (SEO · GEO · AEO, Sistem sadržaja ili Kampanje za rast) kreću od 249 KM mjesečno, jednokratne web izrade od 199 KM do 499 KM, a cjeloviti paket Digitalni partner od 899 KM mjesečno. Tačan obim potvrđujemo pisano prije početka.'],
+      ['Da li je budžet za Google i Meta oglase uključen u cijenu vođenja?', 'Ne. Usluga vođenja kampanja kreće od 249 KM mjesečno, dok budžet za same oglase uplaćujete direktno Googleu ili Meti sa vlastitog poslovnog računa.'],
+      ['Mogu li početi jednim kanalom prije punog partnerstva?', 'Da. Većina firmi prvo sredi web stranicu ili lokalni SEO i Google Business profil, pa tek onda dodaje plaćene kampanje ili AI automatizaciju.'],
+      ['Radite li samo s firmama iz Sarajeva?', 'Sjedište nam je u Sarajevu, ali radimo s firmama u cijeloj Bosni i Hercegovini, regiji i dijaspori (EN i DE tržišta).'],
+    ],
+    related: [['/usluge/lokalni-seo-sarajevo/', 'Lokalni SEO Sarajevo'], ['/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO cijene'], ['/usluge/izrada-web-stranica/sarajevo/', 'Izrada web stranica Sarajevo'], ['/cjenovnik/', 'Cjenovnik svih paketa']],
   },
   {
     path: '/industrije/stomatologija/',
@@ -701,7 +734,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
       ['Da li naplaćujete posebno za AEO i GEO uz klasični SEO?', 'Ne. AEO struktura odgovora i GEO provjerljivost entiteta dio su istog SEO · GEO · AEO paketa od 249 KM mjesečno, jer se grade na istim tehničkim temeljima.'],
       ['Mogu li prvo provjeriti sajt prije bilo kakve uplate?', 'Da. Pokrenite besplatnu X Signal analizu na /usluge/x-signal/ ili zatražite besplatne konsultacije kako bismo procijenili šta ima najveći povrat.'],
     ],
-    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/znanje/koliko-kosta-seo-optimizacija-bih/', 'Vodič: cijene SEO-a u BiH'], ['/usluge/x-signal/', 'Besplatna X Signal analiza']],
+    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/usluge/digitalni-marketing-sarajevo/', 'Digitalni marketing Sarajevo'], ['/znanje/koliko-kosta-seo-optimizacija-bih/', 'Vodič: cijene SEO-a u BiH'], ['/usluge/x-signal/', 'Besplatna X Signal analiza']],
   },
 ];
 
