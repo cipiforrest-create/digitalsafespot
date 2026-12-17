@@ -354,7 +354,6 @@ function enrichProductJsonLd(html, id, locale, pathname) {
           productID: meta.gmcId,
           category: categoryName,
           brand: { '@type': 'Brand', name: 'Digital X' },
-          audience: { '@type': 'BusinessAudience', audienceType: 'Small and Medium Businesses (B2B)' },
           additionalProperty: details,
           offers: locale === 'bs' ? bamOffer : [eurOffer, bamOffer],
         };

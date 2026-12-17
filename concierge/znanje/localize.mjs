@@ -177,12 +177,13 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
 
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [[u.home, `/${lang}/`], ...d.crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: origin + (p.startsWith(`/${lang}/`) ? p : `/${lang}${p}`) })) };
   const faqNode = d.faq?.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
+  const isoDateTime = d => (/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? `${d}T09:00:00+01:00` : String(d));
   const mainNode = entry.hub
     ? { '@type': 'CollectionPage', '@id': canonical + '#hub', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': origin + '/#organization' } }
     : entry.article
     ? { '@type': 'Article', '@id': canonical + '#article', headline: d.h1, description: d.desc, inLanguage: lang, datePublished: pubDate, dateModified: pubDate, wordCount: words, keywords: d.keywords.join(', '), mainEntityOfPage: canonical, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: `${origin}/${lang}/uredjivacka-politika/`, isPartOf: { '@id': origin + '/#website' } }
     : entry.profilePage
-    ? { '@type': 'ProfilePage', '@id': canonical + '#profile', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, mainEntity: { '@id': origin + '/#organization' } }
+    ? { '@type': 'ProfilePage', '@id': canonical + '#profile', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: isoDateTime(pubDate), isPartOf: { '@id': origin + '/#website' }, mainEntity: { '@id': origin + '/#organization' } }
     : entry.about
     ? { '@type': 'AboutPage', '@id': canonical + '#about', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' }, mainEntity: { '@id': origin + '/#organization' } }
     : { '@type': 'Service', '@id': canonical + '#service', name: d.serviceName, serviceType: entry.serviceType, description: d.desc, url: canonical, provider: { '@id': origin + '/#organization' }, areaServed: entry.areaServed, offers: entry.offers.map(([name, price, period]) => ({ '@type': 'Offer', name, url: canonical, price, priceCurrency: 'BAM', availability: 'https://schema.org/InStock', shippingDetails: digitalShipping, hasMerchantReturnPolicy: returnPolicy, ...(period ? { description: u.offerNote(period) } : {}) })) };

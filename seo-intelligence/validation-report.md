@@ -36,6 +36,8 @@ All six verification commands executed cleanly **after the final Phase B source 
 | Sitemap `<title>` > 65 decoded chars | Pass | `0` |
 | Sitemap `<meta description>` > 160 decoded chars | Pass | `0` |
 | `seo-intelligence/` excluded from `public/` | Pass | `false` (not published) |
+| `/tim/` (BS/EN/DE) `ProfilePage.dateModified` | Pass | `"2026-11-21T09:00:00+01:00"` (`validIso: true`) |
+| `Product.audience` / `BusinessAudience` (`39` SKUs) | Pass | `0` occurrences across `public/**/shop/product/*` |
 
 ---
 
