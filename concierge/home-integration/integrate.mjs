@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {transformSync} from 'esbuild';
 import {load} from 'cheerio';
 import {assistantSection, xCoreSection} from './home-v2.mjs';
 
@@ -36,7 +37,8 @@ export function integrateHome(html, content) {
     const style=$(el);
     const faces=[];
     const rules=style.text().replace(/@font-face\s*\{[^}]*\}/gi,face=>{faces.push(face);return '';});
-    style.text(faces.join('\n')+'\n@scope (:root) to (#dx-home > :not(.cinema-shell)) {\n'+rules+'\n}');
+    const scoped=faces.join('\n')+'\n@scope (:root) to (#dx-home > :not(.cinema-shell)) {\n'+rules+'\n}';
+    style.text(transformSync(scoped,{loader:'css',minify:true}).code);
 
   });
   $('head').append('<style>body{font-family:Inter,Arial,sans-serif}#mobile-menu:not([hidden]){display:grid;max-height:calc(100dvh - 96px);overflow:auto}</style>');
@@ -44,14 +46,17 @@ export function integrateHome(html, content) {
   const homeCss = readFileSync(new URL('../../assets/dx-home/home.css', import.meta.url), 'utf8').replaceAll('@scope (#dx-home) {','@scope (#dx-home) to (.cinema-shell) {');
   if (!homeCss.includes('@scope (#dx-home) to (.cinema-shell) {')) throw new Error('home.css scope se promijenio.');
   const flatCss = '@scope (#dx-home) to (.cinema-shell) {.journey--flat>.stage,.journey--flat #motion{display:none}.journey--flat .act{min-height:auto;scroll-margin-top:0;padding-block:clamp(56px,9svh,112px)}.journey--flat .act-copy{position:static}}';
-  $('head').append(`<style>${homeCss}${flatCss}</style><script type="module" src="/assets/dx-home/home.js"></script>`);
+  const minHomeCss = transformSync(`${homeCss}\n${flatCss}`, { loader: 'css', minify: true }).code;
+  $('head').append(`<style>${minHomeCss}</style><script type="module" src="/assets/dx-home/home.js"></script>`);
   // Hero from the X Signal mockup (assets/dx-home/hero-v2.css), X Core and the phone assistant; DX_HOME=0 builds without them.
   if (process.env.DX_HOME !== '0') {
     $('section.hero').first().addClass('hero-v2');
     // X Core (all sizes) and the digital assistant (phones only) follow the hero.
     $('section.hero').first().after(assistantSection() + xCoreSection());
-    for (const css of ['hero-v2.css', 'home-v2.css'])
-      $('head').append(`<style>${readFileSync(new URL(`../../assets/dx-home/${css}`, import.meta.url), 'utf8')}</style>`);
+    for (const css of ['hero-v2.css', 'home-v2.css']) {
+      const minV2 = transformSync(readFileSync(new URL(`../../assets/dx-home/${css}`, import.meta.url), 'utf8'), { loader: 'css', minify: true }).code;
+      $('head').append(`<style>${minV2}</style>`);
+    }
   }
   return $.html();
 }

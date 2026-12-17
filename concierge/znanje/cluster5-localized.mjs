@@ -8,7 +8,7 @@ export const cluster5Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['RAG AI Website Chatbot', '/en/znanje/ai-chatbot-rag-za-web-stranicu/']],
       eyebrow: 'GUIDE · AI ASSISTANTS & RAG',
-      title: 'RAG AI Website Chatbot: Accurate Answers Without Hallucinations | Digital X',
+      title: 'RAG AI Website Chatbot: Accurate Answers | Digital X',
       h1: 'RAG AI chatbot for websites: accurate answers from your approved documents without hallucinations',
       desc: 'How Retrieval-Augmented Generation (RAG) prevents AI chatbots from inventing prices or promises, with OWASP LLM security guardrails and human handoff.',
       keywords: ['rag ai chatbot', 'website ai assistant', 'prevent chatbot hallucinations', 'owasp llm security'],
@@ -30,7 +30,7 @@ export const cluster5Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['RAG KI-Chatbot für Websites', '/de/znanje/ai-chatbot-rag-za-web-stranicu/']],
       eyebrow: 'RATGEBER · KI-ASSISTENTEN & RAG',
-      title: 'RAG KI-Chatbot für Websites: Präzise Antworten ohne Halluzinationen | Digital X',
+      title: 'RAG KI-Chatbot für Websites ohne Fehler | Digital X',
       h1: 'RAG KI-Chatbot für Websites: verlässliche Antworten aus Ihren Dokumenten ohne Halluzinationen',
       desc: 'Wie Retrieval-Augmented Generation (RAG) erfundene Preise bei Website-Chatbots verhindert — inklusive OWASP-LLM-Schutz und Team-Übergabe.',
       keywords: ['rag ki chatbot', 'website ki assistent', 'chatbot ohne halluzinationen', 'owasp llm sicherheit'],
@@ -59,7 +59,7 @@ export const cluster5Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['AI Receptionist & Lead Automation', '/en/znanje/ai-recepcionar-i-automatizacija-upita/']],
       eyebrow: 'GUIDE · AI RECEPTIONIST & X LEAD DESK',
-      title: 'AI Receptionist & Lead Automation: Web, WhatsApp & CRM | Digital X',
+      title: 'AI Receptionist & Lead Automation (CRM) | Digital X',
       h1: 'AI receptionist and lead automation (X Lead Desk): connecting web, WhatsApp and CRM cleanly',
       desc: 'How an AI receptionist and X Lead Desk qualify inquiries 24/7, prevent duplicate CRM records and hand structured summaries to your team with human confirmation.',
       keywords: ['ai receptionist', 'lead automation', 'x lead desk', 'crm workflow automation'],
@@ -81,9 +81,9 @@ export const cluster5Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['KI-Rezeption & Anfrage-Automatisierung', '/de/znanje/ai-recepcionar-i-automatizacija-upita/']],
       eyebrow: 'RATGEBER · KI-REZEPTION & X LEAD DESK',
-      title: 'KI-Rezeption & Anfrage-Automatisierung: Web, WhatsApp & CRM | Digital X',
+      title: 'KI-Rezeption & CRM-Anfrage-Automatisierung | Digital X',
       h1: 'KI-Rezeption und Anfrage-Automatisierung (X Lead Desk): Web, WhatsApp und CRM sauber verbinden',
-      desc: 'Wie eine KI-Rezeption und X Lead Desk Anfragen rund um die Uhr qualifizieren, doppelte CRM-Einträge verhindern und strukturierte Zusammenfassungen ans Team übergeben.',
+      desc: 'Wie KI-Rezeption und X Lead Desk Anfragen 24/7 qualifizieren, doppelte CRM-Einträge vermeiden und saubere Zusammenfassungen ans Team übergeben.',
       keywords: ['ki rezeption', 'anfrage automatisierung', 'x lead desk', 'crm workflow automatisierung'],
       cover: {
         alt: 'KI-Rezeption und X Lead Desk Automatisierung: 24/7-Annahme, Qualifizierung, idempotenter CRM-Abgleich und Team-Freigabe',
@@ -110,7 +110,7 @@ export const cluster5Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['AI Second Brain for Businesses', '/en/znanje/ai-second-brain-baza-znanja-firme/']],
       eyebrow: 'GUIDE · AI SECOND BRAIN & KNOWLEDGE OS',
-      title: 'AI Second Brain for Businesses: Role-Gated Knowledge Base | Digital X',
+      title: 'AI Second Brain: Role-Gated Knowledge Base | Digital X',
       h1: 'AI Second Brain and internal knowledge base: organizing SOPs, offers and company docs safely',
       desc: 'How AI Second Brain OS separates public website assistants from private SOPs, proposals and internal procedures with role-based access and source citations.',
       keywords: ['ai second brain', 'internal knowledge base ai', 'business memory os', 'role based ai access'],
@@ -132,7 +132,7 @@ export const cluster5Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['AI Second Brain für Unternehmen', '/de/znanje/ai-second-brain-baza-znanja-firme/']],
       eyebrow: 'RATGEBER · AI SECOND BRAIN & WISSENS-OS',
-      title: 'AI Second Brain für Unternehmen: Interne Wissensbasis | Digital X',
+      title: 'AI Second Brain für Unternehmen: Wissen | Digital X',
       h1: 'AI Second Brain und interne Wissensbasis: SOPs, Angebote und Firmendokumente sicher organisieren',
       desc: 'Wie AI Second Brain OS öffentliche Website-Assistenten von internen SOPs, Angeboten und Prozessen trennt — mit Rollenrechten und Quellenangaben.',
       keywords: ['ai second brain', 'interne wissensbasis ki', 'unternehmensgedaechtnis ki', 'rollenbasierter ki zugriff'],
@@ -161,7 +161,7 @@ export const cluster5Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['GA4 & Consent Mode v2', '/en/znanje/ga4-consent-mode-v2-mjerenje-konverzija/']],
       eyebrow: 'GUIDE · GA4 & CONSENT MODE V2',
-      title: 'GA4 & Google Consent Mode v2: Conversion Tracking for BiH & EU | Digital X',
+      title: 'GA4 & Consent Mode v2: BiH & EU Tracking | Digital X',
       h1: 'GA4, Google Consent Mode v2 and real conversion tracking for BiH and DACH businesses',
       desc: 'How to configure GA4 key events and Google Consent Mode v2 for BiH and EU/DACH visitors: ad_storage, analytics_storage, ad_user_data and ad_personalization.',
       keywords: ['ga4 conversion tracking', 'google consent mode v2', 'gdpr analytics bosnia dach', 'ga4 key events'],
@@ -183,9 +183,9 @@ export const cluster5Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['GA4 & Consent Mode v2', '/de/znanje/ga4-consent-mode-v2-mjerenje-konverzija/']],
       eyebrow: 'RATGEBER · GA4 & CONSENT MODE V2',
-      title: 'GA4 & Google Consent Mode v2: Conversion-Tracking für BiH & EU | Digital X',
+      title: 'GA4 & Consent Mode v2: Tracking für BiH & EU | Digital X',
       h1: 'GA4, Google Consent Mode v2 und echtes Conversion-Tracking für BiH- und DACH-Unternehmen',
-      desc: 'Wie Sie GA4-Schlüsselereignisse und Google Consent Mode v2 für BiH- und EU-/DACH-Besucher einrichten: ad_storage, analytics_storage, ad_user_data und ad_personalization.',
+      desc: 'GA4-Schlüsselereignisse und Google Consent Mode v2 für BiH & EU/DACH einrichten: ad_storage, analytics_storage, ad_user_data und ad_personalization.',
       keywords: ['ga4 conversion tracking', 'google consent mode v2', 'dsgvo analytics bosnien dach', 'ga4 schluesselereignisse'],
       cover: {
         alt: 'GA4 und Google Consent Mode v2 Conversion-Tracking für BiH und EU: Einwilligung, Schlüsselereignisse und Attribution',

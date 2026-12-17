@@ -1,0 +1,30 @@
+canonical_url,locale,page_type,primary_intent,primary_keyword,secondary_keywords,title_post_fix_chars,desc_post_fix_chars,indexable_status
+/,bs,Homepage,Navigational / Local Agency,"digitalna agencija sarajevo","izrada web stranica sarajevo; digitalni marketing; ai automatizacija",58,152,index
+/en/,en,Homepage,Navigational / B2B Nearshore,"digital agency sarajevo","web design bosnia; seo aeo geo; ai automation",56,154,index
+/de/,de,Homepage,Navigational / DACH Nearshore,"digitalagentur sarajevo dach","webdesign bosnien; seo agentur; ki automatisierung",57,153,index
+/usluge/seo-aeo-geo/,bs,Service Page,Local & National Commercial,"seo optimizacija sarajevo","seo aeo geo; lokalni seo bih; ai vidljivost",57,155,index
+/usluge/seo-aeo-geo-cijena/,bs,Service Pricing,Commercial Investigation,"seo optimizacija cijena bih","aeo cijena; geo optimizacija cijena",52,149,index
+/usluge/lokalni-seo-sarajevo/,bs,Local Service Page,Local Commercial,"lokalni seo sarajevo","google mapa sarajevo; google business profile sarajevo",53,152,index
+/usluge/izrada-web-stranica/,bs,Service Page,Commercial,"izrada web stranica bih","izrada web stranica cijena; brza web stranica",58,153,index
+/usluge/izrada-web-stranica/sarajevo/,bs,Local Service Page,Local Commercial,"izrada web stranica sarajevo","web dizajn sarajevo; izrada sajta sarajevo",55,151,index
+/usluge/cinematic-web-stranice/,bs,Service Page,Commercial,"cinematic web stranice","3d web dizajn; scroll web stranica",56,152,index
+/en/usluge/cinematic-web-stranice/,en,Service Page,Commercial,"cinematic websites","3d scroll website design; interactive web agency",58,151,index
+/usluge/ai-automatizacija/,bs,Service Page,Commercial,"ai automatizacija poslovanja","automatizacija procesa sarajevo; workflow automatizacija",56,154,index
+/usluge/ai-chatbot-za-web-stranicu/,bs,Service Page,Commercial,"ai chatbot za web stranicu","ai asistent za firmu; whatsapp ai bot",55,151,index
+/usluge/ai-second-brain/,bs,Service Page,Commercial,"ai second brain za firme","privatna baza znanja firme; interni ai asistent",56,152,index
+/de/usluge/ai-second-brain/,de,Service Page,DACH B2B Commercial,"ai second brain unternehmen","wissenssilos auflösen ki; wissensdatenbank kmu",57,152,index
+/usluge/drustvene-mreze/,bs,Service Page,Commercial,"vođenje društvenih mreža sarajevo","upravljanje instagramom bih; content sistem",56,152,index
+/blog/vodjenje-drustvenih-mreza.html,bs,Editorial Guide,Commercial Investigation,"vođenje društvenih mreža cijena","šta uključuje vođenje mreža; cijena instagram marketinga",58,151,index
+/blog/koliko-kosta-web-stranica-bih.html,bs,Editorial Guide,Commercial Investigation,"koliko košta izrada web stranice u bih","cijena web stranice bih; web dizajn cijene",57,152,index
+/blog/landing-stranica-vodic.html,bs,Editorial Guide,Commercial Investigation,"izrada landing stranice cijena","landing stranica za oglase; cijena landing stranice",57,152,index
+/blog/ai-chatbot-vodic.html,bs,Editorial Guide,Commercial Investigation,"ai chatbot za firme cijena","ai chatbot za tvrtke; cijena chatbota",58,154,index
+/en/blog/ai-chatbot-vodic.html,en,Editorial Guide,Commercial Investigation,"ai chatbot for small business cost","24/7 lead capture chatbot pricing",58,150,index
+/blog/ai-automatizacija-vodic.html,bs,Editorial Guide,Commercial Investigation,"ai automatizacija poslovanja primjeri","cijena ai automatizacije; ušteda vremena ai",59,151,index
+/blog/aplikacije-po-mjeri.html,bs,Editorial Guide,Commercial Investigation,"aplikacije po mjeri za firme","izrada poslovne aplikacije; zamjena za excel",57,152,index
+/shop/,bs,Storefront Hub,Transactional,"digital marketing paketi cijene","web paketi bih; seo paketi; ai paketi",56,151,index
+/shop/product/landing-starter/,bs,Product SKU,Transactional,"landing starter paket 199 km","brza landing stranica bih",57,153,index
+/shop/product/site-care/,bs,Product SKU,Transactional,"održavanje web stranice cijena","site care 49 km; tehničko održavanje sajta",54,151,index
+/shop/product/smart-website-launch/,bs,Product SKU,Transactional,"smart website launch 499 km","cinematic web + ai asistent paket",55,152,index
+/ai-concierge-preview/,bs,Interactive App,Preview Sandbox (Noindex),"ai concierge live preview","",<=60,<=155,noindex
+/en/ai-concierge-preview/,en,Interactive App,Preview Sandbox (Noindex),"ai concierge live preview en","",<=60,<=155,noindex
+/de/ai-concierge-preview/,de,Interactive App,Preview Sandbox (Noindex),"ai concierge live preview de","",<=60,<=155,noindex

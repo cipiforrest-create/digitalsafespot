@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-17T13:36:00Z",
+  "domain": "https://digital-x-marketing.com",
+  "branch": "codex/search-growth-2026-11-28",
+  "data_provenance_notes": {
+    "static_crawl": "Verified local public/ HTML & XML crawl on 2026-12-15",
+    "live_browser_and_http": "Verified live HTTPS requests and Chromium headless QA on 2026-12-15 against production (pre-local-edit deployment)",
+    "historical_gsc": "Historical 3-month Web Text Search export & Indexing summary recorded in AUDIT_REPORT.md on 2026-11-27",
+    "ai_serp_sample": "14-prompt live web search / AI overview probe sample conducted 2026-12-15 (not platform-wide share)",
+    "unavailable": "Live GSC API, Live GA4 Data API, Google Business Profile API, Google Merchant Center API, PageSpeed/CrUX API, Ahrefs/Semrush backlink APIs"
+  },
+  "verified_crawl_baseline_before_local_edits": {
+    "total_html_files_in_public": 458,
+    "sitemap_url_count": 337,
+    "indexable_html_files": 357,
+    "noindex_html_files": 101,
+    "locales": {
+      "bs": { "html_files": 142, "sitemap_urls": 130 },
+      "en": { "html_files": 108, "sitemap_urls": 104 },
+      "de": { "html_files": 107, "sitemap_urls": 103 }
+    },
+    "jsonld_blocks": 359,
+    "jsonld_parse_errors": 0,
+    "offer_schema_errors": 0,
+    "images_missing_alt": 0,
+    "images_missing_width_height": 6,
+    "homepage_html_bytes_local": 256328,
+    "homepage_inline_style_bytes": 140288,
+    "homepage_jsonld_bytes": 25796,
+    "sitemap_titles_over_65_chars": 88,
+    "sitemap_descriptions_over_160_chars": 29,
+    "en_blog_links_to_znanje": 0,
+    "de_blog_links_to_znanje": 0,
+    "preview_en_de_noindex_leak": 2,
+    "slashless_2023_spam_redirect_hops": 2
+  },
+  "verified_crawl_after_final_build": {
+    "total_html_files_in_public": 470,
+    "indexable_html_files": 367,
+    "noindex_html_files": 103,
+    "sitemap_url_count": 349,
+    "homepage_html_bytes_local": 267249,
+    "images_missing_alt": 0,
+    "images_missing_width_height": 0,
+    "jsonld_blocks": 453,
+    "jsonld_parse_errors": 0,
+    "offer_schema_errors": 0,
+    "stupska_bb_occurrences": 0,
+    "sitemap_titles_over_65_chars_decoded": 0,
+    "sitemap_descriptions_over_160_chars_decoded": 0,
+    "sitemap_noindex_leak": 0,
+    "broken_or_non_reciprocal_hreflang_on_sitemap": 0,
+    "en_blog_links_to_znanje": 27,
+    "de_blog_links_to_znanje": 27,
+    "localized_znanje_zero_body_inlinks": 0,
+    "preview_bs_en_de_noindex_count": 3,
+    "preview_bs_en_de_hreflang_count": 0,
+    "seo_intelligence_in_public": false
+  },
+  "live_browser_baseline_2026_12_15": {
+    "homepage_desktop_1440x900": {
+      "html_transfer_bytes_live": 280843,
+      "console_errors": 0,
+      "csp_violations": 0,
+      "http_4xx_5xx_errors": 0,
+      "network_requests": 50,
+      "dom_content_loaded_ms_warm": 167,
+      "load_ms_warm": 1469,
+      "horizontal_overflow": false,
+      "h1_top_px": 158.7
+    },
+    "homepage_mobile_390x844": {
+      "horizontal_overflow": false,
+      "language_nav_tap_target_px_before": "27x27",
+      "language_nav_tap_target_css_after": "34x34"
+    },
+    "shop_desktop_1440x900": {
+      "console_errors": 0,
+      "dom_content_loaded_ms": 1835,
+      "load_ms": 2147,
+      "accessibility_note": "header nested inside main landmark"
+    },
+    "seo_aeo_geo_service_desktop_1440x900": {
+      "console_errors": 0,
+      "dom_content_loaded_ms": 3712,
+      "load_ms": 4009,
+      "primary_cta_top_px_before": 805
+    }
+  },
+  "historical_gsc_baseline_2026_11_27": {
+    "period": "3 months prior to 2026-11-27 (AUDIT_REPORT.md)",
+    "source": "AUDIT_REPORT.md (GSC Web Text Search export)",
+    "impressions": 5056,
+    "clicks": 56,
+    "weighted_ctr_percent": 1.11,
+    "indexing": {
+      "indexed": 325,
+      "not_indexed": 333,
+      "discovered_not_indexed": 211,
+      "page_with_redirect": 51,
+      "excluded_by_noindex": 40,
+      "crawled_not_indexed": 18,
+      "not_found_404": 5,
+      "duplicate_different_canonical": 4,
+      "alternate_page_proper_canonical": 4
+    },
+    "countries": {
+      "HR": { "impressions": 1548, "clicks": 2, "ctr_percent": 0.13, "avg_position": 32.07 },
+      "BA": { "impressions": 950, "clicks": 29, "ctr_percent": 3.05, "avg_position": 32.55 },
+      "RS": { "impressions": 655, "clicks": 1, "ctr_percent": 0.15, "avg_position": 48.15 },
+      "UK_US": { "impressions": 537, "clicks": 1, "ctr_percent": 0.19, "avg_position_uk_us": "29.1 / 18.85" },
+      "DACH": { "impressions": 319, "clicks": 7, "ctr_percent": 2.19, "avg_position": 27.99 }
+    },
+    "devices": {
+      "mobile": { "impressions": 1301, "clicks": 33, "ctr_percent": 2.54, "avg_position": 23.90 },
+      "desktop": { "impressions": 3722, "clicks": 23, "ctr_percent": 0.62, "avg_position": 35.26 }
+    }
+  },
+  "ai_search_visibility_sample_2026_12_15": {
+    "sample_disclaimer": "Observed 14-prompt live web search sample across BS/EN/DE; not platform-wide market share",
+    "branded_prompts_tested": 1,
+    "branded_mention_rate_percent": 100.0,
+    "branded_citation_rate_percent": 100.0,
+    "commercial_non_branded_prompts_tested": 13,
+    "commercial_brand_mention_count": 2,
+    "commercial_brand_mention_rate_percent": 15.4,
+    "commercial_citation_count": 5,
+    "commercial_citation_rate_percent": 38.5
+  },
+  "unavailable_integrations": [
+    "Google Search Console live API (recent 7d/28d/90d/6m/12m/YoY splits unavailable)",
+    "Google Analytics 4 Data API (organic sessions, engagement, conversion counts unavailable)",
+    "Google Business Profile live insights & review velocity",
+    "Google Merchant Center feed diagnostic status",
+    "CrUX real-user field Core Web Vitals & live Lighthouse JSON",
+    "External referring domain / backlink intelligence APIs",
+    "Exact monthly keyword search volume & CPC APIs"
+  ]
+}

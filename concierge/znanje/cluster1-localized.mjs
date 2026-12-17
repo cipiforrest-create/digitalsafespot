@@ -8,7 +8,7 @@ export const cluster1Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Google AI Overviews & Query Fan-Out', '/en/znanje/google-ai-overviews-kako-radi/']],
       eyebrow: 'GUIDE · AI SEARCH & QUERY FAN-OUT',
-      title: 'Google AI Overviews & AI Mode: How Sources Are Selected | Digital X',
+      title: 'Google AI Overviews & AI Mode: Sources | Digital X',
       h1: 'How Google AI Overviews and AI Mode select sources (and what query fan-out means)',
       desc: 'How Google AI Overviews and AI Mode decompose queries via query fan-out, official Google Search Central requirements and how to write 40–80 word passages.',
       keywords: ['google ai overviews', 'google ai mode', 'query fan out', 'aeo optimization', 'geo optimization'],
@@ -31,9 +31,9 @@ export const cluster1Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Google AI Overviews & Query Fan-Out', '/de/znanje/google-ai-overviews-kako-radi/']],
       eyebrow: 'RATGEBER · KI-SUCHE & QUERY FAN-OUT',
-      title: 'Google AI Overviews & AI Mode: Wie Quellen ausgewählt werden | Digital X',
+      title: 'Google AI Overviews & Quellenauswahl | Digital X',
       h1: 'Wie Google AI Overviews und AI Mode Quellen auswählen (Query Fan-Out)',
-      desc: 'Wie Google AI Overviews und AI Mode Suchanfragen per Query Fan-Out zerlegen, welche Google-Search-Central-Regeln gelten und wie 40–80-Wörter-Absätze funktionieren.',
+      desc: 'Wie Google AI Overviews und AI Mode Suchanfragen per Query Fan-Out zerlegen, welche Search-Central-Regeln gelten und wie 40–80-Wörter-Absätze wirken.',
       keywords: ['google ai overviews', 'google ai mode', 'query fan out', 'aeo optimierung', 'geo optimierung'],
       cover: {
         alt: 'Google AI Overviews und Query Fan-Out Architektur: Zerlegung einer Anfrage in Unteranfragen und 40–80-Wörter-Absätze',
@@ -61,7 +61,7 @@ export const cluster1Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Schema.org for AI Search 2026', '/en/znanje/schema-markup-za-ai-pretragu/']],
       eyebrow: 'GUIDE · STRUCTURED DATA 2026',
-      title: 'Schema.org for AI Search in 2026: Active vs. Retired Types | Digital X',
+      title: 'Schema.org for AI Search 2026: Guide | Digital X',
       h1: 'Schema.org for AI search in 2026: active entities, retired types and JSON-LD rules',
       desc: 'Which Schema.org types build trust in Google and AI search in 2026, the 7 types Google retired in June 2025 and how to link JSON-LD cleanly.',
       keywords: ['schema markup 2026', 'json-ld seo', 'deprecated schema 2025', 'organization localbusiness schema'],
@@ -84,9 +84,9 @@ export const cluster1Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Schema.org für KI-Suche 2026', '/de/znanje/schema-markup-za-ai-pretragu/']],
       eyebrow: 'RATGEBER · STRUKTURIERTE DATEN 2026',
-      title: 'Schema.org für KI-Suche 2026: Aktive vs. eingestellte Typen | Digital X',
+      title: 'Schema.org für KI-Suche 2026: Leitfaden | Digital X',
       h1: 'Schema.org für KI-Suche 2026: aktive Entitäten, eingestellte Typen und JSON-LD-Regeln',
-      desc: 'Welche Schema.org-Typen 2026 Vertrauen bei Google und KI-Systemen aufbauen, welche 7 Typen im Juni 2025 eingestellt wurden und wie JSON-LD sauber verknüpft wird.',
+      desc: 'Welche Schema.org-Typen 2026 Vertrauen bei Google und KI-Systemen schaffen, welche 7 Typen 2025 eingestellt wurden und wie JSON-LD verknüpft wird.',
       keywords: ['schema markup 2026', 'json-ld seo', 'eingestellte schema typen 2025', 'organization localbusiness schema'],
       cover: {
         alt: 'Schema.org-Entitätsgraph für 2026: Organization, LocalBusiness, Service, Offer, Article und ProfilePage über @id verknüpft',
@@ -114,7 +114,7 @@ export const cluster1Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Do You Need llms.txt?', '/en/znanje/llms-txt-sta-je-i-treba-li-vam/']],
       eyebrow: 'GUIDE · AI CRAWLERS & LLMS.TXT',
-      title: 'Do You Need llms.txt in 2026? Google, ChatGPT & Perplexity | Digital X',
+      title: 'Do You Need llms.txt in 2026? Guide | Digital X',
       h1: 'Do you need llms.txt in 2026: what Google, ChatGPT, Claude and Perplexity actually read',
       desc: 'What llms.txt is, why Google Search Central does not require it for AI Overviews, how to configure robots.txt for AI bots and when llms.txt helps.',
       keywords: ['llms.txt', 'llms-full.txt', 'robots.txt ai crawlers', 'gptbot oai-searchbot'],
@@ -137,7 +137,7 @@ export const cluster1Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Brauchen Sie llms.txt?', '/de/znanje/llms-txt-sta-je-i-treba-li-vam/']],
       eyebrow: 'RATGEBER · KI-CRAWLER & LLMS.TXT',
-      title: 'Brauchen Sie llms.txt 2026? Google, ChatGPT & Perplexity | Digital X',
+      title: 'Brauchen Sie llms.txt 2026? Leitfaden | Digital X',
       h1: 'Brauchen Sie llms.txt 2026: was Google, ChatGPT, Claude und Perplexity wirklich lesen',
       desc: 'Was llms.txt ist, warum Google Search Central es für AI Overviews nicht verlangt, wie robots.txt für KI-Bots konfiguriert wird und wann llms.txt hilft.',
       keywords: ['llms.txt', 'llms-full.txt', 'robots.txt ki crawler', 'gptbot oai-searchbot'],
@@ -167,9 +167,9 @@ export const cluster1Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Measuring AI Visibility', '/en/znanje/kako-mjeriti-ai-vidljivost/']],
       eyebrow: 'GUIDE · AI VISIBILITY MEASUREMENT',
-      title: 'How to Measure AI Visibility in ChatGPT & Perplexity | Digital X',
+      title: 'Measure AI Visibility in ChatGPT & AI | Digital X',
       h1: 'How to measure brand visibility in ChatGPT, Perplexity and Google AI Mode',
-      desc: 'Methodology for measuring AI visibility without fake scores: fixed 20–30 prompt tracking, mentions vs. citations, GSC + GA4 attribution and the 7-day Core Update rule.',
+      desc: 'Methodology for measuring AI visibility without fake scores: 20–30 prompt tracking, mentions vs. citations, GSC + GA4 and the 7-day Core Update rule.',
       keywords: ['measure ai visibility', 'ai visibility tracker', 'chatgpt citation tracking', 'google ai mode analytics'],
       cover: {
         alt: 'Measuring AI visibility without fake guarantees: 20–30 fixed prompts across Google AI Mode, ChatGPT, Perplexity and Gemini',

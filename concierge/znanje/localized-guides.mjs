@@ -12,7 +12,7 @@ export const localizedGuides = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['SEO, AEO and GEO', '/en/znanje/seo-aeo-geo-razlika/']],
       eyebrow: 'GUIDE · AI SEARCH & VISIBILITY',
-      title: 'SEO, AEO and GEO: The Difference and How to Appear in AI Answers | Digital X',
+      title: 'SEO, AEO & GEO: Difference & AI Search | Digital X',
       h1: 'SEO, AEO and GEO: what is the difference and what does your business need',
       desc: 'What SEO, AEO and GEO mean, how Google AI Overviews, ChatGPT and Perplexity select sources, and practical steps grounded in Google Search Central.',
       keywords: ['seo aeo geo difference', 'answer engine optimization', 'generative engine optimization', 'google ai mode seo'],
@@ -30,7 +30,7 @@ export const localizedGuides = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['SEO, AEO und GEO', '/de/znanje/seo-aeo-geo-razlika/']],
       eyebrow: 'RATGEBER · KI-SUCHE & SICHTBARKEIT',
-      title: 'SEO, AEO und GEO: Unterschied und Sichtbarkeit in KI-Antworten | Digital X',
+      title: 'SEO, AEO & GEO: Unterschied & KI-Suche | Digital X',
       h1: 'SEO, AEO und GEO: worin liegt der Unterschied und was braucht Ihr Unternehmen',
       desc: 'Was SEO, AEO und GEO bedeuten, wie Google AI Overviews, ChatGPT und Perplexity Quellen auswählen und welche Schritte laut Google Search Central zählen.',
       keywords: ['seo aeo geo unterschied', 'answer engine optimization', 'generative engine optimization', 'google ai mode seo'],
@@ -52,7 +52,7 @@ export const localizedGuides = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['X Signal 2026 benchmark', '/en/znanje/ai-spremnost-web-stranica-bih-2026/']],
       eyebrow: 'BENCHMARK · AI SEARCH READINESS 2026',
-      title: 'X Signal 2026 Benchmark: Technical & AI Search Readiness | Digital X',
+      title: 'X Signal 2026: AI Search Readiness | Digital X',
       h1: 'X Signal 2026 benchmark: what actually drives visibility in Google AI Mode and LLMs',
       desc: 'Empirical 2026 benchmark and X Signal methodology: Google Search Central AI Features rules, KDD 2024 GEO-bench findings, Core Web Vitals and 18-point checks.',
       keywords: ['ai search readiness benchmark', 'google ai overviews requirements', 'geo benchmark 2026', 'x signal audit'],
@@ -70,7 +70,7 @@ export const localizedGuides = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['X Signal 2026 Benchmark', '/de/znanje/ai-spremnost-web-stranica-bih-2026/']],
       eyebrow: 'BENCHMARK · KI-SUCHE 2026',
-      title: 'X Signal 2026 Benchmark: Technische & KI-Bereitschaft von Websites | Digital X',
+      title: 'X Signal 2026: KI-Bereitschaft Benchmark | Digital X',
       h1: 'X Signal 2026 Benchmark: was Sichtbarkeit in Google AI Mode und LLMs wirklich bestimmt',
       desc: 'Empirischer Benchmark und X Signal Methodik 2026: Google Search Central Regeln für AI Overviews, KDD-2024-GEO-Ergebnisse und Core Web Vitals.',
       keywords: ['ki suche benchmark 2026', 'google ai overviews anforderungen', 'geo benchmark', 'x signal analyse'],
@@ -92,7 +92,7 @@ export const localizedGuides = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['SEO pricing in BiH', '/en/znanje/koliko-kosta-seo-optimizacija-bih/']],
       eyebrow: 'GUIDE · SEO, AEO & GEO PRICING',
-      title: 'How Much Does SEO, AEO & GEO Cost in Bosnia (2026/2027) | Digital X',
+      title: 'SEO, AEO & GEO Cost in Bosnia (2026) | Digital X',
       h1: 'How much does SEO, AEO and GEO cost in Bosnia: realistic ranges and deliverables',
       desc: 'Realistic SEO, AEO and GEO pricing in Bosnia and Herzegovina: from 249 KM to 1,500+ KM/month, what is included and how to spot weak offers.',
       keywords: ['seo cost bosnia', 'seo pricing sarajevo', 'aeo geo pricing', 'seo agency bosnia'],
@@ -160,7 +160,7 @@ export const localizedGuides = [
     en: {
       crumbs: [['Industries', '/en/industrije/'], ['Dental clinics', '/en/industrije/stomatologija/']],
       eyebrow: 'INDUSTRIES · DENTAL CLINICS',
-      title: 'Website for Dental Clinics: Trust Before the First Call | Digital X',
+      title: 'Websites for Dental Clinics (From €230) | Digital X',
       h1: 'Website for dental clinics: build patient trust before the first call',
       desc: 'Websites and local SEO for dental clinics in BiH and DACH: treatments, doctors, location, reviews and easy booking. Cinematic web with AI assistant 499 KM.',
       keywords: ['dental clinic website', 'dentist marketing sarajevo', 'dental seo'],

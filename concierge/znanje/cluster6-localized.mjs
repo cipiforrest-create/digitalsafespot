@@ -144,9 +144,9 @@ ${table(['Szenario', 'Berechnung', 'Erstes Jahr'], [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Cinematic websites without the penalty', '/en/znanje/cinematic-web-brzina-pristupacnost/']],
       eyebrow: 'GUIDE · CINEMATIC WEB & ACCESSIBILITY',
-      title: 'Cinematic Websites Without the Penalty: 4 Issues We Fixed | Digital X',
+      title: 'Cinematic Websites: 4 Speed & A11y Fixes | Digital X',
       h1: 'Cinematic websites without a speed or accessibility penalty: four issues we found on our own site',
-      desc: 'We reviewed our own cinematic website: two pause buttons that did not work together, reduced motion, Save-Data and caching. What we fixed and how to check yours.',
+      desc: 'We audited our cinematic website: two separate pause buttons, reduced motion, Save-Data and caching. What we fixed and how to test yours.',
       keywords: ['cinematic website', 'website animation performance', 'prefers-reduced-motion', 'save-data', 'wcag pause animation'],
       cover: {
         alt: 'The digital-x-marketing.com homepage with its cinematic scene, screenshot of the live site',
@@ -199,9 +199,9 @@ ${table(['File', 'Size', 'Cache-Control (live)', 'Repeat visit'], [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Cinematic Websites ohne Nachteile', '/de/znanje/cinematic-web-brzina-pristupacnost/']],
       eyebrow: 'RATGEBER · CINEMATIC WEB & BARRIEREFREIHEIT',
-      title: 'Cinematic Websites ohne Nachteile: 4 behobene Probleme | Digital X',
+      title: 'Cinematic Websites: 4 Tempo- & A11y-Fixes | Digital X',
       h1: 'Cinematic Websites ohne Einbußen bei Tempo und Barrierefreiheit: vier Probleme auf unserer eigenen Website',
-      desc: 'Wir haben unsere eigene Cinematic Website geprüft: zwei Pausen ohne Zusammenspiel, Reduced Motion, Save-Data und Caching. Was wir behoben haben und wie Sie prüfen.',
+      desc: 'Audit unserer Cinematic Website: zwei Pausen ohne Zusammenspiel, Reduced Motion, Save-Data und Caching. Was wir behoben haben und wie Sie prüfen.',
       keywords: ['cinematic website', 'animationen und ladezeit', 'prefers-reduced-motion', 'save-data', 'wcag animation pausieren'],
       cover: {
         alt: 'Die Startseite von digital-x-marketing.com mit ihrer cinematischen Szene, Screenshot der Live-Website',
@@ -261,9 +261,9 @@ ${table(['Datei', 'Größe', 'Cache-Control (live)', 'Wiederholter Besuch'], [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Multilingual website for the diaspora', '/en/znanje/visejezicna-web-stranica-bih-dijaspora/']],
       eyebrow: 'GUIDE · MULTILINGUAL WEBSITES',
-      title: 'Multilingual Website for Bosnia and the Diaspora (BS, EN, DE) | Digital X',
+      title: 'Multilingual Website for BiH & Diaspora | Digital X',
       h1: 'A multilingual website for Bosnia and the diaspora: how we set up Bosnian, English and German',
-      desc: 'How a Bosnian business can run a site in Bosnian, English and German: separate URLs, hreflang, prices in KM and EUR, translation review and what to translate first.',
+      desc: 'How a BiH business runs a site in Bosnian, English and German: separate URLs, hreflang, KM/EUR pricing, translation review and what to translate first.',
       keywords: ['multilingual website', 'website for diaspora customers', 'hreflang bs en de', 'german website bosnian business', 'prices in km and eur'],
       cover: {
         alt: 'German version of the digital-x-marketing.com homepage, screenshot of the live /de/ page',
@@ -326,7 +326,7 @@ ${table(['In Bosnian', 'In English', 'In German'], [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Mehrsprachige Website für die Diaspora', '/de/znanje/visejezicna-web-stranica-bih-dijaspora/']],
       eyebrow: 'RATGEBER · MEHRSPRACHIGE WEBSITES',
-      title: 'Mehrsprachige Website für Bosnien und die Diaspora (BS, EN, DE) | Digital X',
+      title: 'Mehrsprachige Website: BiH & Diaspora | Digital X',
       h1: 'Mehrsprachige Website für Bosnien und die Diaspora: wie wir Bosnisch, Englisch und Deutsch aufgesetzt haben',
       desc: 'Wie ein Unternehmen aus Bosnien eine Website auf Bosnisch, Englisch und Deutsch betreibt: eigene URLs, hreflang, Preise in KM und EUR, Übersetzungsprüfung.',
       keywords: ['mehrsprachige website', 'website für diaspora kunden', 'hreflang bs en de', 'deutsche website bosnisches unternehmen', 'preise in km und eur'],
@@ -461,9 +461,9 @@ curl -sIL https://your-domain.com</code></pre>
     de: {
       crumbs: [['Blog', '/de/blog/'], ['www, HTTP und 301/308-Weiterleitungen', '/de/znanje/preusmjerenja-www-http-301-308/']],
       eyebrow: 'RATGEBER · TECHNISCHES SEO',
-      title: 'www, HTTP und 301/308-Weiterleitungen: Wie viele Hops? | Digital X',
+      title: 'www, HTTP & 301/308-Weiterleitungen: Hops | Digital X',
       h1: 'Wie viele Sprünge bis zu Ihrer Startseite? www, HTTP und 301/308-Weiterleitungen',
-      desc: 'Wir haben Weiterleitungen auf unserer eigenen Domain gemessen: 0, 1 oder 2 Sprünge und 308 statt 301. Was das für Google bedeutet und wie Sie in fünf Minuten prüfen.',
+      desc: 'Weiterleitungen auf eigener Domain gemessen: 0, 1 oder 2 Sprünge und 308 statt 301. Was das für Google bedeutet und wie Sie es prüfen.',
       keywords: ['301 vs 308 weiterleitung', 'www zu https weiterleitung', 'weiterleitungskette seo', 'weiterleitungen prüfen', 'canonical domain'],
       cover: {
         alt: 'Weiterleitungskette von http://www zur https-Adresse ohne www, als Folge von Sprüngen dargestellt',

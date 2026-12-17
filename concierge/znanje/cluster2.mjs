@@ -3,7 +3,7 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const cluster2Guides = [
   {
     slug: 'google-business-profile-verifikacija-bih', cluster: 'seo', stage: 'pronadjen', minutes: 7, published: '2026-11-22',
-    title: 'Google Business Profile verifikacija i suspenzija u BiH: kako riješiti',
+    title: 'Google Business Profile verifikacija i suspenzija',
     h1: 'Google Business Profile verifikacija i suspenzija u BiH: koraci za odobrenje profila',
     desc: 'Kako proći Google Business Profile video verifikaciju u BiH, razlika između lokacije i service-area profila i kako riješiti suspenziju bez gubitka recenzija.',
     keywords: ['google business profile verifikacija bih', 'google mapa suspenzija', 'google moj biznis sarajevo', 'lokalni seo bih'],
@@ -32,7 +32,7 @@ export const cluster2Guides = [
   },
   {
     slug: 'lokalni-seo-vise-gradova-bih', cluster: 'seo', stage: 'pronadjen', minutes: 6, published: '2026-11-22',
-    title: 'Lokalni SEO za više gradova u BiH bez doorway stranica',
+    title: 'Lokalni SEO za više gradova bez doorway stranica',
     h1: 'Lokalni SEO za više gradova u BiH: kako rangirati bez doorway spam rizika',
     desc: 'Kako firme u BiH mogu pokriti Sarajevo, Banju Luku, Mostar, Tuzlu i Zenicu bez tankih doorway stranica koje krše Google Spam Policies.',
     keywords: ['lokalni seo vise gradova', 'doorway stranice google', 'seo sarajevo banja luka mostar', 'areaserved schema'],
@@ -62,7 +62,7 @@ export const cluster2Guides = [
   },
   {
     slug: 'google-recenzije-i-ai-preporuke', cluster: 'seo', stage: 'privuci', minutes: 6, published: '2026-11-22',
-    title: 'Google recenzije, Maps i AI preporuke: kako tekst recenzija utiče na upite',
+    title: 'Google recenzije, Maps i AI preporuke u 2026',
     h1: 'Kako Google recenzije utiču na Google Maps i AI preporuke u 2026.',
     desc: 'Zašto tekst recenzije, svježina i odgovori vlasnika vrijede više od same ocjene 5.0 na Google Mapama i u AI odgovorima, te kako ih prikupljati po pravilima.',
     keywords: ['google recenzije seo', 'google maps recenzije bih', 'ai preporuke recenzije', 'sistem recenzija'],
@@ -89,9 +89,9 @@ export const cluster2Guides = [
   },
   {
     slug: 'tehnicki-seo-audit-checklist', cluster: 'seo', stage: 'mjeriti', minutes: 8, published: '2026-11-22',
-    title: 'Tehnički SEO audit u 15 minuta: 10 grešaka na BiH sajtovima',
+    title: 'Tehnički SEO audit: 10 grešaka na BiH sajtovima',
     h1: 'Tehnički SEO audit u 15 minuta: 10 grešaka koje najčešće koče BiH web stranice',
-    desc: 'Praktična 10-tačkasta provjera zasnovana na X Signal analizi 78 javnih BiH poslovnih sajtova: H1 greške (56,4%), nedostatak entity scheme (50%) i max-snippet:-1.',
+    desc: '10-tačkasta provjera iz X Signal analize 78 BiH sajtova: H1 greške (56,4%), nedostatak entity scheme (50%) i max-snippet:-1.',
     keywords: ['tehnicki seo audit', 'seo provjera sajta bih', 'x signal analiza', 'seo greske web stranica'],
     cover: {
       alt: 'Tehnički SEO audit u 15 minuta: 10 najčešćih grešaka na 78 analiziranih BiH poslovnih web stranica',

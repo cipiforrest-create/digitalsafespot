@@ -3,7 +3,7 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const cluster3Guides = [
   {
     slug: 'core-web-vitals-optimizacija-brzine', cluster: 'web', stage: 'izgraditi', minutes: 7, published: '2026-11-23',
-    title: 'Core Web Vitals i optimizacija brzine sajta u 2026: LCP, INP i CLS',
+    title: 'Core Web Vitals 2026: LCP, INP i brzina sajta',
     h1: 'Core Web Vitals i optimizacija brzine web stranice: kako postići LCP ≤ 2,5 s, INP < 200 ms i CLS < 0,1',
     desc: 'Šta su Core Web Vitals (LCP, INP, CLS) u 2026, zašto je INP zamijenio FID, koji su najčešći uzroci sporog sajta u BiH i kako ih riješiti bez redizajna.',
     keywords: ['core web vitals', 'optimizacija brzine sajta', 'lcp inp cls', 'brzina web stranice bih', 'pagespeed optimizacija'],
@@ -33,9 +33,9 @@ export const cluster3Guides = [
   },
   {
     slug: 'redizajn-web-stranice-bez-gubitka-seo', cluster: 'web', stage: 'izgraditi', minutes: 7, published: '2026-11-23',
-    title: 'Redizajn web stranice bez gubitka SEO pozicija: 301 mapa i provjera',
+    title: 'Redizajn web stranice bez gubitka SEO pozicija',
     h1: 'Redizajn web stranice bez gubitka Google pozicija i prometa: kompletan protokol',
-    desc: 'Kako uraditi redizajn web stranice bez pada posjeta: popis postojećih URL-ova, 301 preusmjerenja u jednom skoku, staging noindex zaštita i Search Console provjera.',
+    desc: 'Kako uraditi redizajn web stranice bez pada posjeta: popis URL-ova, 301 preusmjerenja u jednom skoku, staging noindex i Search Console provjera.',
     keywords: ['redizajn web stranice seo', '301 preusmjerenja redizajn', 'migracija sajta bez gubitka pozicija', 'redizajn sajta cijena bih'],
     cover: {
       alt: 'Redizajn web stranice bez gubitka SEO pozicija: 301 mapa preusmjerenja, kanonski URL-ovi i staging zaštita',
@@ -68,9 +68,9 @@ export const cluster3Guides = [
   },
   {
     slug: 'web-shop-placanje-dostava-bih', cluster: 'shop', stage: 'izgraditi', minutes: 7, published: '2026-11-23',
-    title: 'Web shop plaćanje i dostava u BiH: kartice, pouzeće i povrat',
+    title: 'Web shop plaćanje i dostava: kartice i pouzeće',
     h1: 'Plaćanje i dostava u web shopu u BiH: kartično plaćanje, pouzeće, kuriri i pravila povrata',
-    desc: 'Kako povezati kartično plaćanje i pouzeće u BiH web shopu, prikazati cijenu dostave bez napuštanja korpe i podesiti OfferShippingDetails i MerchantReturnPolicy schemu.',
+    desc: 'Kako spojiti kartice i pouzeće u BiH web shopu, prikazati dostavu bez napuštanja korpe i podesiti OfferShippingDetails i MerchantReturnPolicy.',
     keywords: ['web shop placanje bih', 'karticno placanje bih', 'pouzece web shop', 'dostava web shop bih', 'merchantreturnpolicy schema'],
     cover: {
       alt: 'Plaćanje i dostava u BiH web shopu: kartični procesor, pouzeće, kurirske službe i MerchantReturnPolicy schema',
@@ -100,7 +100,7 @@ export const cluster3Guides = [
   },
   {
     slug: 'konverzija-web-stranice-cro-vodic', cluster: 'shop', stage: 'privuci', minutes: 6, published: '2026-11-23',
-    title: 'Optimizacija konverzije (CRO): zašto posjetioci ne šalju upit',
+    title: 'CRO optimizacija: zašto posjetioci ne šalju upit',
     h1: 'Optimizacija konverzije web stranice (CRO): kako pretvoriti postojeće posjete u upite i narudžbe',
     desc: 'Praktični CRO vodič za firme u BiH: zašto sajt ima posjete bez upita, kako srediti prvi ekran, cijene, mobilne forme, WhatsApp/AI predaju i GA4 mjerenje.',
     keywords: ['optimizacija konverzije', 'cro vodic', 'zasto sajt nema upite', 'landing stranica konverzija', 'x convert'],

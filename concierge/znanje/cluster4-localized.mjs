@@ -8,7 +8,7 @@ export const cluster4Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Google Ads Search vs. Performance Max', '/en/znanje/google-ads-search-vs-performance-max-bih/']],
       eyebrow: 'GUIDE · GOOGLE ADS & LEAD QUALITY',
-      title: 'Google Ads Search vs. Performance Max in BiH: Which Converts Better | Digital X',
+      title: 'Google Ads Search vs. Performance Max BiH | Digital X',
       h1: 'Google Ads Search vs. Performance Max: which campaign brings higher-quality leads in BiH',
       desc: 'Comparing Google Search and Performance Max campaigns for BiH and DACH businesses: keyword control, negative lists, geo-fencing and lead quality protection.',
       keywords: ['google ads search vs performance max', 'google ads bosnia', 'performance max lead quality', 'google ads sarajevo'],
@@ -30,7 +30,7 @@ export const cluster4Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Google Ads Search vs. Performance Max', '/de/znanje/google-ads-search-vs-performance-max-bih/']],
       eyebrow: 'RATGEBER · GOOGLE ADS & LEAD-QUALITÄT',
-      title: 'Google Ads Search vs. Performance Max in BiH: Was besser konvertiert | Digital X',
+      title: 'Google Ads Search vs. Performance Max BiH | Digital X',
       h1: 'Google Ads Search vs. Performance Max: welche Kampagne in BiH bessere Anfragen liefert',
       desc: 'Vergleich von Google Search und Performance Max für Unternehmen in BiH und DACH: Keyword-Kontrolle, Ausschlusslisten, Geo-Targeting und Lead-Qualität.',
       keywords: ['google ads search vs performance max', 'google ads bosnien', 'performance max lead qualitaet', 'google ads sarajevo'],
@@ -59,7 +59,7 @@ export const cluster4Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Meta Ads Creative & Testing', '/en/znanje/meta-oglasi-kreativa-i-testiranje/']],
       eyebrow: 'GUIDE · META ADS & CREATIVE TESTING',
-      title: 'Meta Ads Creative & Testing in 2026: Lower Cost Per Lead | Digital X',
+      title: 'Meta Ads Creative Testing (2026 Guide) | Digital X',
       h1: 'Meta Ads creative and testing structure: how to lower cost per inquiry on Instagram and Facebook',
       desc: 'Why creative drives targeting on Meta in 2026, how to test 3–5 distinct angles without resetting learning and how to pair Meta CAPI with landing pages.',
       keywords: ['meta ads creative testing', 'instagram ads cost per lead', 'facebook ads strategy 2026', 'meta capi'],
@@ -81,7 +81,7 @@ export const cluster4Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Meta Ads Creatives & Testing', '/de/znanje/meta-oglasi-kreativa-i-testiranje/']],
       eyebrow: 'RATGEBER · META ADS & CREATIVE-TESTING',
-      title: 'Meta Ads Creatives & Testing 2026: Günstigere Anfragen | Digital X',
+      title: 'Meta Ads Creatives & Testing 2026 | Digital X',
       h1: 'Meta Ads Creatives und Teststruktur: wie Sie den Preis pro Anfrage auf Instagram und Facebook senken',
       desc: 'Warum das Creative 2026 das wichtigste Targeting auf Meta ist, wie Sie 3–5 Blickwinkel ohne Lernphasen-Reset testen und Meta CAPI mit Landingpages verbinden.',
       keywords: ['meta ads creatives testen', 'instagram werbung kosten pro anfrage', 'facebook ads strategie 2026', 'meta capi'],
@@ -110,7 +110,7 @@ export const cluster4Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Short-Form Video & Content Day', '/en/znanje/kratki-video-reels-tiktok-produkcija/']],
       eyebrow: 'GUIDE · SHORT-FORM VIDEO & CONTENT DAY',
-      title: 'Short-Form Video (Reels, TikTok, Shorts): One-Day Production | Digital X',
+      title: 'Short-Form Video: One-Day Production | Digital X',
       h1: 'Short-form video for businesses: filming a month of Reels and TikTok clips in one Content Day',
       desc: 'How to run a monthly Content Day for Instagram Reels, TikTok and YouTube Shorts: 3-second visual hooks, silent-first captions and Meta Ads creative reuse.',
       keywords: ['short form video production', 'reels tiktok business', 'content day workflow', 'product video'],
@@ -132,7 +132,7 @@ export const cluster4Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Kurzvideos & Content Day', '/de/znanje/kratki-video-reels-tiktok-produkcija/']],
       eyebrow: 'RATGEBER · KURZVIDEOS & CONTENT DAY',
-      title: 'Kurzvideos (Reels, TikTok, Shorts): Produktion an einem Tag | Digital X',
+      title: 'Kurzvideos (Reels, TikTok): 1-Tag-Dreh | Digital X',
       h1: 'Kurzvideos für Unternehmen: einen Monat Reels und TikToks an einem Content Day drehen',
       desc: 'Wie ein monatlicher Content Day für Instagram Reels, TikTok und YouTube Shorts funktioniert: 3-Sekunden-Hook, Untertitel ohne Ton und Nutzung in Meta Ads.',
       keywords: ['kurzvideo produktion', 'reels tiktok unternehmen', 'content day workflow', 'produktvideo'],
@@ -161,7 +161,7 @@ export const cluster4Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Product Photography & Catalogues', '/en/znanje/fotografija-proizvoda-i-katalog-prodaja/']],
       eyebrow: 'GUIDE · PRODUCT PHOTOGRAPHY & CATALOGUES',
-      title: 'Product Photography & Digital Catalogues: Visual Standards | Digital X',
+      title: 'Product Photography & Digital Catalogues | Digital X',
       h1: 'Product photography and digital catalogues: visual standards for web shops, ads and B2B sales',
       desc: 'How consistent product photography, WebP compression, explicit dimensions (CLS < 0.1), descriptive alt text and digital catalogues lift online sales.',
       keywords: ['product photography ecommerce', 'digital catalogue design', 'image seo webp', 'cls image dimensions'],
@@ -183,7 +183,7 @@ export const cluster4Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Produktfotografie & Kataloge', '/de/znanje/fotografija-proizvoda-i-katalog-prodaja/']],
       eyebrow: 'RATGEBER · PRODUKTFOTOGRAFIE & KATALOGE',
-      title: 'Produktfotografie & Digitale Kataloge: Visuelle Standards | Digital X',
+      title: 'Produktfotografie & Digitale Kataloge | Digital X',
       h1: 'Produktfotografie und digitale Kataloge: visuelle Standards für Webshop, Ads und B2B-Vertrieb',
       desc: 'Wie einheitliche Produktfotografie, WebP-Komprimierung, feste Bildmaße (CLS < 0,1), Alt-Texte und digitale Kataloge den Online-Verkauf steigern.',
       keywords: ['produktfotografie ecommerce', 'digitaler katalog design', 'image seo webp', 'cls bildmasse'],

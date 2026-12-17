@@ -7,7 +7,7 @@ export const localizedServices = [
     en: {
       crumbs: [['Services', '/en/usluge/'], ['SEO · AEO · GEO', '/en/usluge/seo-aeo-geo/'], ['Pricing & comparison', '/en/usluge/seo-aeo-geo-cijena/']],
       eyebrow: 'SEO · GEO · AEO · PRICING & COMPARISON',
-      title: 'SEO, GEO & AEO Pricing (2026): Transparent Plans Without Per-Prompt Fees | Digital X',
+      title: 'SEO, GEO & AEO Pricing (2026): Plans | Digital X',
       h1: 'SEO, GEO and AEO pricing: transparent plans without per-prompt surcharges',
       desc: 'Compare 2026 SEO, GEO and AEO pricing for Bosnia and the DACH region: from 99 KM one-off and 249 KM/month with no hidden per-prompt tracking fees.',
       keywords: ['seo geo aeo pricing', 'aeo optimization cost', 'geo agency pricing', 'seo bosnia dach'],
@@ -27,7 +27,7 @@ export const localizedServices = [
     de: {
       crumbs: [['Leistungen', '/de/usluge/'], ['SEO · AEO · GEO', '/de/usluge/seo-aeo-geo/'], ['Preise & Vergleich', '/de/usluge/seo-aeo-geo-cijena/']],
       eyebrow: 'SEO · GEO · AEO · PREISE & VERGLEICH',
-      title: 'SEO-, GEO- & AEO-Preise (2026): Transparente Pakete ohne Prompt-Aufpreis | Digital X',
+      title: 'SEO-, GEO- & AEO-Preise (2026): Pakete | Digital X',
       h1: 'SEO-, GEO- und AEO-Preise: transparente Pakete ohne Aufpreis pro KI-Prompt',
       desc: 'Vergleichen Sie SEO-, GEO- und AEO-Preise für Bosnien und die DACH-Region: ab 99 KM einmalig und 249 KM monatlich ohne versteckte Prompt-Gebühren.',
       keywords: ['seo geo aeo preise', 'aeo optimierung kosten', 'geo agentur preise', 'seo dach bosnien'],
@@ -135,7 +135,7 @@ export const localizedServices = [
       eyebrow: 'DIGITAL X · TEAM & PRACTICES',
       title: 'Digital X Team & Specialized Practices in Sarajevo | Digital X',
       h1: 'Digital X team: practices for web engineering, SEO/GEO/AEO and AI automation',
-      desc: 'Meet the specialized practices of Digital X Marketing in Sarajevo: web engineering and Core Web Vitals, technical SEO/GEO/AEO, AI automation and content production.',
+      desc: 'Specialized Digital X practices in Sarajevo: web engineering, Core Web Vitals, technical SEO/GEO/AEO, AI automation and content production.',
       keywords: ['digital x team', 'digital agency sarajevo team', 'seo specialists sarajevo'],
       answer: 'Digital X Marketing in Sarajevo (Patriotske lige bb) brings together four connected practices: web engineering and performance, SEO/GEO/AEO visibility, AI automation and content production. Every project and published guide is reviewed by the responsible practice before delivery or publication.',
       sections: [
@@ -171,7 +171,7 @@ export const localizedServices = [
     en: {
       crumbs: [['Facts about Digital X', '/en/cinjenice/']],
       eyebrow: 'DIGITAL X · VERIFIED FACTS',
-      title: 'Digital X Facts: Agency Identity, Services & Starting Prices | Digital X',
+      title: 'Digital X Facts: Services & Starting Prices | Digital X',
       h1: 'Digital X in facts: who we are, what we do and what it costs',
       desc: 'Verified facts about Digital X Marketing in Sarajevo: address, contact, languages, service area, services and starting prices in KM and EUR.',
       keywords: ['digital x facts', 'digital x marketing sarajevo', 'digital agency bosnia prices'],
@@ -215,7 +215,7 @@ export const localizedServices = [
       eyebrow: 'WEB DESIGN · SARAJEVO & BIH',
       title: 'Mobile and Desktop Web Design From 199 KM | Digital X',
       h1: 'Web design for mobile and desktop',
-      desc: 'Web design for businesses in BiH and DACH: landing page from 199 KM, business website from 449 KM, cinematic web with AI assistant 499 KM, online shop from 2,490 KM.',
+      desc: 'Web design in BiH and DACH: landing page from 199 KM, business website from 449 KM, cinematic web + AI 499 KM, online shop from 2,490 KM.',
       keywords: ['web design sarajevo', 'website design bosnia', 'web design pricing'],
       serviceName: 'Web design',
       answer: 'Digital X is a web design agency in Sarajevo building mobile-first websites for businesses across BiH and the DACH diaspora: landing pages from 199 KM, business websites from 449 KM, cinematic websites with an AI assistant at 499 KM and online shops from 2,490 KM.',
@@ -233,7 +233,7 @@ export const localizedServices = [
       eyebrow: 'WEBDESIGN · SARAJEVO & BIH',
       title: 'Webdesign für Smartphone und Desktop ab 199 KM | Digital X',
       h1: 'Webdesign für Smartphones und Computer',
-      desc: 'Webdesign für Unternehmen in BiH und DACH: Landingpage ab 199 KM, Unternehmenswebsite ab 449 KM, Cinematic-Website mit KI-Assistent 499 KM, Onlineshop ab 2.490 KM.',
+      desc: 'Webdesign in BiH & DACH: Landingpage ab 199 KM, Unternehmenswebsite ab 449 KM, Cinematic-Web + KI 499 KM, Onlineshop ab 2.490 KM.',
       keywords: ['webdesign sarajevo', 'website erstellen bosnien', 'webdesign preise'],
       serviceName: 'Webdesign',
       answer: 'Digital X ist eine Webdesign-Agentur in Sarajevo für Unternehmen in BiH und der DACH-Region: Landingpages ab 199 KM, Unternehmenswebsites ab 449 KM, Cinematic-Websites mit KI-Assistent für 499 KM und Onlineshops ab 2.490 KM — mobil optimiert und mit technischer SEO-Basis.',
@@ -281,7 +281,7 @@ export const localizedServices = [
     de: {
       crumbs: [['Leistungen', '/de/usluge/'], ['Onlineshop-Erstellung', '/de/usluge/izrada-web-shopa/']],
       eyebrow: 'ONLINESHOP · BOSNIEN & DACH',
-      title: 'Onlineshop erstellen lassen in Bosnien: Preise & Umfang | Digital X',
+      title: 'Onlineshop erstellen in Bosnien: Preise | Digital X',
       h1: 'Onlineshop-Erstellung in Bosnien: bereit für die erste Bestellung',
       desc: 'Onlineshop-Entwicklung für Unternehmen in BiH und DACH: Kategorien, Produkte, Zahlung, Versand und Schulung. E-Commerce Launch ab 2.490 KM.',
       keywords: ['onlineshop erstellen bosnien', 'ecommerce agentur sarajevo', 'woocommerce shopify bosnien'],

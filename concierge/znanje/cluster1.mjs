@@ -3,7 +3,7 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const cluster1Guides = [
   {
     slug: 'google-ai-overviews-kako-radi', cluster: 'ai-pretraga', stage: 'pronadjen', minutes: 7, published: '2026-11-22',
-    title: 'Google AI Overviews i AI Mode: kako biraju izvore (query fan-out)',
+    title: 'Google AI Overviews i AI Mode: kako biraju izvore',
     h1: 'Kako Google AI Overviews i AI Mode biraju izvore i šta je query fan-out',
     desc: 'Kako Google AI Overviews i AI Mode razlažu upite kroz query fan-out, koje tehničke uslove traži Google Search Central i kako pisati pasuse od 40–80 riječi.',
     keywords: ['google ai overviews', 'google ai mode', 'query fan out', 'aeo optimizacija', 'geo optimizacija bih'],
@@ -45,7 +45,7 @@ export const cluster1Guides = [
   },
   {
     slug: 'schema-markup-za-ai-pretragu', cluster: 'ai-pretraga', stage: 'pronadjen', minutes: 7, published: '2026-11-22',
-    title: 'Schema.org za AI pretragu u 2026: šta radi, a šta je Google ukinuo',
+    title: 'Schema.org za AI pretragu 2026: šta radi danas',
     h1: 'Schema.org za AI pretragu u 2026: aktivni entiteti, povučeni tipovi i JSON-LD pravila',
     desc: 'Koji Schema.org tipovi grade povjerenje u Googleu i AI pretrazi 2026, kojih 7 tipova je Google povukao u junu 2025. i kako povezati JSON-LD bez grešaka.',
     keywords: ['schema markup 2026', 'json-ld seo', 'povuceni schema tipovi 2025', 'organization localbusiness schema', 'faqpage schema pravila'],
@@ -81,7 +81,7 @@ export const cluster1Guides = [
   },
   {
     slug: 'llms-txt-sta-je-i-treba-li-vam', cluster: 'ai-pretraga', stage: 'pronadjen', minutes: 6, published: '2026-11-22',
-    title: 'Da li vam treba llms.txt? Šta čitaju Google, ChatGPT i Perplexity',
+    title: 'Da li vam treba llms.txt? Google, ChatGPT i AI',
     h1: 'Da li vam treba llms.txt u 2026: šta stvarno čitaju Google, ChatGPT, Claude i Perplexity',
     desc: 'Šta je llms.txt, zašto ga Google Search Central ne traži za AI Overviews, kako podesiti robots.txt za AI botove i kada llms.txt ipak ima smisla.',
     keywords: ['llms.txt', 'llms-full.txt', 'robots.txt ai botovi', 'gptbot oai-searchbot', 'ai pretraga optimizacija'],
@@ -115,9 +115,9 @@ export const cluster1Guides = [
   },
   {
     slug: 'kako-mjeriti-ai-vidljivost', cluster: 'ai-pretraga', stage: 'mjeriti', minutes: 7, published: '2026-11-22',
-    title: 'Kako mjeriti AI vidljivost u ChatGPT-u i Perplexityju bez lažnih garancija',
+    title: 'Kako mjeriti AI vidljivost (ChatGPT i AI Mode)',
     h1: 'Kako mjeriti vidljivost brenda u ChatGPT-u, Perplexityju i Google AI Modeu',
-    desc: 'Metodologija mjerenja AI vidljivosti bez lažnih ocjena: fiksni set od 20–30 promptova, spominjanje vs. citat, GSC + GA4 atribucija i 7-dnevno Core Update pravilo.',
+    desc: 'Metodologija mjerenja AI vidljivosti: fiksni set od 20–30 promptova, spominjanje vs. citat, GSC + GA4 atribucija i 7-dnevno Core Update pravilo.',
     keywords: ['mjerenje ai vidljivosti', 'ai visibility tracker', 'chatgpt citati pracenje', 'google ai mode analitika', 'core update protokol'],
     cover: {
       alt: 'Mjerenje AI vidljivosti bez lažnih garancija: 20–30 fiksnih promptova kroz Google AI Mode, ChatGPT, Perplexity i Gemini',

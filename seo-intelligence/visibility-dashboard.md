@@ -1,0 +1,22 @@
+# Reusable Search Visibility Dashboard — `digital-x-marketing.com`
+
+**Snapshot Timestamp:** 2026-12-15  
+**Dashboard Policy:** Every metric explicitly states Data Source, Period, Baseline, Current Value, Change, Freshness, and Confidence. Metrics requiring unavailable live integrations are marked **`Unavailable`** rather than estimated.
+
+| Metric | Data Source | Measurement Period | Baseline | Current Value (Local Post-Fix / Live Pre-Deploy) | Change | Freshness | Confidence |
+|---|---|---|---|---|---|---|---|
+| **Total HTML Files / Sitemap URLs** | Static `public/` crawl & `sitemap.xml` | 2026-12-15 | `458` HTML / `337` sitemap | `458` HTML / `337` sitemap (`0` noindex leaks) | `0` leaks | 2026-12-15 | High (Verified) |
+| **Indexed Pages (GSC)** | Historical GSC (`AUDIT_REPORT.md`) / Live GSC API | Prior to 2026-11-27 | `325` indexed / `333` not indexed | **Unavailable** (Live GSC API unavailable) | Pending post-deploy | Stale (2026-11-27) | Historical / Unavailable live |
+| **Indexing Errors / Preview Leaks** | Static crawl + Live HTTPS probe | 2026-12-15 | `2` EN/DE preview index leaks; `1` 2-hop `410` spam path | **`0` preview leaks (local)**; **`0` 2-hop spam paths (local)** | **Fixed locally** (pending deploy) | 2026-12-15 | High (Verified locally) |
+| **Structured Data Errors** | Static JSON-LD parser (`public/`) | 2026-12-15 | `0` errors across `441` blocks | `0` errors across `441` blocks | Maintained `0` | 2026-12-15 | High (Verified) |
+| **Organic Clicks / Impressions / Weighted CTR** | Historical GSC (`AUDIT_REPORT.md`) / Live GSC API | 3m to 2026-11-27 | `56` clicks / `5,056` impr / `1.11%` CTR | **Unavailable** (Live GSC API unavailable) | Pending deploy + live auth | Stale (2026-11-27) | Historical / Unavailable live |
+| **Average Ranking Position** | Historical GSC (`AUDIT_REPORT.md`) | 3m to 2026-11-27 | Segmented (`BA 32.55`, `HR 32.07`, `DACH 27.99`, `EN US 18.85`) | **Unavailable** (Live GSC API unavailable) | Pending live GSC auth | Stale (2026-11-27) | Historical / Unavailable live |
+| **Top 3 / Top 10 / Top 20 Keyword Counts** | Live GSC / Rank Tracker APIs | 2026-12-15 | **Unavailable** | **Unavailable** | N/A | N/A | Unavailable |
+| **Non-Branded Commercial AI/SERP Visibility (13-Prompt Sample)** | Live `search_web` sample (`ai-search-visibility.csv`) | 2026-12-15 | `15.4%` (`2/13`) mention / `38.5%` (`5/13`) citation | `15.4%` mention / `38.5%` citation (sample baseline) | Baseline set | 2026-12-15 | Medium (Diagnostic sample only) |
+| **Branded AI/SERP Visibility (1-Prompt Check)** | Live `search_web` probe | 2026-12-15 | `100%` (`1/1`) cited, but `digitalxagency.com` & `Stupska bb` surfaced | `llms.txt` disambiguated locally; GBP/citations pending | Local fix done; off-site pending | 2026-12-15 | High (Live verified) |
+| **Local Visibility / GBP Insights** | Google Business Profile API | 2026-12-15 | **Unavailable** | **Unavailable** (external `Stupska bb` stale in cache) | Pending owner GBP review | 2026-12-15 | Unavailable live |
+| **Core Web Vitals (Lab vs. Field CrUX)** | Chromium Headless Lab (`2026-12-15`) + Static Audit | 2026-12-15 | `/`: DCL `167ms` warm, `256,328 B` HTML, `6` missing `<img>` dims | **`0` missing `<img>` dims**, **`247,173 B` HTML** (`-9,155 B`); **CrUX Field: Unavailable** | **-9.15 KB HTML**, `6→0` CLS dims | 2026-12-15 | High (Lab & static) / Unavailable (CrUX) |
+| **Snippet Fit (`<=65c` Titles / `<=160c` Descs)** | Static HTML crawl (`sitemap.xml` URLs) | 2026-12-15 | `88` titles `>65c` / `29` descs `>160c` | **`0` titles `>65c` / `0` descs `>160c`** (after final build) | **`-88` titles / `-29` descs** | 2026-12-15 | High (Verified) |
+| **EN/DE Blog → Znanje Internal Links** | Static HTML link crawl | 2026-12-15 | `/en/blog/` `0` / `/de/blog/` `0` | `/en/blog/` **`23`** / `/de/blog/` **`23`** (`0` orphan guides) | **`+46` hub links + siblings** | 2026-12-15 | High (Verified) |
+| **Organic Conversions & Revenue** | GA4 Data API | 2026-12-15 | **Unavailable** | **Unavailable** (`dx-tracking-head` verified on `458` pages) | Pending GA4 API connect | 2026-12-15 | Unavailable |
+| **Projected Additional Clicks (CTR Model)** | `Impressions × max(Expected CTR − Actual CTR, 0)` on `2026-11-27` GSC | 3m historical baseline | `+70` clicks at blended `2.50%` target assumption (`+51` Desktop, `+21` HR, `+10` UK/US, `+7` RS, `+4` DACH) | **Calculated Projection Only** (not measured gain) | Projection documented | 2026-12-15 | Projection (Conservative assumption) |

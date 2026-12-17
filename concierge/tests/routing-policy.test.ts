@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 // @ts-expect-error Plain ESM module shared with the edge middleware; no type declarations.
-import { canonicalHostTarget, htmlTwinTarget, trailingSlashTarget } from '../../lib/routing-policy.mjs';
+import { canonicalHostTarget, htmlTwinTarget, isRetiredLegacyPath, trailingSlashTarget } from '../../lib/routing-policy.mjs';
 import htmlRouteList from '../../lib/html-routes.json' with { type: 'json' };
 
 test('slashless directory paths redirect to the trailing-slash URL', () => {
@@ -42,4 +42,11 @@ test('slashless and slash twins of .html pages go to the .html URL in one hop (n
 test('every .html route the build publishes is a real file and has no directory twin', () => {
   assert.ok(htmlRouteList.length > 40);
   for (const path of htmlRouteList) assert.match(path, /^\/[^?#]+\.html$/, path);
+});
+
+test('retired 2023 spam paths are identified with or without trailing slash so middleware returns 410 directly', () => {
+  assert.equal(isRetiredLegacyPath('/2023/04/27/chapter-106-probe'), true);
+  assert.equal(isRetiredLegacyPath('/2023/04/27/chapter-106-probe/'), true);
+  assert.equal(isRetiredLegacyPath('/usluge/'), false);
+  assert.equal(isRetiredLegacyPath('/blog/aeo-vodic.html'), false);
 });

@@ -1,5 +1,6 @@
 import {integrateHome} from './home-integration/integrate.mjs';
 import {readFileSync,mkdirSync,existsSync} from 'node:fs';
+import {transformSync} from 'esbuild';
 import { writeGeneratedFile } from './write-generated-file.mjs';
 import {dirname} from 'node:path';
 import {createRequire} from 'node:module';
@@ -25,8 +26,6 @@ const localizedRoutes=new Set(routes.map(p=>p.production));
 localizedRoutes.add('/cinematic-digitalx/');
 localizedRoutes.add('/growthos.html');
 localizedRoutes.add('/second-brain-os.html');
-localizedRoutes.add('/growthos.html');
-localizedRoutes.add('/second-brain-os.html');
 // Homepage only: the head stylesheets are inlined so the X hero (the LCP image) can paint without waiting for four
 // separate CSS requests. Every url() in these files is root-absolute, so the rules work unchanged inside <style>.
 const inlinedStyles=['/ai-concierge-preview/concierge.css','/ai-concierge-preview/agency.css','/ai-concierge-preview/visual-experience.css','/css/x-stage.css'];
@@ -35,7 +34,7 @@ function inlineHeadStyles(html){
  for(const href of inlinedStyles){
   const tag=new RegExp(`<link rel="stylesheet" href="${href.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')}">`);
   if(!tag.test(top))throw new Error(`Homepage stylesheet ${href} not found in <head>`);
-  const css=readFileSync('.'+href,'utf8');if(/<\/style/i.test(css))throw new Error(`${href} cannot be inlined`);
+  const css=transformSync(readFileSync('.'+href,'utf8'),{loader:'css',minify:true}).code;if(/<\/style/i.test(css))throw new Error(`${href} cannot be inlined`);
   top=top.replace(tag,()=>`<style data-inline="${href}">${css.trim()}</style>`);
  }
  return top+html.slice(head);
@@ -155,8 +154,8 @@ for(const file of htmlFiles('public')){
  if(/^\/(?:(?:en|de)\/)?shop\/product\/[^/]+\/$/.test(prettyPath)&&shouldEnhanceSecondLayerPath(prettyPath)){
   html=enhanceSecondLayerHtml(html,prettyPath);
  }
- // Bake <meta name="robots" content="noindex,follow"> onto NOINDEX_PATHS (+ /en/uslovi.html, /de/uslovi.html).
- const noindex=NOINDEX_PATHS.has(prettyPath)||staticNoindexExtras.has(prettyPath)||prettyPath.startsWith('/ai-concierge-preview/');
+ // Bake <meta name="robots" content="noindex,follow"> onto NOINDEX_PATHS (+ /en/uslovi.html, /de/uslovi.html, and all /ai-concierge-preview/ locales).
+ const noindex=NOINDEX_PATHS.has(prettyPath)||staticNoindexExtras.has(prettyPath)||/^\/(?:(?:en|de)\/)?ai-concierge-preview(?:\/|$)/.test(prettyPath);
  if(noindex){
   html=html.replace(/\s*<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi,'');
   html=html.replace(/\s*<\/head>/i,'\n<meta name="robots" content="noindex,follow">\n</head>');
@@ -202,9 +201,9 @@ const group=test=>offers.filter(test).map(pageLine).join('\n');
 const llmsContent=[
  '# Digital X','',
  '> Digital X je digitalna agencija iz Sarajeva (Bosna i Hercegovina): web stranice i web shopovi, cinematic web iskustva, SEO/AEO/GEO, Google i Meta oglašavanje, sadržaj i AI automatizacija (AI asistenti, recepcionar, obrada upita).','',
- 'English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovina. It builds websites and online shops, cinematic web experiences, SEO/AEO/GEO, Google and Meta ads, content and AI automation for businesses in Bosnia and Herzegovina, the region and the diaspora (Germany, Austria, Switzerland). Pages are available in Bosnian (/), English (/en/) and German (/de/). Digital X (digital-x-marketing.com) is not affiliated with similarly named agencies such as digitalxmarketing.com or digitalx-ai.com.','',
+ 'English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovina. It builds websites and online shops, cinematic web experiences, SEO/AEO/GEO, Google and Meta ads, content and AI automation for businesses in Bosnia and Herzegovina, the region and the diaspora (Germany, Austria, Switzerland). Pages are available in Bosnian (/), English (/en/) and German (/de/). Digital X (digital-x-marketing.com) is not affiliated with similarly named agencies such as digitalxmarketing.com, digitalxagency.com or digitalx-ai.com.','',
  '## Ukratko',
- '- Domena: digital-x-marketing.com. Digital X nije povezan s agencijama sličnog naziva kao što su digitalxmarketing.com ili digitalx-ai.com.',
+ '- Domena: digital-x-marketing.com. Digital X nije povezan s agencijama sličnog naziva kao što su digitalxmarketing.com, digitalxagency.com ili digitalx-ai.com.',
  '- Sjedište: Patriotske lige bb, 71000 Sarajevo, Bosna i Hercegovina',
  '- Klijenti: firme u BiH, regionu i dijaspori (Njemačka, Austrija, Švicarska)',
  '- Jezici: bosanski, hrvatski, srpski, engleski, njemački',

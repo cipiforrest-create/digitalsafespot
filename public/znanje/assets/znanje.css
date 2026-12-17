@@ -211,13 +211,22 @@ td{color:#d3d6dc}
 @media (max-width:760px){
   body{font-size:16px}
   .hub-hero{background-position:0 0,70% center,0 0,0 0}
-  .g-panel{left:12px;right:12px;width:auto;bottom:64px;padding:20px 20px 16px;border-radius:18px}
-  .g-panel ul{max-height:26vh}
+  /* Phones: a compact card low on the screen, so the galaxy and the focused cluster stay in view above it.
+     dvh follows the collapsing address bar; svh would leave an empty band under the scene. */
+  .g-sticky{height:100dvh}
+  .g-panel{left:12px;right:12px;width:auto;bottom:50px;padding:12px 14px 6px;border-radius:16px;background:rgba(7,9,13,.6)}
+  .g-panel .eyebrow{font-size:9.5px;line-height:1.4;letter-spacing:.18em;margin-bottom:4px}
+  .g-panel .g-heading{font-size:18px!important;margin-bottom:3px!important}
+  .g-panel p:not(.eyebrow){font-size:12.5px;line-height:1.45;margin-bottom:8px}
+  .g-panel ul{max-height:min(19vh,126px);margin-bottom:2px}
+  .g-panel li a{padding:8px 6px 8px 15px;font-size:12.5px;line-height:1.35}
+  .g-panel li a::before{top:13px;width:6px;height:6px}
+  .g-service{display:inline-block;padding:7px 0;font-size:12px}
   .g-rail{top:84px;transform:none;right:10px}
   .g-rail a{font-size:0;padding:5px 4px}
   .g-label:not(.is-core){display:none}
-  .g-label.is-core{font-size:9.5px;padding:4px 9px}
-  .g-skip{bottom:10px;font-size:10.5px}
+  .g-label.is-core{font-size:9px;letter-spacing:.05em;padding:3px 7px}
+  .g-skip{bottom:8px;padding:8px 14px;font-size:10px}
   .stage-list>li{grid-template-columns:40px 1fr;gap:12px}
   .step-nav{grid-template-columns:1fr}
   .step-nav a:last-child{text-align:left}
@@ -248,3 +257,7 @@ td{color:#d3d6dc}
    fixed canvas shows through; sections with their own backgrounds (galaxy, hero art, cards) stay on top of it. */
 #matrix-background{position:fixed;inset:0;width:100%;height:100%;opacity:.58;z-index:0;pointer-events:none}
 body.has-rain{background:#060607}body.has-rain main,body.has-rain>footer{position:relative;z-index:1}
+/* Article images without their own rule (the logo on /cinjenice/) never exceed the column. */
+:where(main,article) :where(img){max-width:100%;height:auto}
+@media(max-width:1050px){.zn-lang a{font-size:11px}}
+@media(max-width:760px){.zn-header::before{content:"";position:absolute;z-index:-1;left:-13px;right:-13px;bottom:calc(100% + 1px);height:12px;background:#050608;pointer-events:none}}

@@ -8,7 +8,7 @@ export const cluster2Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Google Business Profile Verification', '/en/znanje/google-business-profile-verifikacija-bih/']],
       eyebrow: 'GUIDE · LOCAL SEO & GOOGLE MAPS',
-      title: 'Google Business Profile Verification & Suspension Recovery in BiH | Digital X',
+      title: 'Google Business Verification & Suspension BiH | Digital X',
       h1: 'Google Business Profile verification and suspension recovery in Bosnia and Herzegovina',
       desc: 'How to pass Google Business Profile video verification in BiH, storefront vs. service-area rules and how to recover a suspended profile without losing reviews.',
       keywords: ['google business profile verification bosnia', 'gbp suspension recovery', 'local seo sarajevo'],
@@ -30,7 +30,7 @@ export const cluster2Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Google Business Profile Verifizierung', '/de/znanje/google-business-profile-verifikacija-bih/']],
       eyebrow: 'RATGEBER · LOKALES SEO & GOOGLE MAPS',
-      title: 'Google Business Profile Verifizierung & Sperrung in BiH | Digital X',
+      title: 'Google Business Verifizierung & Sperrung | Digital X',
       h1: 'Google Business Profile Verifizierung und Aufhebung von Sperrungen in Bosnien',
       desc: 'Wie Sie die Google-Business-Video-Verifizierung in BiH bestehen, Regeln für Standort vs. Einzugsgebiet und wie Sie ein gesperrtes Profil wiederherstellen.',
       keywords: ['google business profile verifizierung', 'google unternehmensprofil sperrung', 'lokales seo sarajevo'],
@@ -59,7 +59,7 @@ export const cluster2Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Multi-City Local SEO Without Doorway Pages', '/en/znanje/lokalni-seo-vise-gradova-bih/']],
       eyebrow: 'GUIDE · REGIONAL & MULTI-CITY SEO',
-      title: 'Multi-City Local SEO in Bosnia Without Doorway Pages | Digital X',
+      title: 'Multi-City Local SEO Without Doorways | Digital X',
       h1: 'Multi-city local SEO in Bosnia: how to rank without doorway spam risk',
       desc: 'How businesses in BiH can cover Sarajevo, Banja Luka, Mostar, Tuzla and Zenica cleanly without thin doorway pages that violate Google Spam Policies.',
       keywords: ['multi city local seo', 'google doorway pages policy', 'local seo bosnia', 'areaserved schema'],
@@ -163,9 +163,9 @@ export const cluster2Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['15-Minute Technical SEO Audit', '/en/znanje/tehnicki-seo-audit-checklist/']],
       eyebrow: 'GUIDE · TECHNICAL SEO AUDIT',
-      title: '15-Minute Technical SEO Audit: 10 Common BiH Site Errors | Digital X',
+      title: '15-Min Technical SEO Audit: 10 BiH Errors | Digital X',
       h1: '15-minute technical SEO audit: 10 errors holding back Bosnian business websites',
-      desc: 'Actionable 10-point technical SEO checklist grounded in our X Signal scan of 78 public BiH business websites: H1 errors (56.4%), missing entity schema (50%) and max-snippet:-1.',
+      desc: '10-point technical SEO checklist from our X Signal scan of 78 BiH business sites: H1 errors (56.4%), missing entity schema (50%) and max-snippet:-1.',
       keywords: ['technical seo audit checklist', 'seo audit bosnia', 'x signal audit', 'common seo errors'],
       cover: {
         alt: '15-minute technical SEO audit: 10 most common errors across 78 scanned Bosnian business websites',
@@ -186,9 +186,9 @@ export const cluster2Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['15-Minuten-Technik-SEO-Audit', '/de/znanje/tehnicki-seo-audit-checklist/']],
       eyebrow: 'RATGEBER · TECHNISCHES SEO-AUDIT',
-      title: '15-Minuten-SEO-Audit: 10 häufige Fehler auf BiH-Websites | Digital X',
+      title: '15-Minuten-SEO-Audit: 10 Website-Fehler | Digital X',
       h1: 'Technisches SEO-Audit in 15 Minuten: 10 Fehler, die BiH-Websites bremsen',
-      desc: 'Praxisnahe 10-Punkte-Checkliste auf Basis unseres X Signal Scans von 78 BiH-Unternehmenswebsites: H1-Fehler (56,4 %), fehlendes Entity-Schema (50 %) und max-snippet:-1.',
+      desc: '10-Punkte-Checkliste aus dem X Signal Scan von 78 BiH-Websites: H1-Fehler (56,4 %), fehlendes Entity-Schema (50 %) und max-snippet:-1.',
       keywords: ['technisches seo audit checkliste', 'seo audit bosnien', 'x signal analyse', 'seo fehler website'],
       cover: {
         alt: 'Technisches SEO-Audit in 15 Minuten: 10 häufigste Fehler auf 78 analysierten BiH-Unternehmenswebsites',

@@ -326,6 +326,9 @@ export default async function middleware(request) {
   // Internal source request: continue to the deployment's original static/rewrite handler.
   if (requestUrl.searchParams.get(RAW_QUERY) === "1") return next();
 
+  // Serve 410 Gone immediately for retired WordPress spam paths so they never bounce through trailing-slash 301s.
+  if (isRetiredLegacyPath(pathname)) return retired410();
+
   const serviceTarget = legacyServiceTarget(requestUrl);
   if (serviceTarget) return redirect301(serviceTarget);
 
@@ -342,7 +345,6 @@ export default async function middleware(request) {
 
   if (pathname === WATCH_BUNDLE_PATH) return patchWatchBundleRequest(request);
   if (pathname === PENTHOUSE_BUNDLE_PATH) return patchPenthouseBundleRequest(request);
-  if (isRetiredLegacyPath(pathname)) return retired410();
   if (pathname === "/sitemap.xml") return next();
   if (isServicePath(pathname)) return enhanceServiceRequest(request, pathname);
 

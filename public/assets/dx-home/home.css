@@ -54,9 +54,12 @@ button {
   background:none;
 }
 
-a:hover,button:hover,summary:hover {
-  text-decoration:underline;
-  text-underline-offset:5px;
+/* Only where a pointer can hover: on touch screens :hover sticks to the last tapped control. */
+@media(hover:hover) {
+  a:hover,button:hover,summary:hover {
+    text-decoration:underline;
+    text-underline-offset:5px;
+  }
 }
 
 button:disabled {
@@ -1257,4 +1260,7 @@ dialog textarea {
     .hero-links { margin-top:10px; }
     .hero-actions { margin-top:12px; }
   }
+}
+@media(max-width:740px) {
+  .xh-caption button, .hero-links > button { display:inline-flex; align-items:center; min-height:40px; }
 }

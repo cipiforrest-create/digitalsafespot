@@ -15,7 +15,7 @@ const origin = "https://digital-x-marketing.com";
 // tools/ (render scripts and design prototypes) is never published (see excluded in concierge/build.mjs).
 // Single-language cinematic demos are skipped as well (cinematic-digitalx has EN/DE copies and stays in scope).
 const excludedDirectories = new Set([
-  "en", "de", "_preview", "tests", "tools", "node_modules", "public", "ai-concierge-preview", "concierge",
+  "en", "de", "_preview", "tests", "tools", "seo-intelligence", "node_modules", "public", "ai-concierge-preview", "concierge",
   "znanje", "industrije", "usluge", "projekti", "tim", "uredjivacka-politika", "cinjenice", "pojmovnik",
   "cinematic-clothes", "cinematic-deepsea", "cinematic-dentist", "cinematic-hotel", "cinematic-penthouse", "cinematic-vanta", "cinematic-watch",
   "cinematic-kodent", "cinematic-perfume", "cinematic-sneakers",

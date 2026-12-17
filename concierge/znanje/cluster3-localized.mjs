@@ -8,7 +8,7 @@ export const cluster3Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Core Web Vitals & Speed Optimization', '/en/znanje/core-web-vitals-optimizacija-brzine/']],
       eyebrow: 'GUIDE · WEB PERFORMANCE & CWV',
-      title: 'Core Web Vitals & Website Speed Optimization in 2026 | Digital X',
+      title: 'Core Web Vitals & Website Speed (2026) | Digital X',
       h1: 'Core Web Vitals and website speed optimization: hitting LCP ≤ 2.5s, INP < 200ms and CLS < 0.1',
       desc: 'What Core Web Vitals (LCP, INP, CLS) measure in 2026, why INP replaced FID, common mobile bottlenecks and when 99 KM speed optimization fixes an existing site.',
       keywords: ['core web vitals 2026', 'website speed optimization', 'lcp inp cls', 'inp replaced fid'],
@@ -31,7 +31,7 @@ export const cluster3Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Core Web Vitals & Ladezeit', '/de/znanje/core-web-vitals-optimizacija-brzine/']],
       eyebrow: 'RATGEBER · WEB-PERFORMANCE & CWV',
-      title: 'Core Web Vitals & Website-Geschwindigkeit 2026: LCP, INP & CLS | Digital X',
+      title: 'Core Web Vitals 2026: LCP, INP & CLS | Digital X',
       h1: 'Core Web Vitals und Speed-Optimierung: LCP ≤ 2,5 s, INP < 200 ms und CLS < 0,1 erreichen',
       desc: 'Was Core Web Vitals (LCP, INP, CLS) 2026 messen, warum INP FID ersetzt hat, typische mobile Engpässe und wann eine Speed-Optimierung ab 99 KM ausreicht.',
       keywords: ['core web vitals 2026', 'website geschwindigkeit optimieren', 'lcp inp cls', 'inp statt fid'],
@@ -61,9 +61,9 @@ export const cluster3Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Website Redesign Without Losing SEO', '/en/znanje/redizajn-web-stranice-bez-gubitka-seo/']],
       eyebrow: 'GUIDE · SITE MIGRATION & REDESIGN',
-      title: 'Website Redesign Without Losing SEO Rankings: 301 Map & QA | Digital X',
+      title: 'Website Redesign Without Losing SEO: 301 | Digital X',
       h1: 'Website redesign without losing Google rankings and traffic: complete protocol',
-      desc: 'How to redesign a website without traffic drops: URL inventory, single-hop 301 redirect mapping, staging noindex protection and post-launch Search Console checks.',
+      desc: 'How to redesign a site without traffic drops: URL inventory, single-hop 301 redirect map, staging noindex protection and Search Console checks.',
       keywords: ['website redesign seo', '301 redirect map', 'site migration checklist', 'redesign without losing traffic'],
       cover: {
         alt: 'Website redesign without losing SEO rankings: 301 redirect map, canonical parity and staging protection',
@@ -84,7 +84,7 @@ export const cluster3Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Website-Relaunch ohne SEO-Verlust', '/de/znanje/redizajn-web-stranice-bez-gubitka-seo/']],
       eyebrow: 'RATGEBER · RELAUNCH & MIGRATION',
-      title: 'Website-Relaunch ohne SEO-Verlust: 301-Plan & Checkliste | Digital X',
+      title: 'Website-Relaunch ohne SEO-Verlust: 301 | Digital X',
       h1: 'Website-Relaunch ohne Verlust von Google-Rankings und Traffic: vollständiges Protokoll',
       desc: 'Wie ein Website-Redesign ohne Traffic-Einbruch gelingt: URL-Inventar, 1:1-301-Weiterleitungen, Staging-Noindex-Schutz und Search-Console-Kontrolle.',
       keywords: ['website relaunch seo', '301 weiterleitung relaunch', 'website redesign ohne rankingverlust'],
@@ -114,9 +114,9 @@ export const cluster3Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['BiH Web Shop Payments & Delivery', '/en/znanje/web-shop-placanje-dostava-bih/']],
       eyebrow: 'GUIDE · E-COMMERCE IN BIH',
-      title: 'BiH Web Shop Payments & Delivery: Cards, COD & Returns | Digital X',
+      title: 'BiH Web Shop Payments: Cards & Returns | Digital X',
       h1: 'Web shop payments and delivery in Bosnia: card gateways, cash-on-delivery and return rules',
-      desc: 'How to combine card payments and cash-on-delivery (pouzeće) in a BiH online store, show courier fees upfront and configure OfferShippingDetails and MerchantReturnPolicy schema.',
+      desc: 'Combine card payments and COD (pouzeće) in a BiH online store, show courier fees upfront and set OfferShippingDetails and MerchantReturnPolicy.',
       keywords: ['bosnia ecommerce payments', 'cash on delivery bosnia', 'web shop delivery bih', 'merchantreturnpolicy schema'],
       cover: {
         alt: 'BiH web shop payments and delivery: card gateway, cash-on-delivery, courier rules and MerchantReturnPolicy schema',
@@ -136,9 +136,9 @@ export const cluster3Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Webshop-Zahlung & Versand in BiH', '/de/znanje/web-shop-placanje-dostava-bih/']],
       eyebrow: 'RATGEBER · E-COMMERCE IN BIH',
-      title: 'Webshop-Zahlung & Versand in BiH: Karte, Nachnahme & Rückgabe | Digital X',
+      title: 'Webshop-Zahlung in BiH: Karte & Nachnahme | Digital X',
       h1: 'Zahlung und Versand im Webshop in Bosnien: Kartenzahlung, Nachnahme und Rückgaberecht',
-      desc: 'Wie Sie Kartenzahlung und Nachnahme (Pouzeće) im BiH-Webshop kombinieren, Versandkosten transparent zeigen und OfferShippingDetails sowie MerchantReturnPolicy einrichten.',
+      desc: 'Kartenzahlung und Nachnahme (Pouzeće) im BiH-Webshop verbinden, Versand transparent zeigen und OfferShippingDetails sowie ReturnPolicy einrichten.',
       keywords: ['webshop zahlung bosnien', 'nachnahme ecommerce bih', 'versand webshop bih', 'merchantreturnpolicy schema'],
       cover: {
         alt: 'Webshop-Zahlung und Versand in BiH: Kartenzahlung, Nachnahme, Kurierdienste und MerchantReturnPolicy-Schema',
@@ -165,7 +165,7 @@ export const cluster3Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['Website Conversion Optimization (CRO)', '/en/znanje/konverzija-web-stranice-cro-vodic/']],
       eyebrow: 'GUIDE · CONVERSION OPTIMIZATION (CRO)',
-      title: 'Website Conversion Optimization (CRO): Turn Traffic Into Leads | Digital X',
+      title: 'Website Conversion Optimization (CRO) Guide | Digital X',
       h1: 'Website conversion optimization (CRO): how to turn existing traffic into leads and orders',
       desc: 'Practical CRO guide: why websites get traffic without inquiries, fixing above-the-fold clarity, transparent pricing, mobile forms, AI handoff and GA4 tracking.',
       keywords: ['conversion rate optimization', 'cro guide', 'website not converting leads', 'landing page cro'],
@@ -187,7 +187,7 @@ export const cluster3Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Conversion-Optimierung (CRO)', '/de/znanje/konverzija-web-stranice-cro-vodic/']],
       eyebrow: 'RATGEBER · CONVERSION-OPTIMIERUNG (CRO)',
-      title: 'Conversion-Optimierung (CRO): Mehr Anfragen aus Traffic | Digital X',
+      title: 'Conversion-Optimierung (CRO) Leitfaden | Digital X',
       h1: 'Conversion-Optimierung (CRO): wie bestehende Website-Besucher zu Anfragen und Bestellungen werden',
       desc: 'Praxisleitfaden für CRO: warum Websites Traffic ohne Anfragen haben, klare Angebote in 5 Sekunden, kurze Mobilformulare, KI-Übergabe und GA4-Tracking.',
       keywords: ['conversion optimierung cro', 'website konvertiert nicht', 'landingpage optimierung', 'x convert'],

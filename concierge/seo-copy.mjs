@@ -1026,7 +1026,7 @@ export const pageCopy = {
   },
   'article-ai-automatizacija-vodic': {
     updated: '2026-12-07',
-    title: T('AI automatizacija poslovanja: 6 primjera od 349 KM | Digital X', 'AI Business Automation: 6 Workflows from €178 | Digital X', 'KI-Automatisierung im Unternehmen: 6 Workflows ab 178 € | Digital X'),
+    title: T('AI automatizacija poslovanja: 6 primjera od 349 KM | Digital X', 'AI Business Automation: 6 Workflows from €178 | Digital X', 'KI-Automatisierung: 6 Workflows ab 178 € | Digital X'),
     desc: T('Automatizacija poslovnih procesa na šest primjera. Odaberite prvi proces, provjerite predaju timu i izračunajte uštedu vremena. Prvi workflow od 349 KM.',
       'Six AI automations that save hours for small businesses: lead replies, reminders, reviews, CRM sync and reports. First workflow from €178 (349 KM).',
       'Sechs KI-Automatisierungen, die im Alltag Stunden sparen: Anfragen, Termine, Bewertungen, CRM und Berichte. Erster Workflow ab 178 € (349 KM).'),

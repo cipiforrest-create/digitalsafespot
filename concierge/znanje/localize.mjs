@@ -164,7 +164,15 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
     const extraRelated = d.related.some(([h]) => h.startsWith('/industrije/') || h.startsWith(`/${lang}/industrije/`))
       ? []
       : [[`/${lang}/industrije/`, u.industries]];
-    body = `<article class="guide" style="--accent:#9fc4ff"><header class="guide-hero"><nav class="crumbs" aria-label="Breadcrumb">${trail.map(([n, h], i) => i === trail.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a><span>/</span>`).join('')}</nav><p class="eyebrow">${esc(d.eyebrow)}</p><h1>${esc(d.h1)}</h1><p class="guide-meta">${esc(u.byline)}: <a href="/${lang}/tim/">${esc(u.teamName)}</a> · <a href="/${lang}/uredjivacka-politika/">${esc(u.methodology)}</a> · <time datetime="${pubDate}">${esc(updatedText)}</time></p><div class="hub-actions"><a class="btn btn-primary" href="/${lang}/kontakt.html">${esc(u.consult)}</a><a class="btn" href="/${lang}/usluge/x-signal/">${esc(u.audit)}</a></div>${coverHtml}</header><div class="guide-layout"><aside class="guide-toc" aria-label="${esc(u.toc)}"><h2>${esc(u.toc)}</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">${esc(u.faq)}</a></li></ol></aside><div class="guide-body"><div class="answer"><p class="eyebrow">${esc(u.answerLabel)}</p><p>${esc(d.answer)}</p></div>${d.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>${html}</section>`).join('')}<section id="pitanja"><h2>${esc(u.faq)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div></section><section class="related"><h2>${esc(u.related)}</h2><div class="related-grid">${[...d.related, ...extraRelated].map(([h, n]) => `<a href="${h}">${esc(n)}<span aria-hidden="true">→</span></a>`).join('')}</div></section></div></div></article>${cta}`;
+    const articles = localizedGuides.filter(g => g.article);
+    const artIdx = entry.article ? articles.findIndex(g => g.path === entry.path) : -1;
+    const siblingGuides = artIdx >= 0
+      ? [1, 2, 3, 4].map(offset => articles[(artIdx + offset) % articles.length])
+      : [];
+    const moreGuidesHtml = siblingGuides.length
+      ? `<h3>${lang === 'de' ? 'Weitere Fachratgeber' : 'More in-depth guides'}</h3><ul class="more">${siblingGuides.map(g => `<li><a href="/${lang}${g.path}">${esc(g[lang].h1)}</a></li>`).join('')}</ul>`
+      : '';
+    body = `<article class="guide" style="--accent:#9fc4ff"><header class="guide-hero"><nav class="crumbs" aria-label="Breadcrumb">${trail.map(([n, h], i) => i === trail.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a><span>/</span>`).join('')}</nav><p class="eyebrow">${esc(d.eyebrow)}</p><h1>${esc(d.h1)}</h1><p class="guide-meta">${esc(u.byline)}: <a href="/${lang}/tim/">${esc(u.teamName)}</a> · <a href="/${lang}/uredjivacka-politika/">${esc(u.methodology)}</a> · <time datetime="${pubDate}">${esc(updatedText)}</time></p><div class="hub-actions"><a class="btn btn-primary" href="/${lang}/kontakt.html">${esc(u.consult)}</a><a class="btn" href="/${lang}/usluge/x-signal/">${esc(u.audit)}</a></div>${coverHtml}</header><div class="guide-layout"><aside class="guide-toc" aria-label="${esc(u.toc)}"><h2>${esc(u.toc)}</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">${esc(u.faq)}</a></li></ol></aside><div class="guide-body"><div class="answer"><p class="eyebrow">${esc(u.answerLabel)}</p><p>${esc(d.answer)}</p></div>${d.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>${html}</section>`).join('')}<section id="pitanja"><h2>${esc(u.faq)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div></section><section class="related"><h2>${esc(u.related)}</h2><div class="related-grid">${[...d.related, ...extraRelated].map(([h, n]) => `<a href="${h}">${esc(n)}<span aria-hidden="true">→</span></a>`).join('')}</div>${moreGuidesHtml}</section></div></div></article>${cta}`;
   }
 
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [[u.home, `/${lang}/`], ...d.crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: origin + (p.startsWith(`/${lang}/`) ? p : `/${lang}${p}`) })) };
@@ -223,6 +231,23 @@ export function publishLocalizedZnanje(localizedRoutes) {
       $('.zn-lang a[lang="en"]').attr('href', `/en${entry.path}`);
       $('.zn-lang a[lang="de"]').attr('href', `/de${entry.path}`);
       writeGeneratedFile(bsFile, $.html());
+    }
+  }
+  const articles = localizedGuides.filter(g => g.article);
+  for (const lang of ['en', 'de']) {
+    const blogFile = `public/${lang}/blog/index.html`;
+    if (!existsSync(blogFile)) continue;
+    const $ = load(readFileSync(blogFile, 'utf8'), { scriptingEnabled: false });
+    if (!$('#in-depth-guides').length && $('#strategy').length) {
+      const heading = lang === 'de' ? 'Vertiefende SEO-, KI- &amp; Performance-Ratgeber.' : 'In-depth SEO, AI &amp; performance guides.';
+      const links = [
+        ...articles.map(g => [`/${lang}${g.path}`, g[lang].crumbs.at(-1)[0]]),
+        [`/${lang}/industrije/`, UI[lang].industries],
+        [`/${lang}/usluge/seo-aeo-geo-cijena/`, lang === 'de' ? 'SEO-, GEO- & AEO-Preise' : 'SEO, GEO & AEO pricing'],
+        [`/${lang}/usluge/lokalni-seo-sarajevo/`, lang === 'de' ? 'Lokales SEO Sarajevo' : 'Local SEO Sarajevo'],
+      ].map(([href, label]) => `<a class="text-link" href="${href}">${esc(label)} <span aria-hidden="true">↗</span></a>`).join('');
+      $('#strategy').before(`<section class="visual-section deep-links" id="in-depth-guides"><h2>${heading}</h2><div class="service-links">${links}</div></section>`);
+      writeGeneratedFile(blogFile, $.html());
     }
   }
   console.log(`Localized ${allEntries.length} high-intent knowledge/service pages into EN and DE (${publishedUrls.length} URLs).`);

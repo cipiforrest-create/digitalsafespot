@@ -3,7 +3,7 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const cluster5Guides = [
   {
     slug: 'ai-chatbot-rag-za-web-stranicu', cluster: 'ai', stage: 'automatizovati', minutes: 7, published: '2026-11-23',
-    title: 'AI chatbot za web (RAG): kako odgovara tačno bez izmišljanja',
+    title: 'AI chatbot za web (RAG): tačni odgovori 24/7',
     h1: 'AI chatbot za web stranicu s RAG arhitekturom: tačni odgovori iz vaših dokumenata bez halucinacija',
     desc: 'Kako RAG (Retrieval-Augmented Generation) sprječava izmišljanje cijena i usluga kod AI chatbota na web stranici, uz OWASP LLM zaštitu i predaju timu.',
     keywords: ['ai chatbot za web stranicu', 'rag chatbot', 'ai asistent bez halucinacija', 'ai prodajni asistent cijena', 'owasp llm sigurnost'],
@@ -35,7 +35,7 @@ export const cluster5Guides = [
   },
   {
     slug: 'ai-recepcionar-i-automatizacija-upita', cluster: 'ai', stage: 'automatizovati', minutes: 7, published: '2026-11-23',
-    title: 'AI recepcionar i automatizacija upita: od poruke do CRM-a bez gubitka leada',
+    title: 'AI recepcionar i obrada upita: Web, CRM i pozivi',
     h1: 'AI recepcionar i automatizacija upita (X Lead Desk): kako povezati web, WhatsApp i CRM',
     desc: 'Kako AI recepcionar i X Lead Desk kvalifikuju upite 24/7, sprječavaju duple zapise u CRM-u i predaju jasan sažetak timu uz ljudsku potvrdu termina.',
     keywords: ['ai recepcionar', 'automatizacija upita', 'x lead desk', 'crm automatizacija bih', 'automation starter'],
@@ -64,7 +64,7 @@ export const cluster5Guides = [
   },
   {
     slug: 'ai-second-brain-baza-znanja-firme', cluster: 'ai', stage: 'automatizovati', minutes: 7, published: '2026-11-23',
-    title: 'AI Second Brain za firme: interna baza znanja s kontrolom pristupa',
+    title: 'AI Second Brain za firme: interna baza znanja',
     h1: 'AI Second Brain i interna baza znanja: kako organizovati dokumente, SOP-ove i ponude firme',
     desc: 'Kako AI Second Brain OS razdvaja javnog web asistenta od privatnih SOP-ova, ponuda i procedura firme uz kontrolu pristupa i izvore na svakom odgovoru.',
     keywords: ['ai second brain', 'interna baza znanja ai', 'poslovna memorija ai', 'growthos second brain', 'kontrola pristupa ai'],
@@ -93,7 +93,7 @@ export const cluster5Guides = [
   },
   {
     slug: 'ga4-consent-mode-v2-mjerenje-konverzija', cluster: 'strategija', stage: 'mjeriti', minutes: 7, published: '2026-11-23',
-    title: 'GA4 i Consent Mode v2: mjerenje konverzija za BiH i EU tržište',
+    title: 'GA4 i Consent Mode v2: mjerenje za BiH i EU',
     h1: 'GA4, Google Consent Mode v2 i mjerenje stvarnih konverzija za firme u BiH i DACH regiji',
     desc: 'Kako podesiti GA4 ključne događaje i Google Consent Mode v2 za BiH i EU/DACH posjetioce: ad_storage, analytics_storage, ad_user_data i ad_personalization.',
     keywords: ['ga4 mjerenje konverzija', 'google consent mode v2', 'gdpr analitika bih', 'ga4 kljucni dogadjaji', 'mjerenje upita web stranica'],

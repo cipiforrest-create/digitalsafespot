@@ -3,9 +3,9 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const cluster4Guides = [
   {
     slug: 'google-ads-search-vs-performance-max-bih', cluster: 'oglasi', stage: 'privuci', minutes: 7, published: '2026-11-23',
-    title: 'Google Ads Search vs. Performance Max u BiH: šta odabrati za upite',
+    title: 'Google Ads Search vs. Performance Max u BiH',
     h1: 'Google Ads Search vs. Performance Max: koja kampanja donosi kvalitetnije upite u BiH',
-    desc: 'Poređenje Google Search i Performance Max kampanja za firme u BiH: kontrola ključnih riječi, negativni pojmovi, lokalno ciljanje i zaštita od nekvalitetnih upita.',
+    desc: 'Poređenje Google Search i Performance Max kampanja u BiH: kontrola ključnih riječi, negativni pojmovi, lokalno ciljanje i kvalitet upita.',
     keywords: ['google ads search vs performance max', 'google oglasi bih', 'performance max kampanja', 'google ads sarajevo', 'cijena upita google ads'],
     cover: {
       alt: 'Google Ads Search vs. Performance Max u BiH: kontrola namjere pretrage, negativne ključne riječi i mjerenje stvarnih upita',
@@ -37,7 +37,7 @@ export const cluster4Guides = [
   },
   {
     slug: 'meta-oglasi-kreativa-i-testiranje', cluster: 'oglasi', stage: 'privuci', minutes: 7, published: '2026-11-23',
-    title: 'Meta Ads kreative i testiranje u 2026: kako smanjiti cijenu upita',
+    title: 'Meta Ads kreative u 2026: kako sniziti cijenu',
     h1: 'Meta Ads kreative i struktura testiranja: kako smanjiti cijenu upita na Instagramu i Facebooku',
     desc: 'Zašto je kreativa glavno ciljanje na Meti u 2026, kako testirati 3–5 uglova bez resetovanja faze učenja i kako spojiti Meta CAPI s landing stranicom.',
     keywords: ['meta ads kreative', 'testiranje facebook oglasa', 'instagram oglasi cijena upita', 'meta ads strategija 2026', 'optimizacija meta oglasa'],
@@ -71,7 +71,7 @@ export const cluster4Guides = [
   },
   {
     slug: 'kratki-video-reels-tiktok-produkcija', cluster: 'sadrzaj', stage: 'privuci', minutes: 6, published: '2026-11-23',
-    title: 'Kratki video (Reels, TikTok, Shorts) za firme u BiH: produkcija u jednom danu',
+    title: 'Kratki video (Reels, TikTok): snimanje u 1 danu',
     h1: 'Kratki video za firme u BiH: kako snimiti mjesec dana Reels i TikTok sadržaja u jednom danu',
     desc: 'Kako organizovati Content Day za snimanje Reels, TikTok i YouTube Shorts videa u jednom danu: hook u 3 sekunde, titlovi bez zvuka i upotreba u Meta oglasima.',
     keywords: ['kratki video produkcija', 'reels za firme bih', 'tiktok marketing bih', 'content day sarajevo', 'video proizvoda'],
@@ -100,7 +100,7 @@ export const cluster4Guides = [
   },
   {
     slug: 'fotografija-proizvoda-i-katalog-prodaja', cluster: 'sadrzaj', stage: 'izgraditi', minutes: 6, published: '2026-11-23',
-    title: 'Fotografija proizvoda i digitalni katalog: kako vizuali dižu prodaju',
+    title: 'Fotografija proizvoda i katalog: više prodaje',
     h1: 'Fotografija proizvoda i digitalni katalog: standardi za web shop, oglase i B2B prodaju',
     desc: 'Kako fotografija proizvoda, WebP kompresija, fiksne dimenzije (CLS < 0,1), alt opisi i digitalni PDF/web katalozi povećavaju povjerenje i prodaju u BiH.',
     keywords: ['fotografija proizvoda', 'dizajn kataloga', 'slike za web shop', 'image seo webp', 'kataloska fotografija sarajevo'],

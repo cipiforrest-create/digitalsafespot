@@ -69,7 +69,7 @@ ${table(['Scenarij', 'Izračun', 'Prva godina'], [
     slug: 'cinematic-web-brzina-pristupacnost', cluster: 'web', stage: 'izgraditi', minutes: 7, published: '2026-12-15',
     title: 'Cinematic web bez kazne: 4 problema s našeg sajta',
     h1: 'Cinematic web bez kazne za brzinu i pristupačnost: 4 problema koja smo našli na vlastitom sajtu',
-    desc: 'Pregledali smo kod vlastite cinematic stranice: dvije pauze koje ne rade zajedno, reduced motion, Save-Data i keš. Šta smo popravili i kako provjeriti svoj sajt.',
+    desc: 'Pregledali smo kod naše cinematic stranice: dvije pauze koje ne rade skupa, reduced motion, Save-Data i keš. Šta smo popravili i kako provjeriti sajt.',
     keywords: ['cinematic web stranica', 'animacije i brzina sajta', 'prefers-reduced-motion', 'save-data', 'wcag pauza animacije'],
     cover: {
       alt: 'Početna stranica digital-x-marketing.com s cinematic scenom, snimak live stranice',

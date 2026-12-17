@@ -71,7 +71,7 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const guides = [
   {
     slug: 'digitalni-marketing-za-male-firme', cluster: 'strategija', stage: 'razumjeti', minutes: 6,
-    title: 'Digitalni marketing za male firme: plan za prvih 90 dana',
+    title: 'Digitalni marketing za male firme: plan 90 dana',
     h1: 'Digitalni marketing za male firme: odakle početi i šta raditi prvih 90 dana',
     desc: 'Šta je digitalni marketing, koje kanale mala firma u BiH zaista treba i kako izgleda realan plan za prvih 90 dana — bez bacanja budžeta.',
     keywords: ['digitalni marketing', 'digitalni marketing za male firme', 'šta je digitalni marketing', 'internet marketing'],
@@ -99,7 +99,7 @@ export const guides = [
   },
   {
     slug: 'kako-odabrati-digitalnu-agenciju', cluster: 'strategija', stage: 'planirati', minutes: 5,
-    title: 'Kako odabrati digitalnu agenciju u BiH: 9 pitanja prije potpisa',
+    title: 'Kako odabrati digitalnu agenciju: 9 pitanja',
     h1: 'Kako odabrati digitalnu ili marketing agenciju: pitanja koja vrijedi postaviti',
     desc: 'Praktična lista za izbor digitalne agencije u Sarajevu i BiH: šta pitati, koje odgovore tražiti i koji su znakovi da treba otići.',
     keywords: ['marketing agencija', 'marketing agencija sarajevo', 'digitalna agencija', 'kako odabrati agenciju'],
@@ -128,7 +128,7 @@ export const guides = [
   },
   {
     slug: 'izrada-web-stranica-vodic', cluster: 'web', stage: 'izgraditi', minutes: 7,
-    title: 'Izrada web stranica: kompletan vodič za firme u BiH (2026)',
+    title: 'Izrada web stranica: vodič za firme (2026)',
     h1: 'Izrada web stranice za firmu: koraci, rokovi i šta stranica mora imati',
     desc: 'Kako napraviti web stranicu za firmu: koraci izrade, šta pripremiti, koliko traje, koliko košta i po čemu prepoznati stranicu koja donosi upite.',
     keywords: ['izrada web stranica', 'izrada web stranica sarajevo', 'kako napraviti web stranicu za firmu', 'izrada web stranice'],
@@ -157,7 +157,7 @@ export const guides = [
   },
   {
     slug: 'wordpress-shopify-ili-custom', cluster: 'web', stage: 'izgraditi', minutes: 5,
-    title: 'WordPress, Shopify ili custom web: šta odabrati za firmu',
+    title: 'WordPress, Shopify ili custom web za firmu',
     h1: 'WordPress, Shopify ili stranica po mjeri: kako odabrati platformu',
     desc: 'Poređenje WordPressa, Shopifyja i stranice po mjeri: kome koja platforma odgovara, šta košta dugoročno i kako donijeti odluku bez kajanja.',
     keywords: ['wordpress', 'shopify', 'woocommerce', 'wordpress ili shopify', 'izrada web stranica wordpress'],
@@ -184,7 +184,7 @@ export const guides = [
   },
   {
     slug: 'kako-otvoriti-web-shop-bih', cluster: 'shop', stage: 'izgraditi', minutes: 7,
-    title: 'Kako otvoriti web shop u BiH: koraci, troškovi i platforme',
+    title: 'Kako otvoriti web shop u BiH: troškovi i koraci',
     h1: 'Kako otvoriti web shop u BiH: od ideje do prve narudžbe',
     desc: 'Vodič za pokretanje web trgovine u BiH: platforma, plaćanje i dostava, fotografije proizvoda, pravne stranice, troškovi i prvi kupci.',
     keywords: ['kako napraviti web shop', 'web shop', 'izrada web shopa', 'online prodavnica', 'kako otvoriti web shop'],
@@ -238,7 +238,7 @@ export const guides = [
   },
   {
     slug: 'seo-aeo-geo-razlika', cluster: 'ai-pretraga', stage: 'pronadjen', minutes: 6,
-    title: 'SEO, AEO i GEO: razlika i kako se pojaviti u AI odgovorima',
+    title: 'SEO, AEO i GEO: razlika i AI vidljivost',
     h1: 'SEO, AEO i GEO: u čemu je razlika i šta od toga treba vašoj firmi',
     desc: 'Šta znače SEO, AEO i GEO, kako ChatGPT, Gemini i Google AI pregledi biraju izvore i šta konkretno uraditi da AI preporuči vašu firmu.',
     keywords: ['aeo', 'geo optimizacija', 'seo aeo geo', 'ai pretraga', 'kako se pojaviti u chatgpt', 'answer engine optimization'],
@@ -279,7 +279,7 @@ export const guides = [
   },
   {
     slug: 'google-oglasi-cijena', cluster: 'oglasi', stage: 'privuci', minutes: 6,
-    title: 'Google oglasi: cijena, budžet i kako rade (vodič 2026)',
+    title: 'Google oglasi: cijena, budžet i vodič 2026',
     h1: 'Google oglasi: koliko koštaju i kako odrediti budžet',
     desc: 'Kako se formira cijena Google oglasa, koliki budžet je razuman za firmu u BiH, koje vrste kampanja postoje i kako izbjeći bacanje novca.',
     keywords: ['google oglasi', 'google oglasi cijena', 'google ads', 'oglašavanje na googlu', 'google ads cijena'],
@@ -302,7 +302,7 @@ export const guides = [
   },
   {
     slug: 'instagram-facebook-reklama-cijena', cluster: 'oglasi', stage: 'privuci', minutes: 6,
-    title: 'Instagram i Facebook reklama: cijena i kako početi (2026)',
+    title: 'Instagram i Facebook reklama: cijena 2026',
     h1: 'Instagram i Facebook reklama: koliko košta i kako je postaviti da radi',
     desc: 'Koliko košta reklama na Instagramu i Facebooku, razlika između „Promoviši objavu“ i Ads Managera, kako odabrati cilj, publiku i kreativu.',
     keywords: ['instagram reklama', 'instagram reklama cijena', 'facebook oglasi', 'cijena reklame na instagramu', 'sponzorisane objave'],
@@ -325,7 +325,7 @@ export const guides = [
   },
   {
     slug: 'plan-sadrzaja-drustvene-mreze', cluster: 'sadrzaj', stage: 'privuci', minutes: 5,
-    title: 'Plan sadržaja za društvene mreže: šta objavljivati i koliko često',
+    title: 'Plan sadržaja za društvene mreže i ritam',
     h1: 'Plan sadržaja za društvene mreže: jednostavan sistem za mjesec dana objava',
     desc: 'Kako napraviti plan sadržaja za Instagram, Facebook i TikTok: stubovi sadržaja, formati, učestalost objava i mjesečni kalendar koji se može održati.',
     keywords: ['plan sadržaja', 'društvene mreže', 'vođenje društvenih mreža', 'šta objavljivati na instagramu', 'kalendar objava'],
@@ -346,7 +346,7 @@ export const guides = [
   },
   {
     slug: 'ai-za-male-firme', cluster: 'ai', stage: 'automatizovati', minutes: 6,
-    title: 'AI za male firme: 7 primjena koje se isplate i odakle početi',
+    title: 'AI za male firme: 7 primjena koje štede sat',
     h1: 'AI u maloj firmi: gdje umjetna inteligencija stvarno štedi vrijeme',
     desc: 'Praktičan vodič za AI u maloj firmi: gdje umjetna inteligencija pomaže, šta košta, koji su rizici i kako uvesti prvi AI alat bez haosa.',
     keywords: ['umjetna inteligencija', 'ai alati', 'ai za firme', 'ai asistent', 'automatizacija poslovanja', 'chatgpt za posao'],
@@ -374,7 +374,7 @@ export const guides = [
   },
   {
     slug: 'kako-mjeriti-rezultate-marketinga', cluster: 'strategija', stage: 'mjeriti', minutes: 5,
-    title: 'Kako mjeriti rezultate marketinga: 6 brojeva koji su bitni',
+    title: 'Kako mjeriti marketing: 6 ključnih brojeva',
     h1: 'Kako mjeriti rezultate digitalnog marketinga bez gubljenja u izvještajima',
     desc: 'Koje brojeve pratiti u Google Analyticsu i Search Consoleu, kako izračunati cijenu upita i povrat ulaganja te kako izgleda koristan mjesečni izvještaj.',
     keywords: ['google analytics', 'google search console', 'mjerenje marketinga', 'kpi', 'povrat ulaganja', 'roi marketinga'],
@@ -397,7 +397,7 @@ export const guides = [
   },
   {
     slug: 'koliko-kosta-seo-optimizacija-bih', cluster: 'seo', stage: 'pronadjen', minutes: 7,
-    title: 'Koliko košta SEO, AEO i GEO optimizacija u BiH (2026/2027)',
+    title: 'Koliko košta SEO, AEO i GEO u BiH (2026)',
     h1: 'Koliko košta SEO, AEO i GEO optimizacija u BiH: realne cijene i šta dobijate',
     desc: 'Realne cijene SEO, AEO i GEO optimizacije u BiH: od 249 KM do 1.500+ KM mjesečno. Šta ulazi u cijenu, kako prepoznati lošu ponudu i kako izračunati povrat.',
     keywords: ['koliko košta seo optimizacija bih', 'seo cijena sarajevo', 'seo paket cijena', 'aeo geo cijena', 'seo agencija bih'],
@@ -427,7 +427,7 @@ export const guides = [
   },
   {
     slug: 'agencija-ili-freelancer-web-stranica', cluster: 'web', stage: 'planirati', minutes: 6,
-    title: 'Agencija ili freelancer za izradu web stranice u BiH: pošteno poređenje',
+    title: 'Agencija ili freelancer za web stranicu u BiH',
     h1: 'Agencija ili freelancer za izradu web stranice: šta odabrati i kako ne pogriješiti',
     desc: 'Pošteno poređenje agencije i freelancera za izradu web stranice u BiH: cijene, rokovi, vlasništvo nad domenom, SEO, održavanje i kada je ko bolji izbor.',
     keywords: ['agencija ili freelancer', 'izrada web stranice bih', 'web agencija sarajevo', 'cijena web stranice freelancer'],
@@ -454,7 +454,7 @@ export const guides = [
   },
   {
     slug: 'meta-capi-server-side-tracking', cluster: 'oglasi', stage: 'mjeriti', minutes: 6,
-    title: 'Meta Conversions API (CAPI) i server-side mjerenje: vodič za firme u BiH',
+    title: 'Meta Conversions API (CAPI): vodič za BiH',
     h1: 'Meta Conversions API (CAPI): zašto sam Pixel više nije dovoljan za oglase',
     desc: 'Šta je Meta Conversions API (CAPI), zašto preglednici i blokatori skrivaju konverzije od Pixela, šta je Event Match Quality (EMQ) i kako smanjiti cijenu upita.',
     keywords: ['meta conversions api', 'meta capi bih', 'server side tracking', 'meta pixel ne mjeri', 'facebook oglasi konverzije'],
@@ -480,9 +480,9 @@ export const guides = [
   },
   {
     slug: 'ai-spremnost-web-stranica-bih-2026', cluster: 'ai-pretraga', stage: 'mjeriti', minutes: 8,
-    title: 'X Signal 2026 benchmark: tehnička i AI spremnost web stranica',
+    title: 'X Signal 2026 benchmark: AI spremnost sajta',
     h1: 'X Signal 2026 benchmark: šta zaista odlučuje o vidljivosti u Google AI Modeu i LLM odgovorima',
-    desc: 'Empirijski vodič i X Signal metodologija za 2026: Google Search Central pravila za AI Overviews, KDD 2024 GEO-bench nalazi, Core Web Vitals pragovi i 18-tačkasta provjera.',
+    desc: 'X Signal metodologija 2026: Google Search Central pravila za AI Overviews, GEO-bench nalazi, Core Web Vitals pragovi i 18-tačkasta provjera.',
     keywords: ['ai spremnost web stranice', 'google ai overviews zahtjevi', 'geo benchmark 2026', 'x signal analiza', 'query fan out seo'],
     answer: 'Pojavljivanje u Google AI Overviews, AI Modeu, ChatGPT-u i Perplexityju ne traži posebne AI fajlove ni eksperimentalnu schemu, nego tehničku dostupnost, Core Web Vitals (LCP ≤ 2,5 s, INP < 200 ms, CLS < 0,1), samostalne pasuse od 40–80 riječi za query fan-out i provjerljive izvore. Recenzirano KDD 2024 istraživanje pokazuje da statistike, citati i izvori podižu generativnu vidljivost do 40%.',
     sections: [

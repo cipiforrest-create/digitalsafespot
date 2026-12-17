@@ -80,13 +80,20 @@ body.motion-paused .core-stage :is(.core-veins,.core-veins i,.core-lit,.core-flo
   .x-core-map .core-head { position:relative; inset:auto; }
   .core-scene { width:124%; margin:-6px -12% 0; }
   .core-pins { position:static; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:4px var(--gutter,20px) 0; }
-  .core-pin { position:relative; left:auto; top:auto; transform:none; flex-direction:row-reverse; justify-content:flex-end; gap:10px; min-height:48px; padding:0 12px;
+  .core-pin { position:relative; left:auto; top:auto; transform:none; flex-direction:row-reverse; justify-content:flex-end; gap:10px; min-height:56px; padding:10px 12px;
     border:1px solid #ffffff3d; border-radius:12px; background:#0b0d0e; white-space:normal; text-align:left; font-size:.92rem; }
   .core-pin span { width:auto; max-width:none; padding:0; text-align:left; background:none!important; color:inherit!important; }
   .core-pin i { flex:none; margin:0; }
   .core-pin i:after { display:none; }
   .core-pin[aria-pressed=true] { border-color:#f4f5f2; background:#16191a; }
   .core-details { margin-top:0; padding-top:22px; }
+}
+@media (max-width:380px) { .hero.hero-v2 .signal-board .silver { white-space:normal; } }
+/* Small phones: the longest single words (automatizacija, Automatisierung) still fit beside the ring. */
+@media (max-width:380px) {
+  .core-pins { padding-inline:14px; }
+  .core-pin { gap:7px; padding:10px 8px; font-size:clamp(.74rem,3.75vw,.86rem); }
+  .core-pin span { min-width:0; hyphens:auto; }
 }
 
 /* Digital assistant: phones only (the hero already carries the voice orb on larger screens). */
