@@ -38,6 +38,7 @@ All six verification commands executed cleanly **after the final Phase B source 
 | `seo-intelligence/` excluded from `public/` | Pass | `false` (not published) |
 | `/tim/` (BS/EN/DE) `ProfilePage.dateModified` | Pass | `"2026-11-21T09:00:00+01:00"` (`validIso: true`) |
 | `Product.audience` / `BusinessAudience` (`39` SKUs) | Pass | `0` occurrences across `public/**/shop/product/*` |
+| Sprint 2 `pageSections` (BS/EN/DE parity) | Pass | `cinematic`, `landing-vodic`, `aplikacije`, `meta-ads` (`501w` DE), `star` (`380w` DE) verified |
 
 ---
 

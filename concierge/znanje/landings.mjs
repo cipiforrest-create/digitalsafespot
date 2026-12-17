@@ -16,7 +16,7 @@ export const landings = [
     desc: 'Izrada web shopa za firme u BiH: kategorije, proizvodi, plaćanje, dostava i obuka. E-commerce Launch od 2.490 KM. Shopify, WooCommerce ili rješenje po mjeri.',
     keywords: ['izrada web shopa', 'izrada web shopa bih', 'izrada online prodavnice', 'izrada web shopa sarajevo', 'web shop cijena'],
     service: { name: 'Izrada web shopa', serviceType: 'E-commerce website development', areaServed: [{ '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['E-commerce Launch', 2490]] },
-    answer: 'Digital X izrađuje web shopove za firme u Bosni i Hercegovini: kategorije i proizvode, plaćanje, dostavu, pravne stranice i obuku tima. Paket E-commerce Launch kreće od 2.490 KM. Platformu biramo prema vašem asortimanu i načinu prodaje, a obim i rok potvrđujemo pisano prije početka.',
+    answer: 'Digital X izrađuje web shopove za firme i tvrtke u Bosni i Hercegovini i regiji: kategorije i proizvode, plaćanje, dostavu, pravne stranice i obuku tima. Paket E-commerce Launch kreće od 2.490 KM (≈ €1.273). Platformu biramo prema vašem asortimanu i načinu prodaje, a obim i rok potvrđujemo pisano prije početka.',
     sections: [
       ['Šta dobijate u paketu E-commerce Launch', `<ul>
 <li><strong>Trgovina na mobitelu i računaru.</strong> Kategorije, stranice proizvoda, pretraga, korpa i naplata.</li>
@@ -68,7 +68,7 @@ export const landings = [
       ['Možete li prebaciti postojeću trgovinu?', 'Da. Prenosimo proizvode i za stare adrese postavljamo preusmjerenja kako ne biste izgubili pozicije na Googleu.'],
       ['Ko je vlasnik trgovine?', 'Vi. Domena, nalozi i podaci ostaju na vašoj firmi.'],
     ],
-    related: [['/projekti/eynna-hair/', 'Pogledajte projekat Eynna Hair'], ['/shop/product/ecommerce-launch/', 'E-commerce Launch — od 2.490 KM'], ['/usluge/web-dizajn/', 'Web dizajn: paketi i cijene'], ['/usluge/izrada-web-stranica/', 'Izrada web stranica'], ['/kontakt.html', 'Kontakt i besplatne konzultacije']],
+    related: [['/projekti/eynna-hair/', 'Pogledajte projekat Eynna Hair'], ['/shop/product/ecommerce-launch/', 'E-commerce Launch — od 2.490 KM'], ['/usluge/web-dizajn/', 'Web dizajn: paketi i cijene'], ['/usluge/izrada-web-stranica/', 'Izrada web stranica'], ['/usluge/digitalni-marketing-sarajevo/', 'Digitalni marketing Sarajevo'], ['/kontakt.html', 'Kontakt i besplatne konzultacije']],
   },
   {
     path: '/usluge/web-dizajn/',

@@ -51,7 +51,17 @@ test('package titles lead with the package name, not the service query', () => {
 });
 
 test('added sections are visible and fully translated', () => {
-  const paths = { visibility: '/usluge/seo-aeo-geo/', automate: '/usluge/ai-automatizacija/', pricing: '/cjenovnik/', 'social-management': '/usluge/drustvene-mreze/' };
+  const paths = {
+    visibility: '/usluge/seo-aeo-geo/',
+    automate: '/usluge/ai-automatizacija/',
+    pricing: '/cjenovnik/',
+    'social-management': '/usluge/drustvene-mreze/',
+    cinematic: '/usluge/cinematic-web-stranice/',
+    'article-landing-stranica-vodic': '/blog/landing-stranica-vodic.html',
+    'article-aplikacije-po-mjeri': '/blog/aplikacije-po-mjeri.html',
+    'meta-ads': '/usluge/meta-ads/',
+    star: '/projekti/star-parfimerija/',
+  };
   for (const [id, sections] of Object.entries(pageSections)) {
     prefixes.forEach((prefix, i) => {
       const $ = page(prefix + paths[id]);
