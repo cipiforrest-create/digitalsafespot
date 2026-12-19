@@ -90,7 +90,12 @@ export function withEuro(text,lang){
  const number='\\d{1,3}(?:[.,]\\d{3})+|\\d+';
  const toEuro=amount=>Math.round(Number(amount.replace(/[.,]/g,''))/KM_PER_EUR).toLocaleString(lang==='de'?'de-DE':'en-GB');
  // Handles single prices ("499 KM"), slash lists ("49/149/249 KM") and en-dash/hyphen ranges ("300–1.500 KM", "600–1,000 KM").
- return text.replace(new RegExp(`((?:${number})(?:\\s*(?:[\\/-]|[–—])\\s*(?:${number}))*)(\\s?)KM\\b(?!\\s*\\(≈)`,'g'),(match,amounts,space)=>{
+ // Never matches fractional exchange-rate digits ("1,95583 KM") or prices already paired with an approximate euro value.
+ return text.replace(new RegExp(`(?<![\\d.,])((?:${number})(?:\\s*(?:[\\/-]|[–—])\\s*(?:${number}))*)(\\s?)KM\\b(?!\\s*[,(]?\\s*≈)`,'g'),(match,amounts,space,offset,fullText)=>{
+  const prevWide=fullText.slice(Math.max(0,offset-35),offset);
+  if(/1\s*(?:EUR|€)\s*=/i.test(prevWide))return match;
+  const before=fullText.slice(Math.max(0,offset-40),offset);
+  if(/(?:€[^()]*|\d\s*€[^()]*)\([^()]*$/.test(before))return match;
   if(/[–—-]/.test(amounts)&&!amounts.includes('/')){
    const parts=amounts.split(/\s*[–—-]\s*/);
    if(parts.some(p=>!Number(p.replace(/[.,]/g,''))))return match;

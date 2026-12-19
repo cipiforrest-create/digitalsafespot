@@ -539,13 +539,13 @@
   },
   {
     "file": "./de/landing-web.html",
-    "title": "Websites für Praxen und Betriebe ab 449 KM | Digital X",
+    "title": "Webdesign für Kleinunternehmen ab 230 € (449 KM) | Digital X",
     "canonical": "https://digital-x-marketing.com/de/landing-web.html",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Ihre Kunden googeln Sie zuerst. Was finden sie gerade?"
+      "Webdesign für Kleinunternehmen: Website erstellen lassen ab 230 € (449 KM)."
     ],
-    "schema": 2
+    "schema": 1
   },
   {
     "file": "./de/o-nama.html",
@@ -1029,13 +1029,13 @@
   },
   {
     "file": "./en/landing-web.html",
-    "title": "Websites for Lawyers, Clinics & Trades (449 KM) | Digital X",
+    "title": "Business Website Development from €230 (449 KM) | Digital X",
     "canonical": "https://digital-x-marketing.com/en/landing-web.html",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Your clients google you first. What do they find right now?"
+      "Business website development: fast, SEO-ready sites from €230 (449 KM)."
     ],
-    "schema": 2
+    "schema": 1
   },
   {
     "file": "./en/o-nama.html",
@@ -1762,6 +1762,38 @@
       "Digital X tim: prakse za web inženjering, SEO/GEO/AEO i AI automatizaciju"
     ],
     "schema": 1
+  },
+  {
+    "file": "./tools/previews/imgtool/crop.html",
+    "title": "",
+    "robots": "",
+    "h1": [],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/imgtool/patch.html",
+    "title": "",
+    "robots": "",
+    "h1": [],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/studio/option-a.html",
+    "title": "Silver Studio – opcija A (bogatiji prije/poslije)",
+    "robots": "",
+    "h1": [
+      "Ista ordinacija. Potpuno drugačiji utisak."
+    ],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/studio/option-b.html",
+    "title": "Silver Studio – opcija B (3D scena)",
+    "robots": "",
+    "h1": [
+      "Gledajte kako se stara stranica pretvara u novu."
+    ],
+    "schema": 0
   },
   {
     "file": "./uredjivacka-politika/index.html",

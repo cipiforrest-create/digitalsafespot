@@ -1,4 +1,4 @@
-import{Aa as Ne,Ca as re,D as Ie,Ea as se,Fa as ke,Ga as te,I as he,Ia as le,K as F,O as xe,R as W,Ta as _e,U as Ae,X as we,Xa as De,Z as Me,c as Pe,ca as Ee,cb as Oe,da as Ge,e as me,ea as Se,eb as He,fa as ae,la as ze,na as ve,ra as qe,sa as be,ua as X,va as Le,wa as Fe,xa as Re,za as Be}from"./chunk-HHSFG7YR.js";import{a as Ce,c as Te,d as Ve}from"./chunk-BGSPNZ5R.js";import"./chunk-WOT6VMZA.js";var Ye=`
+import{Aa as Ne,Ca as re,D as Ie,Ea as se,Fa as ke,Ga as te,I as he,Ia as le,K as F,O as xe,R as W,Ta as _e,U as Ae,X as we,Xa as De,Z as Me,c as Pe,ca as Ee,cb as Oe,da as Ge,e as me,ea as Se,eb as He,fa as ae,la as ze,na as ve,ra as qe,sa as be,ua as X,va as Le,wa as Fe,xa as Re,za as Be}from"./chunk-IWUBBRFK.js";import{a as Ce,c as Te,d as Ve}from"./chunk-BGSPNZ5R.js";import"./chunk-WOT6VMZA.js";var Ye=`
  #ifdef BASALT
  attribute float openness;
  varying float exposure;

@@ -168,10 +168,12 @@ export const localizedGuides = [
       answer: 'Before calling, patients check treatments, doctors, location and patient reviews. Digital X builds dental clinic websites that answer those questions immediately: business websites from 449 KM, cinematic websites with an AI assistant at 499 KM and local SEO from 249 KM a month.',
       sections: [
         ['What patients look for on a clinic website', `<p>Dedicated pages for implants, orthodontics and whitening, doctor credentials, clear parking/location details and mobile booking buttons convert visitors into appointments. See our interactive concept: <a href="/cinematic-dentist/">cinematic dental website concept</a> (demonstration concept, not a real client site).</p>`],
+        ['Local SEO, AI receptionist &amp; published packages', `<p>Because patients search locally by treatment and city, we align your clinic’s service pages with Google Business Profile signals, LocalBusiness schema and review workflows. Outside opening hours, an optional <a href="/en/usluge/ai-receptionist/">AI receptionist</a> answers approved FAQ items and prepares appointment summaries for your reception team.</p><div class="table-wrap"><table><thead><tr><th scope="col">Package</th><th scope="col">Starting price</th><th scope="col">Scope</th></tr></thead><tbody><tr><th scope="row"><a href="/en/shop/product/web-presence/">Premium Web Presence</a></th><td>from 449 KM</td><td>Clean mobile site, treatments, doctors, location &amp; SEO base</td></tr><tr><th scope="row"><a href="/en/shop/product/smart-website-launch/">Smart Website Launch</a></th><td>499 KM</td><td>Cinematic site up to 5 pages + AI assistant (3 months)</td></tr><tr><th scope="row"><a href="/en/shop/product/seo-aeo/">SEO · GEO · AEO</a></th><td>from 249 KM/mo</td><td>Local visibility, Maps signals &amp; structured answers</td></tr></tbody></table></div>`],
       ],
       faq: [
         ['How much does a dental clinic website cost?', 'A business website starts at 449 KM, and a cinematic website up to five pages with an AI assistant for three months costs 499 KM.'],
         ['Can you connect online appointment requests?', 'Yes, via forms, WhatsApp or compatible booking tools checked before quoting.'],
+        ['Does the AI receptionist give medical advice?', 'No. It only answers approved informational questions (hours, location, listed treatments) and passes appointment requests to your staff.'],
       ],
       related: [['/en/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/en/usluge/ai-receptionist/', 'AI receptionist'], ['/en/industrije/', 'All industries']],
     },
@@ -186,10 +188,12 @@ export const localizedGuides = [
       answer: 'Patienten prüfen vor dem Anruf Behandlungen, Ärzteteam, Standort und Bewertungen. Digital X erstellt Praxis-Websites, die diese Fragen sofort beantworten: Unternehmenswebsites ab 449 KM, Cinematic-Websites mit KI-Assistent für 499 KM und lokales SEO ab 249 KM im Monat.',
       sections: [
         ['Was Patienten auf einer Praxis-Website suchen', `<p>Eigene Seiten für Implantate, Kieferorthopädie und Bleaching, Teamprofile, Anfahrt und mobile Terminbuttons führen zu mehr Anfragen. Interaktives Konzept ansehen: <a href="/cinematic-dentist/">Cinematic-Konzept für Zahnarztpraxen</a> (Demonstrationskonzept, keine echte Kundenwebsite).</p>`],
+        ['Lokales SEO, KI-Rezeption &amp; transparente Pakete', `<p>Da Patienten gezielt nach Behandlung und Stadt suchen, verknüpfen wir Ihre Leistungsseiten mit Google-Unternehmensprofil, LocalBusiness-Schema und regelkonformen Bewertungen. Außerhalb der Sprechzeiten beantwortet eine optionale <a href="/de/usluge/ai-receptionist/">KI-Rezeption</a> freigegebene Fragen und bereitet Terminwünsche für Ihr Team vor.</p><div class="table-wrap"><table><thead><tr><th scope="col">Paket</th><th scope="col">Einstiegspreis</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><th scope="row"><a href="/de/shop/product/web-presence/">Premium-Webpräsenz</a></th><td>ab 449 KM</td><td>Mobile Website, Behandlungen, Team, Lage &amp; SEO-Basis</td></tr><tr><th scope="row"><a href="/de/shop/product/smart-website-launch/">Smart Website Launch</a></th><td>499 KM</td><td>Cinematic-Site bis 5 Seiten + KI-Assistent (3 Monate)</td></tr><tr><th scope="row"><a href="/de/shop/product/seo-aeo/">SEO · GEO · AEO</a></th><td>ab 249 KM/Monat</td><td>Lokale Sichtbarkeit, Maps-Signale &amp; strukturierte Antworten</td></tr></tbody></table></div>`],
       ],
       faq: [
         ['Was kostet eine Website für eine Zahnarztpraxis?', 'Eine Unternehmenswebsite beginnt bei 449 KM, eine Cinematic-Website mit bis zu fünf Seiten und KI-Assistent für drei Monate kostet 499 KM.'],
         ['Können Sie Online-Terminanfragen einbinden?', 'Ja, über Formulare, WhatsApp oder bestehende Buchungssysteme nach technischer Prüfung.'],
+        ['Gibt die KI-Rezeption medizinische Empfehlungen?', 'Nein. Sie beantwortet ausschließlich freigegebene organisatorische Fragen (Öffnungszeiten, Lage, gelistete Leistungen) und übergibt Terminwünsche ans Praxisteam.'],
       ],
       related: [['/de/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/de/usluge/ai-receptionist/', 'KI-Rezeption'], ['/de/industrije/', 'Alle Branchen']],
     },
@@ -209,11 +213,13 @@ export const localizedGuides = [
       serviceName: 'Websites and marketing for hotels and tourism',
       answer: 'Guests discover accommodation on booking platforms but often check the property’s own website before reserving. Digital X builds multilingual hotel and apartment websites with direct enquiry flows and cinematic presentation at 499 KM.',
       sections: [
-        ['Cinematic space presentation & multilingual enquiries', `<p>Show rooms, views and location in Bosnian, English and German, paired with an <a href="/en/usluge/ai-receptionist/">AI receptionist</a> for 24/7 guest questions. Interactive concept: <a href="/cinematic-hotel/">HALCYON luxury hotel concept</a> (demonstration concept, not a real client site).</p>`],
+        ['Cinematic space presentation &amp; multilingual enquiries', `<p>Show rooms, views and location in Bosnian, English and German, paired with an <a href="/en/usluge/ai-receptionist/">AI receptionist</a> for 24/7 guest questions. Interactive concept: <a href="/cinematic-hotel/">HALCYON luxury hotel concept</a> (demonstration concept, not a real client site).</p>`],
+        ['Direct booking readiness &amp; transparent scope', `<p>Many international travellers check the property website on mobile right after discovering it on an OTA platform. We build fast photo galleries, clear check-in/location guides, multilingual hreflang pages and direct enquiry buttons so guests reach your team easily without third-party commission overhead.</p><ul><li><strong>Smart Website Launch (499 KM):</strong> up to 5 cinematic pages plus 3 months of AI assistant for guest FAQs.</li><li><strong>Growth Campaigns (from 249 KM/mo + ad spend):</strong> seasonal Google and Meta campaigns driving direct enquiries.</li><li><strong>Full ownership:</strong> domain, photos and booking links remain fully under your control.</li></ul>`],
       ],
       faq: [
         ['How much does a hotel or apartment website cost?', 'A business website starts at 449 KM, and a cinematic website up to five pages with an AI assistant for three months costs 499 KM.'],
         ['Can you connect an existing booking engine?', 'Yes, when the booking system supports embedding or external links, verified before quoting.'],
+        ['Can the website be published in English, German and Bosnian?', 'Yes. Each language gets its own URL with reciprocal hreflang markup so international guests land on the right version.'],
       ],
       related: [['/en/usluge/cinematic-web-stranice/', 'Cinematic websites'], ['/en/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/en/industrije/', 'All industries']],
     },
@@ -227,11 +233,13 @@ export const localizedGuides = [
       serviceName: 'Websites und Marketing für Hotels und Tourismus',
       answer: 'Gäste entdecken Unterkünfte auf Portalen, prüfen vor der Buchung aber oft die eigene Website. Digital X erstellt mehrsprachige Hotel- und Apartment-Websites mit Direktanfrage und Cinematic-Präsentation für 499 KM.',
       sections: [
-        ['Cinematic-Raumpräsentation & mehrsprachige Anfragen', `<p>Präsentieren Sie Zimmer, Aussicht und Lage auf Bosnisch, Englisch und Deutsch, ergänzt durch eine <a href="/de/usluge/ai-receptionist/">KI-Rezeption</a> für Gästefragen rund um die Uhr. Interaktives Konzept: <a href="/cinematic-hotel/">HALCYON Hotel-Konzept</a> (Demonstrationskonzept, keine echte Kundenwebsite).</p>`],
+        ['Cinematic-Raumpräsentation &amp; mehrsprachige Anfragen', `<p>Präsentieren Sie Zimmer, Aussicht und Lage auf Bosnisch, Englisch und Deutsch, ergänzt durch eine <a href="/de/usluge/ai-receptionist/">KI-Rezeption</a> für Gästefragen rund um die Uhr. Interaktives Konzept: <a href="/cinematic-hotel/">HALCYON Hotel-Konzept</a> (Demonstrationskonzept, keine echte Kundenwebsite).</p>`],
+        ['Direktanfragen stärken &amp; klare Pakete', `<p>Viele internationale Gäste prüfen vor der Buchung die eigene Website der Unterkunft auf dem Smartphone. Schnelle Bildergalerien, klare Anfahrts- und Check-in-Infos, mehrsprachige hreflang-Seiten und direkte Anfragebuttons erleichtern die Buchung ohne Portal-Umweg.</p><ul><li><strong>Smart Website Launch (499 KM):</strong> bis zu 5 Cinematic-Seiten inklusive 3 Monaten KI-Assistent für Gästefragen.</li><li><strong>Wachstumskampagnen (ab 249 KM/Monat + Budget):</strong> saisonale Google- und Meta-Anzeigen für Direktanfragen.</li><li><strong>Volles Eigentum:</strong> Domain, Bilder und Buchungslinks bleiben vollständig bei Ihrem Betrieb.</li></ul>`],
       ],
       faq: [
         ['Was kostet eine Website für ein Hotel oder Apartment?', 'Eine Unternehmenswebsite beginnt bei 449 KM, eine Cinematic-Website mit bis zu fünf Seiten und KI-Assistent für drei Monate kostet 499 KM.'],
         ['Können Sie ein bestehendes Buchungssystem anbinden?', 'Ja, sofern das System eine Einbettung oder Verlinkung unterstützt — das prüfen wir vorab.'],
+        ['Kann die Website auf Deutsch, Englisch und Bosnisch erscheinen?', 'Ja. Jede Sprache erhält eine eigene URL mit sauberer hreflang-Verknüpfung für internationale Gäste.'],
       ],
       related: [['/de/usluge/cinematic-web-stranice/', 'Cinematic Websites'], ['/de/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/de/industrije/', 'Alle Branchen']],
     },
@@ -252,9 +260,11 @@ export const localizedGuides = [
       answer: 'Property buyers want to see floor plans, price ranges, location and completion timelines before booking a viewing. Digital X builds real estate websites with clear unit overviews and cinematic presentation at 499 KM.',
       sections: [
         ['Cinematic property presentation', `<p>Present apartments, floor plans and surroundings in Bosnian, English and German for local and diaspora buyers. Interactive concept: <a href="/cinematic-penthouse/">THE MERIDIAN penthouse concept</a> (demonstration concept, not a real client site).</p>`],
+        ['Structured unit details &amp; qualified viewing enquiries', `<p>Real estate buyers compare location, square footage, orientation, parking and financing terms before requesting a tour. Clear mobile-first property cards, downloadable PDF brochures and direct WhatsApp/form enquiries shorten back-and-forth messaging for your sales team.</p><ul><li><strong>Smart Website Launch (499 KM):</strong> up to 5 cinematic showcase pages plus an AI assistant for project FAQs for the first three months.</li><li><strong>Digital Campaigns (from 249 KM/mo + ad spend):</strong> targeted Google and Meta lead campaigns for active property launches.</li><li><strong>Custom unit tables:</strong> interactive availability filters and CRM routing quoted transparently by scope.</li></ul>`],
       ],
       faq: [
         ['How much does a residential project website cost?', 'A cinematic website up to five pages with an AI assistant for three months costs 499 KM; interactive unit availability tables are quoted by scope.'],
+        ['Can diaspora buyers in DACH browse the project in German and English?', 'Yes. Multilingual BS/EN/DE pages with dedicated URLs and clear EUR equivalents (fixed rate 1 EUR = 1.95583 KM) help international buyers evaluate your project.'],
       ],
       related: [['/en/usluge/cinematic-web-stranice/', 'Cinematic websites'], ['/en/usluge/digitalne-kampanje/', 'Digital campaigns'], ['/en/industrije/', 'All industries']],
     },
@@ -269,9 +279,11 @@ export const localizedGuides = [
       answer: 'Immobilienkäufer möchten Grundrisse, Preisspannen, Lage und Fertigstellungstermine sehen, bevor sie eine Besichtigung buchen. Digital X erstellt Immobilien-Websites mit klarer Einheitenübersicht und Cinematic-Präsentation für 499 KM.',
       sections: [
         ['Cinematic-Projektpräsentation', `<p>Präsentieren Sie Wohnungen, Grundrisse und Umgebung auf Bosnisch, Englisch und Deutsch für lokale Käufer und die Diaspora. Interaktives Konzept: <a href="/cinematic-penthouse/">THE MERIDIAN Penthouse-Konzept</a> (Demonstrationskonzept, keine echte Kundenwebsite).</p>`],
+        ['Strukturierte Einheiten &amp; qualifizierte Besichtigungsanfragen', `<p>Immobilienkäufer vergleichen Lage, Wohnfläche, Ausrichtung, Parkmöglichkeiten und Baufortschritt, bevor sie eine Besichtigung vereinbaren. Klare mobile Objektkarten, PDF-Exposés und direkte Anfragewege sparen Ihrem Vertriebsteam Rückfragen.</p><ul><li><strong>Smart Website Launch (499 KM):</strong> bis zu 5 Cinematic-Projektseiten inklusive 3 Monaten KI-Assistent für Projektfragen.</li><li><strong>Digitale Kampagnen (ab 249 KM/Monat + Budget):</strong> gezielte Google- und Meta-Lead-Kampagnen für laufende Verkaufsphasen.</li><li><strong>Individuelle Verfügbarkeitstabellen:</strong> interaktive Einheitenfilter und CRM-Anbindung nach schriftlicher Kalkulation.</li></ul>`],
       ],
       faq: [
         ['Was kostet eine Website für ein Wohnbauprojekt?', 'Eine Cinematic-Website mit bis zu fünf Seiten und KI-Assistent für drei Monate kostet 499 KM; interaktive Verfügbarkeitstabellen werden nach Umfang kalkuliert.'],
+        ['Können Käufer aus dem DACH-Raum das Projekt auf Deutsch ansehen?', 'Ja. Mehrsprachige DE/EN/BS-Seiten mit klaren Euro-Angaben (fester Kurs 1 EUR = 1,95583 KM) erleichtern internationalen Interessenten die Prüfung.'],
       ],
       related: [['/de/usluge/cinematic-web-stranice/', 'Cinematic Websites'], ['/de/usluge/digitalne-kampanje/', 'Digitale Kampagnen'], ['/de/industrije/', 'Alle Branchen']],
     },
@@ -292,9 +304,11 @@ export const localizedGuides = [
       answer: 'Clients looking for legal counsel want to quickly confirm practice areas, attorney credentials and how to make discreet contact. Digital X builds law firm websites with clear practice pages and multilingual support from 449 KM.',
       sections: [
         ['Practice areas, compliance and multilingual reach', `<p>We structure informative practice pages without outcome promises, reviewed and approved by your firm before launch, with Bosnian, English and German versions for diaspora and international clients.</p>`],
+        ['Credible structure for legal enquiries', `<p>Prospective clients need straightforward answers before booking an initial consultation. We organize every law firm website around verifiable attorney profiles, clear practice-area overviews, discreet contact forms and local SEO fundamentals.</p><ul><li><strong>Premium Web Presence (from 449 KM):</strong> clean, authoritative multi-page site with mobile usability and essential SEO.</li><li><strong>Smart Website Launch (499 KM):</strong> up to five polished pages with optional AI assistant for office hours, location and intake routing.</li><li><strong>Review control:</strong> every legal paragraph is reviewed and approved by your attorneys before publication.</li></ul>`],
       ],
       faq: [
         ['How much does a law firm website cost?', 'A business presentation website starts at 449 KM; final scope depends on practice areas and languages.'],
+        ['Who approves legal texts before launch?', 'Your firm reviews and approves all published practice descriptions and disclaimers before the website goes live.'],
       ],
       related: [['/en/shop/product/web-presence/', 'Premium web presence — from 449 KM'], ['/en/usluge/seo-aeo-geo/', 'SEO · AEO · GEO'], ['/en/industrije/', 'All industries']],
     },
@@ -309,9 +323,11 @@ export const localizedGuides = [
       answer: 'Mandanten möchten schnell erkennen, welche Rechtsgebiete eine Kanzlei abdeckt, wer die Anwälte sind und wie ein diskreter Erstkontakt abläuft. Digital X erstellt Kanzlei-Websites mit klaren Fachgebieten und Mehrsprachigkeit ab 449 KM.',
       sections: [
         ['Rechtsgebiete, Standesrecht und Mehrsprachigkeit', `<p>Wir strukturieren sachliche Fachseiten ohne Erfolgsversprechen, die vor Veröffentlichung von Ihrer Kanzlei freigegeben werden — auf Wunsch auf Bosnisch, Englisch und Deutsch.</p>`],
+        ['Seriöse Struktur für Mandantenanfragen', `<p>Ratsuchende erwarten vor dem Erstgespräch klare, sachliche Orientierung. Wir gliedern jede Kanzlei-Website rund um überprüfbare Anwaltsprofile, eindeutige Fachgebiete, diskrete Kontaktwege und sauberes lokales SEO.</p><ul><li><strong>Premium-Webpräsenz (ab 449 KM):</strong> klarer, ruhiger Unternehmensauftritt mit mobiler Optimierung und SEO-Basis.</li><li><strong>Smart Website Launch (499 KM):</strong> bis zu fünf Seiten inklusive optionalem KI-Assistenten für Öffnungszeiten, Anfahrt und Erstkontakt.</li><li><strong>Freigabekontrolle:</strong> jeder juristische Text wird vor dem Livegang von Ihrer Kanzlei geprüft und bestätigt.</li></ul>`],
       ],
       faq: [
         ['Was kostet eine Website für eine Anwaltskanzlei?', 'Eine Unternehmenswebsite beginnt bei 449 KM; der genaue Umfang richtet sich nach Rechtsgebieten und Sprachen.'],
+        ['Wer gibt juristische Texte vor der Veröffentlichung frei?', 'Ihre Kanzlei prüft und bestätigt sämtliche Fachbeschreibungen und Hinweise vor dem Livegang.'],
       ],
       related: [['/de/shop/product/web-presence/', 'Premium-Webpräsenz — ab 449 KM'], ['/de/usluge/seo-aeo-geo/', 'SEO · AEO · GEO'], ['/de/industrije/', 'Alle Branchen']],
     },

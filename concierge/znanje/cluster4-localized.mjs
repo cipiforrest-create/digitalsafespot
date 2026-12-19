@@ -30,7 +30,7 @@ export const cluster4Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['Google Ads Search vs. Performance Max', '/de/znanje/google-ads-search-vs-performance-max-bih/']],
       eyebrow: 'RATGEBER · GOOGLE ADS & LEAD-QUALITÄT',
-      title: 'Google Ads Search vs. Performance Max BiH | Digital X',
+      title: 'Google Ads: Search vs. Performance Max (BiH) | Digital X',
       h1: 'Google Ads Search vs. Performance Max: welche Kampagne in BiH bessere Anfragen liefert',
       desc: 'Vergleich von Google Search und Performance Max für Unternehmen in BiH und DACH: Keyword-Kontrolle, Ausschlusslisten, Geo-Targeting und Lead-Qualität.',
       keywords: ['google ads search vs performance max', 'google ads bosnien', 'performance max lead qualitaet', 'google ads sarajevo'],

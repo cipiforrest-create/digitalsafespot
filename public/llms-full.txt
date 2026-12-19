@@ -72,7 +72,7 @@
 - **WWW, HTTP i 301/308 preusmjerenja: provjera** (https://digital-x-marketing.com/znanje/preusmjerenja-www-http-301-308/): Izmjerili smo preusmjerenja na vlastitoj domeni: 0, 1 ili 2 skoka i 308 umjesto 301. Šta to znači za Google i kako provjeriti svoj sajt za pet minuta.
 - **Izrada web stranica Sarajevo: cijene i rokovi** (https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/): Izrada web stranica u Sarajevu: prezentacija od 449 KM, web s AI asistentom 499 KM, web shop od 2.490 KM. Lokalni SEO, Google mapa i sastanak uživo.
 - **Izrada web shopa u BiH: cijena i šta dobijate** (https://digital-x-marketing.com/usluge/izrada-web-shopa/): Izrada web shopa za firme u BiH: kategorije, proizvodi, plaćanje, dostava i obuka. E-commerce Launch od 2.490 KM. Shopify, WooCommerce ili rješenje po mjeri.
-- **Web dizajn od 199 KM | Mobilni dizajn i UX** (https://digital-x-marketing.com/usluge/web-dizajn/): Kako posjetilac na mobitelu pronalazi ponudu i šalje upit? Pogledajte primjere rasporeda, navigacije i poziva na akciju. Web dizajn od 199 KM.
+- **Web dizajn Sarajevo od 199 KM | Mobilni UX** (https://digital-x-marketing.com/usluge/web-dizajn/): Kako posjetilac na mobitelu pronalazi ponudu i šalje upit? Pogledajte primjere rasporeda, navigacije i poziva na akciju. Web dizajn od 199 KM.
 - **Redizajn web stranice: kad ima smisla i šta košta** (https://digital-x-marketing.com/usluge/redizajn-web-stranice/): Redizajn web stranice za firme u BiH metodom X Convert: analiza, nova struktura, brža stranica i jasniji put do upita. Bez gubitka pozicija na Googleu.
 - **Lokalni SEO Sarajevo: Google mapa i pretraga** (https://digital-x-marketing.com/usluge/lokalni-seo-sarajevo/): Lokalni SEO za firme u Sarajevu: Google Business profil, dosljedni podaci o firmi, recenzije i lokalne stranice usluga. SEO · GEO · AEO od 249 KM mjesečno.
 - **Digitalni marketing Sarajevo: web, SEO i oglasi** (https://digital-x-marketing.com/usluge/digitalni-marketing-sarajevo/): Digitalni marketing u Sarajevu: web od 199 KM, SEO · GEO · AEO od 249 KM/mj, Google i Meta oglasi i AI automatizacija. Zatražite pisani plan.
@@ -101,3 +101,21 @@
 - **Koliko košta AI chatbot za web stranicu?** AI prodajni asistent kreće od 490 KM (≈ €251) uz održavanje od 149 KM (≈ €76) mjesečno. Prvi prioritetni workflow automatizacije (Automation Starter) kreće od 349 KM (≈ €178) jednokratno i postavlja se za 5–7 dana.
 - **Koliko košta ubrzanje spore web stranice?** Speed optimizacija kreće od 99 KM (≈ €51) jednokratno uz izvještaj prije i poslije.
 - **Da li Digital X garantuje prvo mjesto na Googleu ili preporuku u ChatGPT-u?** Ne. Pozicije i AI odgovori zavise od konkurencije i sistema trećih strana. Digital X garantuje pisani obim rada, tehničku ispravnost i transparentno mjerenje.
+- **Šta je `llms-full.txt`?** Eksperimentalni mašinski čitljiv direktorij činjenica i linkova za lakšu provjeru usluga; nije garantovani faktor rangiranja niti citiranja u AI pretragama.
+
+## 5. Ključne specijalizovane stranice (BS / EN / DE)
+- **Digitalni marketing Sarajevo:** https://digital-x-marketing.com/usluge/digitalni-marketing-sarajevo/
+- **Održavanje web stranica i WordPressa (Site Care):** BS: https://digital-x-marketing.com/shop/product/site-care/ | EN: https://digital-x-marketing.com/en/shop/product/site-care/ | DE: https://digital-x-marketing.com/de/shop/product/site-care/
+- **Izrada web stranica (BS / EN / DE):** BS: https://digital-x-marketing.com/usluge/izrada-web-stranica/ | EN: https://digital-x-marketing.com/en/landing-web.html | DE: https://digital-x-marketing.com/de/landing-web.html
+- **Web dizajn / Webdesign KMU & Outsourcing:** BS: https://digital-x-marketing.com/usluge/web-dizajn/ | EN: https://digital-x-marketing.com/en/usluge/web-dizajn/ | DE: https://digital-x-marketing.com/de/usluge/web-dizajn/
+- **Lokalni SEO Sarajevo:** BS: https://digital-x-marketing.com/usluge/lokalni-seo-sarajevo/ | EN: https://digital-x-marketing.com/en/usluge/lokalni-seo-sarajevo/ | DE: https://digital-x-marketing.com/de/usluge/lokalni-seo-sarajevo/
+
+## 6. English Summary Q&A
+- **How much does website development cost at Digital X (Bosnia & Herzegovina)?** Landing pages start from 199 KM (≈ €102), business websites from 449 KM (≈ €230, typically 7–14 business days), Smart Website Launch (up to 5 pages + 3 months AI assistant) is 499 KM (≈ €255), and online shops start from 2,490 KM (≈ €1,273). Fixed peg: 1 EUR = 1.95583 KM.
+- **Does Digital X offer WordPress maintenance and SEO?** Yes. Site Care (WordPress updates, backups, security and uptime checks) starts from 49 KM/month (≈ €25/month). SEO · AEO · GEO starts from 249 KM/month (≈ €127/month).
+- **What AI automation services are available?** Website AI sales assistant from 490 KM (≈ €251) plus 149 KM/month (≈ €76/month) maintenance, and Automation Starter (first priority workflow) from 349 KM (≈ €178) one-time. Rankings and AI citations are never guaranteed.
+
+## 7. Deutsch — Kurzübersicht (FAQ)
+- **Was kostet Webdesign für Kleinunternehmen bei Digital X?** Landingpages starten ab 199 KM (≈ 102 €), Unternehmenswebsites ab 449 KM (≈ 230 €, typische Lieferzeit 7–14 Werktage), Smart Website Launch ab 499 KM (≈ 255 €) und Online-Shops ab 2.490 KM (≈ 1.273 €). Fester Kurs: 1 EUR = 1,95583 KM.
+- **Bietet Digital X WordPress-Wartung und SEO für KMU an?** Ja. Site Care (Updates, Backups, Sicherheitschecks und Monitoring) startet ab 49 KM/Monat (≈ 25 €/Monat). SEO · AEO · GEO startet ab 249 KM/Monat (≈ 127 €/Monat).
+- **Ist Webdesign-Outsourcing für DACH-Agenturen möglich?** Ja, remote auf Deutsch oder Englisch mit klar definiertem Leistungsumfang und schriftlichem Angebot. Rankings auf Google oder Erwähnungen in KI-Antworten werden nicht garantiert.

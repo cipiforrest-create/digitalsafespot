@@ -147,14 +147,14 @@ function serviceBody(p){let content='';const product=products.find(x=>'product-'
 const webPage=['/usluge/izrada-web-stranica/','Izrada web stranica'],webSarajevoPage=['/usluge/izrada-web-stranica/sarajevo/','Izrada web stranica Sarajevo'],gbpPage=['/usluge/google-business-profile/','Google Business Profile optimizacija'];
 const shopPage=['/usluge/izrada-web-shopa/','Izrada web shopa'],webDesignPage=['/usluge/web-dizajn/','Web dizajn za firme'],redesignPage=['/usluge/redizajn-web-stranice/','Redizajn web stranice'],localSeoPage=['/usluge/lokalni-seo-sarajevo/','Lokalni SEO Sarajevo'];
 const speedPage=['/usluge/optimizacija-brzine-sajta/','Optimizacija brzine sajta'],chatbotPage=['/usluge/ai-chatbot-za-web-stranicu/','AI chatbot za web stranicu'],metaOptPage=['/usluge/optimizacija-meta-oglasa/','Optimizacija Meta oglasa'];
-const growthOsPage=['/growthos.html','GrowthOS poslovni sistem'],secondBrainOsPage=['/second-brain-os.html','AI Second Brain OS'];
+const growthOsPage=['/growthos.html','GrowthOS poslovni sistem'],secondBrainOsPage=['/second-brain-os.html','AI Second Brain OS'],digitalMarketingSarajevo=['/usluge/digitalni-marketing-sarajevo/','Digitalni marketing Sarajevo'];
 const industries=['/industrije/','Web stranice po djelatnostima'],indDental=['/industrije/stomatologija/','Web za stomatološke ordinacije'],indClinics=['/industrije/privatne-klinike/','Web za privatne klinike'],indLegal=['/industrije/advokati/','Web za advokate'],indAccounting=['/industrije/racunovodstvo-i-konsalting/','Web za računovodstvo i konsalting'],indHotels=['/industrije/hoteli-i-turizam/','Web za hotele i turizam'],indRealEstate=['/industrije/nekretnine/','Web za nekretnine'],indRestaurants=['/industrije/restorani/','Web za restorane i kafiće'],indLuxury=['/industrije/luksuzni-brendovi/','Web za luksuzne brendove'];
 const seoPricingPage=['/usluge/seo-aeo-geo-cijena/','SEO, GEO i AEO cijene i poređenje'],benchmarkPage=['/znanje/ai-spremnost-web-stranica-bih-2026/','X Signal 2026 benchmark'],editorialPage=['/uredjivacka-politika/','Urednička politika i metodologija'],teamPage=['/tim/','Digital X tim i prakse'];
 const deepLinks={
- visibility:[seoPricingPage,localSeoPage,gbpPage,benchmarkPage,'article-aeo-vodic','article-lokalni-seo-google-mapa','tracker','product-seo-aeo'],
+ visibility:[digitalMarketingSarajevo,seoPricingPage,localSeoPage,gbpPage,benchmarkPage,'article-aeo-vodic','article-lokalni-seo-google-mapa','tracker','product-seo-aeo'],
  tracker:[benchmarkPage,'article-aeo-vodic','visibility','product-seo-aeo'],
  signal:[benchmarkPage,editorialPage,speedPage,'visibility','product-speed-optimization'],
- about:[teamPage,editorialPage,webSarajevoPage,industries],
+ about:[teamPage,editorialPage,webSarajevoPage,digitalMarketingSarajevo,industries],
  cinematic:[webPage,webSarajevoPage,'product-smart-website-launch',industries,indHotels,indRealEstate,indLuxury],
  convert:[webPage,webDesignPage,redesignPage,shopPage,speedPage,'product-web-presence','product-landing-starter','article-landing-stranica-vodic'],
  storefront:[shopPage,'product-ecommerce-launch','product-smart-website-launch',indLuxury,indRestaurants],
@@ -163,17 +163,18 @@ const deepLinks={
  concierge:[chatbotPage,'product-ai-concierge','receptionist','article-ai-chatbot-vodic'],
  'lead-desk':[growthOsPage,'product-workflow-starter','receptionist','article-ai-automatizacija-vodic'],
  'second-brain':[secondBrainOsPage,growthOsPage,'product-second-brain-os','product-application-mvp','article-aplikacije-po-mjeri'],
-  growth:[metaOptPage,'product-growth-campaigns','product-landing-starter',shopPage,'article-landing-stranica-vodic','article-google-meta-oglasi-vodic'],
- 'meta-ads':[metaOptPage,'product-growth-campaigns','product-landing-starter','article-google-meta-oglasi-vodic'],
- 'google-ads':['product-growth-campaigns','product-landing-starter',localSeoPage,'article-google-meta-oglasi-vodic'],
+  growth:[digitalMarketingSarajevo,metaOptPage,'product-growth-campaigns','product-landing-starter',shopPage,'article-landing-stranica-vodic','article-google-meta-oglasi-vodic'],
+ 'meta-ads':[digitalMarketingSarajevo,metaOptPage,'product-growth-campaigns','product-landing-starter','article-google-meta-oglasi-vodic'],
+ 'google-ads':[digitalMarketingSarajevo,'product-growth-campaigns','product-landing-starter',localSeoPage,'article-google-meta-oglasi-vodic'],
  'social-management':['product-content-system','social-growth',metaOptPage,'article-vodjenje-drustvenih-mreza'],
  'social-growth':['product-content-system','social-management','video','article-vodjenje-drustvenih-mreza'],
  content:['product-content-system','photography','video','article-content-marketing-vodic','article-foto-video-produkcija'],
  examples:['cinematic',webSarajevoPage,'product-smart-website-launch',industries,indDental,indClinics,indLegal,indAccounting,indHotels,indRealEstate,indRestaurants,indLuxury],
  work:['cinematic',webSarajevoPage,shopPage,'product-smart-website-launch',indLuxury,indDental,indHotels],
- pricing:[webSarajevoPage,seoPricingPage,shopPage,'product-landing-starter','product-web-presence','product-smart-website-launch','product-ecommerce-launch','product-site-care','article-landing-stranica-vodic','article-aplikacije-po-mjeri'],
+ pricing:[digitalMarketingSarajevo,webSarajevoPage,seoPricingPage,shopPage,'product-landing-starter','product-web-presence','product-smart-website-launch','product-ecommerce-launch','product-site-care','article-landing-stranica-vodic','article-aplikacije-po-mjeri'],
  shop:[webSarajevoPage,shopPage,'product-smart-website-launch','product-landing-starter','product-ai-concierge','product-workflow-starter','product-seo-aeo'],
- services:[webPage,webSarajevoPage,shopPage,webDesignPage,redesignPage,localSeoPage,gbpPage,seoPricingPage,speedPage,chatbotPage,metaOptPage,growthOsPage,secondBrainOsPage,'article-landing-stranica-vodic','article-aplikacije-po-mjeri',industries,indDental,indClinics,indLegal,indAccounting,indHotels,indRealEstate,indRestaurants,indLuxury],
+ services:[digitalMarketingSarajevo,webPage,webSarajevoPage,shopPage,webDesignPage,redesignPage,localSeoPage,gbpPage,seoPricingPage,speedPage,chatbotPage,metaOptPage,growthOsPage,secondBrainOsPage,'article-landing-stranica-vodic','article-aplikacije-po-mjeri',industries,indDental,indClinics,indLegal,indAccounting,indHotels,indRealEstate,indRestaurants,indLuxury],
+ 'product-site-care':['article-odrzavanje-sigurnost-vodic',speedPage,'visibility',webPage],
  'article-aeo-vodic':['visibility','tracker','product-seo-aeo',seoPricingPage,benchmarkPage],
  'article-lokalni-seo-google-mapa':['visibility',localSeoPage,gbpPage,'product-seo-aeo','product-review-engine',indDental,indRestaurants],
  'article-koliko-kosta-web-stranica-bih':[webPage,webSarajevoPage,shopPage,'pricing','product-landing-starter','product-web-presence','product-smart-website-launch','product-ecommerce-launch'],

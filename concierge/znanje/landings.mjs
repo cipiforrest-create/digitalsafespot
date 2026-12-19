@@ -74,8 +74,8 @@ export const landings = [
     path: '/usluge/web-dizajn/',
     crumbs: [['Usluge', '/usluge/'], ['Web dizajn', '/usluge/web-dizajn/']],
     eyebrow: 'WEB DIZAJN · SARAJEVO I BIH',
-    title: 'Web dizajn od 199 KM | Mobilni dizajn i UX | Digital X',
-    h1: 'Web dizajn za mobitele i računare',
+    title: 'Web dizajn Sarajevo od 199 KM | Mobilni UX | Digital X',
+    h1: 'Web dizajn u Sarajevu i BiH: mobilni UX koji vodi do upita',
     desc: 'Kako posjetilac na mobitelu pronalazi ponudu i šalje upit? Pogledajte primjere rasporeda, navigacije i poziva na akciju. Web dizajn od 199 KM.',
     keywords: ['web dizajn', 'web dizajn sarajevo', 'web dizajn bih', 'web dizajner sarajevo', 'dizajn web stranice cijena', 'moderna web stranica'],
     service: { name: 'Web dizajn', serviceType: 'Web design', areaServed: [{ '@type': 'City', name: 'Sarajevo' }, { '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['Landing stranica', 199], ['Premium web prisustvo', 449], ['Smart Website Launch', 499], ['E-commerce Launch', 2490]] },
@@ -96,6 +96,7 @@ export const landings = [
 ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
       ['Web dizajn za vašu industriju', `<p>Stranica ordinacije, advokatske kancelarije ili hotela odgovara na različita pitanja. Pogledajte šta preporučujemo za ${a('/industrije/stomatologija/', 'stomatologe')}, ${a('/industrije/advokati/', 'advokate')}, ${a('/industrije/hoteli-i-turizam/', 'hotele i turizam')} i ${a('/industrije/nekretnine/', 'nekretnine')}.</p>`],
       ['Već imate stranicu?', `<p>Ako stranica postoji, ali ne donosi upite, često je dovoljan ${a('/usluge/redizajn-web-stranice/', 'redizajn web stranice')}, a ne izrada od nule. ${a('/usluge/x-signal/', 'Besplatna analiza sajta')} pokazuje šta prvo popraviti.</p>`],
+      ['WordPress, Shopify ili custom web za male firme', `<p>Izbor platforme zavisi od toga ko održava stranicu i šta prodajete: WordPress je fleksibilan za prezentacije i blogove uz redovno ${a('/shop/product/site-care/', 'održavanje stranice od 49 KM mjesečno')}, Shopify je najjednostavniji za ${a('/usluge/izrada-web-shopa/', 'web shop')} usmjeren na EU/DACH prodaju, dok custom HTML/JS rješenja daju najveću brzinu i kontrolu. Detaljno poređenje je u vodiču ${a('/znanje/wordpress-shopify-ili-custom/', 'WordPress, Shopify ili custom')}.</p>`],
     ],
     faq: [
       ['Koliko košta web dizajn u Sarajevu?', 'Kod Digital X landing stranica kreće od 199 KM, web prezentacija od 449 KM, cinematic web s AI asistentom košta 499 KM, a web shop kreće od 2.490 KM. Cijenu potvrđujemo pisano prije početka.'],
@@ -124,11 +125,26 @@ ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
 <li><strong>Prelazak bez gubitka.</strong> Za stare adrese postavljamo preusmjerenja kako Google ne bi izgubio vaše stranice.</li></ol>
 <p>Više o metodi na stranici ${a('/usluge/x-convert/', 'X Convert')}.</p>`],
       ['Šta košta redizajn', `<p>Nova web prezentacija kreće od 449 KM, a cinematic web s AI asistentom košta 499 KM. Ako redizajn uključuje web shop ili mnogo stranica, cijenu potvrđujemo nakon analize. Pregled svih paketa je na stranici ${a('/usluge/web-dizajn/', 'web dizajn')}.</p>`],
+      ['Kako povećati broj upita redizajnom (CRO i tehnička provjera)', `<p>Vizuelni izgled sam po sebi rijetko povećava broj upita. Zato prije dizajna uklanjamo glavne prepreke za odluku kupca:</p>
+<ul><li><strong>Jasan prvi ekran na mobitelu:</strong> posjetilac u prvih pet sekundi vidi šta nudite, kome je namijenjeno, okvirnu cijenu i dugme za upit ili poziv.</li>
+<li><strong>Jednostavna forma i brzi kontakt:</strong> skraćujemo nepotrebna polja i postavljamo WhatsApp, telefon i obrazac uz svaku ključnu uslugu.</li>
+<li><strong>Brzina i stabilnost:</strong> uklanjamo spore skripte i prevelike slike kako bi stranica radila glatko na mobilnim mrežama.</li>
+<li><strong>Dokazi povjerenja:</strong> ističemo stvarne radove, transparentan obim i odgovore na česta pitanja bez nagađanja.</li></ul>
+<p>Više konkretnih koraka pročitajte u vodiču ${a('/znanje/konverzija-web-stranice-cro-vodic/', 'CRO optimizacija konverzije web stranice')}.</p>`],
+      ['Kontrolna lista prelaska bez pada SEO pozicija', `<p>Najveća greška kod redizajna jeste brisanje starih adresa bez preusmjerenja. Svaki Digital X redizajn prolazi sljedeću provjeru:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Korak prelaska</th><th scope="col">Šta provjeravamo</th><th scope="col">Zašto je važno</th></tr></thead><tbody>
+<tr><th scope="row">Popis postojećih URL-ova</th><td>Sve indeksirane stranice i adrese s posjetama iz Search Consolea</td><td>Da nijedna važna stranica ne nestane pri objavi</td></tr>
+<tr><th scope="row">301 preusmjerenja u jednom skoku</th><td>Svaki promijenjeni URL vodi direktno na novu relevantnu stranicu</td><td>Čuva signale pretraživača i stare eksterne linkove</td></tr>
+<tr><th scope="row">Core Web Vitals i HTML</th><td>LCP, INP, CLS, tačan H1, kanonske oznake i JSON-LD</td><td>Brza i čitljiva stranica odmah od prvog indeksiranja</td></tr>
+<tr><th scope="row">Search Console nadzor</th><td>Obnova sitemapa i provjera 404 grešaka nakon objave</td><td>Brzo hvatanje sitnih tehničkih problema</td></tr></tbody></table></div>
+<p>Cijeli postupak opisan je u vodiču ${a('/znanje/redizajn-web-stranice-bez-gubitka-seo/', 'redizajn web stranice bez gubitka SEO pozicija')}.</p>`],
     ],
     faq: [
       ['Hoću li izgubiti pozicije na Googleu nakon redizajna?', 'Ne bi trebalo, ako se za svaku staru adresu postavi preusmjerenje na novu i sačuvaju važni sadržaji. To je dio svakog Digital X redizajna.'],
       ['Koliko košta redizajn web stranice?', 'Nova web prezentacija kreće od 449 KM, a cinematic web s AI asistentom košta 499 KM. Veći projekti dobijaju cijenu nakon besplatne analize.'],
       ['Može li se zadržati postojeći sadržaj?', 'Da. Dobar sadržaj prenosimo i uređujemo, a ono što ne pomaže kupcu skraćujemo ili uklanjamo.'],
+      ['Koliko traje redizajn postojeće stranice?', 'Tipičan redizajn prezentacijske stranice traje 7–14 radnih dana nakon prijema sadržaja i odobrenja strukture. Web shopovi i veći portali rade se u fazama.'],
+      ['Radite li redizajn bez promjene postojeće domene?', 'Da. Domena i svi nalozi ostaju isti, a novu verziju prvo pregledate na zaštićenoj testnoj adresi prije puštanja uživo.'],
     ],
     related: [['/usluge/web-dizajn/', 'Web dizajn: paketi i cijene'], ['/usluge/x-convert/', 'X Convert'], ['/usluge/optimizacija-brzine-sajta/', 'Optimizacija brzine sajta'], ['/usluge/x-signal/', 'Besplatna analiza sajta']],
   },

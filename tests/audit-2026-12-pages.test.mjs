@@ -61,6 +61,9 @@ test('added sections are visible and fully translated', () => {
     'article-aplikacije-po-mjeri': '/blog/aplikacije-po-mjeri.html',
     'meta-ads': '/usluge/meta-ads/',
     star: '/projekti/star-parfimerija/',
+    'product-site-care': '/shop/product/site-care/',
+    eynna: '/projekti/eynna-hair/',
+    designer: '/projekti/eynna-hair-dizajner-perika/',
   };
   for (const [id, sections] of Object.entries(pageSections)) {
     prefixes.forEach((prefix, i) => {

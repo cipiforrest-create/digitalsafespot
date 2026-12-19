@@ -44,6 +44,7 @@
       "Kada se vide prvi rezultati?",
       "Šta je razlika između SEO, AEO i GEO?",
       "Šta je llms.txt i da li je dovoljan za AI vidljivost?",
+      "Kako da moja firma bude vidljiva u ChatGPT, Perplexity i Google AI Overviews pretragama?",
       "Radite li SEO i za firme izvan Sarajeva i za dijasporu?"
     ],
     "links": [
@@ -131,7 +132,9 @@
       "Koliko košta automatizacija?",
       "Šta se najbrže isplati automatizovati?",
       "Šta je s privatnošću podataka?",
-      "Koliko traje postavljanje prvog workflowa?"
+      "Koliko traje postavljanje prvog workflowa?",
+      "Ko može implementirati AI agente i CRM automatizaciju prodaje za firmu?",
+      "Kako AI automatizacija pomaže u korisničkoj podršci?"
     ],
     "links": [
       "lead-desk",
@@ -375,7 +378,7 @@
     "id": "meta-ads",
     "preview": "/usluge/meta-ads/",
     "production": "/usluge/meta-ads/",
-    "title": "Meta Ads oglašavanje (Facebook i Instagram) BiH | Digital X",
+    "title": "Meta Ads agencija BiH: Facebook i IG oglasi 249 KM | Digital X",
     "description": "Facebook i Instagram kampanje povezane s ponudom, kreativom i relevantnim sljedećim korakom.",
     "primaryIntent": "Meta Ads",
     "secondaryKeywords": [
@@ -404,7 +407,7 @@
     "id": "google-ads",
     "preview": "/usluge/google-ads/",
     "production": "/usluge/google-ads/",
-    "title": "Google Ads oglašavanje u BiH: Search od 249 KM | Digital X",
+    "title": "Google Ads agencija BiH: Search kampanje od 249 KM | Digital X",
     "description": "Kampanje u Google pretrazi i odgovarajući YouTube formati, povezani s jasnom ponudom i mjerenjem.",
     "primaryIntent": "Google Ads",
     "secondaryKeywords": [
@@ -1369,7 +1372,8 @@
     "questions": [
       "Šta je uključeno?",
       "Mogu li prilagoditi paket?",
-      "Koji paket odgovara mojoj stranici?"
+      "Koji paket odgovara mojoj stranici?",
+      "Radite li održavanje WordPress stranica uz SEO?"
     ],
     "links": [
       "shop-web",
