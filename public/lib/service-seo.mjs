@@ -63,7 +63,7 @@ export const SERVICE_ROUTES = new Map([
     title: 'Izrada web stranica u BiH od 449 KM | Paketi | Digital X',
     description: 'Izrada web stranica za firme u BiH. Uporedite prezentacijsku stranicu za 449 KM i cinematic web s AI asistentom za 499 KM. Pogledajte rokove i zatražite ponudu.',
     h1Html: 'Izrada web stranica <span class="grad-text">za firme u BiH.</span>',
-    answer: 'Izrada prezentacijske web stranice u Digital X počinje od 449 KM (≈ €230), jednostranični landing za kampanje od 199 KM (≈ €102), a e-commerce web shop od 2.490 KM (≈ €1.273). Tipičan rok isporuke je 7–14 radnih dana uz uključen mobilni prikaz, tehnički SEO, JSON-LD strukturu i mjerenje upita.',
+    answer: 'Profesionalna izrada web stranica za vaš biznis (Banja Luka, Mostar, Tuzla i cijela BiH) u Digital X počinje od 449 KM (≈ €230) za prezentacijsku stranicu, jednostranični landing za kampanje od 199 KM (≈ €102), a e-commerce web shop od 2.490 KM (≈ €1.273). Tipičan rok isporuke je 7–14 radnih dana uz uključen mobilni prikaz, tehnički SEO, JSON-LD strukturu i mjerenje upita.',
     serviceType: 'Web design and web development',
     offer: { price: 449, description: 'Početna jednokratna cijena prezentacijske stranice; rok i opseg potvrđuju se u ponudi.' },
     image: '/media/live/service-web.webp',

@@ -153,13 +153,13 @@ ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
     crumbs: [['Usluge', '/usluge/'], ['SEO · AEO · GEO', '/usluge/seo-aeo-geo/'], ['Lokalni SEO Sarajevo', '/usluge/lokalni-seo-sarajevo/']],
     eyebrow: 'LOKALNI SEO · SARAJEVO',
     title: 'Lokalni SEO Sarajevo: Google mapa i pretraga | Digital X',
-    h1: 'Lokalni SEO u Sarajevu: budite na Google mapi kad vas traže u blizini',
+    h1: 'Lokalni SEO Sarajevo: Google mapa i lokalna pretraga za firme',
     desc: 'Lokalni SEO za firme u Sarajevu: Google Business profil, dosljedni podaci o firmi, recenzije i lokalne stranice usluga. SEO · GEO · AEO od 249 KM mjesečno.',
     keywords: ['lokalni seo sarajevo', 'seo optimizacija sarajevo', 'google mapa optimizacija', 'google business profil sarajevo', 'seo agencija sarajevo'],
     service: { name: 'Lokalni SEO Sarajevo', serviceType: 'Local search engine optimization', areaServed: [{ '@type': 'City', name: 'Sarajevo' }], offers: [['SEO · GEO · AEO', 249, 'mjesečno'], ['Sistem recenzija', 199]] },
     answer: 'Lokalni SEO je rad na tome da vas Google prikaže ljudima koji traže vašu uslugu u Sarajevu, u pretrazi i na Google mapi. Sastoji se od uređenog Google Business profila, istih podataka o firmi svuda na internetu, redovnih recenzija i posebne stranice za svaku uslugu. Kod Digital X paket SEO · GEO · AEO kreće od 249 KM mjesečno.',
     sections: [
-      ['Šta Google gleda kod lokalne pretrage', `<p>Google objašnjava da lokalne rezultate određuju relevantnost, udaljenost i istaknutost. Relevantnost gradite tačnom kategorijom i jasnim opisom usluga. Udaljenost ne možete mijenjati. Istaknutost raste s recenzijama, spominjanjima firme i kvalitetom web stranice.</p>`],
+      ['Šta Google gleda kod lokalne pretrage', `<p>Google objašnjava da lokalne rezultate određuju relevantnost, udaljenost i istaknutost. Relevantnost gradite tačnom kategorijom i jasnim opisom usluga. Udaljenost ne možete mijenjati. Istaknutost raste uz lokalni SEO i recenzije, spominjanja firme i kvalitet web stranice — upravo ono što pokrivaju naše SEO usluge za firme u Sarajevu i BiH.</p>`],
       ['Šta radimo', `<ol><li><strong>Google Business profil.</strong> Kategorije, usluge, radno vrijeme, fotografije i redovne objave. Više na stranici ${a('/usluge/google-business-profile/', 'Google Business Profile optimizacija')}.</li>
 <li><strong>Isti podaci svuda.</strong> Ime, adresa i telefon jednako napisani na stranici, profilu, mrežama i direktorijima.</li>
 <li><strong>Stranice usluga.</strong> Posebna stranica za svaku uslugu i dio grada koji pokrivate, s pitanjima koja kupci stvarno postavljaju.</li>

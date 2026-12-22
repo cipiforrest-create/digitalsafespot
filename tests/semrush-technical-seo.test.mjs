@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { load } from 'cheerio';
+import { enhanceCinematicHtml } from '../lib/cinematic-seo.mjs';
 
 const LOCAL_ONLY_KEYS = ['geo', 'openingHoursSpecification', 'priceRange', 'currenciesAccepted', 'hasMap'];
 
@@ -236,4 +237,17 @@ test('Wave 3 On-Page SEO Checker H1 and keyword targets are present', () => {
   assert.match(readFileSync('public/znanje/izrada-web-stranica-vodic/index.html', 'utf8'), /<h1[^>]*>[^<]*Izrada web stranica za firme i održavanje/i);
   assert.match(readFileSync('public/usluge/izrada-web-stranica/sarajevo/index.html', 'utf8'), /<h1[^>]*>[^<]*Izrada web stranica Sarajevo/i);
   assert.match(readFileSync('public/index.html', 'utf8'), /agencija za digitalni marketing/i);
+});
+
+test('Wave 4 cinematic CLS fix and remaining On-Page SEO Checker updates are in place', () => {
+  const cinematicSeo = readFileSync('lib/cinematic-seo.mjs', 'utf8');
+  assert.match(cinematicSeo, /#root\{min-height:100vh\}/);
+  const cinematicHotel = enhanceCinematicHtml(readFileSync('public/cinematic-hotel/index.html', 'utf8'), 'cinematic-hotel');
+  assert.match(cinematicHotel, /#root\{min-height:100vh\}/);
+  const aiGuide = readFileSync('public/blog/ai-automatizacija-vodic.html', 'utf8');
+  assert.match(aiGuide, /<meta[^>]*name="description"[^>]*content="[^"]*AI automatizacija poslovanja/i);
+  const localSeo = readFileSync('public/usluge/lokalni-seo-sarajevo/index.html', 'utf8');
+  assert.match(localSeo, /<h1[^>]*>[^<]*Lokalni SEO Sarajevo/i);
+  const seoWhat = readFileSync('public/znanje/sta-je-seo-optimizacija/index.html', 'utf8');
+  assert.match(seoWhat, /SEO analiza web stranice BiH/i);
 });
