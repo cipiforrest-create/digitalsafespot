@@ -128,13 +128,14 @@ export const guides = [
   },
   {
     slug: 'izrada-web-stranica-vodic', cluster: 'web', stage: 'izgraditi', minutes: 7,
-    title: 'Izrada web stranica: vodič za firme (2026)',
-    h1: 'Izrada web stranice za firmu: koraci, rokovi i šta stranica mora imati',
-    desc: 'Kako napraviti web stranicu za firmu: koraci izrade, šta pripremiti, koliko traje, koliko košta i po čemu prepoznati stranicu koja donosi upite.',
-    keywords: ['izrada web stranica', 'izrada web stranica sarajevo', 'kako napraviti web stranicu za firmu', 'izrada web stranice'],
-    answer: 'Izrada web stranice za firmu ima pet koraka: definisanje cilja i ponude, struktura i tekstovi, dizajn, izrada s tehničkom SEO osnovom, te objava i mjerenje. Jednostavna prezentacijska stranica obično je gotova za jednu do tri sedmice. Najveći uticaj na rok i rezultat ima sadržaj — jasna ponuda, tekstovi i fotografije — a ne sam dizajn.',
+    title: 'Izrada web stranica za firme i održavanje (2026)',
+    h1: 'Izrada web stranica za firme i održavanje: koraci, cijene i rokovi',
+    desc: 'Praktični vodič kako napraviti web stranicu za firmu: 5 koraka izrade, potrebni materijali, rokovi, troškovi i provjera kvaliteta.',
+    keywords: ['kako napraviti web stranicu za firmu', 'izrada web stranice koraci', 'izrada web stranice vodič', 'šta mora imati poslovna web stranica'],
+    answer: 'Izrada web stranice za firmu ima pet koraka: definisanje cilja i ponude, struktura i tekstovi, dizajn, izrada s tehničkom SEO osnovom, te objava i mjerenje. Ako tražite gotovu uslugu umjesto vodiča, pogledajte naše pakete za izradu web stranica u BiH i Sarajevu. Jednostavna prezentacijska stranica obično je gotova za jednu do tri sedmice.',
     sections: [
-      ['Pet koraka izrade', `<ol><li><strong>Cilj.</strong> Šta posjetilac treba uraditi: pozvati, poslati upit, rezervisati, kupiti? Jedna stranica, jedan glavni cilj.</li>
+      ['Pet koraka izrade', `<p>Ovaj vodič namijenjen je vlasnicima firmi koji žele razumjeti proces prije narudžbe. Ako odmah upoređujete pakete i rokove, pogledajte ${a('/usluge/izrada-web-stranica/', 'izrada web stranica za firme u BiH')}, lokalnu ponudu za ${a('/usluge/izrada-web-stranica/sarajevo/', 'izrada web stranica Sarajevo')}, uslugu ${a('/usluge/web-dizajn/', 'web dizajn')} ili ${a('/usluge/redizajn-web-stranice/', 'redizajn postojeće web stranice')}.</p>
+<ol><li><strong>Cilj.</strong> Šta posjetilac treba uraditi: pozvati, poslati upit, rezervisati, kupiti? Jedna stranica, jedan glavni cilj.</li>
 <li><strong>Struktura i tekst.</strong> Koje stranice trebate i šta na svakoj piše. Tekst dolazi prije dizajna.</li>
 <li><strong>Dizajn.</strong> Izgled koji prati brend i vodi oko prema sljedećem koraku, prvo na mobitelu.</li>
 <li><strong>Izrada.</strong> Brz kod, optimizovane slike, ispravni naslovi, meta opisi i strukturirani podaci.</li>
@@ -142,7 +143,7 @@ export const guides = [
       ['Šta svaka poslovna stranica mora imati', `<ul><li>Jasan naslov koji u jednoj rečenici kaže šta radite i za koga.</li><li>Kontakt vidljiv na svakoj stranici — telefon, forma, WhatsApp.</li><li>Dokaz: radovi, recenzije, brojevi s izvorom.</li><li>Stranicu za svaku uslugu, ne jednu stranicu „Usluge“ za sve.</li><li>Odgovore na česta pitanja — pomažu i ljudima i ${a('/znanje/seo-aeo-geo-razlika/', 'AI pretrazi')}.</li><li>Brzo učitavanje. ${a('/blog/brzina-sajta.html', 'Spor sajt tiho gubi posjetioce')}.</li><li>Politiku privatnosti i postavke kolačića.</li></ul>`],
       ['Šta pripremiti prije početka', `<p>Projekti najčešće kasne zbog sadržaja. Prije prvog sastanka pripremite: opis usluga i cijena (makar okvirno), fotografije prostora, tima ili proizvoda, logo u dobroj rezoluciji, pristup domeni ako je imate i tri stranice koje vam se sviđaju uz objašnjenje zašto.</p>`],
       ['Koliko košta i koliko traje', `<p>Cijena prati obim. Kod Digital X ${a('/shop/product/landing-starter/', 'landing stranica')} kreće od 199 KM, ${a('/shop/product/web-presence/', 'prezentacijska stranica')} od 449 KM, a ${a('/shop/product/smart-website-launch/', 'Smart Website Launch')} — cinematic web do pet stranica s AI asistentom prva tri mjeseca — košta 499 KM uz plan isporuke 7–14 radnih dana. Detaljno poređenje tržišnih raspona je u vodiču ${a('/blog/koliko-kosta-web-stranica-bih.html', 'koliko košta web stranica u BiH')}.</p>
-<p>Nakon objave računajte na ${a('/blog/odrzavanje-sigurnost-vodic.html', 'održavanje')}: ažuriranja, sigurnosne kopije i sitne izmjene.</p>
+<p>Nakon objave računajte na ${a('/blog/odrzavanje-sigurnost-vodic.html', 'održavanje')}: redovna ažuriranja, nadogradnje i održavanje sigurnosnih kopija, tehničku podršku i sitne izmjene kad god trebate ažurirati ponudu ili saznati koliko košta izrada web stranice u dugoročnom okviru.</p>
 <p>Ako birate između paketa od 449 KM i 499 KM, pogledajte <a href="/znanje/premium-web-ili-smart-website-launch/">poređenje Premium web prisustva i Smart Website Launcha</a>, s računicom za prvu godinu.</p>`],
       ['Obična ili cinematic stranica?', `<p>Klasična stranica je dovoljna kad kupac već zna šta traži. ${a('/usluge/cinematic-web-stranice/', 'Cinematic web stranica')} — film koji se kreće dok skrolate — ima smisla kad prodajete iskustvo: hotel, nekretninu, premium proizvod, ordinaciju. Pogledajte ${a('/primjeri-web-stranica/', 'primjere po branšama')} i procijenite sami.</p>
 <p>Šta provjeriti da cinematic stranica ostane brza i pristupačna, pokazujemo na primjeru vlastitog sajta u vodiču <a href="/znanje/cinematic-web-brzina-pristupacnost/">cinematic web bez kazne</a>.</p>`],
@@ -153,14 +154,14 @@ export const guides = [
       ['Da li mi treba web stranica ako imam Instagram?', 'Da. Profil na mreži nije vaš — pravila i doseg se mijenjaju. Web stranica je jedino mjesto koje u potpunosti kontrolišete i koje Google i AI sistemi mogu citirati.'],
       ['Šta je s domenom i hostingom?', 'Domena je adresa (npr. vasafirma.ba), hosting je prostor na kojem stranica živi. Oboje se plaća godišnje i oboje treba biti registrovano na vas.'],
     ],
-    related: [['/usluge/izrada-web-stranica/', 'Izrada web stranica'], ['/usluge/izrada-web-stranica/sarajevo/', 'Izrada web stranica u Sarajevu'], ['/usluge/cinematic-web-stranice/', 'Cinematic web stranice'], ['/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM']],
+    related: [['/usluge/izrada-web-stranica/', 'Izrada web stranica'], ['/usluge/izrada-web-stranica/sarajevo/', 'Izrada web stranica u Sarajevu'], ['/usluge/redizajn-web-stranice/', 'Redizajn web stranice'], ['/usluge/cinematic-web-stranice/', 'Cinematic web stranice'], ['/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM']],
   },
   {
     slug: 'wordpress-shopify-ili-custom', cluster: 'web', stage: 'izgraditi', minutes: 5,
-    title: 'WordPress, Shopify ili custom web za firmu',
+    title: 'WordPress, Shopify ili custom web za firmu (2026)',
     h1: 'WordPress, Shopify ili stranica po mjeri: kako odabrati platformu',
-    desc: 'Poređenje WordPressa, Shopifyja i stranice po mjeri: kome koja platforma odgovara, šta košta dugoročno i kako donijeti odluku bez kajanja.',
-    keywords: ['wordpress', 'shopify', 'woocommerce', 'wordpress ili shopify', 'izrada web stranica wordpress'],
+    desc: 'Izrada web stranica u WordPressu, Shopifyju ili po mjeri: poređenje cijene, brzine, održavanja i WordPress SEO optimizacije u BiH.',
+    keywords: ['izrada web stranica u wordpressu', 'izrada web stranica wordpress', 'wordpress seo optimizacija', 'wordpress ili shopify', 'woocommerce bih'],
     answer: 'WordPress je najbolji izbor za prezentacijske stranice i blogove koje želite sami uređivati. Shopify je najbrži put do pouzdane web trgovine. Stranica po mjeri isplati se kad su brzina, poseban dizajn ili nestandardne funkcije dio vaše prednosti. Birajte prema tome ko će stranicu održavati i šta ona treba raditi za tri godine, a ne prema početnoj cijeni.',
     sections: [
       ['Poređenje na jednom mjestu', `<div class="table-wrap"><table><thead><tr><th>Kriterij</th><th>WordPress</th><th>Shopify</th><th>Po mjeri</th></tr></thead><tbody>
@@ -170,7 +171,7 @@ export const guides = [
 <tr><th>Održavanje</th><td>Redovna ažuriranja su obavezna</td><td>Brine platforma</td><td>Malo dijelova koji se kvare</td></tr>
 <tr><th>Brzina</th><td>Zavisi od teme i dodataka</td><td>Dobra</td><td>Najbolja kad je dobro urađena</td></tr>
 <tr><th>Rizik</th><td>Zastarjeli dodaci</td><td>Vezanost za platformu</td><td>Vezanost za izvođača</td></tr></tbody></table></div>`],
-      ['Kada odabrati WordPress', `<p>Kad želite sami dodavati tekstove i stranice, kad vam treba blog i kad budžet traži provjereno rješenje. Uslov je ${a('/blog/odrzavanje-sigurnost-vodic.html', 'redovno održavanje')} — WordPress bez ažuriranja postaje sigurnosni problem. Za trgovinu postoji WooCommerce, koji daje slobodu, ali traži više brige.</p>`],
+      ['Kada odabrati WordPress', `<p>Izrada web stranica u WordPressu dobar je izbor kad želite sami dodavati tekstove i stranice, kad vam treba blog i kad budžet traži provjereno rješenje. Uz dobru strukturu, brz hosting i čist kod, WordPress SEO optimizacija daje solidan temelj za Google pretragu. Uslov je ${a('/blog/odrzavanje-sigurnost-vodic.html', 'redovno održavanje')} — WordPress bez ažuriranja postaje sigurnosni problem. Za online prodaju tu je WooCommerce, koji daje slobodu za lokalna plaćanja u BiH, ali traži više tehničke brige.</p>`],
       ['Kada odabrati Shopify', `<p>Kad je prodaja glavni posao i želite da plaćanje, korpa i sigurnost jednostavno rade. Platite pretplatu, ali ne brinete o serveru. Prije odluke provjerite koje načine plaćanja i dostave trebate — detalji su u vodiču ${a('/znanje/kako-otvoriti-web-shop-bih/', 'kako otvoriti web shop u BiH')}.</p>`],
       ['Kada se isplati stranica po mjeri', `<p>Kad je prvi dojam dio proizvoda (hotel, nekretnine, premium brend), kad vam treba funkcija koju gotove platforme nemaju ili kad je brzina presudna. Ovako nastaju ${a('/usluge/cinematic-web-stranice/', 'cinematic web stranice')} i ${a('/blog/aplikacije-po-mjeri.html', 'aplikacije po mjeri')}.</p>`],
       ['Tri pitanja za odluku', `<ol><li>Ko će mijenjati sadržaj i koliko često?</li><li>Šta stranica mora raditi osim prikaza — prodaja, rezervacije, prijave?</li><li>Koliki je ukupni trošak za tri godine, ne samo za izradu?</li></ol><p>Ako niste sigurni, ${a('/kontakt.html', 'opišite nam cilj')} i dobićete preporuku s obrazloženjem.</p>`],
@@ -193,7 +194,7 @@ export const guides = [
       ['Sedam koraka do prve narudžbe', `<ol><li><strong>Provjerite potražnju.</strong> Traže li ljudi vaš proizvod? Prodajete li ga već uživo ili preko Instagrama?</li>
 <li><strong>Riješite formalnosti.</strong> Registracija djelatnosti i fiskalne obaveze — posavjetujte se s knjigovođom, pravila se razlikuju po entitetu.</li>
 <li><strong>Odaberite platformu.</strong> ${a('/znanje/wordpress-shopify-ili-custom/', 'WordPress, Shopify ili po mjeri')}.</li>
-<li><strong>Dogovorite plaćanje i dostavu.</strong> Plaćanje pouzećem je i dalje važno u BiH; kartično plaćanje dogovarate s bankom ili procesorom plaćanja, a dostavu s kurirskom službom.</li>
+<li><strong>Dogovorite plaćanje i dostavu.</strong> Plaćanje pouzećem je i dalje važno u BiH; kartično plaćanje dogovarate s bankom ili procesorom plaćanja, a dostavu s kurirskom službom — detaljnije u vodiču ${a('/znanje/web-shop-placanje-dostava-bih/', 'web shop plaćanje i dostava u BiH')} i na stranici ${a('/usluge/izrada-web-shopa/', 'izrada web shopa')}.</li>
 <li><strong>Pripremite proizvode.</strong> Fotografije, opisi, cijene, zalihe, kategorije.</li>
 <li><strong>Dodajte pravne stranice.</strong> Uslovi kupovine, reklamacije i povrat, privatnost, kolačići.</li>
 <li><strong>Testirajte pa objavite.</strong> Prođite cijelu kupovinu na mobitelu prije nego što platite prvi oglas.</li></ol>`],
@@ -211,13 +212,14 @@ export const guides = [
   },
   {
     slug: 'sta-je-seo-optimizacija', cluster: 'seo', stage: 'pronadjen', minutes: 6,
-    title: 'Šta je SEO optimizacija i koliko košta u BiH (2026)',
+    title: 'Šta je SEO optimizacija i kako funkcioniše (2026)',
     h1: 'Šta je SEO optimizacija: kako radi, koliko košta i kada daje rezultate',
     desc: 'SEO optimizacija objašnjena jednostavno: tri dijela SEO-a, šta možete sami, koliko košta u BiH, koliko se čeka na rezultate i kako prepoznati lošu ponudu.',
     keywords: ['seo optimizacija', 'šta je seo', 'šta je seo optimizacija', 'seo optimizacija cijena', 'seo optimizacija sarajevo'],
     answer: 'SEO (optimizacija za pretraživače) je uređivanje web stranice tako da je Google razumije, smatra pouzdanom i prikaže ljudima koji traže ono što nudite. Sastoji se od tri dijela: tehničke osnove, sadržaja koji odgovara na pitanja i povjerenja koje grade linkovi i recenzije. Rezultati se obično vide nakon nekoliko mjeseci i ne nestaju kad prestanete plaćati oglase.',
     sections: [
-      ['Tri dijela SEO-a', `<p>Svaki održiv SEO sistem oslanja se na tri povezana stuba: tehničku dostupnost za pretraživače, sadržaj koji direktno odgovara na pitanja kupaca i vanjske signale povjerenja. Prema zvaničnim smjernicama <a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener">Google Search Centrala</a>, nijedan od ova tri dijela ne može dugoročno nadoknaditi nedostatak ostalih.</p>
+      ['Tri dijela SEO-a', `<p>Ako tražite gotovu uslugu ili detaljan pregled budžeta umjesto objašnjenja osnova, pogledajte našu stranicu ${a('/usluge/seo-aeo-geo/', 'SEO optimizacija za firme u BiH')} i vodič ${a('/znanje/koliko-kosta-seo-optimizacija-bih/', 'SEO optimizacija cijena u BiH')}.</p>
+<p>Svaki održiv SEO sistem oslanja se na tri povezana stuba: tehničku dostupnost za pretraživače, sadržaj koji direktno odgovara na pitanja kupaca i vanjske signale povjerenja. Prema zvaničnim smjernicama <a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener">Google Search Centrala</a>, nijedan od ova tri dijela ne može dugoročno nadoknaditi nedostatak ostalih.</p>
 <ul><li><strong>Tehnički SEO.</strong> Može li Google otvoriti, pročitati i brzo učitati vaše stranice: Core Web Vitals brzina, mobilni prikaz, mapa sajta, ispravne adrese, strukturirani podaci.</li>
 <li><strong>Sadržaj.</strong> Posebna stranica za svaku uslugu i temu, napisana riječima koje kupci koriste, s jasnim naslovima i odgovorima od 40–80 riječi.</li>
 <li><strong>Povjerenje.</strong> Linkovi s drugih relevantnih stranica, ${a('/blog/automatizacija-recenzija.html', 'recenzije')}, spominjanja firme i dosljedni podaci o firmi svuda na internetu.</li></ul>`],
@@ -234,7 +236,7 @@ export const guides = [
       ['Šta je bolje: SEO ili Google oglasi?', 'Nisu zamjena jedno drugom. Oglasi daju upite odmah dok plaćate, SEO gradi trajnu vidljivost. Većini firmi treba oboje, različitim redoslijedom.'],
       ['Šta su ključne riječi?', 'To su izrazi koje ljudi upisuju u pretragu, na primjer „stomatolog Sarajevo“. Dobar SEO počinje od toga da saznate koje izraze vaši kupci stvarno koriste.'],
     ],
-    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/shop/product/seo-aeo/', 'SEO paket — od 249 KM mjesečno'], ['/usluge/x-signal/', 'Besplatna analiza sajta']],
+    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/znanje/koliko-kosta-seo-optimizacija-bih/', 'SEO optimizacija cijena u BiH'], ['/usluge/lokalni-seo-sarajevo/', 'Lokalni SEO Sarajevo'], ['/shop/product/seo-aeo/', 'SEO paket — od 249 KM mjesečno'], ['/usluge/x-signal/', 'Besplatna analiza sajta']],
   },
   {
     slug: 'seo-aeo-geo-razlika', cluster: 'ai-pretraga', stage: 'pronadjen', minutes: 6,
@@ -275,17 +277,17 @@ export const guides = [
       ['Da li AEO i GEO zamjenjuju SEO?', 'Ne. Grade se na njemu. AI sistemi velikim dijelom koriste iste signale kao pretraživači: jasan sadržaj, tehničku ispravnost i povjerenje.'],
       ['Šta je llms.txt?', 'To je tekstualna datoteka u korijenu stranice sa sažetkom ko ste, šta nudite i gdje su najvažnije stranice, napisana tako da je AI sistemi lako pročitaju.'],
     ],
-    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/usluge/ai-visibility-tracker/', 'AI Visibility Tracker'], ['/usluge/x-signal/', 'Besplatna analiza sajta']],
+    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/usluge/lokalni-seo-sarajevo/', 'Lokalni SEO Sarajevo'], ['/usluge/ai-visibility-tracker/', 'AI Visibility Tracker'], ['/usluge/x-signal/', 'Besplatna analiza sajta']],
   },
   {
     slug: 'google-oglasi-cijena', cluster: 'oglasi', stage: 'privuci', minutes: 6,
     title: 'Google oglasi: cijena, budžet i vodič 2026',
-    h1: 'Google oglasi: koliko koštaju i kako odrediti budžet',
+    h1: 'Google oglasi cijena: koliko košta Google oglašavanje i budžet',
     desc: 'Kako se formira cijena Google oglasa, koliki budžet je razuman za firmu u BiH, koje vrste kampanja postoje i kako izbjeći bacanje novca.',
     keywords: ['google oglasi', 'google oglasi cijena', 'google ads', 'oglašavanje na googlu', 'google ads cijena'],
     answer: 'Google oglasi nemaju fiksnu cijenu. Plaćate svaki klik, a cijena klika se formira na aukciji i zavisi od konkurencije, ključne riječi i kvaliteta vašeg oglasa i stranice. Sami određujete dnevni budžet i možete stati kad želite. Ukupan trošak čine budžet za oglase, koji ide Googleu, i naknada za postavljanje i vođenje kampanja.',
     sections: [
-      ['Kako se formira cijena klika', `<p>Svaki put kad neko pretražuje, Google održi aukciju među oglašivačima. Ne pobjeđuje uvijek onaj ko ponudi najviše: računa se i ocjena kvaliteta — koliko su oglas i odredišna stranica relevantni za pretragu. Bolji oglas i ${a('/blog/landing-stranica-vodic.html', 'bolja landing stranica')} znače nižu cijenu klika za istu poziciju.</p>`],
+      ['Kako se formira cijena klika', `<p>Cijena Google oglasa po kliku nastaje na aukciji svaki put kad neko pretražuje ključne riječi na Googleu. Ne pobjeđuje uvijek onaj ko ponudi najviše: računa se i ocjena kvaliteta — koliko su oglas i odredišna stranica relevantni za odabrani skup ključnih riječi. Bolji oglas i ${a('/blog/landing-stranica-vodic.html', 'bolja landing stranica')} znače nižu cijenu po kliku za istu poziciju.</p>`],
       ['Kako odrediti budžet', `<p>Krenite unazad, od cilja:</p><ol><li>Koliko novih upita mjesečno želite?</li><li>Koliki dio posjetilaca pošalje upit? To je stopa konverzije vaše stranice.</li><li>Koliko klikova vam onda treba?</li><li>Pomnožite s prosječnom cijenom klika u vašoj branši — vidi se u Google Keyword Planneru.</li></ol>
 <p><em>Ilustracija računa:</em> ako od 100 posjetilaca 5 pošalje upit, za 20 upita treba vam 400 klikova. Stvarne cijene klika razlikuju se po branši i gradu, zato prve dvije do četiri sedmice služe za mjerenje, ne za zaključke.</p>`],
       ['Vrste kampanja', `<ul><li><strong>Pretraga.</strong> Tekstualni oglasi kad neko traži vašu uslugu. Najbolji početak za uslužne firme.</li><li><strong>Performance Max.</strong> Google sam raspoređuje oglase po svim kanalima; traži dobro mjerenje konverzija.</li><li><strong>Shopping.</strong> Proizvodi sa slikom i cijenom, za web trgovine.</li><li><strong>YouTube i Display.</strong> Za prepoznatljivost i ponovno obraćanje posjetiocima.</li></ul>`],
@@ -352,14 +354,14 @@ export const guides = [
     keywords: ['umjetna inteligencija', 'ai alati', 'ai za firme', 'ai asistent', 'automatizacija poslovanja', 'chatgpt za posao'],
     answer: 'Mala firma od AI-ja ima najviše koristi tamo gdje se isti posao stalno ponavlja: odgovaranje na česta pitanja, zakazivanje termina, prvi odgovor na upit, pisanje nacrta tekstova i sažimanje dokumenata. Počnite od jednog procesa koji vam sedmično oduzima najviše vremena, automatizujte ga i izmjerite uštedu prije nego što dodate sljedeći.',
     sections: [
-      ['Sedam primjena koje se najbrže isplate', `<ol><li><strong>Asistent na web stranici</strong> koji odgovara na pitanja i prikuplja upite i van radnog vremena — ${a('/blog/ai-chatbot-vodic.html', 'vodič kroz AI chatbot')}.</li>
+      ['Sedam primjena koje se najbrže isplate', `<ol><li><strong>Asistent na web stranici</strong> koji odgovara na pitanja i prikuplja upite i van radnog vremena — ${a('/usluge/ai-chatbot-za-web-stranicu/', 'AI chatbot za web stranicu')} i ${a('/blog/ai-chatbot-vodic.html', 'vodič kroz AI chatbot')}.</li>
 <li><strong>AI recepcionar</strong> za pozive i zakazivanje — ${a('/usluge/ai-receptionist/', 'kako radi')}.</li>
 <li><strong>Prvi odgovor na upit</strong> za nekoliko minuta umjesto sutradan.</li>
 <li><strong>Podsjetnici za termine</strong> i potvrde dolaska.</li>
 <li><strong>Zahtjevi za recenziju</strong> nakon usluge — ${a('/blog/automatizacija-recenzija.html', 'recenzije na autopilotu')}.</li>
 <li><strong>Nacrti tekstova</strong>: objave, ponude, opisi proizvoda, koje čovjek pregleda.</li>
 <li><strong>Znanje firme na jednom mjestu</strong> — ${a('/usluge/ai-second-brain/', 'AI Second Brain')} pretražuje vaše dokumente i procedure.</li></ol>`],
-      ['Alat ili sistem?', `<p>ChatGPT, Claude ili Gemini kao <strong>alat</strong> pomažu jednoj osobi da brže piše i razmišlja. <strong>Sistem</strong> je kad AI radi sam unutar procesa: primi upit, postavi pitanja, upiše podatke i obavijesti odgovornu osobu. Alat košta pretplatu. Sistem traži postavljanje, ali radi i kad niko nije za računarom. Šta se sve može povezati pokazuje vodič ${a('/blog/ai-automatizacija-vodic.html', 'šta se može automatizovati')}.</p>`],
+      ['Alat ili sistem?', `<p>ChatGPT, Claude ili Gemini kao <strong>alat</strong> pomažu jednoj osobi da brže piše i razmišlja. <strong>Sistem</strong> je kad AI radi sam unutar procesa: primi upit, postavi pitanja, upiše podatke i obavijesti odgovornu osobu. Alat košta pretplatu. Sistem traži postavljanje, ali radi i kad niko nije za računarom — detalji su na stranici ${a('/usluge/ai-automatizacija/', 'AI automatizacija poslovanja')} i u vodiču ${a('/blog/ai-automatizacija-vodic.html', 'šta se može automatizovati')}.</p>`],
       ['Kako uvesti prvi AI proces', `<ol><li>Popišite poslove koji se ponavljaju i koliko vremena uzimaju.</li><li>Odaberite jedan: čest, jednostavan i s jasnim pravilima.</li><li>Zapišite pravila — šta asistent smije reći, a kada predaje čovjeku.</li><li>Pokrenite na malom uzorku i čitajte razgovore.</li><li>Izmjerite: koliko upita, koliko brže, koliko grešaka.</li></ol>`],
       ['Rizici o kojima treba misliti', `<ul><li><strong>Tačnost.</strong> AI može zvučati sigurno i pogriješiti. Asistent treba odgovarati samo iz odobrenih informacija.</li><li><strong>Privatnost.</strong> Lični podaci klijenata ne unose se u alate bez provjere uslova i saglasnosti.</li><li><strong>Predaja čovjeku.</strong> Uvijek mora postojati jasan put do stvarne osobe.</li><li><strong>Iskrenost.</strong> Ljudi trebaju znati da razgovaraju s asistentom.</li></ul>`],
       ['Koliko košta', `<p>Digital X početne cijene: ${a('/shop/product/ai-concierge/', 'AI prodajni asistent')} od 490 KM uz održavanje, ${a('/shop/product/workflow-starter/', 'Automation Starter')} — jedan prioritetni tok rada — od 349 KM, i ${a('/shop/product/review-engine/', 'Sistem recenzija')} od 199 KM uz održavanje. Asistenta možete ${a('/ai-concierge-preview/', 'isprobati uživo')} prije odluke.</p>`],
@@ -397,13 +399,13 @@ export const guides = [
   },
   {
     slug: 'koliko-kosta-seo-optimizacija-bih', cluster: 'seo', stage: 'pronadjen', minutes: 7,
-    title: 'Koliko košta SEO, AEO i GEO u BiH (2026)',
-    h1: 'Koliko košta SEO, AEO i GEO optimizacija u BiH: realne cijene i šta dobijate',
-    desc: 'Realne cijene SEO, AEO i GEO optimizacije u BiH: od 249 KM do 1.500+ KM mjesečno. Šta ulazi u cijenu, kako prepoznati lošu ponudu i kako izračunati povrat.',
-    keywords: ['koliko košta seo optimizacija bih', 'seo cijena sarajevo', 'seo paket cijena', 'aeo geo cijena', 'seo agencija bih'],
-    answer: 'Mjesečna SEO optimizacija u Bosni i Hercegovini najčešće košta između 249 KM i 800 KM mjesečno za mala i srednja preduzeća, dok veći web shopovi i regionalni projekti koštaju 1.000 KM do 2.500+ KM mjesečno. Jednokratno ubrzanje ili tehnički pregled kreću od 99 KM. Kod Digital X paket SEO · GEO · AEO kreće od 249 KM mjesečno.',
+    title: 'SEO optimizacija cijena u BiH (2026): paketi',
+    h1: 'SEO optimizacija cijena u BiH (2026): realni paketi i troškovi',
+    desc: 'SEO optimizacija cijena i cena u BiH 2026: realni paketi od 249 KM/mj za male firme, 500–900 KM za shopove i jednokratni audit od 99 KM.',
+    keywords: ['seo optimizacija cijena', 'seo optimizacija cena', 'seo optimizacija', 'koliko košta seo optimizacija bih', 'seo cijena sarajevo'],
+    answer: 'Cijena SEO optimizacije u Bosni i Hercegovini u 2026. najčešće iznosi od 249 KM do 800 KM mjesečno za mala i srednja preduzeća, dok veći web shopovi i regionalni projekti koštaju 1.000 KM do 2.500+ KM mjesečno. Jednokratna Speed i tehnička optimizacija kreću od 99 KM. Kod Digital X paket SEO · GEO · AEO kreće od 249 KM mjesečno (≈ €127).',
     sections: [
-      ['Pregled tržišnih cijena SEO usluga u BiH', `<p>Cijena SEO, AEO i GEO optimizacije u BiH zavisi od veličine sajta, konkurencije i toga da li radite lokalno ili na više jezika. Tabela ispod prikazuje realne tržišne raspone i šta svaki nivo obično uključuje, a detaljno poređenje modela pogledajte na stranici ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO cijene')}.</p>
+      ['Pregled tržišnih cijena SEO usluga u BiH', `<p>Koliko košta SEO optimizacija u BiH (često pretraživano i kao <em>SEO optimizacija cena</em>) zavisi od veličine sajta, on-page optimizacije, konkurencije i toga da li ciljate lokalno tržište ili više jezika. Za firme koje žele stabilne pozicije na Googleu, mjesečni SEO spaja tehničko zdravlje, sadržaj i lokalne signale. Tabela ispod prikazuje realne tržišne raspone i šta svaki nivo obično uključuje, a detaljno poređenje modela pogledajte na stranici ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO cijene')}.</p>
 <div class="table-wrap"><table><thead><tr><th>Nivo usluge</th><th>Okvirni raspon u BiH</th><th>Kome je namijenjeno</th><th>Šta obično uključuje</th></tr></thead><tbody>
 <tr><th>Jednokratni tehnički popravak / Speed</th><td>99 – 600 KM jednokratno</td><td>Spori sajtovi ili greške indeksacije</td><td>Core Web Vitals, slike, cache, sitemap, robots.txt, osnovna schema</td></tr>
 <tr><th>Lokalni SEO + AEO/GEO start</th><td>249 – 450 KM / mj</td><td>Ordinacije, advokati, saloni, servisi</td><td>Google Business Profile, lokalne stranice usluga, FAQ/AEO struktura, schema</td></tr>
@@ -423,7 +425,7 @@ export const guides = [
       ['Da li je bolje uložiti u SEO ili u Google Ads?', 'Ako vam upiti trebaju odmah, krenite s Google Ads kampanjom i landing stranicom. Ako želite smanjiti cijenu po kupcu na duži rok, SEO/AEO/GEO gradite paralelno od prvog mjeseca.'],
       ['Šta je uključeno u jednokratnu Speed optimizaciju od 99 KM?', 'Mjerenje prije intervencije, optimizacija slika, čišćenje blokirajućih skripti i CSS-a, podešavanje cachea i stabilizacija mobilnog prikaza, uz izvještaj prije i poslije.'],
     ],
-    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/shop/product/seo-aeo/', 'SEO paket — od 249 KM mjesečno'], ['/znanje/seo-aeo-geo-razlika/', 'SEO, AEO i GEO: razlika']],
+    related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/usluge/seo-aeo-geo-cijena/', 'Poređenje SEO, GEO i AEO paketa'], ['/shop/product/seo-aeo/', 'SEO paket — od 249 KM mjesečno'], ['/cjenovnik/', 'Kompletan cjenovnik'], ['/znanje/seo-aeo-geo-razlika/', 'SEO, AEO i GEO: razlika']],
   },
   {
     slug: 'agencija-ili-freelancer-web-stranica', cluster: 'web', stage: 'planirati', minutes: 6,

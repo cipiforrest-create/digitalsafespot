@@ -313,9 +313,9 @@ input,select,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JT2X695" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="chk-header">
-  <a class="chk-brand" href="${c.prefix || '/'}">DIGITAL X</a>
+  <a class="chk-brand" href="${c.prefix}/">DIGITAL X</a>
   <nav class="chk-nav" aria-label="Checkout navigation">
-    <a href="${c.prefix || '/'}">${esc(c.homeLabel)}</a>
+    <a href="${c.prefix}/">${esc(c.homeLabel)}</a>
     <a href="${c.prefix}/shop/">${esc(c.shopLabel)}</a>
     <a href="${c.prefix}/cjenovnik/">${esc(c.pricingLabel)}</a>
     <a href="${c.prefix}/kontakt.html">${esc(c.contactLabel)}</a>

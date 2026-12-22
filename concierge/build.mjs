@@ -1,6 +1,6 @@
-import { build, stop } from 'esbuild';
+import { build, stop, transformSync } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, cpSync, copyFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, cpSync, copyFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import {resolve,dirname} from 'node:path';
 // For visual iteration after a full build, reuse the real bundle settings without
@@ -71,6 +71,42 @@ for (const entry of readdirSync('.', { withFileTypes: true })) {
 // separate concierge landing page. The classic index.html stays in the repo as the source of the homepage's
 // search and social head (visual-pages.mjs) and is no longer published.
 await import('./publish.mjs');
+// Minify static JS/CSS copies in public/ (source files stay readable).
+{
+  const assetDirs = [
+    'public/js',
+    'public/css',
+    'public/znanje/assets',
+    'public/cinematic-shared',
+    'public/assets/dx-home',
+    'public/ai-concierge-preview',
+  ];
+  const shouldSkip = name =>
+    name.endsWith('.min.js') ||
+    name.endsWith('.min.css') ||
+    name === 'dx-tracking.js' ||
+    name.startsWith('chunk-') ||
+    name.startsWith('deck-') ||
+    name === 'home-base.css' ||
+    name === 'home-v2-bundle.css';
+  const staticAssets = [];
+  for (const dir of assetDirs) {
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir)) {
+      if (!name.endsWith('.js') && !name.endsWith('.css')) continue;
+      if (shouldSkip(name)) continue;
+      const fp = `${dir}/${name}`;
+      if (statSync(fp).isFile()) staticAssets.push(fp);
+    }
+  }
+  for (const file of staticAssets) {
+    const loader = file.endsWith('.css') ? 'css' : 'js';
+    const src = readFileSync(file, 'utf8');
+    const out = transformSync(src, { loader, minify: true, legalComments: 'none' }).code;
+    writeFileSync(file, out);
+  }
+  console.log(`Minified ${staticAssets.length} static JS/CSS assets in public/.`);
+}
 // One tracking head (Consent Mode v2 + GTM via /metrics + /js/dx-tracking.js) on every published page.
 await import('./tracking/inject.mjs');
 // Last: sitemap <lastmod> from the final published pages (publish.mjs still rewrites links after writing the sitemap).

@@ -3,7 +3,7 @@ import { writeGeneratedFile } from '../write-generated-file.mjs';
 import { dirname } from 'node:path';
 import { load } from 'cheerio';
 import { withEuro } from '../localize-pages.mjs';
-import { BUSINESS_GEO, DIGITAL_SHIPPING_DETAILS, ROBOTS_INDEX_CONTENT, SAME_AS, SOCIAL_PROFILES, WHATSAPP_URL, merchantReturnPolicy } from '../../lib/entity-profile.mjs';
+import { BUSINESS_GEO, DIGITAL_SHIPPING_DETAILS, GBP_MAP_URL, LOCAL_BUSINESS_ID, ORGANIZATION_KNOWS_ABOUT, ROBOTS_INDEX_CONTENT, SAME_AS, SERVICE_COUNTRIES, SOCIAL_PROFILES, SPEAKABLE_SPEC, WHATSAPP_URL, merchantReturnPolicy } from '../../lib/entity-profile.mjs';
 import { localizedServices } from './localized-services.mjs';
 import { localizedGuides } from './localized-guides.mjs';
 
@@ -24,15 +24,32 @@ const buildOrganization = (lang) => ({
   name: 'Digital X',
   legalName: 'Digital X Marketing',
   url: origin + '/',
+  email: 'marketing@digital-x-marketing.com',
+  telephone: '+387644383566',
   logo: origin + '/assets/icon-512.png',
   founder: { '@type': 'Organization', name: 'Digital X' },
   publishingPrinciples: `${origin}/${lang}/uredjivacka-politika/`,
   hasMerchantReturnPolicy: merchantReturnPolicy(lang),
   sameAs: [...SAME_AS],
+  areaServed: [...SERVICE_COUNTRIES],
+  knowsLanguage: ['bs', 'hr', 'sr', 'en', 'de'],
+  knowsAbout: [...ORGANIZATION_KNOWS_ABOUT],
+  address: { '@type': 'PostalAddress', streetAddress: 'Patriotske lige bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
+});
+const buildLocalBusiness = () => ({
+  '@type': 'LocalBusiness',
+  '@id': LOCAL_BUSINESS_ID,
+  name: 'Digital X Sarajevo',
+  url: origin + '/',
+  email: 'marketing@digital-x-marketing.com',
+  telephone: '+387644383566',
+  hasMap: GBP_MAP_URL,
+  parentOrganization: { '@id': origin + '/#organization' },
   address: { '@type': 'PostalAddress', streetAddress: 'Patriotske lige bb', addressLocality: 'Sarajevo', postalCode: '71000', addressCountry: 'BA' },
   geo: BUSINESS_GEO,
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' }],
   priceRange: '199 KM - 3490 KM',
+  currenciesAccepted: 'BAM, EUR',
 });
 const buildWebsite = (lang) => ({
   '@type': 'WebSite',
@@ -71,6 +88,7 @@ const UI = {
     glossary: 'Glossary (SEO, AEO, GEO, AI)',
     industries: 'Industry solutions',
     sarajevoWeb: 'Web design Sarajevo',
+    digitalMarketingSarajevo: 'Digital marketing Sarajevo',
     returns: 'Cancellation & refunds',
     legal: 'Legal information',
     privacy: 'Privacy',
@@ -107,6 +125,7 @@ const UI = {
     glossary: 'Glossar (SEO, AEO, GEO, KI)',
     industries: 'Branchenlösungen',
     sarajevoWeb: 'Webdesign Sarajevo',
+    digitalMarketingSarajevo: 'Digitales Marketing Sarajevo',
     returns: 'Stornierung & Rückerstattung',
     legal: 'Rechtliche Hinweise',
     privacy: 'Datenschutz',
@@ -131,11 +150,12 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
   const deUrl = `${origin}/de${path}`;
   const returnPolicy = merchantReturnPolicy(lang);
   const organization = buildOrganization(lang);
+  const localBusiness = buildLocalBusiness();
   const website = buildWebsite(lang);
   const logo = `<a class="brand" href="/${lang}/" aria-label="Digital X ${u.home}"><img class="brand-logo" src="/assets/brand/digital-x-header.webp" width="371" height="96" alt="" role="presentation" decoding="async"></a>`;
   const navLinks = u.nav.map(([h, n]) => `<a class="nav-item" href="${h}">${esc(n)}</a>`).join('');
   const header = `<a class="skip" href="#main">${esc(u.skip)}</a><header class="zn-header">${logo}<nav class="zn-nav" aria-label="Main navigation">${navLinks}</nav><nav class="zn-lang" aria-label="Language"><a href="${path}" lang="bs" hreflang="bs">BS</a><a href="/en${path}" lang="en" hreflang="en"${lang === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="/de${path}" lang="de" hreflang="de"${lang === 'de' ? ' aria-current="true"' : ''}>DE</a></nav><a class="zn-consult" href="/${lang}/kontakt.html">${esc(u.consult)} ↗</a><button class="zn-menu" aria-label="Menu" aria-expanded="false" aria-controls="zn-mobile"><span></span><span></span></button></header><nav id="zn-mobile" class="zn-mobile" aria-label="Mobile navigation" hidden>${u.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}<a href="/${lang}/kontakt.html">${esc(u.consult)}</a></nav>`;
-  const footer = `<footer class="zn-footer"><div>${logo}<p>${esc(u.tagline)}</p></div><div><h2>${esc(u.blogHeading)}</h2><a href="/${lang}/blog/">${esc(u.blogHeading)}</a><a href="/pojmovnik/">${esc(u.glossary)}</a></div><div><h2>${esc(u.exploreHeading)}</h2>${u.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}<a href="/usluge/izrada-web-stranica/sarajevo/">${esc(u.sarajevoWeb)}</a><a href="/${lang}/industrije/">${esc(u.industries)}</a></div><div><h2>${esc(u.talkHeading)}</h2><a href="mailto:marketing@digital-x-marketing.com">marketing@digital-x-marketing.com</a><a href="tel:+387644383566">+387 64 438 3566</a><a href="${esc(WHATSAPP_URL)}" rel="noopener">WhatsApp</a>${SOCIAL_PROFILES.map((p) => `<a href="${p.url}" rel="noopener">${p.name}</a>`).join('')}<a href="/${lang}/o-nama.html">${esc(u.about)}</a><a href="/${lang}/tim/">${esc(u.team)}</a><a href="/${lang}/uredjivacka-politika/">${esc(u.editorial)}</a><a href="/${lang}/cinjenice/">${esc(u.facts)}</a><a href="/${lang}/otkazivanje-povrat.html">${esc(u.returns)}</a></div><div class="zn-footer-base"><span>© 2026 Digital X Sarajevo</span><a href="/${lang}/privatnost.html">${esc(u.privacy)}</a><a href="/${lang}/uslovi.html">${esc(u.terms)}</a><a href="/${lang}/pravne-informacije.html">${esc(u.legal)}</a><a href="/${lang}/kolacici.html">${esc(u.cookies)}</a></div></footer>`;
+  const footer = `<footer class="zn-footer"><div>${logo}<p>${esc(u.tagline)}</p></div><div><h2>${esc(u.blogHeading)}</h2><a href="/${lang}/blog/">${esc(u.blogHeading)}</a><a href="/pojmovnik/">${esc(u.glossary)}</a></div><div><h2>${esc(u.exploreHeading)}</h2>${u.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}<a href="/usluge/izrada-web-stranica/sarajevo/">${esc(u.sarajevoWeb)}</a><a href="/${lang}/usluge/digitalni-marketing-sarajevo/">${esc(u.digitalMarketingSarajevo)}</a><a href="/${lang}/industrije/">${esc(u.industries)}</a></div><div><h2>${esc(u.talkHeading)}</h2><a href="mailto:marketing@digital-x-marketing.com">marketing@digital-x-marketing.com</a><a href="tel:+387644383566">+387 64 438 3566</a><a href="${esc(WHATSAPP_URL)}" rel="noopener">WhatsApp</a>${SOCIAL_PROFILES.map((p) => `<a href="${p.url}" rel="noopener">${p.name}</a>`).join('')}<a href="/${lang}/o-nama.html">${esc(u.about)}</a><a href="/${lang}/tim/">${esc(u.team)}</a><a href="/${lang}/uredjivacka-politika/">${esc(u.editorial)}</a><a href="/${lang}/cinjenice/">${esc(u.facts)}</a><a href="/${lang}/otkazivanje-povrat.html">${esc(u.returns)}</a></div><div class="zn-footer-base"><span>© 2026 Digital X Sarajevo</span><a href="/${lang}/privatnost.html">${esc(u.privacy)}</a><a href="/${lang}/uslovi.html">${esc(u.terms)}</a><a href="/${lang}/pravne-informacije.html">${esc(u.legal)}</a><a href="/${lang}/kolacici.html">${esc(u.cookies)}</a></div></footer>`;
   const cta = `<section class="zn-cta"><div><p class="eyebrow">${esc(u.ctaEyebrow)}</p><h2>${esc(u.ctaTitle)}</h2><p>${esc(u.ctaBody)}</p></div><div class="zn-cta-actions"><a class="btn btn-primary" href="/${lang}/kontakt.html">${esc(u.consult)}</a><a class="btn" href="/${lang}/usluge/x-signal/">${esc(u.audit)}</a></div></section>`;
 
   const pubDate = entry.published || published;
@@ -157,7 +177,16 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
   let body = '';
   if (entry.hub) {
     const items = localizedGuides.filter(g => g.path.startsWith('/industrije/') && g.path !== '/industrije/');
-    body = `<section class="hub-hero"><div class="hub-hero-copy"><nav class="crumbs" aria-label="Breadcrumb"><a href="/${lang}/">${esc(u.home)}</a><span>/</span><span>${esc(d.crumbs[0][0])}</span></nav><p class="eyebrow">${esc(d.eyebrow)}</p><h1>${esc(d.h1)}</h1><p class="lead">${esc(d.answer)}</p></div></section><section class="hub-section"><div class="paths">${items.map(item => `<article><h2>${esc(item[lang].crumbs.at(-1)[0])}</h2><p>${esc(item[lang].desc)}</p><a class="btn btn-small" href="/${lang}${item.path}">${lang === 'de' ? 'Ansehen →' : 'Explore →'}</a></article>`).join('')}</div></section>${cta}`;
+    const extraSections = d.sections?.length
+      ? d.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>${html}</section>`).join('')
+      : '';
+    const extraFaq = d.faq?.length
+      ? `<section id="pitanja"><h2>${esc(u.faq)}</h2><div class="faq">${d.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div></section>`
+      : '';
+    const hubExtra = extraSections || extraFaq
+      ? `<section class="hub-section"><div class="guide-body">${extraSections}${extraFaq}</div></section>`
+      : '';
+    body = `<section class="hub-hero"><div class="hub-hero-copy"><nav class="crumbs" aria-label="Breadcrumb"><a href="/${lang}/">${esc(u.home)}</a><span>/</span><span>${esc(d.crumbs[0][0])}</span></nav><p class="eyebrow">${esc(d.eyebrow)}</p><h1>${esc(d.h1)}</h1><p class="lead">${esc(d.answer)}</p></div></section><section class="hub-section"><div class="paths">${items.map(item => `<article><h2>${esc(item[lang].crumbs.at(-1)[0])}</h2><p>${esc(item[lang].desc)}</p><a class="btn btn-small" href="/${lang}${item.path}">${lang === 'de' ? 'Ansehen →' : 'Explore →'}</a></article>`).join('')}</div></section>${hubExtra}${cta}`;
   } else {
     const toc = d.sections.map(([h]) => [h, slugify(h)]);
     const trail = [[u.home, `/${lang}/`], ...d.crumbs];
@@ -179,19 +208,19 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
   const faqNode = d.faq?.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
   const isoDateTime = d => (/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? `${d}T09:00:00+01:00` : String(d));
   const mainNode = entry.hub
-    ? { '@type': 'CollectionPage', '@id': canonical + '#hub', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': origin + '/#organization' } }
+    ? { '@type': 'CollectionPage', '@id': canonical + '#hub', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
     : entry.article
     ? { '@type': 'Article', '@id': canonical + '#article', headline: d.h1, description: d.desc, inLanguage: lang, datePublished: pubDate, dateModified: pubDate, wordCount: words, keywords: d.keywords.join(', '), mainEntityOfPage: canonical, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: `${origin}/${lang}/uredjivacka-politika/`, isPartOf: { '@id': origin + '/#website' } }
     : entry.profilePage
-    ? { '@type': 'ProfilePage', '@id': canonical + '#profile', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: isoDateTime(pubDate), isPartOf: { '@id': origin + '/#website' }, mainEntity: { '@id': origin + '/#organization' } }
+    ? { '@type': 'ProfilePage', '@id': canonical + '#profile', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: isoDateTime(pubDate), isPartOf: { '@id': origin + '/#website' }, mainEntity: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
     : entry.about
-    ? { '@type': 'AboutPage', '@id': canonical + '#about', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' }, mainEntity: { '@id': origin + '/#organization' } }
+    ? { '@type': 'AboutPage', '@id': canonical + '#about', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' }, mainEntity: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
     : { '@type': 'Service', '@id': canonical + '#service', name: d.serviceName, serviceType: entry.serviceType, description: d.desc, url: canonical, provider: { '@id': origin + '/#organization' }, areaServed: entry.areaServed, offers: entry.offers.map(([name, price, period]) => ({ '@type': 'Offer', name, url: canonical, price, priceCurrency: 'BAM', availability: 'https://schema.org/InStock', shippingDetails: digitalShipping, hasMerchantReturnPolicy: returnPolicy, ...(period ? { description: u.offerNote(period) } : {}) })) };
   const webPageNode = (entry.hub || entry.profilePage || entry.about)
     ? []
-    : [{ '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: d.title, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' } }];
+    : [{ '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: d.title, description: d.desc, inLanguage: lang, dateModified: pubDate, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }];
 
-  const rawHtml = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8">${gtmHead}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="${ROBOTS_INDEX_CONTENT}"><meta name="theme-color" content="#050608"><title>${esc(d.title)}</title><meta name="description" content="${esc(d.desc)}"><meta name="keywords" content="${esc(d.keywords.join(', '))}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="bs" href="${bsUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="de" href="${deUrl}"><link rel="alternate" hreflang="x-default" href="${bsUrl}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>${preload}<link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/znanje/assets/znanje.css"><meta property="og:type" content="${entry.article ? 'article' : 'website'}"><meta property="og:site_name" content="Digital X Sarajevo"><meta property="og:locale" content="${u.ogLocale}"><meta property="og:title" content="${esc(d.title)}"><meta property="og:description" content="${esc(d.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}${ogImg}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}${ogImg}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, website, ...webPageNode, mainNode, crumbs, ...faqNode] }).replace(/</g, '\\u003c')}</script></head><body class="${entry.hub ? 'is-hub' : 'is-guide'}">${gtmBody}${header}<main id="main">${body}</main>${footer}<script src="/znanje/assets/site.js" defer></script></body></html>`;
+  const rawHtml = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8">${gtmHead}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="${ROBOTS_INDEX_CONTENT}"><meta name="theme-color" content="#050608"><title>${esc(d.title)}</title><meta name="description" content="${esc(d.desc)}"><meta name="keywords" content="${esc(d.keywords.join(', '))}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="bs" href="${bsUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="de" href="${deUrl}"><link rel="alternate" hreflang="x-default" href="${bsUrl}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>${preload}<link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/znanje/assets/znanje.css"><meta property="og:type" content="${entry.article ? 'article' : 'website'}"><meta property="og:site_name" content="Digital X Sarajevo"><meta property="og:locale" content="${u.ogLocale}"><meta property="og:title" content="${esc(d.title)}"><meta property="og:description" content="${esc(d.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}${ogImg}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}${ogImg}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, localBusiness, website, ...webPageNode, mainNode, crumbs, ...faqNode] }).replace(/</g, '\\u003c')}</script></head><body class="${entry.hub ? 'is-hub' : 'is-guide'}">${gtmBody}${header}<main id="main">${body}</main>${footer}<script src="/znanje/assets/site.js" defer></script></body></html>`;
   return finalizeLocalizedHtml(rawHtml, lang, localizedRoutes);
 }
 function finalizeLocalizedHtml(rawHtml, lang, localizedRoutes) {

@@ -7,7 +7,7 @@ export const cities = [
   {
     slug: 'sarajevo', city: 'Sarajevo', locative: 'Sarajevu',
     title: 'Izrada web stranica Sarajevo: cijene i rokovi | Digital X',
-    h1: 'Izrada web stranica u Sarajevu: brze, jasne i pronađene na Googleu',
+    h1: 'Izrada web stranica Sarajevo: cijene, rokovi i lokalni SEO',
     desc: 'Izrada web stranica u Sarajevu: prezentacija od 449 KM, web s AI asistentom 499 KM, web shop od 2.490 KM. Lokalni SEO, Google mapa i sastanak uživo.',
     keywords: ['izrada web stranica sarajevo', 'web dizajn sarajevo', 'izrada sajta sarajevo', 'web stranica za firmu sarajevo'],
     answer: 'Digital X je agencija iz Sarajeva koja izrađuje web stranice, web shopove i cinematic web iskustva za firme u gradu i okolini. Prezentacijska stranica kreće od 449 KM, cinematic web s AI asistentom košta 499 KM, a web shop kreće od 2.490 KM. Sastanak može biti uživo u Sarajevu ili online.',
@@ -21,7 +21,7 @@ export const cities = [
 <li><strong>Advokati, računovođe i konsultanti.</strong> Povjerenje se gradi stručnim odgovorima na pitanja klijenata i jasnim područjima rada.</li>
 <li><strong>Trgovine i brendovi.</strong> ${a('/znanje/kako-otvoriti-web-shop-bih/', 'Web shop')} s dostavom po gradu i cijeloj BiH.</li>
 <li><strong>Firme koje rade s dijasporom.</strong> Kupci iz Njemačke, Austrije i Švicarske traže na njemačkom i engleskom, pa stranica treba te jezike i jasne uslove saradnje na daljinu.</li></ul>`],
-      ['Cijene izrade web stranice u Sarajevu', `<p>Ovo su javne početne cijene Digital X. Obim i rok potvrđujemo pisano prije početka.</p>
+      ['Cijene izrade web stranice u Sarajevu', `<p>Koliko košta izrada web stranice u BiH (često traženo i kao <em>izrada web stranica cena</em>)? Cijena izrade web stranice u BiH zavisi od toga koliki je broj stranica, funkcija i integracija, ali ovo su javne početne cijene za izradu poslovnih web stranica u Sarajevu kod Digital X. Obim i rok potvrđujemo pisano prije početka.</p>
 <div class="table-wrap"><table><thead><tr><th>Paket</th><th>Šta dobijate</th><th>Cijena</th></tr></thead><tbody>
 <tr><th>${a('/shop/product/landing-starter/', 'Landing stranica')}</th><td>Jedna stranica s jednim ciljem, za kampanju ili jednu uslugu</td><td>od 199 KM</td></tr>
 <tr><th>${a('/shop/product/web-presence/', 'Premium web prisustvo')}</th><td>Prezentacijska stranica, mobilni dizajn, osnovni SEO i kontakt</td><td>od 449 KM</td></tr>
@@ -48,7 +48,7 @@ export const cities = [
       ['Kako izgleda saradnja', `<ol><li><strong>Razgovor.</strong> Uživo u Sarajevu ili online: cilj stranice, usluge, konkurencija i rok.</li>
 <li><strong>Pisana ponuda.</strong> Popis stranica, šta je uključeno, cijena i rok.</li>
 <li><strong>Sadržaj i dizajn.</strong> Tekstovi i fotografije, pa dizajn prvo za mobitel. Po potrebi organizujemo ${a('/usluge/fotografija-proizvoda/', 'fotografisanje')} na lokaciji.</li>
-<li><strong>Izrada i lokalni SEO.</strong> Naslovi, opisi, strukturirani podaci s adresom, povezivanje s Google Business profilom i mjerenje upita.</li>
+<li><strong>Izrada i lokalni SEO.</strong> SEO optimizacija od prvog dana: naslovi, opisi, strukturirani podaci s adresom, povezivanje s Google Business profilom i mjerenje upita.</li>
 <li><strong>Objava i praćenje.</strong> Domena, SSL, Search Console i Analytics. Prvih nekoliko sedmica pratimo odakle dolaze upiti.</li></ol>
 <p>Koraci izrade su detaljnije opisani u vodiču ${a('/znanje/izrada-web-stranica-vodic/', 'izrada web stranica za firme u BiH')}.</p>`],
       ['Lokalni SEO uključen od prvog dana', `<p>Za sarajevsku firmu stranica treba jasno reći gdje radi: adresu, dio grada, radno vrijeme i područje koje pokriva. Te podatke upisujemo na isti način na stranici, u strukturirane podatke i na Google Business profil, jer Google i AI asistenti vjeruju podacima koji se slažu na više mjesta.</p>

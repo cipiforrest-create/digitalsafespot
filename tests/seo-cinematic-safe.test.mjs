@@ -30,7 +30,7 @@ test('commercial service pages have explicit local intent and verifiable startin
       assert.doesNotMatch(config.title + config.h1Html, /Sarajev/i);
       const local = file('usluge/izrada-web-stranica/sarajevo/index.html');
       assert.match(local, /<title>Izrada web stranica Sarajevo/);
-      assert.match(local, /<h1[^>]*>Izrada web stranica u Sarajevu/);
+      assert.match(local, /<h1[^>]*>Izrada web stranica(?: u)? Sarajevo/);
     } else {
       assert.match(config.title, /Sarajevo/i);
       assert.match(config.h1Html, /Sarajevu|Google i AI pretragu/);

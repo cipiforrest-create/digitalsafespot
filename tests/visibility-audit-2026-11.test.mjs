@@ -98,10 +98,12 @@ test('business location uses the owner-supplied point and current Digital X list
     const html = readFileSync(fileFor(route), 'utf8');
     const nodes = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .flatMap(([, json]) => { const data = JSON.parse(json); return data['@graph'] || [data]; });
-    const org = nodes.find(n => n['@id'] === `${origin}/#organization` && n.geo);
+    const org = nodes.find(n => n['@id'] === `${origin}/#organization`);
+    const place = nodes.find(n => n.geo && (n['@id'] === `${origin}/#organization` || [n['@type']].flat().includes('LocalBusiness')));
     assert.ok(org, route);
-    assert.equal(org.geo.latitude, 43.878031175370054, route);
-    assert.equal(org.geo.longitude, 18.410297111384523, route);
+    assert.ok(place, route);
+    assert.equal(place.geo.latitude, 43.878031175370054, route);
+    assert.equal(place.geo.longitude, 18.410297111384523, route);
     assert.equal(org.address.streetAddress, 'Patriotske lige bb', route);
     assert.equal(org.address.postalCode, '71000', route);
     assert.ok(org.sameAs.includes(GBP_MAP_URL), route);

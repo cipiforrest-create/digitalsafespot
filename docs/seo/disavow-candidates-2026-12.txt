@@ -1,0 +1,191 @@
+# Google Search Console Disavow Candidate File — digital-x-marketing.com
+# Generated: 2026-12-21, Updated: 2026-12-22 from Semrush Backlink Audit (Project 32387784)
+# Backlink Audit Overall Toxicity: High (1,661 analyzed domains: ~1.6K / 95.4% Toxic, 12 Potentially Toxic, 65 Non-toxic; 1,917 backlinks: 1,618 Toxic)
+#
+# CRITICAL SAFETY INSTRUCTIONS:
+# 1. Check Google Search Console -> Security & Manual Actions FIRST.
+#    Only upload a disavow file if a Manual Action exists OR persistent
+#    algorithmic suppression from the itxoft.com / PBN spam blast is confirmed.
+# 2. This file contains ONLY Semrush-verified spam/link-farm/PBN/negative-SEO
+#    domains sampled via API (149 domains covering the worst link-blast actors
+#    and AS 0-2 automated SEO generator domains).
+#    Because Semrush reports 1,766 total referring domains (1,522 on disposable
+#    TLDs: .shop 307, .website 223, .site 222, .online 204, .store 201,
+#    .space 187, .xyz 142, .link 36), export the COMPLETE referring-domains CSV
+#    from Semrush Backlink Analytics / Backlink Audit UI to append the remaining
+#    automated spam domains before uploading.
+# 3. EXPLICITLY WHITELISTED (DO NOT DISAVOW):
+#    - eynna-hair.ba (real Bosnian client site, AS 9, 134 links)
+#    - dipstudio.ba  (real Bosnian client site, AS 2, 60 links)
+#    - Any verified agency directory, press, partner, or client domain.
+# 4. Also stop any active third-party/freelancer link-building campaign
+#    referencing itxoft.com or "tiered link building" immediately.
+
+# --- Confirmed High-Volume & Adult/Gambling/Crypto/PBN/Loan Spam ---
+domain:007eaglegaze.online
+domain:kirklareliescorton.shop
+domain:fiverr-seo-for-small-businesses.site
+domain:quiblo.shop
+domain:gumushaneescorton.shop
+domain:pixelsi.shop
+domain:onlinecasinogamesforrealmoneyusa.online
+domain:polva.shop
+domain:quantumquasarquint.online
+domain:bitcoinmix.biz
+domain:openarticle.in
+domain:seo-revealed.club
+domain:sweetbonanzacz.com
+domain:missouripaydayloans.org
+domain:8coint.com
+domain:pbnlinks.shop
+domain:cheapsmmprovider.online
+domain:link-pen.com
+domain:lordsserial.xyz
+domain:powerbacklinker.com
+domain:prepaidgiftbalance.online
+domain:all-aged-domains.com
+domain:answebtechs.site
+domain:answebtechs1.site
+domain:keyrushseo.site
+domain:areebawebs.site
+domain:asalwebtechs1.site
+domain:bestblogcontentz.site
+domain:bestseoquill.site
+domain:seolinkmetricx.site
+domain:edsheeranriga.com
+domain:factmags.com
+domain:linksnatcher.com
+domain:allwebsitesdirectory.com
+domain:bestwebstats.com
+domain:domain.com.lc
+domain:domainanalysis.org
+domain:domainsc.com
+domain:egyptiandirectory.com
+domain:globalecommerce.org
+domain:indians.cc
+domain:uaewebdirectory.info
+domain:wallpapers.pro
+
+# --- Moldova IP 195.20.19.178 Spam Cluster (14 domains / 21 links) ---
+domain:screenshots.wiki
+domain:bye.fyi
+domain:byteshort.xyz
+domain:drjack.world
+domain:quero.party
+
+# --- Sampled AS 0 Automated SEO / Backlink Generator Spam Domains (100 domains) ---
+domain:1millionwebsitetraffic.shop
+domain:airankcheckertool.xyz
+domain:aiseoauditapp.xyz
+domain:aiseoauditlab.xyz
+domain:aiseoscorebulk.xyz
+domain:aiseoscorenow.xyz
+domain:authoritylinkbuilding.website
+domain:authorityrise.xyz
+domain:authoritystack.xyz
+domain:automatedbacklinksubmitter.site
+domain:backlink-top.shop
+domain:backlinkbase.xyz
+domain:backlinkbuildingsoftware.shop
+domain:backlinkcounterapp.xyz
+domain:backlinkcounterlab.xyz
+domain:backlinkcounternow.xyz
+domain:backlinkcountertools.xyz
+domain:backlinkdataonline.xyz
+domain:backlinkdock.xyz
+domain:backlinkgeneratoronline.shop
+domain:backlinknest.xyz
+domain:backlinkprofile.site
+domain:backlinkprofilebulk.xyz
+domain:backlinkprofiletools.xyz
+domain:backlinksfree.shop
+domain:backlinksgenerator.space
+domain:backlinkssearchonline.xyz
+domain:backlinkstoolonline.xyz
+domain:backlinkstoolpro.xyz
+domain:backlinktoolonline.xyz
+domain:backlinktracker.xyz
+domain:backlinkweb.space
+domain:bestaisitechecker.xyz
+domain:bestbacklink.shop
+domain:bestbacklinkanalyzer.xyz
+domain:bestbacklinkwebsites.site
+domain:bestfreeseoaudittool.xyz
+domain:bestpageanalyzer.xyz
+domain:bestwebsitetraffic.shop
+domain:bloggerlinks.xyz
+domain:boostserp.shop
+domain:bulkbacklinkcheckerfree.xyz
+domain:bulkbacklinkgenerator.website
+domain:bulkbacklinkscheckerfree.xyz
+domain:bulkdomainratingchecker.xyz
+domain:bulkllmseochecker.xyz
+domain:bulkranktool.xyz
+domain:bulkseoanalysis.xyz
+domain:bulkseoreport.xyz
+domain:buylinksforseo.shop
+domain:cheapbacklinkservice.store
+domain:checktrafficdomain.online
+domain:checkvisitorsite.website
+domain:checkwebtraffic.shop
+domain:checkwebvisitor.site
+domain:citationbuilding.site
+domain:competitorbacklinkchecker.shop
+domain:competitorlinkbuilding.online
+domain:contextualbacklinks.store
+domain:createbacklink.site
+domain:createbacklink.store
+domain:dailysitevisitors.shop
+domain:directorydaddy.xyz
+domain:directorylinkbuilding.online
+domain:domainanalyzerlab.xyz
+domain:domainanalyzernow.xyz
+domain:domainauthority.website
+domain:domaincheckerlab.xyz
+domain:domainrank.website
+domain:domainranking.space
+domain:domainranktracker.xyz
+domain:domainreport.space
+domain:drtoolbulk.xyz
+domain:eachdirectory.xyz
+domain:earntraffic.shop
+domain:easybacklinkaudit.xyz
+domain:easybacklinktool.xyz
+domain:easyseochecker.xyz
+domain:easyseoreport.xyz
+domain:engineoptimization.site
+domain:fastbacklinkreport.xyz
+domain:fastbacklinkstool.xyz
+domain:fastlinkmonitor.xyz
+domain:freeairanktracker.xyz
+domain:freeaudittool.site
+domain:freebacklinkmaker.space
+domain:freebacklinksforseo.site
+domain:freelinkreport.xyz
+domain:freelinktraffic.site
+domain:freeseotrafficchecker.website
+domain:freesitereport.xyz
+domain:freetrafficaffiliate.shop
+domain:gaintraffic.online
+domain:gaintraffic.site
+domain:generatehighqualitybacklinks.site
+domain:generateonlinetraffic.shop
+domain:generatewebtrafficfree.site
+domain:geoseotoolpro.xyz
+domain:getblogtraffic.online
+domain:getblogtraffic.site
+
+# --- Verified TS 100 Mirror Link Network (Semrush Backlink Audit, Dec 22, 2026) ---
+# All linking via /dir/competitive-seo-backlinks-54979 with anchor "Build Powerful SEO Authority with Premium Backlinks digital-x-marketing.com"
+domain:buybacklinksonline.shop
+domain:totalbacklinkchecker.shop
+domain:buyhighqualitybacklinks.site
+domain:whitehatlinkbuilding.store
+domain:backlinkscheckertool.online
+domain:freebacklinkschecker.store
+domain:100ranking.link
+domain:howtoincreasevisitors.shop
+domain:localcitationservices.space
+domain:24rankings.link
+domain:websitelinkschecker.space
+domain:linkingdomainchecker.site

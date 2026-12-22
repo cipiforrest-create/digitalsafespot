@@ -11,10 +11,10 @@ export const landings = [
     path: '/usluge/izrada-web-shopa/',
     crumbs: [['Usluge', '/usluge/'], ['Izrada web shopa', '/usluge/izrada-web-shopa/']],
     eyebrow: 'WEB SHOP · BOSNA I HERCEGOVINA',
-    title: 'Izrada web shopa u BiH: cijena i šta dobijate | Digital X',
-    h1: 'Izrada web shopa u BiH: trgovina spremna za prvu narudžbu',
-    desc: 'Izrada web shopa za firme u BiH: kategorije, proizvodi, plaćanje, dostava i obuka. E-commerce Launch od 2.490 KM. Shopify, WooCommerce ili rješenje po mjeri.',
-    keywords: ['izrada web shopa', 'izrada web shopa bih', 'izrada online prodavnice', 'izrada web shopa sarajevo', 'web shop cijena'],
+    title: 'Izrada web shopa u BiH: cijena i paketi | Digital X',
+    h1: 'Izrada web shopa u BiH: web shop izrada spremna za prvu narudžbu',
+    desc: 'Web shop izrada za firme u BiH: kategorije, plaćanje karticom i pouzećem, dostava i obuka. E-commerce Launch od 2.490 KM. Zatražite ponudu.',
+    keywords: ['izrada web shopa', 'web shop izrada', 'izrada web shopa bih', 'izrada online prodavnice', 'izrada web shopa sarajevo', 'web shop cijena'],
     service: { name: 'Izrada web shopa', serviceType: 'E-commerce website development', areaServed: [{ '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['E-commerce Launch', 2490]] },
     answer: 'Digital X izrađuje web shopove za firme i tvrtke u Bosni i Hercegovini i regiji: kategorije i proizvode, plaćanje, dostavu, pravne stranice i obuku tima. Paket E-commerce Launch kreće od 2.490 KM (≈ €1.273). Platformu biramo prema vašem asortimanu i načinu prodaje, a obim i rok potvrđujemo pisano prije početka.',
     sections: [
@@ -74,10 +74,10 @@ export const landings = [
     path: '/usluge/web-dizajn/',
     crumbs: [['Usluge', '/usluge/'], ['Web dizajn', '/usluge/web-dizajn/']],
     eyebrow: 'WEB DIZAJN · SARAJEVO I BIH',
-    title: 'Web dizajn Sarajevo od 199 KM | Mobilni UX | Digital X',
-    h1: 'Web dizajn u Sarajevu i BiH: mobilni UX koji vodi do upita',
-    desc: 'Kako posjetilac na mobitelu pronalazi ponudu i šalje upit? Pogledajte primjere rasporeda, navigacije i poziva na akciju. Web dizajn od 199 KM.',
-    keywords: ['web dizajn', 'web dizajn sarajevo', 'web dizajn bih', 'web dizajner sarajevo', 'dizajn web stranice cijena', 'moderna web stranica'],
+    title: 'Web dizajn Sarajevo i izrada web stranica | Digital X',
+    h1: 'Web dizajn Sarajevo: dizajn i izrada web stranica za firme u BiH',
+    desc: 'Web dizajn u Sarajevu i BiH: mobilni UX, brz kod i jasan put do upita. Landing od 199 KM, prezentacija od 449 KM, web shop od 2.490 KM.',
+    keywords: ['web dizajn', 'dizajn i izrada web stranica', 'web dizajn sarajevo', 'web dizajn bih', 'web dizajner sarajevo', 'dizajn web stranice cijena', 'moderna web stranica'],
     service: { name: 'Web dizajn', serviceType: 'Web design', areaServed: [{ '@type': 'City', name: 'Sarajevo' }, { '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['Landing stranica', 199], ['Premium web prisustvo', 449], ['Smart Website Launch', 499], ['E-commerce Launch', 2490]] },
     answer: 'Digital X je agencija za web dizajn iz Sarajeva. Dizajniramo i izrađujemo stranice za firme u cijeloj BiH: landing stranicu od 199 KM, web prezentaciju od 449 KM, cinematic web s AI asistentom za 499 KM i web shop od 2.490 KM. Svaka stranica radi na mobitelu, ima osnovni SEO i pripada vašoj firmi.',
     sections: [
@@ -89,13 +89,13 @@ export const landings = [
 <p>Konačan obim i rok potvrđujemo pisano prije početka. Detaljan pregled troškova je u članku ${a('/blog/koliko-kosta-web-stranica-bih.html', 'koliko košta web stranica u BiH')}.</p>`],
       ['Šta dobijate uz svaki dizajn', `<ul><li><strong>Dizajn za mobitel.</strong> Većina posjeta dolazi s telefona, pa dizajn krećemo od malog ekrana.</li>
 <li><strong>Brzina.</strong> Optimizovane slike i čist kod, jer spora stranica gubi posjetioce prije nego što se učita.</li>
-<li><strong>Osnovni SEO.</strong> Naslovi, opisi, strukturirani podaci i mapa sajta, da vas Google i AI pretraga mogu razumjeti.</li>
+<li><strong>Osnovni SEO.</strong> Naslovi, opisi, strukturirani podaci i mapa sajta za Google Search, da vas pretraživači i AI pretraga jasno razumiju.</li>
 <li><strong>Jasan put do upita.</strong> Poziv, WhatsApp ili obrazac uvijek su na dohvat ruke.</li>
 <li><strong>Vlasništvo.</strong> Domena, sadržaj i pristupi ostaju na vašoj firmi.</li></ul>`],
       ['Primjeri i koncepti', `<p>Pogledajte ${a('/primjeri-web-stranica/', 'primjere web stranica')} i ${a('/projekti/', 'naše radove')}. Za hotele, nekretnine i luksuzne brendove radimo i ${a('/usluge/cinematic-web-stranice/', 'cinematic web stranice')} koje se pokreću dok posjetilac skrola.</p>
 ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
       ['Web dizajn za vašu industriju', `<p>Stranica ordinacije, advokatske kancelarije ili hotela odgovara na različita pitanja. Pogledajte šta preporučujemo za ${a('/industrije/stomatologija/', 'stomatologe')}, ${a('/industrije/advokati/', 'advokate')}, ${a('/industrije/hoteli-i-turizam/', 'hotele i turizam')} i ${a('/industrije/nekretnine/', 'nekretnine')}.</p>`],
-      ['Već imate stranicu?', `<p>Ako stranica postoji, ali ne donosi upite, često je dovoljan ${a('/usluge/redizajn-web-stranice/', 'redizajn web stranice')}, a ne izrada od nule. ${a('/usluge/x-signal/', 'Besplatna analiza sajta')} pokazuje šta prvo popraviti.</p>`],
+      ['Već imate stranicu?', `<p>Ako stranica postoji, ali ne donosi upite, često je dovoljan ${a('/usluge/redizajn-web-stranice/', 'redizajn web stranice')} (Sarajevo i cijela BiH), a ne izrada od nule. Uz redizajn nudimo i tehničku podršku te održavanje web stranice od 49 KM mjesečno. ${a('/usluge/x-signal/', 'Besplatna analiza sajta')} pokazuje šta prvo popraviti.</p>`],
       ['WordPress, Shopify ili custom web za male firme', `<p>Izbor platforme zavisi od toga ko održava stranicu i šta prodajete: WordPress je fleksibilan za prezentacije i blogove uz redovno ${a('/shop/product/site-care/', 'održavanje stranice od 49 KM mjesečno')}, Shopify je najjednostavniji za ${a('/usluge/izrada-web-shopa/', 'web shop')} usmjeren na EU/DACH prodaju, dok custom HTML/JS rješenja daju najveću brzinu i kontrolu. Detaljno poređenje je u vodiču ${a('/znanje/wordpress-shopify-ili-custom/', 'WordPress, Shopify ili custom')}.</p>`],
     ],
     faq: [
@@ -181,12 +181,12 @@ ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
     path: '/usluge/digitalni-marketing-sarajevo/',
     crumbs: [['Usluge', '/usluge/'], ['Digitalni marketing Sarajevo', '/usluge/digitalni-marketing-sarajevo/']],
     eyebrow: 'DIGITALNI MARKETING · SARAJEVO',
-    title: 'Digitalni marketing Sarajevo: web, SEO i oglasi | Digital X',
-    h1: 'Digitalni marketing u Sarajevu: web, SEO, oglasi i AI u jednom sistemu',
-    desc: 'Digitalni marketing u Sarajevu: web od 199 KM, SEO · GEO · AEO od 249 KM/mj, Google i Meta oglasi i AI automatizacija. Zatražite pisani plan.',
-    keywords: ['digitalni marketing sarajevo', 'digitalna agencija sarajevo', 'marketing agencija sarajevo', 'online marketing sarajevo', 'digitalni marketing bih'],
+    title: 'Digitalni marketing Sarajevo: agencija i cijene | Digital X',
+    h1: 'Agencija za digitalni marketing Sarajevo — marketing agencija za web, SEO i oglase',
+    desc: 'Agencija za digitalni marketing u Sarajevu i BiH: web od 199 KM, SEO/AEO/GEO od 249 KM/mj, Google i Meta oglasi i AI automatizacija.',
+    keywords: ['agencija za digitalni marketing', 'digitalni marketing', 'digitalni marketing sarajevo', 'digitalna agencija sarajevo', 'marketing agencija sarajevo', 'digitalni marketing bih'],
     service: { name: 'Digitalni marketing Sarajevo', serviceType: 'Digital marketing agency', areaServed: [{ '@type': 'City', name: 'Sarajevo' }, { '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['SEO · GEO · AEO', 249, 'mjesečno'], ['Sistem sadržaja', 249, 'mjesečno'], ['Kampanje za rast', 249, 'mjesečno'], ['Digitalni partner', 899, 'mjesečno']] },
-    answer: 'Digitalni marketing u Sarajevu kod Digital X (Digital X d.o.o., Patriotske lige bb) spaja web stranicu (od 199 KM, 449 KM ili 499 KM), SEO · GEO · AEO (od 249 KM mjesečno), Google i Meta oglašavanje (od 249 KM mjesečno uz budžet), vođenje mreža (od 249 KM mjesečno) i AI automatizaciju (od 490 KM), ili cjelovito partnerstvo od 899 KM mjesečno.',
+    answer: 'Kao marketing agencija Sarajevo, Digital X (Digital X d.o.o., Patriotske lige bb) spaja digitalni marketing na Googleu i društvenim mrežama: web stranicu (od 199 KM, 449 KM ili 499 KM), SEO optimizaciju · GEO · AEO (od 249 KM mjesečno), Google i Meta oglašavanje (od 249 KM mjesečno uz budžet), vođenje mreža (od 249 KM mjesečno) i AI automatizaciju (od 490 KM), ili cjelovito partnerstvo od 899 KM mjesečno.',
     sections: [
       ['Kanali i objavljene početne cijene', `<p>Umjesto odvojenih izvođača koji ne dijele podatke, spajamo web stranicu, pretragu, oglase i praćenje upita. Sve cijene ispod su objavljene početne vrijednosti u KM, a konačan obim potvrđujemo pisano prije početka.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Usluga / paket</th><th scope="col">Početna cijena</th><th scope="col">Glavni fokus</th></tr></thead><tbody>
@@ -471,11 +471,11 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
     answer: 'Digital X postavlja AI chatbot na web stranicu firme: asistent odgovara 24/7 iz vašeg sadržaja i u vašem tonu, postavlja pitanja koja kvalifikuju upit i predaje razgovor čovjeku kad treba. AI prodajni asistent kreće od 490 KM, uz održavanje od 149 KM mjesečno.',
     sections: [
       ['Šta asistent radi', `<ul>
-<li><strong>Odgovara 24/7.</strong> Pitanja o uslugama, cijenama, radnom vremenu i lokaciji dobijaju odgovor i kad niko nije u kancelariji.</li>
+<li><strong>Odgovara 24 sata.</strong> AI agent i chatbot odgovaraju na pitanja o uslugama, cijenama, radnom vremenu i lokaciji te rasterećuju korisničku podršku i kad niko nije u kancelariji.</li>
 <li><strong>Koristi vaš sadržaj i ton.</strong> Odgovara iz odobrenih informacija o vašoj firmi, ne iz nagađanja.</li>
 <li><strong>Kvalifikuje upit.</strong> Pita ono što bi pitao vaš prodavač: šta treba, kada i u kojem obimu.</li>
 <li><strong>Predaje razgovor čovjeku.</strong> Kad pitanje traži osobu, vaš tim dobija sažetak i nastavlja razgovor.</li></ul>
-<p>Asistenta možete isprobati u ${a('/ai-concierge-preview/', 'demo razgovoru')}. Detalji paketa su na stranici ${a('/shop/product/ai-concierge/', 'AI prodajni asistent')}.</p>`],
+<p>Asistenta možete isprobati u ${a('/ai-concierge-preview/', 'demo razgovoru')}. Detalji paketa AI chatbota za web stranicu i online prodavnicu su na stranici ${a('/shop/product/ai-concierge/', 'AI prodajni asistent')}.</p>`],
       ['Cijena i održavanje', `<div class="table-wrap"><table><thead><tr><th scope="col">Opcija</th><th scope="col">Cijena</th></tr></thead><tbody>
 <tr><th scope="row">${a('/shop/product/ai-concierge/', 'AI prodajni asistent')}</th><td>od 490 KM</td></tr>
 <tr><th scope="row">${a('/shop/product/site-care/', 'Održavanje stranice s AI asistentom')}</th><td>149 KM mjesečno</td></tr>
@@ -641,7 +641,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
 <li><strong>Bez izmišljenih rezultata.</strong> Ne objavljujemo statistike ni recenzije koje ne možemo dokazati.</li>
 </ul>`],
       ['Logo i vizuelni identitet', `<p><img src="/assets/brand/digital-x-logo.webp" width="1200" height="400" loading="lazy" decoding="async" alt="Digital X logo"></p>
-<p>Za medije i partnere: ${a('/assets/brand/digital-x-logo.png', 'logo (PNG, providna pozadina)')}, ${a('/assets/brand/digital-x-profile.jpg', 'profilna slika')} i ${a('/assets/brand/digital-x-cover.jpg', 'naslovna slika')}. Logo koristite bez izmjena boja i proporcija.</p>`],
+<p>Za medije i partnere: <a href="/assets/brand/digital-x-logo.png" download>logo (PNG, providna pozadina)</a>, <a href="/assets/brand/digital-x-profile.jpg" download>profilna slika</a> i <a href="/assets/brand/digital-x-cover.jpg" download>naslovna slika</a>. Logo koristite bez izmjena boja i proporcija.</p>`],
       ['Gdje saznati više', `<ul>
 <li>${a('/usluge/web-dizajn/', 'Web dizajn: paketi i cijene')}</li>
 <li>${a('/usluge/izrada-web-shopa/', 'Izrada web shopa')}</li>

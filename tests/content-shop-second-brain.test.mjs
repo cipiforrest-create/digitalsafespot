@@ -74,9 +74,9 @@ test("legacy pages load Vercel Analytics and Speed Insights through their publis
   const js = read("public/js/main.js");
   assert.ok(js.includes("/_vercel/insights/script.js"));
   assert.ok(js.includes("/_vercel/speed-insights/script.js"));
-  assert.ok(js.includes("window.va = window.va ||"));
-  assert.ok(js.includes("window.si = window.si ||"));
-  assert.ok(js.includes('location.protocol === "file:"'));
+  assert.match(js, /window\.va\s*=\s*window\.va\s*\|\|/);
+  assert.match(js, /window\.si\s*=\s*window\.si\s*\|\|/);
+  assert.match(js, /location\.protocol\s*===\s*["']file:["']/);
 
   for (const file of publishedHtml) {
     const html = read("public/" + file);

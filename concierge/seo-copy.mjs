@@ -12,9 +12,9 @@ export const pageCopy = {
   // Delivery times are the published ones: Smart Website Launch 7–14 working days after content (Sarajevo page),
   // first automation workflow 5–7 days (AI automation guide).
   home: {
-    answer: T('Digital X je agencija iz Sarajeva koja radi web stranice i web shopove, SEO, AEO i GEO vidljivost, oglašavanje i AI automatizaciju za firme u BiH, regionu i dijaspori. Landing stranica kreće od 199 KM, prezentacijska stranica od 449 KM, a cinematic web s AI asistentom (Smart Website Launch) košta 499 KM uz plan isporuke od 7 do 14 radnih dana nakon prijema sadržaja. Web shop kreće od 2.490 KM.',
-      'Digital X is an agency in Sarajevo that builds websites and online shops, SEO, AEO and GEO visibility, advertising and AI automation for businesses in Bosnia and Herzegovina, the region and the diaspora. A landing page starts at 199 KM, a business website at 449 KM, and a cinematic website with an AI assistant (Smart Website Launch) costs 499 KM, with a delivery plan of 7 to 14 working days after we receive your content. An online shop starts at 2,490 KM.',
-      'Digital X ist eine Agentur aus Sarajevo für Websites und Onlineshops, Sichtbarkeit durch SEO, AEO und GEO, Werbung und KI-Automatisierung – für Unternehmen in Bosnien und Herzegowina, der Region und der Diaspora. Eine Landingpage beginnt bei 199 KM, eine Unternehmenswebsite bei 449 KM, und eine Cinematic-Website mit KI-Assistent (Smart Website Launch) kostet 499 KM, mit einem Lieferplan von 7 bis 14 Arbeitstagen nach Erhalt Ihrer Inhalte. Ein Onlineshop beginnt bei 2.490 KM.'),
+    answer: T('Digital X je agencija za digitalni marketing iz Sarajeva koja radi web stranice i web shopove, SEO, AEO i GEO vidljivost, oglašavanje i AI automatizaciju za firme u BiH, regionu i dijaspori. Landing stranica kreće od 199 KM, prezentacijska stranica od 449 KM, a cinematic web s AI asistentom (Smart Website Launch) košta 499 KM uz plan isporuke od 7 do 14 radnih dana nakon prijema sadržaja. Web shop kreće od 2.490 KM.',
+      'Digital X is a digital marketing agency in Sarajevo that builds websites and online shops, SEO, AEO and GEO visibility, advertising and AI automation for businesses in Bosnia and Herzegovina, the region and the diaspora. A landing page starts at 199 KM, a business website at 449 KM, and a cinematic website with an AI assistant (Smart Website Launch) costs 499 KM, with a delivery plan of 7 to 14 working days after we receive your content. An online shop starts at 2,490 KM.',
+      'Digital X ist eine Digital-Marketing-Agentur aus Sarajevo für Websites und Onlineshops, Sichtbarkeit durch SEO, AEO und GEO, Werbung und KI-Automatisierung – für Unternehmen in Bosnien und Herzegowina, der Region und der Diaspora. Eine Landingpage beginnt bei 199 KM, eine Unternehmenswebsite bei 449 KM, und eine Cinematic-Website mit KI-Assistent (Smart Website Launch) kostet 499 KM, mit einem Lieferplan von 7 bis 14 Arbeitstagen nach Erhalt Ihrer Inhalte. Ein Onlineshop beginnt bei 2.490 KM.'),
     faq: [
       [T('Koliko košta izrada web stranice u Sarajevu i BiH?', 'How much does a website cost in Sarajevo and Bosnia and Herzegovina?', 'Was kostet eine Website in Sarajevo und Bosnien und Herzegowina?'),
         T('Landing stranica kreće od 199 KM, prezentacijska stranica od 449 KM, cinematic web s AI asistentom (Smart Website Launch) košta 499 KM, a web shop kreće od 2.490 KM. Konačna cijena zavisi od broja stranica i funkcija i potvrđuje se prije početka.',
@@ -52,9 +52,9 @@ export const pageCopy = {
     desc: T('SEO agencija Sarajevo i BiH: tehnički SEO, lokalni SEO, AEO i GEO optimizacija za Google AI Overviews, ChatGPT i Perplexity od 249 KM/mj. Zatražite analizu.',
       'SEO, AEO & GEO optimization in Bosnia and DACH: technical SEO, Google Maps, schema & AI search visibility (ChatGPT, Perplexity) from €127/mo (249 KM).',
       'SEO für kleine Unternehmen, Google Maps, AEO & GEO für KI-Suche (ChatGPT, Perplexity, AI Overviews) ab 127 €/Monat (249 KM). Kostenlose X-Signal-Analyse.'),
-    answer: T('SEO uređuje vašu stranicu tako da je Google razumije i prikaže ljudima koji traže vašu uslugu, dok AEO i GEO dodaju samostalne odgovore i provjerljive činjenice koje AI asistenti mogu citirati. Mjesečni paket SEO · GEO · AEO u Digital X-u kreće od 249 KM mjesečno, uz jasan plan i izvještaj.',
-      'SEO structures your site so Google understands it and shows it to people searching for your service, while AEO and GEO add self-contained answers and verifiable facts that AI assistants can cite. The monthly SEO · GEO · AEO package at Digital X starts at 249 KM a month with clear reporting.',
-      'SEO strukturiert Ihre Website so, dass Google sie versteht und Suchenden anzeigt, während AEO und GEO eigenständige Antworten und überprüfbare Fakten für KI-Assistenten ergänzen. Das monatliche Paket SEO · GEO · AEO bei Digital X beginnt bei 249 KM pro Monat inklusive Bericht.'),
+    answer: T('Kao SEO agencija Sarajevo, Digital X uređuje vašu stranicu kroz SEO (Search Engine Optimization) kako bi je Google razumio i prikazao ljudima koji traže vašu uslugu, dok AEO i GEO dodaju samostalne odgovore i provjerljive činjenice koje AI asistenti mogu citirati. Mjesečni paket SEO · GEO · AEO u Digital X-u kreće od 249 KM mjesečno, uz jasan plan i izvještaj.',
+      'As an SEO agency in Sarajevo, Digital X structures your site through SEO (Search Engine Optimization) so Google understands it and shows it to people searching for your service, while AEO and GEO add self-contained answers and verifiable facts that AI assistants can cite. The monthly SEO · GEO · AEO package at Digital X starts at 249 KM a month with clear reporting.',
+      'Als SEO-Agentur in Sarajevo strukturiert Digital X Ihre Website mit klassischem SEO (Search Engine Optimization), damit Google sie versteht und Suchenden anzeigt, während AEO und GEO eigenständige Antworten und überprüfbare Fakten für KI-Assistenten ergänzen. Das monatliche Paket SEO · GEO · AEO bei Digital X beginnt bei 249 KM pro Monat inklusive Bericht.'),
     faq: [
       [T('Koliko košta SEO optimizacija?', 'How much does SEO cost?', 'Was kostet SEO?'),
         T('Paket SEO · GEO · AEO kreće od 249 KM mjesečno. Obim zavisi od veličine stranice, konkurencije i toga ko piše sadržaj, a potvrđujemo ga prije početka.', 'The SEO · GEO · AEO package starts at 249 KM a month. The scope depends on the size of the site, the competition and who writes the content, and we confirm it before we start.', 'Das Paket SEO · GEO · AEO beginnt bei 249 KM im Monat. Der Umfang hängt von der Größe der Website, dem Wettbewerb und davon ab, wer die Inhalte schreibt, und wird vor dem Start bestätigt.')],
@@ -271,7 +271,7 @@ export const pageCopy = {
     ],
   },
   'meta-ads': {
-    title: T('Meta Ads agencija BiH: Facebook i IG oglasi 249 KM | Digital X', 'Meta Ads Agency: Facebook & Instagram from €127/mo | Digital X', 'Meta-Ads-Agentur: Facebook & Instagram ab 127 €/M | Digital X'),
+    title: T('Meta Ads agencija BiH: Facebook i IG oglasi 249 KM | Digital X', 'Meta Ads Agency: Facebook & IG Ads from €127/mo | Digital X', 'Meta-Ads-Agentur: Facebook & Instagram ab 127 €/M | Digital X'),
     desc: T('Profesionalno Meta Ads oglašavanje na Facebooku i Instagramu: kreative, Pixel/CAPI mjerenje i fokus na upite od 249 KM (≈ €127)/mj. Zatražite plan.',
       'Meta Ads management across Facebook and Instagram: conversion creatives, Pixel/CAPI setup and lead optimization from €127/mo (249 KM). Request a plan.',
       'Meta-Ads-Betreuung auf Facebook und Instagram: Creatives, Pixel/CAPI-Tracking und Fokus auf Anfragen ab 127 €/Monat (249 KM). Kampagnenplan anfragen.'),
@@ -328,7 +328,7 @@ export const pageCopy = {
     ],
   },
   'social-growth': {
-    title: T('Social Growth: rast kroz Reels i kratki video | Digital X', 'Social Growth: Short-Form Video & Reels Strategy | Digital X', 'Social Growth: Reichweite durch Reels & Kurzvideos | Digital X'),
+    title: T('Social Growth: rast kroz Reels i kratki video | Digital X', 'Social Growth: Short-Form Video & Reels Strategy | Digital X', 'Social Growth: Reels & Kurzvideo-Strategie | Digital X'),
     desc: T('Napredni Social Growth program za Instagram i TikTok: testiranje udica, serije kratkog videa i pretvaranje pažnje u upite. Zatražite plan rasta.',
       'Advanced Social Growth programme for Instagram and TikTok: hook testing, short-form video series and turning reach into enquiries. Request a plan.',
       'Fortgeschrittenes Social-Growth-Programm für Instagram und TikTok: Hook-Tests, Kurzvideo-Serien und messbare Anfragen statt leerer Reichweite. Anfragen.'),
@@ -413,7 +413,7 @@ export const pageCopy = {
     ],
   },
   services: {
-    title: T('Digitalne usluge: web, SEO, oglasi i AI | Digital X', 'Digital Services: Websites (€102+), SEO & AI | Digital X', 'Digitale Leistungen: Websites (ab 102 €), SEO & KI | Digital X'),
+    title: T('Digitalne usluge: web, SEO, oglasi i AI | Digital X', 'Digital Services: Websites (€102+), SEO & AI | Digital X', 'Digitale Leistungen: Web (ab 102 €), SEO & KI | Digital X'),
     desc: T('Sve Digital X usluge na jednom mjestu: web stranice od 199 KM, SEO/GEO/AEO od 249 KM/mj, oglasi i AI automatizacija od 349 KM. Odaberite svoj korak.',
       'All Digital X services in one place: websites from €102, SEO/GEO/AEO from €127/mo, paid ads and AI automation from €178. Explore all packages.',
       'Alle Leistungen von Digital X im Überblick: Websites ab 102 €, SEO/GEO/AEO ab 127 €/Monat, Anzeigen und KI-Automatisierung ab 178 €. Pakete entdecken.'),
@@ -554,7 +554,7 @@ export const pageCopy = {
       'Praxisnahe Leitfäden zu Website-Preisen, SEO/AEO/GEO, Google- und Meta-Anzeigen, Social Media und KI-Automatisierung ohne Fachjargon.'),
   },
   shop: {
-    title: T('Digital X Shop: 15 paketa i javne cijene od 49 KM | Digital X', 'Digital X Shop: 15 Web, SEO & AI Packages from €25 | Digital X', 'Digital X Shop: 15 Web-, SEO- & KI-Pakete ab 25 € | Digital X'),
+    title: T('Digital X Shop: 15 paketa i javne cijene od 49 KM | Digital X', 'Digital X Shop: 15 Web, SEO & AI Plans (€25+) | Digital X', 'Digital X Shop: 15 Web-, SEO- & KI-Pakete ab 25 € | Digital X'),
     desc: T('Pregledajte 15 digitalnih paketa s javnim cijenama: landing od 199 KM, Smart Launch 499 KM, SEO od 249 KM/mj, AI od 199 KM. Fiksni opseg i online narudžba.',
       'Compare 15 transparent digital packages: landing page from €102, Smart Website €255, SEO & Ads from €127/mo, AI chatbot from €251. Direct online order.',
       '15 Leistungspakete mit Fixpreisen: Landingpage ab 102 €, Smart Website 255 €, SEO & Ads ab 127 €/Monat, KI-Chatbot ab 251 €. Direkt online bestellbar.'),
@@ -789,13 +789,13 @@ export const pageCopy = {
 
   // Blog guides (15) — desc[0] MUST match <meta name="description"> in blog/<slug>.html character-for-character!
   'article-koliko-kosta-web-stranica-bih': {
-    title: T('Koliko košta izrada web stranice u BiH 2026 (Cijene) | Digital X', 'Website Cost in Bosnia (2026): Prices from €102 | Digital X', 'Was kostet eine Website 2026? Preise ab 102 € | Digital X'),
+    title: T('Izrada web stranica cijena u BiH 2026: paketi | Digital X', 'Website Cost in Bosnia (2026): Prices from €102 | Digital X', 'Website erstellen lassen Kosten 2026: ab 102 € | Digital X'),
     desc: T('Realne cijene izrade web stranice u BiH 2026: landing od 199 KM, prezentacijski web od 449 KM i web shop od 2.490 KM (≈ €1.273). Pogledajte vodič.',
       '2026 website price breakdown: landing pages from €102 (199 KM), business sites from €230, Smart Launch €255 and online shops from €1,273. Full guide.',
-      'Transparente Website-Preise 2026: Landingpages ab 102 € (199 KM), Unternehmensseiten ab 230 € und Onlineshops ab 1.273 €. Alle Kosten im Vergleich.'),
-    answer: T('U Bosni i Hercegovini u 2026. godini jednostavna prezentacijska stranica na tržištu obično košta 500 do 1.800 KM, web shop od 3.000 KM naviše, a aplikacija po mjeri od 5.000 KM. U Digital X-u početni paketi kreću od 199 KM za landing stranicu, 449 KM za prezentacijski web i 2.490 KM za web shop.',
-      'In Bosnia and Herzegovina in 2026, a standard business website typically ranges from 500 to 1,800 KM on the market, an online shop from 3,000 KM+, and custom apps from 5,000 KM+. At Digital X, published packages start at 199 KM for a landing page, 449 KM for a business site and 2,490 KM for e-commerce.',
-      'In Bosnien und Herzegowina liegen marktübliche Preise 2026 meist bei 500 bis 1.800 KM für Unternehmensseiten, ab 3.000 KM für Onlineshops und ab 5.000 KM für Individualsoftware. Bei Digital X starten Pakete ab 199 KM (Landingpage), 449 KM (Unternehmensweb) und 2.490 KM (Onlineshop).'),
+      'Website erstellen lassen Kosten 2026: Landingpage ab 102 €, WordPress/KMU-Website ab 230 €, Onlineshop ab 1.273 €. Alle Preise & Vergleich im Guide.'),
+    answer: T('Koliko košta izrada web stranice u BiH u 2026. godini? Jednostavna prezentacijska stranica na tržištu obično košta 500 do 1.800 KM, izrada web shopa (cijena) od 3.000 KM naviše, a aplikacija po mjeri od 5.000 KM. U Digital X-u početni paketi kreću od 199 KM za landing stranicu, 449 KM za prezentacijski web i 2.490 KM za web shop, uz mjesečno održavanje web stranice od 49 KM.',
+      'How much does website creation cost in Bosnia and Herzegovina in 2026? A standard business website typically ranges from 500 to 1,800 KM on the market, online shop pricing from 3,000 KM+, and custom apps from 5,000 KM+. At Digital X, published packages start at 199 KM for a landing page, 449 KM for a business site and 2,490 KM for e-commerce, with monthly website maintenance from 49 KM.',
+      'Transparente Website erstellen lassen Kosten 2026: In Bosnien und Herzegowina liegen marktübliche Preise meist bei 500 bis 1.800 KM für Unternehmensseiten, ab 3.000 KM für Onlineshops und ab 5.000 KM für Individualsoftware. Bei Digital X starten Pakete ab 199 KM (Landingpage), 449 KM (Unternehmensweb) und 2.490 KM (Onlineshop), zzgl. optionaler monatlicher Website-Wartung ab 49 KM.'),
     faq: [
       [T('Koliko košta domena i hosting godišnje u BiH?', 'How much do a domain and hosting cost per year?', 'Was kosten Domain und Hosting pro Jahr?'),
         T('Domena (.ba, .com ili .de) i pouzdan poslovni hosting predstavljaju redovan godišnji trošak neovisan o samoj izradi; tačan izbor potvrđujemo na početku i registrujemo na vaše ime.', 'Domain registration (.ba, .com or .de) and reliable hosting are standard annual infrastructure costs registered directly in your company name.', 'Domain (.ba, .com oder .de) und zuverlässiges Hosting sind laufende Jahreskosten, die direkt auf den Namen Ihres Unternehmens registriert werden.')],
@@ -903,7 +903,7 @@ export const pageCopy = {
     ],
   },
   'article-aeo-vodic': {
-    title: T('AEO vodič 2026: vidljivost u ChatGPT i Google | Digital X', 'AEO Guide 2026: How ChatGPT & Google AI Cite Sites | Digital X', 'AEO-Leitfaden 2026: Sichtbarkeit in ChatGPT & KI | Digital X'),
+    title: T('AEO vodič 2026: vidljivost u ChatGPT i Google | Digital X', 'AEO Guide 2026: Get Cited by ChatGPT & AI | Digital X', 'AEO-Leitfaden 2026: Sichtbarkeit in ChatGPT & KI | Digital X'),
     desc: T('Kako pripremiti sajt za ChatGPT, Perplexity i Google AI odgovore: AEO i GEO struktura, tabele, izvori i pet praktičnih koraka. Provjerite svoj sajt.',
       'How to prepare your website for ChatGPT, Perplexity and Google AI answers: AEO/GEO structure, answer blocks, schema and 5 practical steps.',
       'So bereiten Sie Ihre Website auf ChatGPT, Perplexity und Google-KI-Antworten vor: AEO/GEO-Struktur, Tabellen, Schema und 5 konkrete Schritte.'),
@@ -1014,7 +1014,7 @@ export const pageCopy = {
     updated: '2026-12-07',
     title: T('AI chatbot za firme i tvrtke (od 490 KM) · Demo | Digital X',
       'AI Chatbot for Business: Use Cases & Cost (€251) | Digital X',
-      'KI-Chatbot für Unternehmen: Einsatz & Kosten (251 €) | Digital X'),
+      'KI-Chatbot für Firmen: Einsatz & Kosten (251 €) | Digital X'),
     desc: T('Kako chatbot odgovara iz vašeg cjenovnika i kada upit preuzima čovjek. Postavka od 490 KM, održavanje od 149 KM mjesečno.',
       'What an AI chatbot can do for small business: 24/7 price-list answers, lead handoff & free live demo. Setup from €251 (490 KM) + €76/mo maintenance.',
       'Was ein KI-Chatbot für KMU leistet: 24/7 Antworten aus Ihrer Preisliste, Übergabe ans Team & Live-Demo. Einrichtung ab 251 € (490 KM) + 76 €/Monat.'),
@@ -1648,6 +1648,13 @@ const uiTranslations = [
   T('Kratki video isječak iz našeg interaktivnog prikaza: glatko kadriranje prostora i proizvoda bez blokiranja učitavanja stranice.', 'A short video excerpt from our interactive showcase: smooth spatial and product framing loaded on demand without slowing initial page render.', 'Ein kurzer Videoausschnitt aus unserer interaktiven Vorschau: flüssige Raum- und Produktinszenierung ohne Verzögerung der Seitenladezeit.'),
   T('Cinematic Penthouse — video obilazak interaktivne web prezentacije', 'Cinematic Penthouse — interactive website video tour', 'Cinematic Penthouse — Video-Rundgang der interaktiven Webpräsentation'),
   T('Makro video prikaz detalja proizvoda za web i Reels kampanje', 'Macro product detail video showcase for web and Reels campaigns', 'Makro-Produktvideo für Website- und Reels-Kampagnen'),
+  T('Izrada web stranica u BiH — od 449 KM', 'Website design in Bosnia and Herzegovina — from 449 KM', 'Website-Erstellung in Bosnien und Herzegowina — ab 449 KM'),
+  T('Digital X paketi i početne cijene (2026)', 'Digital X packages and starting prices (2026)', 'Digital X Pakete und Startpreise (2026)'),
+  T('Digital X paket', 'Digital X package', 'Digital X Paket'),
+  T('Planirani rok', 'Planned timeline', 'Geplanter Zeitraum'),
+  T('3–5 radnih dana', '3–5 working days', '3–5 Werktage'),
+  T('7–14 radnih dana', '7–14 working days', '7–14 Werktage'),
+  T('14–28 radnih dana', '14–28 working days', '14–28 Werktage'),
 ];
 
 const postTitleTriples = [

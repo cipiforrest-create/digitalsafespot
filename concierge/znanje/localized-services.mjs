@@ -27,12 +27,12 @@ export const localizedServices = [
     de: {
       crumbs: [['Leistungen', '/de/usluge/'], ['SEO · AEO · GEO', '/de/usluge/seo-aeo-geo/'], ['Preise & Vergleich', '/de/usluge/seo-aeo-geo-cijena/']],
       eyebrow: 'SEO · GEO · AEO · PREISE & VERGLEICH',
-      title: 'SEO-, GEO- & AEO-Preise (2026): Pakete | Digital X',
-      h1: 'SEO-, GEO- und AEO-Preise: transparente Pakete ohne Aufpreis pro KI-Prompt',
-      desc: 'Vergleichen Sie SEO-, GEO- und AEO-Preise für Bosnien und die DACH-Region: ab 99 KM einmalig und 249 KM monatlich ohne versteckte Prompt-Gebühren.',
-      keywords: ['seo geo aeo preise', 'aeo optimierung kosten', 'geo agentur preise', 'seo dach bosnien'],
+      title: 'SEO Agentur Kosten 2026: SEO, GEO & AEO | Digital X',
+      h1: 'SEO Agentur Kosten 2026: transparente SEO-, GEO- und AEO-Pakete',
+      desc: 'SEO Agentur Kosten 2026 für KMU & DACH: technisches SEO ab 99 KM (51 €) einmalig, SEO · GEO · AEO ab 249 KM (127 €)/Monat ohne versteckte Prompt-Gebühren.',
+      keywords: ['seo agentur kosten', 'kosten seo agentur', 'seo geo aeo preise', 'aeo optimierung kosten', 'seo dach bosnien'],
       serviceName: 'SEO-, GEO- und AEO-Pakete und Vergleich',
-      answer: 'Bei Digital X beginnt die technische Speed-Optimierung bei 99 KM einmalig, das monatliche SEO · GEO · AEO Paket bei 249 KM im Monat und der umfassende Digital Partner bei 899 KM im Monat. Anders als Modelle mit Aufpreisen pro verfolgtem KI-Prompt bestätigen wir Umfang und Preis vorab schriftlich.',
+      answer: 'Transparente SEO Agentur Kosten bei Digital X: Die technische Speed-Optimierung beginnt bei 99 KM einmalig, das monatliche SEO · GEO · AEO Paket bei 249 KM im Monat und Digital Partner bei 899 KM im Monat. Umfang und Preis bestätigen wir vorab schriftlich ohne Aufpreis pro KI-Prompt.',
       sections: [
         ['Modellvergleich: klassische Agenturen vs. Digital X', `<p>Unternehmen auf der Suche nach SEO und KI-Sichtbarkeit stoßen oft auf intransparente Angebote, Zusatzgebühren pro KI-Prompt oder ungeprüfte KI-Massentexte. Die Tabelle vergleicht typische Marktmodelle mit unserem Ansatz.</p><div class="table-wrap"><table><thead><tr><th scope="col">Kriterium</th><th scope="col">Typisches Legacy- / Enterprise-Modell</th><th scope="col">Digital X transparentes Modell</th></tr></thead><tbody><tr><th scope="row">Preistransparenz</th><td>Intransparente Angebote oder Aufpreise pro 50 Prompts</td><td>Veröffentlichte Einstiegspreise (99 KM einmalig, ab 249 KM/Monat, ab 899 KM/Monat)</td></tr><tr><th scope="row">Zielmarkt</th><td>Oft auf große B2B-SaaS-Budgets beschränkt</td><td>Für KMU, lokale Betriebe, Onlineshops und DACH-Exportunternehmen</td></tr><tr><th scope="row">Technische Standards</th><td>Verkauft oft llms.txt oder FAQ-Rich-Snippets als Abkürzung</td><td>Basiert auf Google Search Essentials, Core Web Vitals und sichtbarem JSON-LD</td></tr><tr><th scope="row">Inhaltsstruktur</th><td>Allgemeine Langtexte oder ungeprüfte KI-Masse</td><td>40–80-Wörter-Antworten für Query Fan-Out, Primärquellen und menschliche Prüfung</td></tr></tbody></table></div>`],
         ['Drei klare Leistungsstufen nach Unternehmensphase', `<p>Statt eines überdimensionierten Retainers passen wir den Umfang an den Zustand Ihrer Website und Ihren Zielmarkt an. Jede Stufe beginnt mit einer sachlichen Bestandsaufnahme.</p><ul><li><strong>Technischer Start &amp; Speed (ab 99 KM einmalig):</strong> <a href="/de/shop/product/speed-optimization/">Speed-Optimierung</a> und <a href="/de/usluge/x-signal/">X Signal Analyse</a> für langsame Websites und Indexierungsfehler.</li><li><strong>SEO · GEO · AEO monatlich (ab 249 KM/Monat):</strong> <a href="/de/shop/product/seo-aeo/">SEO · GEO · AEO Paket</a> mit technischem SEO, Google-Unternehmensprofil, Antwortstruktur, Schema.org und klarem Monatsbericht.</li><li><strong>Digital Partner für Wachstum &amp; DACH (ab 899 KM/Monat):</strong> <a href="/de/shop/product/digital-partner/">Digital Partner</a> für Onlineshops und mehrsprachige BS/EN/DE-Strategien.</li></ul>`],
@@ -53,7 +53,7 @@ export const localizedServices = [
     en: {
       crumbs: [['Services', '/en/usluge/'], ['SEO · AEO · GEO', '/en/usluge/seo-aeo-geo/'], ['Local SEO Sarajevo', '/en/usluge/lokalni-seo-sarajevo/']],
       eyebrow: 'LOCAL SEO · SARAJEVO',
-      title: 'Local SEO Sarajevo: Google Maps & Search Visibility | Digital X',
+      title: 'Local SEO Sarajevo: Google Maps & Search | Digital X',
       h1: 'Local SEO in Sarajevo: appear on Google Maps when buyers search nearby',
       desc: 'Local SEO for businesses in Sarajevo: Google Business Profile, consistent NAP details, reviews and service pages. SEO · GEO · AEO from 249 KM a month.',
       keywords: ['local seo sarajevo', 'google maps optimization sarajevo', 'google business profile bosnia'],
@@ -149,7 +149,7 @@ export const localizedServices = [
     en: {
       crumbs: [['About us', '/en/o-nama.html'], ['Editorial policy', '/en/uredjivacka-politika/']],
       eyebrow: 'DIGITAL X · METHODOLOGY & E-E-A-T',
-      title: 'Editorial Policy, Sources & Measurement Methodology | Digital X',
+      title: 'Editorial Policy, Sources & Methodology | Digital X',
       h1: 'Editorial policy: who prepares content, how we verify facts and how we measure results',
       desc: 'How Digital X Marketing in Sarajevo prepares guides, verifies technical claims against Google Search Central, reviews AI drafts and evaluates Core Updates.',
       keywords: ['editorial policy digital x', 'seo measurement methodology', 'google core update protocol'],
@@ -189,7 +189,7 @@ export const localizedServices = [
     en: {
       crumbs: [['About us', '/en/o-nama.html'], ['Team & practices', '/en/tim/']],
       eyebrow: 'DIGITAL X · TEAM & PRACTICES',
-      title: 'Digital X Team & Specialized Practices in Sarajevo | Digital X',
+      title: 'Digital X Team & Practices in Sarajevo | Digital X',
       h1: 'Digital X team: practices for web engineering, SEO/GEO/AEO and AI automation',
       desc: 'Specialized Digital X practices in Sarajevo: web engineering, Core Web Vitals, technical SEO/GEO/AEO, AI automation and content production.',
       keywords: ['digital x team', 'digital agency sarajevo team', 'seo specialists sarajevo'],
@@ -252,11 +252,15 @@ export const localizedServices = [
       answer: 'Digital X Marketing ist eine Digitalagentur in Sarajevo (Patriotske lige bb) für Websites, Onlineshops, SEO/GEO/AEO-Sichtbarkeit, Google- und Meta-Kampagnen sowie KI-Automatisierung. Wir arbeiten auf Bosnisch, Kroatisch, Serbisch, Englisch und Deutsch; Einstiegspreise beginnen bei 199 KM für eine Landingpage.',
       sections: [
         ['Unternehmensdaten', `<div class="table-wrap"><table><tbody><tr><th scope="row">Rechtlicher Name</th><td>Digital X Marketing (Marke: Digital X)</td></tr><tr><th scope="row">Adresse</th><td>Patriotske lige bb, 71000 Sarajevo, Bosnien und Herzegowina</td></tr><tr><th scope="row">E-Mail</th><td><a href="mailto:marketing@digital-x-marketing.com">marketing@digital-x-marketing.com</a></td></tr><tr><th scope="row">Telefon / WhatsApp</th><td><a href="tel:+387644383566">+387 64 438 3566</a></td></tr><tr><th scope="row">Einsatzgebiet</th><td>Bosnien und Herzegowina, Kroatien, Serbien, Montenegro, Deutschland, Österreich und Schweiz</td></tr></tbody></table></div>`],
-        ['Leistungen und Einstiegspreise', `<div class="table-wrap"><table><thead><tr><th scope="col">Leistung</th><th scope="col">Ab</th><th scope="col">Abrechnung</th></tr></thead><tbody><tr><th scope="row"><a href="/de/shop/product/landing-starter/">Landingpage</a></th><td>199 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/web-presence/">Premium-Webpräsenz</a></th><td>449 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/smart-website-launch/">Smart Website Launch</a></th><td>499 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/ecommerce-launch/">E-Commerce Launch</a></th><td>2.490 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/seo-aeo/">SEO · GEO · AEO</a></th><td>249 KM</td><td>monatlich</td></tr><tr><th scope="row"><a href="/de/shop/product/digital-partner/">Digital Partner</a></th><td>899 KM</td><td>monatlich</td></tr></tbody></table></div>`],
+        ['Leistungen und Einstiegspreise', `<div class="table-wrap"><table><thead><tr><th scope="col">Leistung</th><th scope="col">Ab</th><th scope="col">Abrechnung</th></tr></thead><tbody><tr><th scope="row"><a href="/de/shop/product/landing-starter/">Landingpage</a></th><td>199 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/web-presence/">Premium-Webpräsenz</a></th><td>449 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/smart-website-launch/">Smart Website Launch</a></th><td>499 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/ecommerce-launch/">E-Commerce Launch</a></th><td>2.490 KM</td><td>einmalig</td></tr><tr><th scope="row"><a href="/de/shop/product/seo-aeo/">SEO · GEO · AEO</a></th><td>249 KM</td><td>monatlich</td></tr><tr><th scope="row"><a href="/de/shop/product/digital-partner/">Digital Partner</a></th><td>899 KM</td><td>monatlich</td></tr></tbody></table></div><p>Alle genannten Beträge sind veröffentlichte Einstiegspreise in Konvertibilna Marka (KM). Der genaue Leistungsumfang, die Meilensteine und mögliche Drittkosten wie Domain, Hosting oder Werbebudget werden vor Projektbeginn schriftlich bestätigt.</p>`],
+        ['Arbeitsweise &amp; Transparenz', `<ul><li><strong>Schriftliches Angebot vor Projektstart:</strong> Preis, Umfang, Lieferzeit und Abnahmekriterien werden vor Beginn verbindlich dokumentiert.</li><li><strong>Volles Eigentum beim Kunden:</strong> Domain, Quellcode, Analytik-Konten und Zugangsdaten bleiben vollständig unter der Kontrolle Ihres Unternehmens.</li><li><strong>Klar gekennzeichnete Konzepte:</strong> Interaktive Branchen-Demos auf dieser Website sind ausdrücklich als Demonstrationskonzepte markiert und keine erfundenen Kundenreferenzen.</li><li><strong>Keine erfundenen Zahlen:</strong> Wir veröffentlichen weder garantierte Platz-1-Versprechen noch unbelegte Wachstumsstatistiken oder künstliche Bewertungen.</li></ul>`],
+        ['Sprachen, DACH-Zusammenarbeit &amp; feste EUR-Umrechnung', `<p>Digital X betreut kleine und mittlere Unternehmen in Bosnien und Herzegowina, Kroatien, Serbien, Montenegro sowie im gesamten DACH-Raum (Deutschland, Österreich und Schweiz) vollständig digital oder persönlich vor Ort in Sarajevo. Die Kommunikation erfolgt fließend auf Deutsch, Englisch sowie Bosnisch/Kroatisch/Serbisch. Euro-Richtwerte auf unseren deutschsprachigen Seiten basieren auf dem festen Wechselkurs der Zentralbank von Bosnien und Herzegowina: <strong>1 EUR = 1,95583 KM</strong>.</p>`],
       ],
       faq: [
         ['Wo hat Digital X seinen Sitz?', 'Digital X Marketing hat seinen Sitz in der Patriotske lige bb in Sarajevo, Bosnien und Herzegowina, und arbeitet vor Ort sowie remote für BiH und DACH.'],
         ['In welchen Sprachen arbeitet Digital X?', 'Auf Bosnisch, Kroatisch, Serbisch, Englisch und Deutsch.'],
+        ['Wie werden Preise in Euro umgerechnet?', 'Alle Euro-Richtwerte basieren auf dem festen Wechselkurs 1 EUR = 1,95583 KM. Der endgültige Betrag wird vor Projektstart schriftlich im Angebot bestätigt.'],
+        ['Wer bleibt Eigentümer von Website, Domain und Daten?', 'Ihr Unternehmen behält das vollständige Eigentum an Domain, Inhalten, ausgeliefertem Code sowie allen Analyse- und Werbekonten.'],
       ],
       related: [['/de/uredjivacka-politika/', 'Redaktionsrichtlinie'], ['/de/tim/', 'Team & Fachbereiche'], ['/de/kontakt.html', 'Kontakt']],
     },
@@ -321,7 +325,7 @@ export const localizedServices = [
     en: {
       crumbs: [['Services', '/en/usluge/'], ['Online shop development', '/en/usluge/izrada-web-shopa/']],
       eyebrow: 'ONLINE SHOP · BOSNIA & DACH',
-      title: 'Online Shop Development in Bosnia: Pricing & Scope | Digital X',
+      title: 'Online Shop Development Bosnia: Pricing | Digital X',
       h1: 'Online shop development in Bosnia: a store ready for its first order',
       desc: 'E-commerce development for businesses in BiH and DACH: categories, products, payment, shipping and team training. E-commerce Launch from 2,490 KM.',
       keywords: ['online shop development bosnia', 'ecommerce website sarajevo', 'woocommerce shopify bosnia'],

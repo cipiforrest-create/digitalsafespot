@@ -13,12 +13,14 @@ const read = (relative) => readFileSync(resolve(published, relative), "utf8");
 
 describe("GrowthOS website integration", () => {
   it("preserves the legacy cinematic runtime and links localized homepages to GrowthOS via Second Brain", () => {
-    const cinema = readFileSync(resolve(published, "js/cinema.js"));
+    const cinemaSource = readFileSync(resolve(site, "js/cinema.js"));
+    const cinemaPublished = readFileSync(resolve(published, "js/cinema.js"));
 
     assert.equal(
-      createHash("sha256").update(cinema).digest("hex").toUpperCase(),
+      createHash("sha256").update(cinemaSource).digest("hex").toUpperCase(),
       "B767FE3205E112464500408A67F3A0464643585A0DFAE74560C057C646A0428E",
     );
+    assert.ok(cinemaPublished.length < cinemaSource.length, "public/js/cinema.js should be minified");
     for (const prefix of ["", "en/", "de/"]) {
       const home = load(read(prefix + "index.html"));
       const service = "/" + prefix + "usluge/ai-second-brain/";
@@ -39,7 +41,8 @@ describe("GrowthOS website integration", () => {
     assert.match(landing, /rel="canonical" href="https:\/\/digital-x-marketing\.com\/growthos\.html"/);
     assert.match(landing, /property="og:title"/);
     assert.match(landing, /name="twitter:card" content="summary_large_image"/);
-    assert.match(landing, /"@type":\s*"SoftwareApplication"/);
+    // SoftwareApplication requires aggregateRating or review for rich results; we use Service honestly without fabricating ratings.
+    assert.doesNotMatch(landing, /"@type":\s*"SoftwareApplication"/);
     assert.match(landing, /"@type":\s*"Service"/);
     assert.match(landing, /<main[^>]*id="content"/);
     assert.equal((landing.match(/<h1\b/g) || []).length, 1);
@@ -116,6 +119,7 @@ describe("GrowthOS website integration", () => {
     assert.match(sharedCss, /\.pin-inner \.display\{font-size:clamp\(2rem,10\.5vw,3rem\)/);
     assert.match(sharedCss, /\.growthos-home-grid>\*\{min-width:0\}/);
     assert.match(sharedCss, /\.growthos-home-preview img\{[^}]*height:auto/);
-    assert.match(read("js/cinema.js"), /isMobile \? 72 : 84/);
+    assert.match(readFileSync(resolve(site, "js/cinema.js"), "utf8"), /isMobile \? 72 : 84/);
+    assert.match(read("js/cinema.js"), /\?72:84/);
   });
 });

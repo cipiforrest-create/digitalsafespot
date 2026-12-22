@@ -18,3 +18,23 @@ test('hashed chunks stay immutable and preview pages stay no-store',()=>{
   assert.deepEqual(cacheFor('/ai-concierge-preview/assets/chunk-7AEUECM6.js'),['public, max-age=31536000, immutable']);
   assert.ok(cacheFor('/ai-concierge-preview/index.html').includes('private, no-store'));
 });
+
+test('static CSS and JS assets are browser-cached instead of no-store',()=>{
+  for(const path of [
+    '/ai-concierge-preview/concierge.css',
+    '/ai-concierge-preview/agency.css',
+    '/ai-concierge-preview/visual-experience.css',
+    '/ai-concierge-preview/x-signal.css',
+    '/js/consent.js',
+    '/js/main.js',
+    '/css/fonts.css',
+    '/znanje/assets/site.js',
+    '/assets/dx-home/home.js',
+    '/assets/dx-home/home-base.css',
+    '/assets/dx-home/home-v2-bundle.css',
+  ]){
+    const values=cacheFor(path);
+    assert.ok(values.some(v=>/public,\s*max-age=\d+/.test(v)),`expected public cache header for ${path}, got ${JSON.stringify(values)}`);
+    assert.ok(!values.some(v=>/no-store/i.test(v)),`unexpected no-store for ${path}: ${JSON.stringify(values)}`);
+  }
+});

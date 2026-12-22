@@ -1,6 +1,7 @@
-import {readFileSync} from 'node:fs';
+import {mkdirSync, readFileSync} from 'node:fs';
 import {transformSync} from 'esbuild';
 import {load} from 'cheerio';
+import {writeGeneratedFile} from '../write-generated-file.mjs';
 import {assistantSection, xCoreSection} from './home-v2.mjs';
 
 export function integrateHome(html, content) {
@@ -33,30 +34,46 @@ export function integrateHome(html, content) {
   // The existing homepage router swaps <main>. These links use full document navigation
   // so the destination gets its own native styles and models. Fragment links stay native.
   $('#dx-home').find('a[href]:not([target])').attr('target','_self');
+  const baseBundleParts=[];
+  let insertedBaseLink=false;
   $('head style').each((_,el)=>{
     const style=$(el);
     const faces=[];
     const rules=style.text().replace(/@font-face\s*\{[^}]*\}/gi,face=>{faces.push(face);return '';});
     const scoped=faces.join('\n')+'\n@scope (:root) to (#dx-home > :not(.cinema-shell)) {\n'+rules+'\n}';
-    style.text(transformSync(scoped,{loader:'css',minify:true}).code);
-
+    const minCss=transformSync(scoped,{loader:'css',minify:true}).code;
+    const inlineId=style.attr('data-inline');
+    // Keep x-stage.css inline (critical above-the-fold hero + asserted by client-routes.test.ts).
+    if(inlineId==='/css/x-stage.css'){
+      style.text(minCss);
+      return;
+    }
+    baseBundleParts.push(minCss);
+    if(!insertedBaseLink){
+      style.replaceWith('<link rel="stylesheet" href="/assets/dx-home/home-base.css">');
+      insertedBaseLink=true;
+    }else{
+      style.remove();
+    }
   });
   $('head').append('<style>body{font-family:Inter,Arial,sans-serif}#mobile-menu:not([hidden]){display:grid;max-height:calc(100dvh - 96px);overflow:auto}</style>');
   // The redesigned homepage styles stop at the 3D story so they do not restyle it.
   const homeCss = readFileSync(new URL('../../assets/dx-home/home.css', import.meta.url), 'utf8').replaceAll('@scope (#dx-home) {','@scope (#dx-home) to (.cinema-shell) {');
   if (!homeCss.includes('@scope (#dx-home) to (.cinema-shell) {')) throw new Error('home.css scope se promijenio.');
   const flatCss = '@scope (#dx-home) to (.cinema-shell) {.journey--flat>.stage,.journey--flat #motion{display:none}.journey--flat .act{min-height:auto;scroll-margin-top:0;padding-block:clamp(56px,9svh,112px)}.journey--flat .act-copy{position:static}}';
-  const minHomeCss = transformSync(`${homeCss}\n${flatCss}`, { loader: 'css', minify: true }).code;
-  $('head').append(`<style>${minHomeCss}</style><script type="module" src="/assets/dx-home/home.js"></script>`);
+  const v2BundleParts=[transformSync(`${homeCss}\n${flatCss}`, { loader: 'css', minify: true }).code];
   // Hero from the X Signal mockup (assets/dx-home/hero-v2.css), X Core and the phone assistant; DX_HOME=0 builds without them.
   if (process.env.DX_HOME !== '0') {
     $('section.hero').first().addClass('hero-v2');
     // X Core (all sizes) and the digital assistant (phones only) follow the hero.
     $('section.hero').first().after(assistantSection() + xCoreSection());
     for (const css of ['hero-v2.css', 'home-v2.css']) {
-      const minV2 = transformSync(readFileSync(new URL(`../../assets/dx-home/${css}`, import.meta.url), 'utf8'), { loader: 'css', minify: true }).code;
-      $('head').append(`<style>${minV2}</style>`);
+      v2BundleParts.push(transformSync(readFileSync(new URL(`../../assets/dx-home/${css}`, import.meta.url), 'utf8'), { loader: 'css', minify: true }).code);
     }
   }
+  mkdirSync('public/assets/dx-home',{recursive:true});
+  if(baseBundleParts.length)writeGeneratedFile('public/assets/dx-home/home-base.css',baseBundleParts.join('\n'));
+  writeGeneratedFile('public/assets/dx-home/home-v2-bundle.css',v2BundleParts.join('\n'));
+  $('head').append('<link rel="stylesheet" href="/assets/dx-home/home-v2-bundle.css"><script type="module" src="/assets/dx-home/home.js"></script>');
   return $.html();
 }
