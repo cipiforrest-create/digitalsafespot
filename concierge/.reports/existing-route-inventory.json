@@ -1764,38 +1764,6 @@
     "schema": 1
   },
   {
-    "file": "./tools/previews/imgtool/crop.html",
-    "title": "",
-    "robots": "",
-    "h1": [],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/imgtool/patch.html",
-    "title": "",
-    "robots": "",
-    "h1": [],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/studio/option-a.html",
-    "title": "Silver Studio – opcija A (bogatiji prije/poslije)",
-    "robots": "",
-    "h1": [
-      "Ista ordinacija. Potpuno drugačiji utisak."
-    ],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/studio/option-b.html",
-    "title": "Silver Studio – opcija B (3D scena)",
-    "robots": "",
-    "h1": [
-      "Gledajte kako se stara stranica pretvara u novu."
-    ],
-    "schema": 0
-  },
-  {
     "file": "./uredjivacka-politika/index.html",
     "title": "Urednička politika i metodologija | Digital X",
     "canonical": "https://digital-x-marketing.com/uredjivacka-politika/",
@@ -1861,7 +1829,7 @@
     "canonical": "https://digital-x-marketing.com/usluge/lokalni-seo-sarajevo/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Lokalni SEO u Sarajevu: budite na Google mapi kad vas traže u blizini"
+      "Lokalni SEO Sarajevo: Google mapa i lokalna pretraga za firme"
     ],
     "schema": 1
   },
