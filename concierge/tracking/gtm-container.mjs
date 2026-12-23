@@ -10,7 +10,7 @@ export const IDS = {
   ads: 'AW-18400874265',
   pixel: '1167934509327239',
   // Conversion labels come from Google Ads > Goals > Conversions > (action) > Tag setup > "Use Google Tag Manager".
-  labels: { lead: 'REPLACE_LEAD_LABEL', contact: 'REPLACE_CONTACT_LABEL', schedule: 'REPLACE_SCHEDULE_LABEL' },
+  labels: { lead: '3VlsCKvIrccdEJmenMZE', contact: 'REPLACE_CONTACT_LABEL', schedule: 'REPLACE_SCHEDULE_LABEL' },
 };
 
 const A = '0', C = '0';
