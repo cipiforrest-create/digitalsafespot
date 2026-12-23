@@ -4,6 +4,9 @@ import {
   pendingActionSchema, type PendingAction, type ChatActionState,
 } from '../../shared/chat-action';
 import { getPendingActionStore } from '../state/pending-action';
+import { teamInbox } from '../mail';
+import { deliverMail } from '../outbox';
+import { formatEnquiry } from '../enquiry-format';
 import { runControlledExecution, loadReceiptByExecutionId, projectStatus } from './controlled-execution';
 import {
   detectLeadIntent, detectControl, collectFromMessage, nextMissing, promptFor,
@@ -170,6 +173,7 @@ async function execute(action: PendingAction, actor: ExecutionActor | null, loca
     const statusCard = projectStatus(receipt);
     emit('execution_status', statusCard);
     const verified = receipt.state === 'succeeded' && (receipt.verification?.ok ?? false);
+    if (verified) await notifyOwner(action, receipt.executionId);
     const finalState: ChatActionState = verified ? 'succeeded' : 'failed';
     const finalAction: PendingAction = { ...action, state: finalState, executionId: receipt.executionId };
     await store().save(finalAction);
@@ -185,6 +189,14 @@ async function execute(action: PendingAction, actor: ExecutionActor | null, loca
     const reply = (code === 'execution_disabled' || code === 'unauthorized') ? L(COPY.disabled, locale) : L(COPY.failed, locale);
     return { handled: true, reply, memoryNote: `lead action gate ${code || 'error'}` };
   }
+}
+
+/** E-mails a chat enquiry to the owner. The lead is already stored, so a mail problem never changes the visitor's result. */
+async function notifyOwner(action: PendingAction, executionId: string): Promise<void> {
+  try {
+    const fields = Object.fromEntries(Object.entries(action.args).filter(([, value]) => typeof value === 'string'));
+    await deliverMail({ ...formatEnquiry({ ...fields, izvor: 'AI asistent (chat)' }), to: teamInbox(), key: `chat-${executionId}` });
+  } catch { /* deliverMail logs the reason */ }
 }
 
 /**

@@ -1,3 +1,4 @@
+import { setMailTransport, type Mail } from '../server/mail';
 import test from 'node:test';import assert from 'node:assert/strict';import {EventEmitter} from 'node:events';import {randomUUID} from 'node:crypto';
 import {auditSummary,priorities,reportHtml,reportText} from '../shared/audit-report';
 import {analyzeHtml,analyzeAiSearchSignals} from '../server/analyze';
@@ -36,20 +37,20 @@ test('audit signatures survive schema re-ordering but reject any change',()=>{
  assert.equal(verifyAudit(reordered,sig,'session-a'),true);assert.equal(verifyAudit(reordered,sig,'session-b'),false);assert.equal(verifyAudit({...r,checks:[{...r.checks[0],severity:'good'},r.checks[1]]},sig,'session-a'),false);assert.equal(verifyAudit(r,sig.slice(0,-2)+'xx','session-a'),false);
 });
 test('e-mail delivery: team always, visitor report only for a report this server signed',async(t)=>{
- process.env.CONCIERGE_SESSION_SECRET='unit-test-session-secret-'.repeat(3);delete process.env.N8N_WEBHOOK_URL;process.env.RESEND_API_KEY='re_unit_test';process.env.DX_VISITOR_COPY='on';
- const sent:{to:string[];subject:string;html:string;text:string}[]=[];t.mock.method(globalThis,'fetch',async(url:unknown,init:RequestInit)=>{assert.equal(String(url),'https://api.resend.com/emails');sent.push(JSON.parse(init.body as string));return new globalThis.Response('{}',{status:200});});
+ process.env.CONCIERGE_SESSION_SECRET='unit-test-session-secret-'.repeat(3);delete process.env.N8N_WEBHOOK_URL;process.env.SMTP_USER='owner@gmail.example';process.env.SMTP_PASSWORD='unit test';process.env.LEAD_NOTIFY_EMAIL='marketing@digital-x-marketing.com';process.env.DX_VISITOR_COPY='on';
+ const sent:Mail[]=[];t.after(setMailTransport(async mail=>{sent.push(mail);}));
  const invoke=async(body:unknown,sid=randomUUID())=>{let out='';const req={method:'POST',headers:{host:'qa.example',origin:'https://qa.example','content-type':'application/json',cookie:`dx_concierge=${sign({sid,exp:Date.now()+60000,audience:'qa.example'})}`},body,socket:{remoteAddress:'127.0.0.2'}} as Request;const res=Object.assign(new EventEmitter(),{statusCode:200,setHeader:()=>undefined,end:(v:string)=>{out=v;}}) as unknown as Response;await lead(req,res);return {status:res.statusCode,body:JSON.parse(out)};};
  const base={source:'AI Concierge',submissionId:randomUUID(),company:'QA',businessWebsite:'https://example.com',name:'QA only',email:'qa@example.com',goal:null,summary:'Synthetic test; do not contact.',recommendedService:'',auditStatus:'completed',consent:true,website:''};
  const r={...result([check('safe-title','critical',5,{title:'Generic check',evidence:'PAGE SECRET',recommendation:'PAGE RECOMMENDATION'})]),url:'https://private-host.example/path',finalUrl:'https://private-host.example/path'},suffix=randomUUID().slice(0,8),primaryEmail=`qa-${suffix}@example.com`;
  const sid=randomUUID();const signed=await invoke({...base,email:primaryEmail,audit:{result:r,signature:signAudit(r,sid)}},sid);assert.equal(signed.status,200);assert.equal(signed.body.report,true);
- assert.equal(sent.length,2);assert.equal(sent[0].to[0],'marketing@digital-x-marketing.com');assert.equal(sent[1].to[0],primaryEmail);assert.equal(sent[1].subject,'Vaš X Signal rezultat');assert.match(sent[1].html,/0\/100/);assert.match(sent[1].html,/Generic check/);
+ assert.equal(sent.length,2);assert.equal(sent[0].to,'marketing@digital-x-marketing.com');assert.equal(sent[1].to,primaryEmail);assert.equal(sent[1].subject,'Vaš X Signal rezultat');assert.match(sent[1].html,/0\/100/);assert.match(sent[1].html,/Generic check/);
  for(const content of [sent[1].subject,sent[1].html,sent[1].text]){assert.doesNotMatch(content,/private-host|PAGE SECRET|PAGE RECOMMENDATION/);}
  sent.length=0;const recipientCapped=await invoke({...base,submissionId:randomUUID(),email:primaryEmail,audit:{result:r,signature:signAudit(r,sid)}},sid);assert.equal(recipientCapped.body.report,true);assert.equal(sent.length,1);
  process.env.DX_BUDGET_VISITOR_EMAIL_DAILY='1';sent.length=0;const globalSid=randomUUID(),globalCapped=await invoke({...base,submissionId:randomUUID(),email:`global-${suffix}@example.com`,audit:{result:r,signature:signAudit(r,globalSid)}},globalSid);assert.equal(globalCapped.body.report,true);assert.equal(sent.length,1);
  sent.length=0;const replayed=await invoke({...base,submissionId:randomUUID(),email:'other@example.com',audit:{result:r,signature:signAudit(r,sid)}},randomUUID());assert.equal(replayed.body.report,false);assert.equal(sent.length,1);
  sent.length=0;const forgedSid=randomUUID(),forged=await invoke({...base,submissionId:randomUUID(),email:'forged@example.com',audit:{result:{...r,checks:[{...r.checks[0],evidence:'Buy now!'}]},signature:signAudit(r,forgedSid)}},forgedSid);
- assert.equal(forged.status,200);assert.equal(forged.body.report,false);assert.equal(sent.length,1);assert.equal(sent[0].to[0],'marketing@digital-x-marketing.com');
- delete process.env.DX_BUDGET_VISITOR_EMAIL_DAILY;delete process.env.DX_VISITOR_COPY;delete process.env.RESEND_API_KEY;
+ assert.equal(forged.status,200);assert.equal(forged.body.report,false);assert.equal(sent.length,1);assert.equal(sent[0].to,'marketing@digital-x-marketing.com');
+ delete process.env.DX_BUDGET_VISITOR_EMAIL_DAILY;delete process.env.DX_VISITOR_COPY;delete process.env.SMTP_USER;delete process.env.SMTP_PASSWORD;delete process.env.LEAD_NOTIFY_EMAIL;
 });
 test('analyzeAiSearchSignals checks 2026 snippet directives, deprecated schema, author provenance and passage readiness',()=>{
  const goodHtml=`<!doctype html><html><head><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><script type="application/ld+json">{"@type":"Article","author":{"@id":"https://example.com/#org"},"publishingPrinciples":"https://example.com/editorial/"}</script></head><body><main><p class="guide-meta"><time datetime="2026-11-21">21.11.2026</time></p><p>${'word '.repeat(45)}</p><p>${'passage '.repeat(45)}</p></main></body></html>`;

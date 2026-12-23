@@ -129,7 +129,7 @@ export class Forms {
       const response = await post('/api/lead', {...payload,...(tracking?{tracking}:{})});
       const data = await response.json() as {message?: string; status: string};
       status.textContent = data.message || '';
-      if (['email_sent', 'webhook_accepted', 'delivered'].includes(data.status) && this.trackedSubmissionId !== payload.submissionId) {
+      if (['email_sent', 'saved', 'webhook_accepted', 'delivered'].includes(data.status) && this.trackedSubmissionId !== payload.submissionId) {
         this.trackedSubmissionId = payload.submissionId;
         // Verified success only: the lead endpoint accepted it. Hashed email/phone/name go to GTM and Meta CAPI.
         if (window.DXTracking) void window.DXTracking.trackLead({formSource: 'ai_concierge', leadSource: 'website', email: payload.email, phone: payload.phone, name: payload.name, service: payload.recommendedService, eventId}).catch(() => undefined);

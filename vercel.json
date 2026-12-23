@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "crons": [
+    {
+      "path": "/api/mail-outbox",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "functions": {
     "api/concierge/chat.js": {
       "maxDuration": 45
@@ -20,6 +26,9 @@
     },
     "api/lead.js": {
       "maxDuration": 20
+    },
+    "api/mail-outbox.js": {
+      "maxDuration": 30
     }
   },
   "redirects": [
@@ -794,7 +803,7 @@
       "statusCode": 301
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/mail-outbox$).*)",
       "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {
@@ -816,7 +825,7 @@
       "statusCode": 301
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/mail-outbox$).*)",
       "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {
@@ -838,7 +847,7 @@
       "statusCode": 301
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/mail-outbox$).*)",
       "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {
@@ -860,7 +869,7 @@
       "statusCode": 301
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/mail-outbox$).*)",
       "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {

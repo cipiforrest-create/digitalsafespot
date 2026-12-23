@@ -35,7 +35,7 @@ for (const name of readdirSync('ai-concierge-preview/assets')) {
 if (existsSync('concierge/client/main.ts')) await bundleClient('ai-concierge-preview/assets');
 // First-party tracker (concierge/tracking) -> /js/dx-tracking.js, loaded by the tracking head on every page.
 await build({ entryPoints: ['concierge/tracking/browser.ts'], outfile: 'js/dx-tracking.js', bundle: true, format: 'iife', target: ['es2020'], minify: true, legalComments: 'none' });
-for (const name of ['session', 'chat', 'audit', 'brief', 'execution']) {
+for (const name of ['session', 'chat', 'audit', 'brief', 'execution', 'form-lead', 'mail-outbox']) {
   if (existsSync(`concierge/server/${name}.ts`)) await build({ entryPoints: [`concierge/server/${name}.ts`], outfile: `.concierge/${name}.cjs`, bundle: true, platform: 'node', format: 'cjs', target: 'node24', packages: 'external' });
 }
 if (existsSync('concierge/server/lead.ts')) await build({ entryPoints: ['concierge/server/lead.ts'], outfile: '.concierge/lead.cjs', bundle: true, platform: 'node', format: 'cjs', target: 'node24', packages: 'external' });

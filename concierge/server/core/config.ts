@@ -19,7 +19,11 @@ export const envSchema = z.object({
   DX_LEAD_V1: z.string().optional(),
   DX_VISITOR_COPY: z.string().optional(),
   DX_BUDGET_VISITOR_EMAIL_DAILY: z.string().optional(),
-  RESEND_API_KEY: z.string().optional(),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASSWORD: z.string().optional(),
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.string().optional(),
+  CRON_SECRET: z.string().optional(),
   LEAD_NOTIFY_EMAIL: z.string().optional(),
   LEAD_FROM_EMAIL: z.string().optional(),
   N8N_WEBHOOK_URL: z.string().optional(),
@@ -63,9 +67,16 @@ export const voiceEnabled = () => process.env.DX_CONCIERGE_VOICE === 'on';
 export const n8nWebhookUrl = () => process.env.N8N_WEBHOOK_URL;
 // T22: when set, force the legacy lead path even for a v2 body (rollback switch). Off by default so v2 is used.
 export const leadV1Only = () => process.env.DX_LEAD_V1 === 'on';
-export const resendApiKey = () => process.env.RESEND_API_KEY;
-export const teamInbox = () => process.env.LEAD_NOTIFY_EMAIL || 'marketing@digital-x-marketing.com';
-export const fromEmail = () => process.env.LEAD_FROM_EMAIL || 'Digital X <analiza@digital-x-marketing.com>';
+// The owner's own mailbox. Google shows app passwords in groups of four; the spaces are not part of the password.
+export const smtpConfig = () => {
+  const user = process.env.SMTP_USER?.trim(), password = process.env.SMTP_PASSWORD?.replace(/\s+/g, '');
+  return user && password ? { host: process.env.SMTP_HOST?.trim() || 'smtp.gmail.com', port: Number(process.env.SMTP_PORT) || 465, user, password } : null;
+};
+export const publicInbox = 'marketing@digital-x-marketing.com';
+// By default the mailbox writes to itself, so an enquiry needs no forwarding to arrive.
+export const teamInbox = () => process.env.LEAD_NOTIFY_EMAIL || process.env.SMTP_USER?.trim() || publicInbox;
+export const fromEmail = () => process.env.LEAD_FROM_EMAIL || `Digital X web <${process.env.SMTP_USER?.trim() || publicInbox}>`;
+export const cronSecret = () => process.env.CRON_SECRET;
 export const visitorCopyEnabled = () => process.env.DX_VISITOR_COPY === 'on';
 export const visitorCopyDailyMaximum = () => {
   const value = Number(process.env.DX_BUDGET_VISITOR_EMAIL_DAILY || 100);
@@ -77,6 +88,8 @@ export const kvConfig = () => ({
 });
 /** True when a persistent KV backend (Vercel KV or Upstash, via either alias) is configured. */
 export const kvConfigured = () => { const c = kvConfig(); return Boolean(c.url && c.token); };
+/** True when an enquiry can be e-mailed, stored for retry, or forwarded. */
+export const enquiryDeliveryConfigured = () => smtpConfig() !== null || kvConfigured() || Boolean(n8nWebhookUrl());
 // P3e §8/§9: Vercel Production AND Preview must use a persistent cross-instance store — never the in-memory
 // development fallback — for sessions, pending actions, receipts, leads, idempotency and locks. Dev/test may keep
 // the memory fallback. `productionLike()` is true only on a real Vercel deployment targeting production/preview.

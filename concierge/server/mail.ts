@@ -1,15 +1,35 @@
-import { HttpError } from './http';
-import { resendApiKey, teamInbox as configTeamInbox, fromEmail } from './core/config';
-// Resend HTTP API, no SDK. Needs RESEND_API_KEY; the sender defaults to the verified digital-x-marketing.com domain
-// and team notifications go to the published Digital X inbox unless LEAD_NOTIFY_EMAIL overrides it.
-export const mailConfigured = () => Boolean(resendApiKey());
+import nodemailer from 'nodemailer';
+import { smtpConfig, teamInbox as configTeamInbox, fromEmail } from './core/config';
+// Plain SMTP through the owner's own mailbox (Gmail by default): no mail platform in between.
+// Needs SMTP_USER and SMTP_PASSWORD (for Gmail an app password). Server-only, never logged.
+export type Mail = { to: string; subject: string; html: string; text: string; replyTo?: string; key: string };
+export type MailTransport = (mail: Mail) => Promise<void>;
+export const mailConfigured = () => smtpConfig() !== null;
 export const teamInbox = () => configTeamInbox();
-export async function sendMail(message: { to: string; subject: string; html: string; text: string; replyTo?: string; key: string }) {
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST', signal: AbortSignal.timeout(10000), redirect: 'error',
-    headers: { Authorization: `Bearer ${resendApiKey()}`, 'Content-Type': 'application/json', 'Idempotency-Key': message.key },
-    body: JSON.stringify({ from: fromEmail(), to: [message.to], subject: message.subject.slice(0, 180), html: message.html, text: message.text, ...(message.replyTo ? { reply_to: message.replyTo } : {}) }),
+const TOTAL_MS = 12_000; // the lead function has 20 s, and the safety copy is retried later anyway
+
+const smtp: MailTransport = async (mail) => {
+  const config = smtpConfig();
+  if (!config) throw new Error('mail_not_configured');
+  const local = ['127.0.0.1', 'localhost'].includes(config.host);
+  const transport = nodemailer.createTransport({
+    host: config.host, port: config.port, secure: config.port === 465, requireTLS: !local, // never send a password unencrypted
+    auth: { user: config.user, pass: config.password },
+    connectionTimeout: 7000, greetingTimeout: 7000, socketTimeout: 7000, dnsTimeout: 4000,
   });
-  await response.body?.cancel();
-  if (!response.ok) throw new HttpError(502, 'Delivery was not confirmed. Keep your summary and retry shortly.');
-}
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    await Promise.race([
+      transport.sendMail({
+        from: fromEmail(), to: mail.to, replyTo: mail.replyTo, subject: mail.subject.slice(0, 180), html: mail.html, text: mail.text,
+        messageId: `<${mail.key.replace(/[^\w.-]/g, '')}@digital-x-marketing.com>`, // same ID on a retry, so a mailbox can spot a duplicate
+      }),
+      new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Object.assign(new Error('mail_timeout'), { code: 'ETIMEDOUT' })), TOTAL_MS); }),
+    ]);
+  } finally { clearTimeout(timer); transport.close(); }
+};
+let active: MailTransport = smtp;
+/** Sends one e-mail. Throws unless the mail server accepted it. */
+export const sendMail: MailTransport = (mail) => active(mail);
+/** Test hook: replace the mail server. Returns a restore callback. */
+export function setMailTransport(next: MailTransport): () => void { const previous = active; active = next; return () => { active = previous; }; }

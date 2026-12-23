@@ -1,10 +1,12 @@
 import { createHash } from 'node:crypto';
-import { leadInputSchema, type AuditResult, type LeadInput } from '../shared/contracts';
+import { leadInputSchema, type AuditResult } from '../shared/contracts';
 import { reportHtml, reportText, auditSummary, enquiryHtml } from '../shared/audit-report';
 import { verifyAudit } from './audit';
-import { mailConfigured, sendMail, teamInbox } from './mail';
+import { sendMail, teamInbox } from './mail';
+import { deliverMail, flushOutbox } from './outbox';
+import { campaignLine, esc } from './enquiry-format';
 import { guard, getSession, json, fail, renewSession, HttpError, type Request, type Response, type Session } from './http';
-import { n8nWebhookUrl, visitorCopyEnabled as configVisitorCopyEnabled, visitorCopyDailyMaximum as configVisitorCopyDailyMaximum } from './core/config';
+import { enquiryDeliveryConfigured, n8nWebhookUrl, publicInbox, visitorCopyEnabled as configVisitorCopyEnabled, visitorCopyDailyMaximum as configVisitorCopyDailyMaximum } from './core/config';
 import { startTrace } from './core/trace';
 import { enforce } from './state/ratelimit';
 import { getKv, StoreError } from './state/kv';
@@ -21,9 +23,8 @@ import type { LeadDispatch } from '../shared/lead-receipt';
 // In-process de-duplication for concurrent identical v2 submissions: both callers await the SAME dispatch promise so
 // destinations are hit at most once per submission (the durable KV record is the cross-instance backstop on replay).
 const pendingV2 = new Map<string, Promise<LeadDispatch>>();
-const accepted = new Map<string, { hash: string; expires: number; message: string }>();
+const accepted = new Map<string, { hash: string; expires: number; message: string; status: string }>();
 const pending = new Map<string, { hash: string; promise: Promise<string> }>();
-const esc = (v: string) => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const visitorCopyEnabled = () => configVisitorCopyEnabled();
 const visitorCopyDailyMaximum = () => configVisitorCopyDailyMaximum();
 // Durable visitor-copy quota (T06): 1 per recipient-hash per day and a global daily cap.
@@ -100,15 +101,6 @@ function isV2Body(body: unknown): boolean {
   return typeof body === 'object' && body !== null && (body as { v?: unknown }).v === 2;
 }
 
-/** One line for the team e-mail: which campaign brought the enquiry. Empty for direct visits. */
-export function campaignLine(tracking: LeadInput['tracking']): string {
-  const a = tracking?.attribution; if (!a) return '';
-  const source = [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(' / ');
-  const ads = [a.gclid || a.gbraid || a.wbraid ? 'Google Ads' : '', a.fbclid ? 'Meta' : ''].filter(Boolean).join(', ');
-  const parts = [source, ads && `klik s oglasa ili objave: ${ads}`].filter(Boolean);
-  return parts.length ? `Izvor posjete: ${parts.join(' · ')}` : '';
-}
-
 export default async function handler(req: Request, res: Response) {
   const trace = startTrace('lead');
   try {
@@ -124,8 +116,8 @@ export default async function handler(req: Request, res: Response) {
     const input = leadInputSchema.parse(req.body);
     if (input.website) { json(res, 200, { status: 'received' }); trace.end('ok', { delivered: false }); return; }
     if (input.businessWebsite && !/^https?:\/\//i.test(input.businessWebsite)) throw new HttpError(400, 'Please enter a valid business website.');
-    const webhook = n8nWebhookUrl(), email = mailConfigured();
-    if (!webhook && !email) throw new HttpError(503, 'Enquiry delivery is not connected yet. Download your summary and keep it for later.');
+    const webhook = n8nWebhookUrl();
+    if (!enquiryDeliveryConfigured()) throw new HttpError(503, 'Enquiry delivery is not connected yet. Download your summary and keep it for later.');
     if (webhook && new URL(webhook).protocol !== 'https:') throw new HttpError(503, 'Enquiry delivery needs attention. Please keep your summary.');
     // Only a report this server signed is ever e-mailed to the visitor; anything else stays a plain team enquiry.
     const report: AuditResult | null = input.audit && verifyAudit(input.audit.result, input.audit.signature, session.sid) ? input.audit.result : null;
@@ -139,33 +131,37 @@ export default async function handler(req: Request, res: Response) {
       if (!task) {
         task = (async () => {
           const { audit: _audit, ...lead } = input;
-          if (webhook) {
+          const who = esc(input.company || input.name), campaign = campaignLine(input.tracking), details = `<p><strong>${who}</strong> · ${esc(input.name)} · <a href="mailto:${esc(input.email)}">${esc(input.email)}</a>${input.phone ? ` · ${esc(input.phone)}` : ''}${input.businessWebsite ? ` · ${esc(input.businessWebsite)}` : ''}</p><pre style="white-space:pre-wrap;font-family:inherit">${esc(input.summary)}</pre>${campaign ? `<p>${esc(campaign)}</p>` : ''}`;
+          // Saved and e-mailed first; the optional webhook can then no longer cost an enquiry.
+          const delivery = await deliverMail({ key: `${input.submissionId}-${hash.slice(0, 12)}`, to: teamInbox(), replyTo: input.email, subject: `Novi upit — ${input.company || input.name}${report ? ` · X Signal ${auditSummary(report.checks).score}/100` : ''}`, html: report ? reportHtml(report, '', details) : enquiryHtml(details), text: `${input.name} <${input.email}>${input.phone ? ` ${input.phone}` : ''}\n${input.summary}${campaign ? `\n${campaign}` : ''}${report ? `\n\n${reportText(report)}` : ''}` });
+          if (webhook) try {
             const response = await fetch(webhook, { method: 'POST', signal: AbortSignal.timeout(10000), redirect: 'error', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': input.submissionId }, body: JSON.stringify({ ...lead, auditScore: report ? auditSummary(report.checks).score : null, primljeno: new Date().toISOString(), consentAt: new Date().toISOString() }) });
             if (!response.ok) throw new HttpError(502, 'Delivery was not confirmed. Keep your summary and retry shortly.');
             await response.body?.cancel();
-          }
+          } catch (error) { if (!delivery) throw error; }
+          else if (!delivery) throw new HttpError(502, 'Delivery was not confirmed. Keep your summary and retry shortly.');
           let copy = false;
-          if (email) {
-            const who = esc(input.company || input.name), campaign = campaignLine(input.tracking), details = `<p><strong>${who}</strong> · ${esc(input.name)} · <a href="mailto:${esc(input.email)}">${esc(input.email)}</a>${input.phone ? ` · ${esc(input.phone)}` : ''}${input.businessWebsite ? ` · ${esc(input.businessWebsite)}` : ''}</p><pre style="white-space:pre-wrap;font-family:inherit">${esc(input.summary)}</pre>${campaign ? `<p>${esc(campaign)}</p>` : ''}`;
-            await sendMail({ key: `${input.submissionId}-team`, to: teamInbox(), replyTo: input.email, subject: `Novi upit — ${input.company || input.name}${report ? ` · X Signal ${auditSummary(report.checks).score}/100` : ''}`, html: report ? reportHtml(report, '', details) : enquiryHtml(details), text: `${input.name} <${input.email}>${input.phone ? ` ${input.phone}` : ''}\n${input.summary}${campaign ? `\n${campaign}` : ''}${report ? `\n\n${reportText(report)}` : ''}` });
+          if (delivery === 'sent') {
+            await flushOutbox(3, 2000);
             // Visitor copies have their own small budget, so the report can't be used to mail third parties at volume.
             copy = Boolean(report) && visitorCopyEnabled();
             if (copy) try { await enforce(req, 'report', session.sid); } catch { copy = false; }
             if (copy) copy = await takeVisitorCopyQuota(input.email);
             if (report && copy) {
               const visitor = visitorReport(report);
-              await sendMail({ key: `${input.submissionId}-visitor`, to: input.email, replyTo: teamInbox(), subject: 'Vaš X Signal rezultat', html: visitor.html, text: visitor.text });
+              // The enquiry itself has arrived; a failed courtesy copy must not report it as lost.
+              try { await sendMail({ key: `${input.submissionId}-visitor`, to: input.email, replyTo: publicInbox, subject: 'Vaš X Signal rezultat', html: visitor.html, text: visitor.text }); } catch { copy = false; }
             }
           }
-          const done = email && report && copy ? 'Upit je poslan Digital X timu, a detaljan izvještaj je na putu na vaš e-mail.' : email ? 'Upit je poslan Digital X timu. Javit ćemo vam se na navedeni e-mail.' : 'Servis za predaju je prihvatio upit. Spremanje u odredišni CRM još nije potvrđeno.';
-          accepted.set(id, { hash, expires: Date.now() + 600000, message: done }); return done;
+          const done = delivery === 'saved' ? 'Upit je sačuvan i bit će proslijeđen Digital X timu. Javit ćemo vam se na navedeni e-mail.' : delivery && report && copy ? 'Upit je poslan Digital X timu, a detaljan izvještaj je na putu na vaš e-mail.' : delivery ? 'Upit je poslan Digital X timu. Javit ćemo vam se na navedeni e-mail.' : 'Servis za predaju je prihvatio upit. Spremanje u odredišni CRM još nije potvrđeno.';
+          accepted.set(id, { hash, expires: Date.now() + 600000, message: done, status: delivery === 'sent' ? 'email_sent' : delivery === 'saved' ? 'saved' : 'webhook_accepted' }); return done;
         })();
         pending.set(id, { hash, promise: task });
       }
       try { message = await task; } finally { pending.delete(id); }
     }
     renewSession(session, res);
-    json(res, 200, { status: email ? 'email_sent' : 'webhook_accepted', report: Boolean(report), message });
+    json(res, 200, { status: accepted.get(id)?.status ?? 'webhook_accepted', report: Boolean(report), message });
     trace.end('ok', { delivered: true });
   } catch (error) { fail(res, error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError') ? new HttpError(502, 'Delivery was not confirmed. Keep your summary and retry shortly.') : error, trace.requestId); trace.end('error', { code: error instanceof Error ? error.name : 'unknown' }); }
 }

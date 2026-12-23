@@ -1,12 +1,13 @@
-import { sendMail, mailConfigured, teamInbox } from './mail';
-import { n8nWebhookUrl } from './core/config';
+import { mailConfigured, teamInbox } from './mail';
+import { deliverMail } from './outbox';
+import { enquiryDeliveryConfigured, kvConfigured, n8nWebhookUrl } from './core/config';
 import { enquiryHtml, reportHtml, reportText, auditSummary } from '../shared/audit-report';
 import type { AuditResult } from '../shared/contracts';
 import type { Receipt, DestinationKind } from '../shared/lead-receipt';
 import type { ProjectBrief } from '../shared/project-brief';
 
 // T22 LeadDestination. Each destination is an independent, fail-open channel that turns a submitted brief into a
-// Receipt. A destination returns an `accepted` receipt ONLY when it actually confirmed intake (a Resend/webhook
+// Receipt. A destination returns an `accepted` receipt ONLY when it actually confirmed intake (a mail server/webhook
 // 2xx). Any error, timeout or misconfiguration returns a `failed` receipt — never an optimistic success. The
 // caller aggregates receipts; NO RECEIPT (no accepted channel) = NO CLAIM. Destinations never throw to the caller.
 
@@ -25,20 +26,21 @@ function contactLines(ctx: DispatchContext): { name: string; email: string; comp
   return { name: get('contactName'), email: get('contactEmail'), company: get('company'), website: get('website') };
 }
 
-/** Email destination (Resend). Returns an accepted receipt only on a confirmed send. */
+/** Owner's mailbox. Accepted as `email` only on a confirmed send, as `saved` when the copy is stored for retry. */
 export async function deliverEmail(ctx: DispatchContext): Promise<Receipt | null> {
-  if (!mailConfigured()) return null; // channel not configured → not attempted, no receipt
+  if (!mailConfigured() && !kvConfigured()) return null; // channel not configured → not attempted, no receipt
   const at = Date.now();
   try {
     const c = contactLines(ctx);
     const details = `<p><strong>${esc(c.company || c.name || 'Upit')}</strong>${c.name ? ` · ${esc(c.name)}` : ''}${c.email ? ` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}${c.website ? ` · ${esc(c.website)}` : ''}</p><pre style="white-space:pre-wrap;font-family:inherit">${esc(ctx.summaryText)}</pre>`;
     const subject = `Novi upit — ${c.company || c.name || 'AI Concierge'}${ctx.report ? ` · X Signal ${auditSummary(ctx.report.checks).score}/100` : ''}`;
-    await sendMail({
+    const outcome = await deliverMail({
       key: `${ctx.submissionId}-team`, to: teamInbox(), replyTo: c.email || undefined, subject,
       html: ctx.report ? reportHtml(ctx.report, '', details) : enquiryHtml(details),
       text: `${c.name || 'Upit'}${c.email ? ` <${c.email}>` : ''}\n${ctx.summaryText}${ctx.report ? `\n\n${reportText(ctx.report)}` : ''}`,
     });
-    return { kind: 'email', status: 'accepted', reference: `${ctx.submissionId}-team`, at };
+    if (!outcome) return { kind: 'email', status: 'failed', reference: null, at };
+    return { kind: outcome === 'sent' ? 'email' : 'saved', status: 'accepted', reference: `${ctx.submissionId}-team`, at };
   } catch { return { kind: 'email', status: 'failed', reference: null, at }; }
 }
 
@@ -69,7 +71,7 @@ export async function deliverWebhook(ctx: DispatchContext): Promise<Receipt | nu
 
 /** True when at least one destination is configured, so the caller can decline early with a clear message. */
 export function anyDestinationConfigured(): boolean {
-  return mailConfigured() || Boolean(n8nWebhookUrl());
+  return enquiryDeliveryConfigured();
 }
 
 /** Dispatch to every configured destination and collect their receipts (nulls = not-configured channels). */
