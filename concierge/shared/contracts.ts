@@ -83,4 +83,11 @@ export const auditRequestSchema = z.object({
   city: z.string().trim().max(120).optional(),
 }).strict().refine(v => Boolean(v.url) || Boolean(v.auditId), 'Provide a website URL or an auditId');
 export type AuditRequest = z.infer<typeof auditRequestSchema>;
-export const leadInputSchema = z.object({ source: z.literal('AI Concierge'), submissionId: z.string().uuid(), company: z.string().trim().max(160), businessWebsite: z.union([z.url().max(2048), z.literal('')]), name: z.string().trim().min(1).max(120), email: z.email().max(254), goal: goalSchema.nullable(), summary: z.string().trim().min(1).max(4000), recommendedService: z.string().max(160), auditStatus: z.enum(['not_started', 'completed', 'partial', 'failed']), audit: z.object({ result: auditResultSchema, signature: z.string().max(600) }).strict().optional(), consent: z.literal(true), website: z.string().max(200).default('') }).strict();
+/** Campaign data that travels with a lead (concierge/tracking LeadTracking). Bad values are dropped: tracking must never cost a lead. */
+export const leadTrackingSchema = z.object({
+  event_id: z.string().max(120), consent: z.string().max(20), page: z.string().max(500),
+  fbp: z.string().max(100).optional(), fbc: z.string().max(600).optional(), ga_client_id: z.string().max(60).optional(),
+  attribution: z.record(z.string().max(40), z.string().max(600)).optional(),
+});
+export const leadInputSchema = z.object({ source: z.literal('AI Concierge'), submissionId: z.string().uuid(), company: z.string().trim().max(160), businessWebsite: z.union([z.url().max(2048), z.literal('')]), name: z.string().trim().min(1).max(120), email: z.email().max(254), phone: z.string().trim().max(40).optional(), goal: goalSchema.nullable(), summary: z.string().trim().min(1).max(4000), recommendedService: z.string().max(160), auditStatus: z.enum(['not_started', 'completed', 'partial', 'failed']), audit: z.object({ result: auditResultSchema, signature: z.string().max(600) }).strict().optional(), consent: z.literal(true), website: z.string().max(200).default(''), tracking: leadTrackingSchema.optional().catch(undefined) }).strict();
+export type LeadInput = z.infer<typeof leadInputSchema>;

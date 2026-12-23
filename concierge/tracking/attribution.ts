@@ -1,11 +1,13 @@
 import type { Attribution } from './types';
 export const ATTRIBUTION_KEY = 'dx_attribution';
 export const ATTRIBUTION_PARAMS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid','ttclid'] as const;
+/** Ad click IDs: only stored and passed on while advertising measurement is allowed. */
+export const CLICK_IDS = ['gclid','gbraid','wbraid','fbclid','msclkid','ttclid'] as const;
 const MAX_AGE_DAYS = 90;
 /** Reads campaign parameters and click IDs from a URL. */
 export function readAttribution(url: URL, referrer = ''): Attribution {
   const out: Attribution = {};
-  for (const key of ATTRIBUTION_PARAMS) { const v = url.searchParams.get(key); if (v) out[key] = v.slice(0, 200); }
+  for (const key of ATTRIBUTION_PARAMS) { const v = url.searchParams.get(key); if (v) out[key] = v.slice(0, 500); } // a cut-off click ID never matches
   if (Object.keys(out).length) { out.landing_page = url.origin + url.pathname; if (referrer) out.referrer = referrer.slice(0, 300); }
   return out;
 }
@@ -14,7 +16,7 @@ export function mergeAttribution(stored: Attribution | null, fresh: Attribution,
   const expired = stored?.first_seen && now.getTime() - Date.parse(stored.first_seen) > MAX_AGE_DAYS * 864e5;
   const base = stored && !expired ? stored : {};
   if (!Object.keys(fresh).length) return base;
-  return { ...base, ...fresh, first_seen: now.toISOString() };
+  return { ...base, ...fresh, first_seen: now.toISOString(), ...(fresh.fbclid ? { fbclid_seen: now.toISOString() } : {}) };
 }
 export function loadAttribution(storage: Pick<Storage,'getItem'|'setItem'> | null, url: URL, referrer: string): Attribution {
   let stored: Attribution | null = null;

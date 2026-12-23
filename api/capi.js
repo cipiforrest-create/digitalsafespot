@@ -18,7 +18,7 @@ const NORMALIZE = {
   ph: (v) => { let d = v.replace(/[^\d+]/g, ""); if (d.startsWith("+")) return d.slice(1).replace(/\D/g, ""); d = d.replace(/\D/g, ""); if (d.startsWith("00")) return d.slice(2); if (d.startsWith("0")) return "387" + d.slice(1); return d; },
   fn: (v) => v.trim().toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}]/gu, ""),
   ln: (v) => NORMALIZE.fn(v), ct: (v) => NORMALIZE.fn(v), st: (v) => NORMALIZE.fn(v),
-  zp: (v) => v.trim().toLowerCase().replace(/\s/g, ""),
+  zp: (v) => v.trim().toLowerCase().replace(/[\s-]/g, ""),
   country: (v) => v.trim().toLowerCase().slice(0, 2),
   external_id: (v) => v.trim().toLowerCase(),
 };
@@ -41,7 +41,7 @@ function readCookie(header, name) {
   const m = String(header || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
   return m ? decodeURIComponent(m[1]) : undefined;
 }
-const validFbId = (v) => typeof v === "string" && /^fb\.\d\.\d{10,14}\.[\w.-]{1,200}$/.test(v) ? v : undefined;
+const validFbId = (v) => typeof v === "string" && /^fb\.\d\.\d{10,14}\.[\w.-]{1,500}$/.test(v) ? v : undefined;
 
 function clientIp(headers) {
   const fwd = String(headers["x-forwarded-for"] || "").split(",")[0].trim();

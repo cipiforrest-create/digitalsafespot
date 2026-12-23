@@ -16,6 +16,10 @@ By the owner's decision (12 Dec 2026) every visitor is measured: Consent Mode v2
 Note: visitors from the EU/EEA (the EN/DE pages) are normally covered by GDPR/ePrivacy, which expects opt-in before analytics and
 advertising cookies. To switch to opt-in at any time, set `NEXT_PUBLIC_STRICT_CONSENT=1` and redeploy: defaults become `denied`,
 the existing cookie bars come back, and Meta (Pixel tags and CAPI) only fires after "Dozvoli sve".
+In that mode the tracker keeps nothing on the device before the choice. It holds the page view until the visitor chooses, so the landing
+page is measured once with the right consent. Both cookie bars announce the choice with the window event `dx:consent`.
+**The tag in GTM decides the final state:** the live container (version 2) has a consent default that denies every signal for all regions, and it
+overrides the site's `granted`. Until the site runs in opt-in mode (or that setting is removed in GTM), Google hits stay cookieless (`gcs=G100`).
 Update `/kolacici.html` and `/privatnost.html` to describe the measurement you actually run.
 
 ## Vercel environment variables
@@ -39,20 +43,31 @@ Every event is pushed once, with one `event_id` that is reused for the Meta Pixe
 | `view_service` | `/usluge/*`, `/shop/product/*` | ViewContent | `service_name` |
 | `contact_click` | `tel:`, `mailto:`, WhatsApp links | Contact | `contact_method`, `click_text`, `click_location` |
 | `schedule_meeting` | Calendly / Cal.com / Google appointment links, or any link with `data-track="schedule"` | Schedule | `click_text` |
-| `generate_lead` | **only after `/api/lead` returned 2xx** (all lead forms, X Signal audit, AI concierge, shop checkout) | Lead | `value` (1, or order value), `currency`, `form_source`, `lead_source`, `service` |
-| `begin_checkout`, `purchase` | shop checkout (purchase only after the order request was accepted) | (via Lead) | GA4 `ecommerce` |
+| `generate_lead` | **only after the lead was confirmed** (`/api/lead` 2xx for all lead forms, X Signal audit and shop checkout; verified save for an enquiry in the AI chat) | Lead | `value` (1), `currency`, `form_source`, `lead_source`, `service` |
+| `begin_checkout`, `purchase` | shop checkout (purchase only after the order request was accepted, and after its `generate_lead`) | (via Lead) | GA4 `ecommerce`; the order value is only here, so it is counted once |
+
+GTM remembers old values, so every event also clears `value`, `currency`, `form_source`, `lead_source`, `service`, `service_name` and the `click_*`/`contact_method` keys it does not set.
 
 All events also carry `event_id`, `meta_event_name`, stored attribution (`utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid`, `msclkid`,
 `landing_page`, `referrer`; 90 days, last campaign wins), `value`/`currency` where relevant (`BAM` on Bosnian pages, `EUR` on `/en/` and `/de/`).
 
 Customer data is hashed in the browser (SHA-256) before it is pushed; plain email, phone or name never enter the dataLayer:
-- `user_data`: Google shape (`sha256_email_address`, `sha256_phone_number` in E.164, `address.sha256_first_name/last_name`), for GA4 and Google Ads enhanced conversions.
-- `meta_user_data`: Meta shape (`em`, `ph`, `fn`, `ln`, `external_id` = hashed first-party visitor ID), for Pixel advanced matching.
+- `user_data`: Google shape (`sha256_email_address`, `sha256_phone_number` in E.164), for GA4 and Google Ads enhanced conversions. Shop orders add `address`
+  (hashed names and street; city, postal code and country are plain text, as Google requires). A name without postal code and country is not sent, because Google cannot match it.
+- `meta_user_data`: Meta shape (`em`, `ph`, `fn`, `ln`, `ct`, `zp`, `country`, `external_id` = hashed first-party visitor ID), for Pixel advanced matching.
 `/api/capi` re-hashes anything that is not already a SHA-256 digest, adds IP, user agent, `_fbp` and `_fbc`, and posts to Meta.
 
 Code: `window.DXTracking.trackLead({formSource, email, phone, name, value})`, `.trackContactClick(method)`, `.trackScheduleMeeting()`,
 `.viewService(name)`, `.pageView()`. `trackLead` returns a promise that resolves when GTM has taken the event (max 1.2 s), so callers
 await it before redirecting to `/hvala.html`.
+
+## Campaign data stored with every lead
+
+Every `/api/lead` request carries a `tracking` object, which goes to the n8n webhook (and as one "Izvor posjete" line to the team e-mail):
+`event_id` (same as GTM, Pixel and CAPI), `consent`, `page`, `fbp`, `fbc`, `ga_client_id` and `attribution` (`utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid`, ...).
+**Save it in the CRM next to the lead.** When the lead becomes a customer, `gclid` or `fbc` plus the e-mail lets you report the sale back to
+Google Ads (Data Manager API or file upload) and Meta (Conversions API), so bidding learns from customers instead of form fills.
+In opt-in mode, `attribution`, `fbp`, `fbc` and `ga_client_id` are only included after consent, and ad click IDs only after "Dozvoli sve".
 
 ## Import the GTM container
 

@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
-import { hashValue, normalizeEmail, normalizeEmailForGoogle, normalizePhone, normalizePhoneForGoogle, normalizeName, sha256Hex } from '../tracking/hash';
+import { callingCode, hashValue, normalizeEmail, normalizeEmailForGoogle, normalizeNameForGoogle, normalizePhone, normalizePhoneForGoogle, normalizeName, sha256Hex } from '../tracking/hash';
 import { readAttribution, mergeAttribution, fbcValue, readCookie } from '../tracking/attribution';
 import { buildDataLayerEvent, currencyForPath, makeEventId } from '../tracking/datalayer';
-import { hashUser, hashUserForGoogle, linkIntent, metaAllowed, serviceFromPath, splitName } from '../tracking/track';
+import { createTracker, hashUser, hashUserForGoogle, linkIntent, metaAllowed, serviceFromPath, splitName } from '../tracking/track';
 import { META_EVENT } from '../tracking/types';
 // @ts-expect-error Plain ESM module shared with the build/edge middleware; no type declarations.
 import { injectTracking, stripLegacyTracking, trackingConfigFromEnv, trackingHead } from '../../lib/tracking-head.mjs';
@@ -21,6 +21,11 @@ const sha = (v: string) => createHash('sha256').update(v).digest('hex');
 test('normalisation and SHA-256 match Meta and Google rules', async () => {
   assert.equal(normalizeEmail('  Ana.Test@Gmail.COM '), 'ana.test@gmail.com');
   assert.equal(normalizeEmailForGoogle(' Ana.Test@Gmail.com'), 'anatest@gmail.com');
+  assert.equal(normalizeEmailForGoogle('Ana.Test+oglas@googlemail.com'), 'anatest@googlemail.com');
+  assert.equal(normalizeEmailForGoogle('ana.test+oglas@firma.ba'), 'ana.test+oglas@firma.ba', 'only Gmail drops dots and suffixes');
+  assert.equal(normalizeNameForGoogle(' Ćorić-Šehić 2'), 'ćorićšehić');
+  assert.equal(normalizePhone('0170 1234567', callingCode('DE')), '491701234567');
+  assert.equal(normalizePhone('06 1234', callingCode('IT')), '', 'unknown trunk rule: no guess');
   assert.equal(normalizePhone('061 123-456'), '38761123456');
   assert.equal(normalizePhone('+387 61 123 456'), '38761123456');
   assert.equal(normalizePhone('0049 170 1234567'), '491701234567');
@@ -32,7 +37,11 @@ test('normalisation and SHA-256 match Meta and Google rules', async () => {
   const meta = await hashUser({ email: 'A@b.com', phone: '061 123 456', firstName: 'Ana', lastName: 'Ćorić', externalId: 'VID-1' });
   assert.deepEqual(meta, { em: sha('a@b.com'), ph: sha('38761123456'), fn: sha('ana'), ln: sha('coric'), external_id: sha('vid-1') });
   const google = await hashUserForGoogle({ email: 'A.b@gmail.com', phone: '061 123 456', firstName: 'Ana' });
-  assert.deepEqual(google, { sha256_email_address: sha('ab@gmail.com'), sha256_phone_number: sha('+38761123456'), address: { sha256_first_name: sha('ana') } });
+  assert.deepEqual(google, { sha256_email_address: sha('ab@gmail.com'), sha256_phone_number: sha('+38761123456') }, 'a name without postal code and country is not sent');
+  assert.deepEqual(await hashUserForGoogle({ phone: '061 123 456' }), {}, 'a phone alone is not sent');
+  const order = { email: 'a@b.com', phone: '0170 1234567', firstName: 'Ana', lastName: 'Ćorić', street: ' Ulica  1 ', city: 'Berlin', postalCode: '10-115 ', country: 'DE' };
+  assert.deepEqual((await hashUserForGoogle(order)).address, { sha256_first_name: sha('ana'), sha256_last_name: sha('ćorić'), sha256_street: sha('ulica 1'), city: 'berlin', postal_code: '10-115', country: 'DE' });
+  assert.deepEqual(await hashUser(order), { em: sha('a@b.com'), ph: sha('491701234567'), fn: sha('ana'), ln: sha('coric'), ct: sha('berlin'), zp: sha('10115'), country: sha('de') });
   for (const v of [...Object.values(meta), google.sha256_email_address!, google.sha256_phone_number!]) assert.match(v, /^[a-f0-9]{64}$/);
   assert.deepEqual(splitName('Ana Marija Kovač'), { firstName: 'Ana', lastName: 'Marija Kovač' });
 });
@@ -45,6 +54,8 @@ test('attribution keeps UTM and click IDs, last campaign wins, expires after 90 
   assert.deepEqual(mergeAttribution(merged, {}, new Date('2027-04-01T00:00:00Z')), {}, 'expired');
   const next = mergeAttribution(merged, readAttribution(new URL('https://x.test/?fbclid=F9&utm_source=facebook')), new Date('2026-12-05T00:00:00Z'));
   assert.equal(next.utm_source, 'facebook'); assert.equal(next.fbclid, 'F9'); assert.equal(next.gclid, 'G1');
+  assert.equal(next.fbclid_seen, '2026-12-05T00:00:00.000Z');
+  assert.equal(readAttribution(new URL('https://x.test/?fbclid=' + 'f'.repeat(300))).fbclid!.length, 300, 'long click IDs are not cut');
   assert.match(fbcValue('F9', 1700000000000), /^fb\.1\.1700000000000\.F9$/);
   assert.equal(readCookie('a=1; _fbp=fb.1.1.2; b=2', '_fbp'), 'fb.1.1.2');
 });
@@ -60,7 +71,91 @@ test('dataLayer event carries one event_id, currency per locale and hashed user 
   assert.equal(e.event_id, id); assert.equal(e.currency, 'BAM'); assert.equal(e.gclid, 'G1'); assert.equal(e.page_location, 'https://digital-x-marketing.com/kontakt/');
   assert.deepEqual(e.user_data, { sha256_email_address: sha('a@b.com') });
   assert.doesNotMatch(JSON.stringify(e), /a@b\.com/);
+  const click = buildDataLayerEvent({ event: 'contact_click', eventId: 'contact_click.x', attribution: {}, location: { href: 'https://x.test/', pathname: '/' }, title: '', params: { contact_method: 'phone' } });
+  assert.equal(click.contact_method, 'phone');
+  for (const key of ['value', 'currency', 'form_source', 'service']) { assert.ok(key in click, key + ' is cleared'); assert.equal(click[key], undefined); }
   assert.deepEqual(META_EVENT, { page_view: 'PageView', generate_lead: 'Lead', schedule_meeting: 'Schedule', contact_click: 'Contact', view_service: 'ViewContent' });
+});
+
+/** Minimal browser for createTracker: records dataLayer pushes and Conversions API calls. */
+function fakeBrowser(t: { after: (fn: () => void) => void }, href: string, stored: Record<string, string> = {}) {
+  const url = new URL(href), jar: Record<string, string> = {}, target = new EventTarget(), capiCalls: { event_name: string; fbc?: string; user_data?: Record<string, string> }[] = [];
+  const localStorage = { getItem: (k: string) => stored[k] ?? null, setItem: (k: string, v: string) => { stored[k] = v; } };
+  const document = { referrer: '', title: 'T', documentElement: { lang: 'bs' }, get cookie() { return Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; '); }, set cookie(v: string) { const [pair] = v.split(';'); const i = pair.indexOf('='); jar[pair.slice(0, i)] = pair.slice(i + 1); } };
+  const dataLayer: Record<string, unknown>[] = [];
+  const push = (e: Record<string, unknown>) => { Array.prototype.push.call(dataLayer, e); (e.eventCallback as (() => void) | undefined)?.(); return dataLayer.length; };
+  dataLayer.push = push as typeof dataLayer.push;
+  const window = Object.assign(target, { dataLayer });
+  const globals: Record<string, unknown> = { window, document, localStorage, location: url, fetch: async (_u: string, init: RequestInit) => { capiCalls.push(JSON.parse(String(init.body))); return new Response('{}'); } };
+  const before = Object.fromEntries(Object.keys(globals).map(k => [k, Object.getOwnPropertyDescriptor(globalThis, k)]));
+  for (const [k, value] of Object.entries(globals)) Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
+  t.after(() => { for (const [k, d] of Object.entries(before)) { if (d) Object.defineProperty(globalThis, k, d); else delete (globalThis as Record<string, unknown>)[k]; } });
+  const choose = (detail: string) => { stored['dx-consent'] = detail; window.dispatchEvent(new CustomEvent('dx:consent', { detail })); };
+  return { dataLayer, jar, stored, capiCalls, choose, settle: () => new Promise(r => setTimeout(r, 30)) };
+}
+const trackerConfig = (strict: boolean) => ({ gtmId: 'GTM-X', pixelId: '1167934509327239', strict, capiPath: '/api/capi' });
+
+test('strict consent: nothing is stored or sent before the choice, then the landing page is measured once', async t => {
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/?utm_source=fb&fbclid=F1');
+  const tracker = createTracker(trackerConfig(true));
+  void tracker.pageView(); await b.settle();
+  assert.equal(b.dataLayer.length, 0); assert.equal(b.capiCalls.length, 0); assert.deepEqual(b.jar, {}); assert.deepEqual(b.stored, {});
+  assert.deepEqual(tracker.leadTracking('generate_lead.12345678'), { event_id: 'generate_lead.12345678', consent: 'not_chosen', page: 'https://digital-x-marketing.com/' });
+  b.choose('all'); await b.settle();
+  assert.deepEqual(b.dataLayer.map(e => e.event), ['page_view']); assert.equal(b.dataLayer[0].page_location, 'https://digital-x-marketing.com/?utm_source=fb&fbclid=F1');
+  assert.deepEqual(b.capiCalls.map(c => c.event_name), ['page_view']); assert.match(b.capiCalls[0].fbc!, /^fb\.1\.\d{13}\.F1$/); assert.match(b.jar._fbp, /^fb\.1\./);
+  assert.match(b.stored.dx_attribution, /"fbclid":"F1"/);
+  b.choose('all'); await b.settle();
+  assert.equal(b.dataLayer.length, 1, 'a second choice does not repeat the page view');
+});
+
+test('strict consent: a refusal gives one consent-denied page view, no Meta, and no campaign data with the lead', async t => {
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/?gclid=G1');
+  const tracker = createTracker(trackerConfig(true));
+  void tracker.pageView(); b.choose('denied'); await b.settle();
+  assert.equal(b.dataLayer.length, 1); assert.equal(b.dataLayer[0].meta_user_data, undefined);
+  assert.equal(b.capiCalls.length, 0); assert.deepEqual(b.jar, {}); assert.deepEqual(Object.keys(b.stored), ['dx-consent']);
+  assert.deepEqual(Object.keys(tracker.leadTracking()).sort(), ['consent', 'event_id', 'page']);
+});
+
+test('strict consent: analytics only keeps the campaign but not the ad click IDs', async t => {
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/?utm_source=google&gclid=G1&fbclid=F1', { 'dx-consent': 'analytics' });
+  const lead = createTracker(trackerConfig(true)).leadTracking();
+  assert.equal(lead.attribution!.utm_source, 'google');
+  for (const key of ['gclid', 'fbclid', 'fbclid_seen']) assert.ok(!(key in lead.attribution!), key);
+  assert.equal(lead.fbc, undefined); assert.deepEqual(b.jar, {});
+});
+
+test('default mode: click ID from an earlier page rebuilds _fbc, and lead, GTM and CAPI share one event_id', async t => {
+  const seen = new Date(Date.now() - 86_400_000).toISOString();
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/kontakt.html', { dx_attribution: JSON.stringify({ utm_source: 'fb', fbclid: 'F1', gclid: 'G1', fbclid_seen: seen, first_seen: seen }) });
+  b.jar._ga = 'GA1.1.111.222';
+  const tracker = createTracker(trackerConfig(false)), lead = tracker.leadTracking();
+  assert.equal(lead.fbc, `fb.1.${Date.parse(seen)}.F1`); assert.equal(lead.ga_client_id, '111.222'); assert.equal(lead.attribution!.gclid, 'G1');
+  await tracker.trackLead({ formSource: 'kontakt', email: 'a@b.com', eventId: lead.event_id }); await b.settle();
+  assert.equal(b.dataLayer[0].event_id, lead.event_id); assert.equal(b.capiCalls[0].fbc, lead.fbc);
+  assert.equal((b.capiCalls[0] as { event_id?: string }).event_id, lead.event_id);
+  assert.doesNotMatch(JSON.stringify([b.dataLayer, b.capiCalls]), /a@b\.com/);
+});
+
+test('shop order: the full value is reported once, on purchase, after the customer data', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync('concierge/checkout-pages.mjs', 'utf8');
+  const lead = html.match(/await window\.DXTracking\.trackLead\(\{[\s\S]*?\}\)/)![0];
+  assert.doesNotMatch(lead, /\bvalue:/); assert.match(lead, /postalCode: payload\.postal, country: payload\.country/);
+  assert.ok(html.indexOf("event: 'purchase'") > html.indexOf(lead));
+});
+
+test('security policy lets Google and Meta measurement through on every rule', async () => {
+  const { readFileSync } = await import('node:fs');
+  const rules = (JSON.parse(readFileSync('vercel.json', 'utf8')).headers as { headers: { key: string; value: string }[] }[]).flatMap(r => r.headers).filter(h => h.key === 'Content-Security-Policy').map(h => h.value);
+  assert.equal(rules.length, 6);
+  for (const csp of rules) {
+    const part = (name: string) => csp.split(';').map(s => s.trim()).find(s => s.startsWith(name + ' ')) || '';
+    for (const origin of ['https://*.google.com', 'https://*.g.doubleclick.net', 'https://ad.doubleclick.net', 'https://www.facebook.com']) assert.ok(part('connect-src').split(' ').includes(origin), origin);
+    assert.ok(part('form-action').includes('https://www.facebook.com')); assert.ok(part('frame-src').includes('https://www.facebook.com'));
+    assert.doesNotMatch(part('script-src'), /unsafe-eval'(?<!wasm-unsafe-eval')/);
+  }
 });
 
 test('link intents and service pages', () => {

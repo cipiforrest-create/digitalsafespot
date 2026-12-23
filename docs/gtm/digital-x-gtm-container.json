@@ -2141,7 +2141,7 @@
           {
             "type": "TEMPLATE",
             "key": "javascript",
-            "value": "function(){var u={{DLV - meta_user_data}}||{};var o={};['em','ph','fn','ln','ct','country','external_id'].forEach(function(k){if(u[k])o[k]=u[k];});return o;}"
+            "value": "function(){var u={{DLV - meta_user_data}}||{};var o={};['em','ph','fn','ln','ct','zp','country','external_id'].forEach(function(k){if(u[k])o[k]=u[k];});return o;}"
           }
         ],
         "fingerprint": "0",

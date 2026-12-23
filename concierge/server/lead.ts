@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { leadInputSchema, type AuditResult } from '../shared/contracts';
+import { leadInputSchema, type AuditResult, type LeadInput } from '../shared/contracts';
 import { reportHtml, reportText, auditSummary, enquiryHtml } from '../shared/audit-report';
 import { verifyAudit } from './audit';
 import { mailConfigured, sendMail, teamInbox } from './mail';
@@ -100,6 +100,15 @@ function isV2Body(body: unknown): boolean {
   return typeof body === 'object' && body !== null && (body as { v?: unknown }).v === 2;
 }
 
+/** One line for the team e-mail: which campaign brought the enquiry. Empty for direct visits. */
+export function campaignLine(tracking: LeadInput['tracking']): string {
+  const a = tracking?.attribution; if (!a) return '';
+  const source = [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(' / ');
+  const ads = [a.gclid || a.gbraid || a.wbraid ? 'Google Ads' : '', a.fbclid ? 'Meta' : ''].filter(Boolean).join(', ');
+  const parts = [source, ads && `klik s oglasa ili objave: ${ads}`].filter(Boolean);
+  return parts.length ? `Izvor posjete: ${parts.join(' · ')}` : '';
+}
+
 export default async function handler(req: Request, res: Response) {
   const trace = startTrace('lead');
   try {
@@ -120,7 +129,7 @@ export default async function handler(req: Request, res: Response) {
     if (webhook && new URL(webhook).protocol !== 'https:') throw new HttpError(503, 'Enquiry delivery needs attention. Please keep your summary.');
     // Only a report this server signed is ever e-mailed to the visitor; anything else stays a plain team enquiry.
     const report: AuditResult | null = input.audit && verifyAudit(input.audit.result, input.audit.signature, session.sid) ? input.audit.result : null;
-    const id = `${session.sid}:${input.submissionId}`; const hash = createHash('sha256').update(JSON.stringify(input)).digest('hex');
+    const id = `${session.sid}:${input.submissionId}`; const hash = createHash('sha256').update(JSON.stringify({ ...input, tracking: undefined })).digest('hex'); // a retry with fresher campaign data is still the same enquiry
     for (const [key, entry] of accepted) if (entry.expires < Date.now()) accepted.delete(key);
     const prior = accepted.get(id) || pending.get(id);
     if (prior && prior.hash !== hash) throw new HttpError(409, 'The enquiry changed. Please submit the revised summary again.');
@@ -137,8 +146,8 @@ export default async function handler(req: Request, res: Response) {
           }
           let copy = false;
           if (email) {
-            const who = esc(input.company || input.name), details = `<p><strong>${who}</strong> · ${esc(input.name)} · <a href="mailto:${esc(input.email)}">${esc(input.email)}</a>${input.businessWebsite ? ` · ${esc(input.businessWebsite)}` : ''}</p><pre style="white-space:pre-wrap;font-family:inherit">${esc(input.summary)}</pre>`;
-            await sendMail({ key: `${input.submissionId}-team`, to: teamInbox(), replyTo: input.email, subject: `Novi upit — ${input.company || input.name}${report ? ` · X Signal ${auditSummary(report.checks).score}/100` : ''}`, html: report ? reportHtml(report, '', details) : enquiryHtml(details), text: `${input.name} <${input.email}>\n${input.summary}${report ? `\n\n${reportText(report)}` : ''}` });
+            const who = esc(input.company || input.name), campaign = campaignLine(input.tracking), details = `<p><strong>${who}</strong> · ${esc(input.name)} · <a href="mailto:${esc(input.email)}">${esc(input.email)}</a>${input.phone ? ` · ${esc(input.phone)}` : ''}${input.businessWebsite ? ` · ${esc(input.businessWebsite)}` : ''}</p><pre style="white-space:pre-wrap;font-family:inherit">${esc(input.summary)}</pre>${campaign ? `<p>${esc(campaign)}</p>` : ''}`;
+            await sendMail({ key: `${input.submissionId}-team`, to: teamInbox(), replyTo: input.email, subject: `Novi upit — ${input.company || input.name}${report ? ` · X Signal ${auditSummary(report.checks).score}/100` : ''}`, html: report ? reportHtml(report, '', details) : enquiryHtml(details), text: `${input.name} <${input.email}>${input.phone ? ` ${input.phone}` : ''}\n${input.summary}${campaign ? `\n${campaign}` : ''}${report ? `\n\n${reportText(report)}` : ''}` });
             // Visitor copies have their own small budget, so the report can't be used to mail third parties at volume.
             copy = Boolean(report) && visitorCopyEnabled();
             if (copy) try { await enforce(req, 'report', session.sid); } catch { copy = false; }

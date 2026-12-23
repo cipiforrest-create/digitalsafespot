@@ -44,7 +44,8 @@ export function ensureConsentDefaults() {
   if (saved) gtag('consent', 'update', consentPayload(saved));
 }
 export function track(event: string, detail: Record<string, string> = {}) { if (!hasConsent()) return; window.dataLayer ||= []; const mapped = event === 'concierge_lead_handoff' ? 'generate_lead' : event === 'concierge_audit_download' ? 'file_download' : 'cta_click'; window.dataLayer.push({ event: mapped, interaction: event, cta_text: event, ...detail, experience: 'digital_x', page_path: location.pathname }); }
-export function trackPage() { if (hasConsent()) void window.DXTracking?.pageView(); }
+// Before a choice the tracker holds the page view itself.
+export function trackPage() { if (hasConsent() || !getConsent()) void window.DXTracking?.pageView(); }
 // GTM itself is loaded by the tracking head through the first-party gateway (/metrics); this only starts it early.
 export function loadAnalytics() { ensureConsentDefaults(); if (hasConsent()) window.__dxLoadGtm?.(); }
 export function applyConsent(choice: ConsentChoice) {
@@ -52,4 +53,5 @@ export function applyConsent(choice: ConsentChoice) {
   try { localStorage.setItem('dx-consent', choice); } catch { /* Optional storage. */ }
   gtag('consent', 'update', consentPayload(choice));
   if (hasConsent()) loadAnalytics();
+  window.dispatchEvent(new CustomEvent('dx:consent', { detail: choice }));
 }

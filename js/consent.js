@@ -78,6 +78,8 @@
     var state = btn.getAttribute("data-consent");
     try { localStorage.setItem(KEY, state); } catch (e2) {}
     apply(state);
+    // The tracker sends the page view it held back until this choice (concierge/tracking/track.ts).
+    window.dispatchEvent(new CustomEvent("dx:consent", { detail: state }));
     bar.remove();
   });
 

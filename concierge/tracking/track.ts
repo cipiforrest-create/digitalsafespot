@@ -1,7 +1,7 @@
-import { loadAttribution, fbcValue, fbpValue, readCookie } from './attribution';
+import { CLICK_IDS, loadAttribution, fbcValue, fbpValue, readCookie } from './attribution';
 import { buildDataLayerEvent, currencyForPath, makeEventId } from './datalayer';
-import { hashValue, normalizeCity, normalizeCountry, normalizeEmail, normalizeEmailForGoogle, normalizeName, normalizePhone, normalizePhoneForGoogle } from './hash';
-import { META_EVENT, type Attribution, type CapiRequestBody, type GoogleUserData, type HashedUserData, type RawUserData, type TrackEventName, type TrackOptions } from './types';
+import { callingCode, hashValue, normalizeCity, normalizeCountry, normalizeEmail, normalizeEmailForGoogle, normalizeName, normalizeNameForGoogle, normalizePhone, normalizePhoneForGoogle, normalizePostalCode, normalizeStreet } from './hash';
+import { META_EVENT, type Attribution, type CapiRequestBody, type GoogleUserData, type HashedUserData, type LeadTracking, type RawUserData, type TrackEventName, type TrackOptions } from './types';
 
 export interface TrackingConfig { gtmId: string; pixelId: string; strict: boolean; capiPath: string }
 declare global {
@@ -14,24 +14,26 @@ declare global {
 
 export async function hashUser(user: RawUserData | undefined): Promise<HashedUserData> {
   if (!user) return {};
-  const [em, ph, fn, ln, ct, country, external_id] = await Promise.all([
-    hashValue(user.email, normalizeEmail), hashValue(user.phone, v => normalizePhone(v)), hashValue(user.firstName, normalizeName),
-    hashValue(user.lastName, normalizeName), hashValue(user.city, normalizeCity), hashValue(user.country, normalizeCountry),
+  const [em, ph, fn, ln, ct, zp, country, external_id] = await Promise.all([
+    hashValue(user.email, normalizeEmail), hashValue(user.phone, v => normalizePhone(v, callingCode(user.country))), hashValue(user.firstName, normalizeName),
+    hashValue(user.lastName, normalizeName), hashValue(user.city, normalizeCity), hashValue(user.postalCode, normalizePostalCode), hashValue(user.country, normalizeCountry),
     hashValue(user.externalId, v => v.trim().toLowerCase()),
   ]);
-  return Object.fromEntries(Object.entries({ em, ph, fn, ln, ct, country, external_id }).filter(([, v]) => v)) as HashedUserData;
+  return Object.fromEntries(Object.entries({ em, ph, fn, ln, ct, zp, country, external_id }).filter(([, v]) => v)) as HashedUserData;
 }
 
 export async function hashUserForGoogle(user: RawUserData | undefined): Promise<GoogleUserData> {
   if (!user) return {};
-  const [email, phone, first, last] = await Promise.all([
-    hashValue(user.email, normalizeEmailForGoogle), hashValue(user.phone, v => normalizePhoneForGoogle(v)),
-    hashValue(user.firstName, normalizeName), hashValue(user.lastName, normalizeName),
+  const [email, phone, first, last, street] = await Promise.all([
+    hashValue(user.email, normalizeEmailForGoogle), hashValue(user.phone, v => normalizePhoneForGoogle(v, callingCode(user.country))),
+    hashValue(user.firstName, normalizeNameForGoogle), hashValue(user.lastName, normalizeNameForGoogle), hashValue(user.street, normalizeStreet),
   ]);
+  const postal = user.postalCode?.trim(), country = user.country?.trim().toUpperCase().slice(0, 2), city = user.city?.trim().toLowerCase();
   const out: GoogleUserData = {};
   if (email) out.sha256_email_address = email;
-  if (phone) out.sha256_phone_number = phone;
-  if (first || last) out.address = { ...(first ? { sha256_first_name: first } : {}), ...(last ? { sha256_last_name: last } : {}) };
+  // Google only matches a name together with postal code and country, and a phone only next to an email or that address.
+  if (first && last && postal && country) out.address = { sha256_first_name: first, sha256_last_name: last, ...(street ? { sha256_street: street } : {}), ...(city ? { city } : {}), postal_code: postal, country };
+  if (phone && (out.sha256_email_address || out.address)) out.sha256_phone_number = phone;
   return out;
 }
 
@@ -46,6 +48,9 @@ export function splitName(full = '') { const [firstName, ...rest] = full.trim().
 /** True when the visitor may be measured by Meta. Without strict consent everyone is measured. */
 export function metaAllowed(strict: boolean, choice: string | null) { return !strict || choice === 'all' || choice === 'granted'; }
 
+/** True when campaign data may be kept on the device: always without strict consent, otherwise after analytics or full consent. */
+export function storageAllowed(strict: boolean, choice: string | null) { return metaAllowed(strict, choice) || choice === 'analytics'; }
+
 const COOKIE_MAX_AGE = 90 * 24 * 3600;
 function setCookie(name: string, value: string) {
   const host = location.hostname, domain = host.endsWith('digital-x-marketing.com') ? '; domain=.digital-x-marketing.com' : '';
@@ -53,10 +58,16 @@ function setCookie(name: string, value: string) {
 }
 
 export function createTracker(config: TrackingConfig) {
-  const consent = () => { try { return localStorage.getItem('dx-consent'); } catch { return null; } };
-  const attribution: Attribution = loadAttribution((() => { try { return localStorage; } catch { return null; } })(), new URL(location.href), document.referrer);
-  const vid = visitorId((() => { try { return localStorage; } catch { return null; } })());
+  let chosen: string | null = null, vid: string | undefined;
+  const store = () => { try { return localStorage; } catch { return null; } };
+  const consent = () => { if (chosen) return chosen; try { return localStorage.getItem('dx-consent'); } catch { return null; } };
+  const landing = { url: new URL(location.href), referrer: document.referrer };
+  const readCampaign = () => loadAttribution(storageAllowed(config.strict, consent()) ? store() : null, landing.url, landing.referrer);
+  let attribution: Attribution = readCampaign();
+  const visitor = () => metaAllowed(config.strict, consent()) ? (vid ||= visitorId(store())) : undefined;
   const metaOn = () => Boolean(config.pixelId) && metaAllowed(config.strict, consent());
+  // Strict consent: page and service views wait for the visitor's choice, so each is measured once, with the right consent.
+  const held: (() => void)[] = [];
 
   function ensureMetaIds() {
     if (!metaOn()) return { fbp: undefined, fbc: undefined };
@@ -65,6 +76,8 @@ export function createTracker(config: TrackingConfig) {
     let fbc = readCookie(document.cookie, '_fbc');
     const clickId = new URL(location.href).searchParams.get('fbclid');
     if (clickId && (!fbc || !fbc.endsWith('.' + clickId))) { fbc = fbcValue(clickId); setCookie('_fbc', fbc); }
+    // The click ID arrived on an earlier page (or before consent): rebuild the cookie from the stored one.
+    else if (!fbc && attribution.fbclid) { fbc = fbcValue(attribution.fbclid, Date.parse(attribution.fbclid_seen || attribution.first_seen || '') || Date.now()); setCookie('_fbc', fbc); }
     return { fbp, fbc };
   }
 
@@ -78,13 +91,19 @@ export function createTracker(config: TrackingConfig) {
   /** Pushes one event to the dataLayer, the Meta Pixel and /api/capi with one shared event_id. Resolves when GTM has taken it (or after 1.2 s). */
   async function track(event: TrackEventName, opts: TrackOptions = {}): Promise<string> {
     const eventId = opts.eventId || makeEventId(event);
-    const currency = opts.value !== undefined ? (opts.currency || currencyForPath(location.pathname, document.documentElement.lang)) : undefined;
-    const raw: RawUserData = { externalId: vid, ...opts.user };
+    const page = { href: location.href, pathname: location.pathname, title: document.title };
+    if (config.strict && !consent() && (event === 'page_view' || event === 'view_service')) { held.push(() => void send(event, eventId, opts, page)); return eventId; }
+    return send(event, eventId, opts, page);
+  }
+
+  async function send(event: TrackEventName, eventId: string, opts: TrackOptions, page: { href: string; pathname: string; title: string }): Promise<string> {
+    const currency = opts.value !== undefined ? (opts.currency || currencyForPath(page.pathname, document.documentElement.lang)) : undefined;
+    const raw: RawUserData = { externalId: visitor(), ...opts.user };
     const [user, googleUser] = await Promise.all([hashUser(raw).catch(() => ({})), hashUserForGoogle(opts.user).catch(() => ({}))]);
     const params = Object.fromEntries(Object.entries(opts.params || {}).filter(([, v]) => v !== undefined && v !== '')) as Record<string, string | number | boolean>;
     window.dataLayer = window.dataLayer || [];
     const done = new Promise<void>(resolve => {
-      const entry = buildDataLayerEvent({ event, eventId, attribution, location, title: document.title, value: opts.value, currency, params, user, googleUser });
+      const entry = buildDataLayerEvent({ event, eventId, attribution, location: page, title: page.title, value: opts.value, currency, params, user, googleUser });
       entry.meta_event_name = META_EVENT[event];
       const timer = setTimeout(resolve, 1200);
       entry.eventCallback = () => { clearTimeout(timer); resolve(); };
@@ -95,26 +114,44 @@ export function createTracker(config: TrackingConfig) {
     // The Meta Pixel runs in GTM (gtm/digital-x-container.json) and uses this event_id; the server copy deduplicates against it.
     if (metaOn()) {
       const { fbp, fbc } = ensureMetaIds();
-      sendCapi({ event_name: event, event_id: eventId, event_time: Math.floor(Date.now() / 1000), event_source_url: location.href.split('#')[0],
+      sendCapi({ event_name: event, event_id: eventId, event_time: Math.floor(Date.now() / 1000), event_source_url: page.href.split('#')[0],
         ...(opts.value !== undefined ? { value: opts.value, currency } : {}), custom_data: params, user_data: user, fbp, fbc });
     }
     await done;
     return eventId;
   }
 
+  // Both cookie bars announce the choice (js/consent.js, concierge/client/dom.ts) after updating Consent Mode.
+  window.addEventListener('dx:consent', event => {
+    chosen = String((event as CustomEvent<string>).detail || '') || null;
+    attribution = readCampaign();
+    for (const release of held.splice(0)) release();
+  });
+
+  /** Campaign, click IDs and the event ID to store with a lead. Pass the same event_id to trackLead as eventId. */
+  function leadTracking(eventId: string = makeEventId('generate_lead')): LeadTracking {
+    const choice = consent(), { fbp, fbc } = ensureMetaIds();
+    const campaign: Attribution = storageAllowed(config.strict, choice) ? { ...attribution } : {};
+    if (!metaAllowed(config.strict, choice)) { for (const key of CLICK_IDS) delete campaign[key]; delete campaign.fbclid_seen; }
+    const ga = storageAllowed(config.strict, choice) ? readCookie(document.cookie, '_ga')?.match(/\d+\.\d+$/)?.[0] : undefined;
+    return { event_id: eventId, consent: choice || (config.strict ? 'not_chosen' : 'not_asked'), page: location.origin + location.pathname,
+      ...(fbp ? { fbp } : {}), ...(fbc ? { fbc } : {}), ...(ga ? { ga_client_id: ga } : {}), ...(Object.keys(campaign).length ? { attribution: campaign } : {}) };
+  }
+
   const api = {
     track,
-    attribution,
+    get attribution() { return attribution; },
+    leadTracking,
     pageView: () => track('page_view'),
     viewService: (name: string, extra: Record<string, string> = {}) => track('view_service', { params: { service_name: name, ...extra } }),
     /** Call ONLY after the lead endpoint confirmed success (HTTP 2xx). */
-    trackLead: (o: { formSource: string; leadSource?: string; value?: number; email?: string; phone?: string; name?: string; service?: string }) =>
-      track('generate_lead', { value: o.value ?? 1, params: { form_source: o.formSource, lead_source: o.leadSource || 'website', service: o.service },
-        user: { email: o.email, phone: o.phone, ...splitName(o.name) } }),
+    trackLead: (o: { formSource: string; leadSource?: string; value?: number; email?: string; phone?: string; name?: string; service?: string; eventId?: string; street?: string; city?: string; postalCode?: string; country?: string }) =>
+      track('generate_lead', { eventId: o.eventId, value: o.value ?? 1, params: { form_source: o.formSource, lead_source: o.leadSource || 'website', service: o.service },
+        user: { email: o.email, phone: o.phone, street: o.street, city: o.city, postalCode: o.postalCode, country: o.country, ...splitName(o.name) } }),
     trackContactClick: (method: 'email' | 'phone' | 'whatsapp', extra: Record<string, string> = {}) => track('contact_click', { params: { contact_method: method, click_type: method, ...extra } }),
     trackScheduleMeeting: (extra: Record<string, string> = {}) => track('schedule_meeting', { params: extra }),
   };
-  return { ...api, generateLead: api.trackLead };
+  return Object.assign(api, { generateLead: api.trackLead });
 }
 
 /** Classifies a clicked link. */

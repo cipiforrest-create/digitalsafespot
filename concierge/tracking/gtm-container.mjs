@@ -2,6 +2,7 @@
 // the dataLayer that concierge/tracking pushes. Run: node concierge/tracking/gtm-container.mjs
 // Import in GTM: Admin > Import Container > choose file > workspace "Default" > Merge > Rename conflicting.
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 export const IDS = {
   gtm: 'GTM-MRZ2SZT7',
@@ -49,7 +50,7 @@ export function buildContainer(ids = IDS) {
   const UPD = v('UPD - Enhanced Conversions (hashed)', 'awec', [T('mode', 'CODE'), T('dataSource', D.user_data)]);
   // Meta custom_data object and advanced matching (hashed em/ph/fn/ln/external_id).
   const META_DATA = v('CJS - Meta custom_data', 'jsm', [T('javascript', `function(){var o={};var p={value:${D.value},currency:${D.currency},content_name:${D.service}||${D.service_name},content_category:${D.form_source},contact_method:${D.contact_method},lead_source:${D.lead_source},click_location:${D.click_location}};for(var k in p){if(p[k]!==undefined&&p[k]!==null&&p[k]!=='')o[k]=p[k];}return o;}`)]);
-  const META_MATCH = v('CJS - Meta advanced matching', 'jsm', [T('javascript', `function(){var u=${D.meta_user_data}||{};var o={};['em','ph','fn','ln','ct','country','external_id'].forEach(function(k){if(u[k])o[k]=u[k];});return o;}`)]);
+  const META_MATCH = v('CJS - Meta advanced matching', 'jsm', [T('javascript', `function(){var u=${D.meta_user_data}||{};var o={};['em','ph','fn','ln','ct','zp','country','external_id'].forEach(function(k){if(u[k])o[k]=u[k];});return o;}`)]);
 
   // Triggers
   const ce = (name, event, regex = false) => {
@@ -117,7 +118,7 @@ if(!window.__dxPixelInit){window.__dxPixelInit=true;fbq('init',${PIXEL},${META_M
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   mkdirSync('docs/gtm', { recursive: true });
   writeFileSync('docs/gtm/digital-x-gtm-container.json', JSON.stringify(buildContainer(), null, 2) + '\n');
   console.log('docs/gtm/digital-x-gtm-container.json written');

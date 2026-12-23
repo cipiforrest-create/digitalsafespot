@@ -23,11 +23,12 @@ form.addEventListener('submit', async e => {
 
   // Lead ide u CRM odmah, ali conversion event tek nakon potvrđenog HTTP uspjeha.
   // Posjetiočev email i auditirani URL nikad ne ulaze u dataLayer.
+  const tracking = window.DXTracking?.leadTracking?.();
   fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ izvor: 'audit-alat', url, kontakt: email, email, consent: 'on', vrijeme: new Date().toISOString() }) })
+    body: JSON.stringify({ izvor: 'audit-alat', url, kontakt: email, email, consent: 'on', vrijeme: new Date().toISOString(), tracking }) })
     .then(function (response) {
       if (!response.ok) return;
-      if (window.DXTracking) window.DXTracking.trackLead({ formSource: 'website_audit_form', leadSource: 'website', email: email });
+      if (window.DXTracking) window.DXTracking.trackLead({ formSource: 'website_audit_form', leadSource: 'website', email: email, eventId: tracking?.event_id });
       else {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'generate_lead', form_source: 'website_audit_form', lead_source: 'website', value: 1, currency: 'BAM', page_location: location.origin + location.pathname });

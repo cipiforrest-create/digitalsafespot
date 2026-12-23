@@ -194,11 +194,12 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     data.vrijeme = new Date().toISOString();
     msg.textContent = 'Šaljem...'; msg.className = 'form-msg';
     try {
-      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const tracking = window.DXTracking?.leadTracking?.();
+      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, tracking }) });
       if (res.ok) {
         // Conversion only after the lead endpoint confirmed success. Wait for GTM so the redirect does not drop it.
         if (window.DXTracking) {
-          await window.DXTracking.trackLead({ formSource: data.izvor, leadSource: 'website', email: data.email || (/@/.test(data.kontakt || '') ? data.kontakt : undefined), phone: data.telefon || data.phone || (/^[+\d][\d\s/-]{5,}$/.test(data.kontakt || '') ? data.kontakt : undefined), name: data.ime || data.name, service: data.usluga || data.service }).catch(function () {});
+          await window.DXTracking.trackLead({ formSource: data.izvor, leadSource: 'website', email: data.email || (/@/.test(data.kontakt || '') ? data.kontakt : undefined), phone: data.telefon || data.phone || (/^[+\d][\d\s/-]{5,}$/.test(data.kontakt || '') ? data.kontakt : undefined), name: data.ime || data.name, service: data.usluga || data.service, eventId: tracking?.event_id }).catch(function () {});
         } else {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'generate_lead', form_source: data.izvor, lead_source: 'website', value: 1, currency: 'BAM', page_location: location.origin + location.pathname });

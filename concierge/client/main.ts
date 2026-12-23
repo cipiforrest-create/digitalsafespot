@@ -81,7 +81,13 @@ async function executeAction(action:ChatV2Action):Promise<void>{switch(action.ty
 // P3d action-card handlers. The server owns the pending lead.create action and its state; the client only renders the
 // card and dispatches a Confirm/Edit/Cancel command back through a normal chat turn (no direct execution API call).
 // The same card node is reused so collection → confirmation → execution update in place.
-function onActionCard(card:ActionCard):HTMLElement{openPanel();const node=renderActionCard(el('#transcript'),card,{onCommand:sendActionCommand},actionCardNode);actionCardNode=node;scrollTranscript();if(card.state==='succeeded'||card.state==='cancelled'){actionCardNode=null;setLeadState('done');}else setLeadState('live');return node;}
+// A chat enquiry counts as a lead once, when the server reports the saved record as verified.
+function trackChatLead(card:ActionCard):void{
+ if(card.capability!=='lead.create'||card.state!=='succeeded'||leadState()!=='live')return;
+ const field=(key:string)=>card.fields.find(f=>f.key===key)?.value;
+ void window.DXTracking?.trackLead({formSource:'ai_concierge_chat',leadSource:'website',email:field('contactEmail'),phone:field('phone'),name:field('contactName'),eventId:`generate_lead.${card.executionId||crypto.randomUUID()}`}).catch(()=>undefined);
+}
+function onActionCard(card:ActionCard):HTMLElement{openPanel();trackChatLead(card);const node=renderActionCard(el('#transcript'),card,{onCommand:sendActionCommand},actionCardNode);actionCardNode=node;scrollTranscript();if(card.state==='succeeded'||card.state==='cancelled'){actionCardNode=null;setLeadState('done');}else setLeadState('live');return node;}
 function onExecutionStatus(card:ExecutionStatusCard):void{applyExecutionStatus(actionCardNode,card);}
 // A card button sends an empty-message turn carrying the explicit command. The server re-validates every step, so a
 // double Confirm replays the same idempotency key and creates no second lead.
@@ -168,7 +174,7 @@ if(target.id==='run-demo')startDemo();if(target.closest('#mobile-menu')){el('#mo
 // A link whose own handler already acted (e.g. the Answer Signal questions) is not a page navigation.
 if(!event.defaultPrevented&&target instanceof HTMLAnchorElement&&!target.closest('.language-nav')&&!target.target&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){const url=new URL(target.href);const id=pageFromPath(url.pathname);if(url.origin===location.origin&&id){event.preventDefault();tour.pause();minimizePanel();void navigate(id,url.hash).catch(()=>notice('Stranica se nije otvorila. Pokušajte ponovo.'));}}
 });
-document.addEventListener('submit',event=>{const form=event.target as HTMLFormElement;if(!form.matches('[data-inquiry-form]'))return;event.preventDefault();if(!form.reportValidity())return;tour.pause();const data=new FormData(form);recommendation=String(data.get('service')||'');forms.prepareInquiry({name:String(data.get('name')||''),email:String(data.get('email')||''),service:recommendation,objective:String(data.get('objective')||'')});});
+document.addEventListener('submit',event=>{const form=event.target as HTMLFormElement;if(!form.matches('[data-inquiry-form]'))return;event.preventDefault();if(!form.reportValidity())return;tour.pause();const data=new FormData(form);recommendation=String(data.get('service')||'');forms.prepareInquiry({name:String(data.get('name')||''),email:String(data.get('email')||''),phone:String(data.get('phone')||''),service:recommendation,objective:String(data.get('objective')||'')});});
 el('#voice-mode').addEventListener('click',()=>void startVoice());el('#text-mode').addEventListener('click',()=>{tour.pause();toText();});el('#stop-voice').addEventListener('click',()=>{tour.pause();toText();});
 for(const selector of ['#mute-voice','#dock-mute'])el(selector).addEventListener('click',()=>{muted=!muted;voice?.setMuted(muted);updateMute();});
 el('#end-conversation').addEventListener('click',()=>closeConversation(true));el('#dock-end').addEventListener('click',()=>closeConversation(true));el('#close-conversation').addEventListener('click',()=>closeConversation());
