@@ -275,11 +275,12 @@ input,select,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px
     submitBtn.disabled = true;
     submitBtn.textContent = "Slanje narudžbe…";
     let accepted = false;
+    const tracking = window.DXTracking && window.DXTracking.leadTracking ? window.DXTracking.leadTracking() : undefined;
     try {
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(Object.assign({}, payload, { tracking: tracking }))
       });
       accepted = res.ok;
     } catch (_) {}
@@ -301,8 +302,10 @@ input,select,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px
     submitBtn.textContent = '✓ ' + ref;
     // Conversions only after the order request was confirmed by /api/lead (HTTP 2xx).
     if (!accepted) return;
-    const orderValue = LOCALE === 'bs' ? item.bam : item.eur;
-    if (window.DXTracking) window.DXTracking.trackLead({ formSource: 'shop_checkout', leadSource: 'website', value: orderValue, service: item.sku, email: payload.email, phone: payload.phone, name: payload.name });
+    // The order value belongs to 'purchase' only; the lead keeps the standard lead value, so revenue is counted once.
+    // Purchase waits for the lead, because that push also gives Google the hashed customer data for this order.
+    if (window.DXTracking) await window.DXTracking.trackLead({ formSource: 'shop_checkout', leadSource: 'website', service: item.sku, email: payload.email, phone: payload.phone, name: payload.name,
+      street: payload.street, city: payload.city, postalCode: payload.postal, country: payload.country, eventId: tracking && tracking.event_id }).catch(function () {});
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ ecommerce: null });
     window.dataLayer.push({
