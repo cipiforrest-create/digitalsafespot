@@ -752,6 +752,48 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
     ],
     related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/usluge/digitalni-marketing-sarajevo/', 'Digitalni marketing Sarajevo'], ['/znanje/koliko-kosta-seo-optimizacija-bih/', 'Vodič: cijene SEO-a u BiH'], ['/usluge/x-signal/', 'Besplatna X Signal analiza']],
   },
+  {
+    path: '/usluge/content-engine/',
+    published: '2026-12-24',
+    form: { source: 'content-engine', service: 'Content Engine' },
+    crumbs: [['Usluge', '/usluge/'], ['Content Engine', '/usluge/content-engine/']],
+    eyebrow: 'CONTENT ENGINE · SNIMCI DOGAĐAJA',
+    title: 'Sadržaj iz snimaka konferencija | Digital X',
+    h1: 'Od snimka događaja do videa, članaka i objava',
+    desc: 'Digital X od snimka konferencije, webinara ili podcasta priprema kratke videe s titlovima, članke i objave. Uz provjeru urednika i vaše odobrenje.',
+    keywords: ['sadržaj iz snimaka', 'snimak konferencije', 'kratki video iz webinara', 'video isječci iz podcasta', 'content repurposing'],
+    service: { name: 'Content Engine', serviceType: 'Event video content repurposing', areaServed: [{ '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [] },
+    answer: 'Content Engine je usluga u kojoj Digital X od snimka vašeg događaja priprema kratke videe, duži pregled, članke i objave za društvene mreže. AI pomaže pri transkriptu i prijedlogu isječaka. Urednik provjerava svaki materijal, a ništa se ne objavljuje bez vašeg odobrenja.',
+    sections: [
+      ['Šta možete dobiti iz snimka', `<div class="table-wrap"><table><thead><tr><th scope="col">Materijal</th><th scope="col">Šta sadrži</th><th scope="col">Gdje ga koristite</th></tr></thead><tbody>
+<tr><th scope="row">Kratki video</th><td>Jedna misao govornika, s titlovima, u formatu 9:16, 1:1 ili 16:9</td><td>Reels, TikTok, YouTube Shorts, LinkedIn</td></tr>
+<tr><th scope="row">Duži video</th><td>Pregled događaja ili cijelo predavanje podijeljeno na poglavlja</td><td>YouTube, vaša web stranica, interna obuka</td></tr>
+<tr><th scope="row">Članak</th><td>Tekst zasnovan na onome što je na snimku rečeno, s naslovima i opisom za pretragu</td><td>Blog, bilten</td></tr>
+<tr><th scope="row">Objave</th><td>Tekst prilagođen mreži i jeziku na kojem objavljujete</td><td>LinkedIn, Instagram, Facebook</td></tr></tbody></table></div>
+<p>Ne trebaju svakom događaju svi materijali. Prije početka zajedno biramo šta ima smisla za vašu publiku.</p>`],
+      ['Kako radimo', `<ol><li><strong>Razgovor.</strong> Dogovaramo cilj, publiku, jezike i listu materijala.</li>
+<li><strong>Snimak i prava.</strong> Potvrđujete da smijete koristiti snimak, a mi dogovaramo siguran prijenos.</li>
+<li><strong>Transkript i prijedlozi.</strong> AI pretvara govor u tekst i predlaže isječke. Svaki prijedlog vodi do tačnog mjesta na snimku.</li>
+<li><strong>Uređivanje.</strong> Urednik bira, skraćuje i provjerava da isječak ne mijenja smisao onoga što je govornik rekao.</li>
+<li><strong>Vaše odobrenje.</strong> Pregledate materijale i tražite izmjene.</li>
+<li><strong>Isporuka.</strong> Dobijate gotove fajlove i tekstove spremne za objavu.</li></ol>`],
+      ['Za koje snimke je usluga', `<ul><li><strong>Konferencije i paneli</strong> s više govornika i sesija.</li>
+<li><strong>Webinari</strong> koje je uživo vidio samo dio publike.</li>
+<li><strong>Podcasti</strong> kojima trebaju kratki isječci za svaku epizodu.</li>
+<li><strong>Korporativni događaji</strong>, za javnu ili samo internu upotrebu.</li></ul>
+<p>Najviše zavisi od zvuka. Ako se govornik jasno čuje, transkript je tačniji i uređivanje ide brže. Ako tek planirate snimanje, pogledajte ${a('/usluge/produkcija-sadrzaja/', 'produkciju sadržaja')}.</p>`],
+      ['Vaši snimci i saglasnost govornika', `<p>Snimak ostaje vaš. Koristimo ga samo za dogovorene materijale, a rok čuvanja i brisanja upisujemo u ponudu. Prije početka provjerite imate li saglasnost govornika i drugih osoba koje se na snimku mogu prepoznati, te prava na muziku i prezentacije.</p>
+<p>Ako dio snimka ne smije izaći iz firme, recite nam to na početku. Taj dio izostavljamo iz obrade.</p>`],
+      ['Od čega zavise cijena i rok', `<p>Cijenu i rok potvrđujemo pisano prije početka. Zavise od trajanja i kvaliteta snimka, broja materijala, jezika i broja krugova izmjena.</p>`],
+    ],
+    faq: [
+      ['Da li AI sam objavljuje sadržaj?', 'Ne. AI pomaže pri transkriptu i prijedlozima. Urednik provjerava materijal, a objava ide tek nakon vašeg odobrenja.'],
+      ['Moram li poslati snimak uz upit?', 'Ne. Za prvi odgovor dovoljan je opis događaja i okvirno trajanje. Prijenos snimka dogovaramo kasnije.'],
+      ['Koliko isječaka možemo dobiti iz jednog snimka?', 'To zavisi od sadržaja, a ne samo od trajanja. Broj predlažemo nakon pregleda snimka i upisujemo ga u ponudu.'],
+      ['Možemo li materijale koristiti samo interno?', 'Da. Materijali mogu biti samo za internu obuku ili komunikaciju u firmi.'],
+    ],
+    related: [['/usluge/produkcija-sadrzaja/', 'Produkcija sadržaja'], ['/usluge/drustvene-mreze/', 'Društvene mreže'], ['/znanje/kratki-video-reels-tiktok-produkcija/', 'Vodič: kratki video'], ['/kontakt.html', 'Kontakt i besplatne konzultacije']],
+  },
 ];
 
 export const industryHub = {

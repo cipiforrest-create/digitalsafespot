@@ -261,3 +261,21 @@ body.has-rain{background:#060607}body.has-rain main,body.has-rain>footer{positio
 :where(main,article) :where(img){max-width:100%;height:auto}
 @media(max-width:1050px){.zn-lang a{font-size:11px}}
 @media(max-width:760px){.zn-header::before{content:"";position:absolute;z-index:-1;left:-13px;right:-13px;bottom:calc(100% + 1px);height:12px;background:#050608;pointer-events:none}}
+
+/* service enquiry form */
+.svc-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--panel)}
+.svc-form>*{min-width:0}
+.svc-wide{grid-column:1/-1}
+.svc-form label{display:block;font-size:14px;color:#fff;margin-bottom:7px}
+.svc-optional{color:var(--muted)}
+.svc-form input:not([type=checkbox]),.svc-form select,.svc-form textarea{display:block;width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--text);background:#050608;border:1px solid rgba(226,233,248,.42);border-radius:12px}
+.svc-form textarea{resize:vertical}
+.svc-form .svc-consent{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin:0;color:#d3d6dc;line-height:1.55}
+.svc-consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#f1f2f4}
+.svc-form .btn{font-family:inherit}
+.svc-form .btn[disabled]{opacity:.55;cursor:progress}
+.svc-form p{margin:0}
+.svc-status:empty{display:none}
+.guide-body .svc-error{color:#ffb4a8}
+.svc-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){.svc-form{grid-template-columns:1fr;padding:20px 16px}}
