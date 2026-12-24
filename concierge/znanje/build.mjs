@@ -9,6 +9,7 @@ const { posts } = createRequire(import.meta.url)('../../.concierge/catalogue.cjs
 import { origin, published, stages, clusters, paths, guides, hubFaq } from './content.mjs';
 import { cities } from './cities.mjs';
 import { landings, industryHub } from './landings.mjs';
+import { FORM_ID, formScript, formTitle, serviceForm } from './service-form.mjs';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -239,6 +240,7 @@ const offer = ([name, price, period], pagePath = '') => ({ '@type': 'Offer', nam
 function landingPage(l) {
   const toc = l.sections.map(([h]) => [h, slugify(h)]);
   const trail = [['Početna', '/'], ...l.crumbs];
+  const modified = l.published || published;
   const extraRelated = [];
   if (l.path.startsWith('/industrije/') && !l.related.some(([h]) => h === '/usluge/izrada-web-stranica/sarajevo/')) {
     extraRelated.push(['/usluge/izrada-web-stranica/sarajevo/', 'Izrada web stranica Sarajevo']);
@@ -246,27 +248,27 @@ function landingPage(l) {
   const body = `<article class="guide" style="--accent:#9fc4ff">
 <header class="guide-hero"><nav class="crumbs" aria-label="Putanja">${trail.map(([n, h], i) => i === trail.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a><span>/</span>`).join('')}</nav>
 <p class="eyebrow">${esc(l.eyebrow)}</p><h1>${esc(l.h1)}</h1>
-<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${published}">21. 11. 2026.</time></p>
-<div class="hub-actions"><a class="btn btn-primary" href="/kontakt.html">Besplatne konzultacije</a><a class="btn" href="/usluge/x-signal/">Besplatna analiza sajta</a></div></header>
-<div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>Na ovoj stranici</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
+<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${modified}">${formatDateBs(modified)}</time></p>
+<div class="hub-actions">${l.form ? `<a class="btn btn-primary" href="#${FORM_ID}">${esc(formTitle('bs'))}</a><a class="btn" href="/kontakt.html">Besplatne konzultacije</a>` : '<a class="btn btn-primary" href="/kontakt.html">Besplatne konzultacije</a><a class="btn" href="/usluge/x-signal/">Besplatna analiza sajta</a>'}</div></header>
+<div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>Na ovoj stranici</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}${l.form ? `<li><a href="#${FORM_ID}">${esc(formTitle('bs'))}</a></li>` : ''}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
 <div class="guide-body"><div class="answer"><p class="eyebrow">KRATAK ODGOVOR</p><p>${esc(l.answer)}</p></div>
 ${l.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>${html}</section>`).join('')}
-<section id="pitanja"><h2>Česta pitanja</h2>${faqHtml(l.faq)}</section>
+${l.form ? serviceForm('bs', l.form) : ''}<section id="pitanja"><h2>Česta pitanja</h2>${faqHtml(l.faq)}</section>
 <section class="related"><h2>Povezano</h2><div class="related-grid">${[...l.related, ...extraRelated].map(([h, n]) => `<a href="${h}">${esc(n)}<span aria-hidden="true">→</span></a>`).join('')}</div></section>
-</div></div></article>${cta}`;
+</div></div></article>${l.form ? '' : cta}`;
   const isoDateTime = d => (/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? `${d}T09:00:00+01:00` : String(d));
   const schema = [
     l.article
-      ? { '@type': 'Article', '@id': origin + l.path + '#article', headline: l.h1, description: l.desc, inLanguage: 'bs', datePublished: published, dateModified: published, keywords: l.keywords.join(', '), mainEntityOfPage: origin + l.path, image: origin + '/media/znanje/znanje-og.jpg', author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: EDITORIAL_POLICY_URL, isPartOf: { '@id': origin + '/#website' } }
+      ? { '@type': 'Article', '@id': origin + l.path + '#article', headline: l.h1, description: l.desc, inLanguage: 'bs', datePublished: published, dateModified: modified, keywords: l.keywords.join(', '), mainEntityOfPage: origin + l.path, image: origin + '/media/znanje/znanje-og.jpg', author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: EDITORIAL_POLICY_URL, isPartOf: { '@id': origin + '/#website' } }
       : l.profilePage
-      ? { '@type': 'ProfilePage', '@id': origin + l.path + '#profile', url: origin + l.path, name: l.h1, description: l.desc, inLanguage: 'bs', dateModified: isoDateTime(published), isPartOf: { '@id': origin + '/#website' }, mainEntity: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
+      ? { '@type': 'ProfilePage', '@id': origin + l.path + '#profile', url: origin + l.path, name: l.h1, description: l.desc, inLanguage: 'bs', dateModified: isoDateTime(modified), isPartOf: { '@id': origin + '/#website' }, mainEntity: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
       : l.about
-      ? { '@type': 'AboutPage', '@id': origin + l.path + '#about', url: origin + l.path, name: l.h1, description: l.desc, inLanguage: 'bs', dateModified: published, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' }, mainEntity: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
-      : { '@type': 'Service', '@id': origin + l.path + '#service', name: l.service.name, serviceType: l.service.serviceType, description: l.desc, url: origin + l.path, provider: { '@id': origin + '/#organization' }, areaServed: l.service.areaServed, offers: l.service.offers.map(o => offer(o, l.path)) },
+      ? { '@type': 'AboutPage', '@id': origin + l.path + '#about', url: origin + l.path, name: l.h1, description: l.desc, inLanguage: 'bs', dateModified: modified, isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#organization' }, mainEntity: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
+      : { '@type': 'Service', '@id': origin + l.path + '#service', name: l.service.name, serviceType: l.service.serviceType, description: l.desc, url: origin + l.path, provider: { '@id': origin + '/#organization' }, areaServed: l.service.areaServed, ...(l.service.offers.length ? { offers: l.service.offers.map(o => offer(o, l.path)) } : {}) },
     crumbs([['Digital X', '/'], ...l.crumbs]),
     faqSchema(l.faq),
   ];
-  return page({ path: l.path, title: l.title, desc: l.desc, keywords: l.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide' });
+  return page({ path: l.path, title: l.title, desc: l.desc, keywords: l.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide', scripts: l.form ? formScript : '', dateModified: modified });
 }
 function industryHubPage() {
   const items = landings.filter(l => l.path.startsWith('/industrije/'));
@@ -322,5 +324,5 @@ mkdirSync('blog', { recursive: true }); writeGeneratedFile('blog/index.html', hu
 rmSync('znanje/index.html', { force: true });
 guides.forEach((g, i) => { mkdirSync(`znanje/${g.slug}`, { recursive: true }); writeGeneratedFile(`znanje/${g.slug}/index.html`, guidePage(g, i)); });
 // Shared with publish.mjs so the sitemap and llms.txt list the same pages.
-export const znanjePages = [{ path: '/blog/', title: 'Blog', desc: 'Mapa svih vodiča po temama i koracima.', lastmod: published }, { path: '/pojmovnik/', title: 'Pojmovnik: SEO, AEO, GEO i AI', desc: 'Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.', lastmod: published }, ...guides.map(g => ({ path: url(g), title: g.title, desc: g.desc, lastmod: g.published || published })), ...cities.map(c => ({ path: cityUrl(c), title: c.title.replace(' | Digital X', ''), desc: c.desc, lastmod: published })), ...[...landings, industryHub].map(l => ({ path: l.path, title: l.title.replace(' | Digital X', ''), desc: l.desc, lastmod: published }))];
+export const znanjePages = [{ path: '/blog/', title: 'Blog', desc: 'Mapa svih vodiča po temama i koracima.', lastmod: published }, { path: '/pojmovnik/', title: 'Pojmovnik: SEO, AEO, GEO i AI', desc: 'Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.', lastmod: published }, ...guides.map(g => ({ path: url(g), title: g.title, desc: g.desc, lastmod: g.published || published })), ...cities.map(c => ({ path: cityUrl(c), title: c.title.replace(' | Digital X', ''), desc: c.desc, lastmod: published })), ...[...landings, industryHub].map(l => ({ path: l.path, title: l.title.replace(' | Digital X', ''), desc: l.desc, lastmod: l.published || published }))];
 console.log(`Blog: hub + ${guides.length} guides.`);
