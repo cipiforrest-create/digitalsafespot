@@ -148,11 +148,11 @@
   },
   {
     "file": "./blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Održavanje web stranice: cijena od 49 KM/mj | Digital X",
+    "title": "Održavanje web stranice: cijena od 100 KM/mj | Digital X",
     "canonical": "https://digital-x-marketing.com/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Održavanje web stranice: sigurnost i cijena od 49 KM"
+      "Održavanje web stranice: sigurnost i cijena od 100 KM"
     ],
     "schema": 1
   },
@@ -240,15 +240,6 @@
     "schema": 0
   },
   {
-    "file": "./cinematic-kodent/index.html",
-    "title": "KODENT | Stomatološka ordinacija Podgorica",
-    "robots": "noindex, nofollow",
-    "h1": [
-      "Prostor zavaš osmijeh."
-    ],
-    "schema": 1
-  },
-  {
     "file": "./cinematic-kodent/_not-found/index.html",
     "title": "KODENT | Stomatološka ordinacija Podgorica404: This page could not be found.",
     "robots": "noindex",
@@ -256,6 +247,15 @@
       "404"
     ],
     "schema": 0
+  },
+  {
+    "file": "./cinematic-kodent/index.html",
+    "title": "KODENT | Stomatološka ordinacija Podgorica",
+    "robots": "noindex, nofollow",
+    "h1": [
+      "Prostor zavaš osmijeh."
+    ],
+    "schema": 1
   },
   {
     "file": "./cinematic-penthouse/index.html",
@@ -439,11 +439,11 @@
   },
   {
     "file": "./de/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Website-Wartung: Versicherungspolice von 49 KM monatlich Digital X",
+    "title": "Website-Wartung: Versicherungspolice von 100 KM monatlich Digital X",
     "canonical": "https://digital-x-marketing.com/de/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Website-Wartung: Versicherungspolice von 49 KM monatlich"
+      "Website-Wartung: Versicherungspolice von 100 KM monatlich"
     ],
     "schema": 1
   },
@@ -929,11 +929,11 @@
   },
   {
     "file": "./en/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Website maintenance: insurance policy of 49 KM monthly  Digital X",
+    "title": "Website maintenance: insurance policy of 100 KM monthly  Digital X",
     "canonical": "https://digital-x-marketing.com/en/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Website maintenance: insurance policy of 49 KM monthly"
+      "Website maintenance: insurance policy of 100 KM monthly"
     ],
     "schema": 1
   },
@@ -1805,7 +1805,7 @@
   },
   {
     "file": "./usluge/izrada-web-shopa/index.html",
-    "title": "Izrada web shopa u BiH: cijena i paketi | Digital X",
+    "title": "Izrada web shopa u BiH: online trgovina od 2.490 KM | Digital X",
     "canonical": "https://digital-x-marketing.com/usluge/izrada-web-shopa/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
@@ -1875,11 +1875,11 @@
   },
   {
     "file": "./usluge/web-dizajn/index.html",
-    "title": "Web dizajn Sarajevo i izrada web stranica | Digital X",
+    "title": "Web dizajn Sarajevo: UI/UX i cijene od 199 KM | Digital X",
     "canonical": "https://digital-x-marketing.com/usluge/web-dizajn/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Web dizajn Sarajevo: dizajn i izrada web stranica za firme u BiH"
+      "Web dizajn Sarajevo: dizajn koji posjetioca vodi do upita"
     ],
     "schema": 1
   },
