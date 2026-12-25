@@ -29,6 +29,7 @@
 
 ## 3. Specijalizovane stranice usluga, gradova, industrija i vodiča
 - **Blog** (https://digital-x-marketing.com/blog/): Mapa svih vodiča po temama i koracima.
+- **3D Studio** (https://digital-x-marketing.com/3d-proizvodi/): Isprobajte osam interaktivnih 3D prikaza proizvoda u pregledniku. Rastavite sat, otvorite kuhinju, promijenite boje i dodajte naziv svog brenda.
 - **Pojmovnik: SEO, AEO, GEO i AI** (https://digital-x-marketing.com/pojmovnik/): Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.
 - **Digitalni marketing za male firme: plan 90 dana** (https://digital-x-marketing.com/znanje/digitalni-marketing-za-male-firme/): Šta je digitalni marketing, koje kanale mala firma u BiH zaista treba i kako izgleda realan plan za prvih 90 dana — bez bacanja budžeta.
 - **Kako odabrati digitalnu agenciju: 9 pitanja** (https://digital-x-marketing.com/znanje/kako-odabrati-digitalnu-agenciju/): Praktična lista za izbor digitalne agencije u Sarajevu i BiH: šta pitati, koje odgovore tražiti i koji su znakovi da treba otići.
