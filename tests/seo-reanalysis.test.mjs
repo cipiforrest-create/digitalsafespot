@@ -69,7 +69,7 @@ test('Blog and guide pages use the homepage header: same menu, language switch, 
   for (const path of ['/blog/index.html', '/znanje/sta-je-seo-optimizacija/index.html', '/industrije/index.html']) {
     const html = read(path), header = html.match(/<header class="zn-header">[\s\S]*?<\/header>/)[0];
     assert.deepEqual([...header.matchAll(/class="nav-item" href="([^"]+)"/g)].map(m => m[1]),
-      ['/usluge/', '/cjenovnik/', '/projekti/', '/primjeri-web-stranica/', '/shop/', '/blog/', '/usluge/x-signal/', '/kontakt.html'], path);
+      ['/usluge/', '/cjenovnik/', '/projekti/', '/primjeri-web-stranica/', '/3d-proizvodi/', '/shop/', '/blog/', '/usluge/x-signal/', '/kontakt.html'], path);
     assert.match(header, /class="zn-lang"[\s\S]*>BS<[\s\S]*>EN<[\s\S]*>DE</, path);
     assert.doesNotMatch(header, />Znanje</, path);
   }

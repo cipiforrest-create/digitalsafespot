@@ -1,5 +1,15 @@
 [
   {
+    "file": "./3d-proizvodi/index.html",
+    "title": "3D Studio: interaktivni 3D prikazi proizvoda | Digital X",
+    "canonical": "https://digital-x-marketing.com/3d-proizvodi/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Istražite proizvode u 3D."
+    ],
+    "schema": 1
+  },
+  {
     "file": "./404.html",
     "title": "Stranica nije pronađena (404) | Digital X",
     "robots": "noindex,follow",
@@ -240,15 +250,6 @@
     "schema": 0
   },
   {
-    "file": "./cinematic-kodent/index.html",
-    "title": "KODENT | Stomatološka ordinacija Podgorica",
-    "robots": "noindex, nofollow",
-    "h1": [
-      "Prostor zavaš osmijeh."
-    ],
-    "schema": 1
-  },
-  {
     "file": "./cinematic-kodent/_not-found/index.html",
     "title": "KODENT | Stomatološka ordinacija Podgorica404: This page could not be found.",
     "robots": "noindex",
@@ -256,6 +257,15 @@
       "404"
     ],
     "schema": 0
+  },
+  {
+    "file": "./cinematic-kodent/index.html",
+    "title": "KODENT | Stomatološka ordinacija Podgorica",
+    "robots": "noindex, nofollow",
+    "h1": [
+      "Prostor zavaš osmijeh."
+    ],
+    "schema": 1
   },
   {
     "file": "./cinematic-penthouse/index.html",
@@ -1762,6 +1772,15 @@
       "Digital X tim: prakse za web inženjering, SEO/GEO/AEO i AI automatizaciju"
     ],
     "schema": 1
+  },
+  {
+    "file": "./tools/dx-studio/src/page.html",
+    "title": "",
+    "robots": "",
+    "h1": [
+      "Tempo 04"
+    ],
+    "schema": 0
   },
   {
     "file": "./uredjivacka-politika/index.html",
