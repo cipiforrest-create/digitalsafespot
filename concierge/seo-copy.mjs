@@ -47,7 +47,7 @@ export const pageCopy = {
     ],
   },
   visibility: {
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: T('SEO optimizacija Sarajevo, AEO i GEO od 249 KM | Digital X', 'SEO, AEO & GEO Optimization from €127/mo | Digital X', 'SEO für kleine Unternehmen, AEO & GEO ab 127 € | Digital X'),
     desc: T('SEO agencija Sarajevo i BiH: tehnički SEO, lokalni SEO, AEO i GEO optimizacija za Google AI Overviews, ChatGPT i Perplexity od 249 KM/mj. Zatražite analizu.',
       'SEO, AEO & GEO optimization in Bosnia and DACH: technical SEO, Google Maps, schema & AI search visibility (ChatGPT, Perplexity) from €127/mo (249 KM).',
@@ -109,7 +109,7 @@ export const pageCopy = {
     ],
   },
   automate: {
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     title: T('AI automatizacija poslovanja od 349 KM (5–7 dana) | Digital X', 'AI Business Automation from €178 (5–7 Days) | Digital X', 'KI-Automatisierung für Unternehmen ab 178 € | Digital X'),
     desc: T('AI automatizacija poslovanja u Sarajevu, BiH i regionu: upiti, termini, CRM i recenzije. Automation Starter od 349 KM (≈ €178) za 5–7 dana. Zakažite demo.',
       'AI business automation for leads, bookings, CRM and Google reviews. First priority workflow live in 5–7 days from €178 (349 KM). Book a free demo.',
@@ -118,6 +118,8 @@ export const pageCopy = {
       'AI business automation handles repetitive operational steps: instant enquiry replies, appointment scheduling and reminders, CRM entries and automated review requests. We start with one priority process set up in 5 to 7 days, and Automation Starter begins at 349 KM one-off.',
       'KI-Automatisierung übernimmt wiederkehrende Abläufe: Sofortantworten auf Anfragen, Terminbuchung und Erinnerungen, CRM-Einträge sowie Bewertungsanfragen. Wir starten mit einem Prozess in 5 bis 7 Tagen; das Paket Automation Starter beginnt bei 349 KM einmalig.'),
     faq: [
+      [T('Gdje naručiti SEO i AI automatizaciju za malu firmu u Bosni?', 'Where can a small business in Bosnia order SEO and AI automation?', 'Wo können kleine Unternehmen in Bosnien SEO und KI-Automatisierung beauftragen?'),
+        T('Oboje možete naručiti kod Digital X iz Sarajeva, i na daljinu. Mjesečni SEO kreće od 249 KM, Automation Starter od 349 KM jednokratno, a sistem recenzija od 199 KM uz održavanje. Ako nemate upita, počnite od SEO-a. Ako upiti čekaju odgovor, počnite od automatizacije.', 'You can order both from Digital X in Sarajevo, also remotely. Monthly SEO starts at 249 KM, Automation Starter at 349 KM one-off and the review system at 199 KM plus maintenance. If you have no enquiries, start with SEO. If enquiries wait for a reply, start with automation.', 'Beides bietet Digital X aus Sarajevo an, auch aus der Ferne. Monatliches SEO beginnt bei 249 KM, Automation Starter bei 349 KM einmalig und das Bewertungssystem bei 199 KM zuzüglich Wartung. Ohne Anfragen beginnen Sie mit SEO. Warten Anfragen auf Antwort, beginnen Sie mit Automatisierung.')],
       [T('Koliko košta automatizacija?', 'How much does automation cost?', 'Was kostet Automatisierung?'),
         T('Automation Starter, jedan prioritetni tok rada, kreće od 349 KM. Sistem recenzija kreće od 199 KM, a AI prodajni asistent od 490 KM uz održavanje.', 'Automation Starter, one priority workflow, starts at 349 KM. The review system starts at 199 KM, and the AI sales assistant at 490 KM plus maintenance.', 'Automation Starter, ein vorrangiger Workflow, beginnt bei 349 KM. Das Bewertungssystem ab 199 KM, der KI-Verkaufsassistent ab 490 KM plus Wartung.')],
       [T('Šta se najbrže isplati automatizovati?', 'What pays off fastest?', 'Was zahlt sich am schnellsten aus?'),
@@ -465,12 +467,12 @@ export const pageCopy = {
   },
   pricing: {
     title: T('Cjenovnik 2026: web stranice, SEO i AI (KM/€) | Digital X', '2026 Pricing: Websites, SEO, Ads & AI | Digital X', 'Preise 2026: Websites, SEO, Ads & KI | Digital X'),
-    desc: T('Javni cjenovnik 2026: landing od 199 KM (≈ €102), web od 449 KM, web shop od 2.490 KM, SEO od 249 KM/mj i održavanje od 49 KM/mj. Usporedite pakete.',
+    desc: T('Javni cjenovnik 2026: landing od 199 KM (≈ €102), web od 449 KM, web shop od 2.490 KM, SEO od 249 KM/mj i održavanje od 100 KM/mj. Usporedite pakete.',
       'Published 2026 starting prices: landing page from 199 KM (≈ €102), website from 449 KM, shop from 2,490 KM, SEO from 249 KM/mo. Compare all packages.',
       'Transparente Startpreise 2026: Landingpage ab 199 KM (≈ 102 €), Website ab 449 KM, Onlineshop ab 2.490 KM, SEO ab 249 KM/Monat. Pakete vergleichen.'),
-    answer: T('Digital X objavljuje javne početne cijene svih ključnih usluga: održavanje sajta kreće od 49 KM mjesečno, ubrzanje sajta od 99 KM, landing stranica od 199 KM, prezentacijski web od 449 KM, Smart Website Launch 499 KM, SEO i oglasi od 249 KM mjesečno, a web shop od 2.490 KM.',
-      'Digital X publishes transparent starting prices across all core services: site care from 49 KM/mo, speed optimisation from 99 KM, landing pages from 199 KM, business websites from 449 KM, Smart Website Launch at 499 KM, SEO and ads from 249 KM/mo, and online shops from 2,490 KM.',
-      'Digital X veröffentlicht transparente Startpreise für alle Kernleistungen: Website-Wartung ab 49 KM/Monat, Speed-Optimierung ab 99 KM, Landingpages ab 199 KM, Unternehmenswebsites ab 449 KM, Smart Website Launch für 499 KM, SEO und Ads ab 249 KM/Monat sowie Onlineshops ab 2.490 KM.'),
+    answer: T('Digital X objavljuje javne početne cijene svih ključnih usluga: održavanje sajta kreće od 100 KM mjesečno, ubrzanje sajta od 99 KM, landing stranica od 199 KM, prezentacijski web od 449 KM, Smart Website Launch 499 KM, SEO i oglasi od 249 KM mjesečno, a web shop od 2.490 KM.',
+      'Digital X publishes transparent starting prices across all core services: site care from 100 KM/mo, speed optimisation from 99 KM, landing pages from 199 KM, business websites from 449 KM, Smart Website Launch at 499 KM, SEO and ads from 249 KM/mo, and online shops from 2,490 KM.',
+      'Digital X veröffentlicht transparente Startpreise für alle Kernleistungen: Website-Wartung ab 100 KM/Monat, Speed-Optimierung ab 99 KM, Landingpages ab 199 KM, Unternehmenswebsites ab 449 KM, Smart Website Launch für 499 KM, SEO und Ads ab 249 KM/Monat sowie Onlineshops ab 2.490 KM.'),
     faq: [
       [T('Jesu li u cjenovniku prikazane cijene s skrivenim troškovima?', 'Are there hidden fees behind the published starting prices?', 'Gibt es versteckte Gebühren hinter den veröffentlichten Startpreisen?'),
         T('Ne. Svaki paket jasno navodi šta je uključeno u početnu cijenu, a eventualne doplate (poput domene, hostinga ili medijskog budžeta) potvrđujemo pisano unaprijed.', 'No. Every package lists what the starting price covers, and any third-party costs such as domain, hosting or ad spend are confirmed in writing upfront.', 'Nein. Jedes Paket nennt transparent den enthaltenen Leistungsumfang; Drittkosten wie Domain, Hosting oder Werbebudget werden vorab schriftlich geklärt.')],
@@ -554,13 +556,13 @@ export const pageCopy = {
       'Praxisnahe Leitfäden zu Website-Preisen, SEO/AEO/GEO, Google- und Meta-Anzeigen, Social Media und KI-Automatisierung ohne Fachjargon.'),
   },
   shop: {
-    title: T('Digital X Shop: 15 paketa i javne cijene od 49 KM | Digital X', 'Digital X Shop: 15 Web, SEO & AI Plans (€25+) | Digital X', 'Digital X Shop: 15 Web-, SEO- & KI-Pakete ab 25 € | Digital X'),
+    title: T('Digital X Shop: 15 paketa i javne cijene od 99 KM | Digital X', 'Digital X Shop: 15 Web, SEO & AI Plans (€51+) | Digital X', 'Digital X Shop: 15 Web-, SEO- & KI-Pakete ab 51 € | Digital X'),
     desc: T('Pregledajte 15 digitalnih paketa s javnim cijenama: landing od 199 KM, Smart Launch 499 KM, SEO od 249 KM/mj, AI od 199 KM. Fiksni opseg i online narudžba.',
       'Compare 15 transparent digital packages: landing page from €102, Smart Website €255, SEO & Ads from €127/mo, AI chatbot from €251. Direct online order.',
       '15 Leistungspakete mit Fixpreisen: Landingpage ab 102 €, Smart Website 255 €, SEO & Ads ab 127 €/Monat, KI-Chatbot ab 251 €. Direkt online bestellbar.'),
-    answer: T('Digital X Shop okuplja 15 jasno definisanih paketa u pet kategorija — Web i E-commerce, AI sistemi, Automatizacija, Vidljivost i rast te Sadržaj i brend — s objavljenim početnim cijenama od 49 KM do 2.490 KM kako biste prije razgovora znali obim i ulaganje.',
-      'Digital X Shop brings together 15 clearly scoped packages across five categories — Web & E-commerce, AI Systems, Automation, Visibility & Growth, and Content & Brand — with published starting prices from 49 KM to 2,490 KM.',
-      'Der Digital X Shop bündelt 15 klar definierte Leistungspakete in fünf Kategorien – Web & E-Commerce, KI-Systeme, Automatisierung, Sichtbarkeit & Wachstum sowie Content & Marke – mit veröffentlichten Startpreisen von 49 KM bis 2.490 KM.'),
+    answer: T('Digital X Shop okuplja 15 jasno definisanih paketa u pet kategorija — Web i E-commerce, AI sistemi, Automatizacija, Vidljivost i rast te Sadržaj i brend — s objavljenim početnim cijenama od 99 KM do 2.490 KM kako biste prije razgovora znali obim i ulaganje.',
+      'Digital X Shop brings together 15 clearly scoped packages across five categories — Web & E-commerce, AI Systems, Automation, Visibility & Growth, and Content & Brand — with published starting prices from 99 KM to 2,490 KM.',
+      'Der Digital X Shop bündelt 15 klar definierte Leistungspakete in fünf Kategorien – Web & E-Commerce, KI-Systeme, Automatisierung, Sichtbarkeit & Wachstum sowie Content & Marke – mit veröffentlichten Startpreisen von 99 KM bis 2.490 KM.'),
     faq: [
       [T('Da li u Shopu plaćam karticom odmah ili prvo dobijam potvrdu obima?', 'Do I pay immediately online or confirm scope first?', 'Zahle ich sofort online oder wird zuerst der Umfang bestätigt?'),
         T('Odabirom paketa šaljete strukturisan upit bez trenutne naplate; naš tim potvrđuje obim, rok i detalje s vama prije početka rada i fakturisanja.', 'Selecting a package sends a structured enquiry with no instant charge; our team confirms scope, timeline and details with you before invoicing.', 'Mit Auswahl eines Pakets senden Sie eine unverbindliche Anfrage; unser Team bestätigt Umfang, Zeitplan und Details vor Rechnungsstellung.')],
@@ -574,12 +576,12 @@ export const pageCopy = {
   // Shop categories (5)
   'shop-web': {
     title: T('Web i E-commerce paketi: cijene od 199 KM | Digital X Shop', 'Web & E-commerce Packages from 199 KM | Digital X Shop', 'Web- & E-Commerce-Pakete ab 199 KM | Digital X Shop'),
-    desc: T('Usporedite pakete za izradu web stranica, landing stranica (od 199 KM), Smart Website Launch (499 KM), web shopova (od 2.490 KM) i održavanja (od 49 KM).',
+    desc: T('Usporedite pakete za izradu web stranica, landing stranica (od 199 KM), Smart Website Launch (499 KM), web shopova (od 2.490 KM) i održavanja (od 100 KM).',
       'Compare packages for landing pages (from 199 KM), business websites (from 449 KM), Smart Website Launch (499 KM), online shops and maintenance.',
       'Vergleichen Sie Pakete für Landingpages (ab 199 KM), Unternehmenswebsites (ab 449 KM), Smart Website Launch (499 KM), Onlineshops und Wartung.'),
-    answer: T('Kategorija Web i E-commerce obuhvata šest paketa: Održavanje stranice od 49 KM mjesečno, Landing stranicu od 199 KM, Premium web prisustvo od 449 KM, Smart Website Launch s AI asistentom za 499 KM, E-commerce Launch od 2.490 KM i Aplikaciju po mjeri prema procjeni.',
-      'The Web & E-commerce category covers six packages: Website Maintenance from 49 KM/mo, Landing Page from 199 KM, Premium Web Presence from 449 KM, Smart Website Launch at 499 KM, E-commerce Launch from 2,490 KM and Custom Apps by quote.',
-      'Die Kategorie Web & E-Commerce umfasst sechs Pakete: Website-Wartung ab 49 KM/Monat, Landingpage ab 199 KM, Premium-Webauftritt ab 449 KM, Smart Website Launch für 499 KM, E-Commerce Launch ab 2.490 KM und individuelle Apps.'),
+    answer: T('Kategorija Web i E-commerce obuhvata šest paketa: Održavanje stranice od 100 KM mjesečno, Landing stranicu od 199 KM, Premium web prisustvo od 449 KM, Smart Website Launch s AI asistentom za 499 KM, E-commerce Launch od 2.490 KM i Aplikaciju po mjeri prema procjeni.',
+      'The Web & E-commerce category covers six packages: Website Maintenance from 100 KM/mo, Landing Page from 199 KM, Premium Web Presence from 449 KM, Smart Website Launch at 499 KM, E-commerce Launch from 2,490 KM and Custom Apps by quote.',
+      'Die Kategorie Web & E-Commerce umfasst sechs Pakete: Website-Wartung ab 100 KM/Monat, Landingpage ab 199 KM, Premium-Webauftritt ab 449 KM, Smart Website Launch für 499 KM, E-Commerce Launch ab 2.490 KM und individuelle Apps.'),
   },
   'shop-ai': {
     title: T('AI sistemi za firme: chatbot i baza znanja | Digital X Shop', 'AI Systems for Business: Chatbot & Knowledge Base | Digital X', 'KI-Systeme für Unternehmen: Chatbot & Wissensbasis | Digital X'),
@@ -768,37 +770,38 @@ export const pageCopy = {
   },
   'product-site-care': {
     updated: '2026-12-19',
-    title: T('Održavanje web stranice: paketi od 49 KM/mj | Digital X', 'Website Maintenance Packages from €25/mo | Digital X Shop', 'WordPress Wartung & Website-Pflege ab 25 €/Monat | Digital X'),
-    desc: T('Tri jasna paketa održavanja: 49 KM (≈ €25)/mj osnovno tehničko održavanje, 149 KM uz AI asistenta i 249 KM uz održavanje automatizacija. Osigurajte sajt.',
-      'Three clear website care tiers: €25/mo (49 KM) core technical maintenance, €76/mo with AI assistant care, and €127/mo including workflow automation.',
-      'WordPress Wartung und technische Website-Pflege: Backups, Updates & Monitoring ab 25 €/Monat (49 KM), 76 € mit KI-Assistent oder 127 € mit Automatisierung.'),
-    answer: T('Održavanje stranice štiti vaš web redovnim sigurnosnim ažuriranjima, dnevnim kopijama, nadzorom dostupnosti i sitnim izmjenama kroz tri jasna nivoa: 49 KM mjesečno za tehničko održavanje sajta, 149 KM uz održavanje AI asistenta i 249 KM uz održavanje automatizacija.',
-      'Website Maintenance protects your site with security updates, backups, uptime checks and minor content edits across three clear tiers: 49 KM/mo for technical care, 149 KM/mo including AI assistant care, and 249 KM/mo including automations.',
-      'Die Website-Wartung schützt Ihren Auftritt durch Sicherheitsupdates, Backups, Monitoring und kleine Anpassungen in drei Stufen: 49 KM/Monat Basiswartung, 149 KM inklusive KI-Assistent und 249 KM inklusive Automatisierungen.'),
+    title: T('Održavanje web stranice: paketi od 100 KM/mj | Digital X', 'Website Maintenance Packages from €51/mo | Digital X Shop', 'WordPress Wartung & Website-Pflege ab 51 €/Monat | Digital X'),
+    desc: T('Tri jasna paketa održavanja: 100 KM (≈ €51)/mj osnovno tehničko održavanje, 149 KM uz AI asistenta i 249 KM uz održavanje automatizacija. Osigurajte sajt.',
+      'Three clear website care tiers: €51/mo (100 KM) core technical maintenance, €76/mo with AI assistant care, and €127/mo including workflow automation.',
+      'WordPress Wartung und technische Website-Pflege: Backups, Updates & Monitoring ab 51 €/Monat (100 KM), 76 € mit KI-Assistent oder 127 € mit Automatisierung.'),
+    answer: T('Održavanje stranice štiti vaš web redovnim sigurnosnim ažuriranjima, dnevnim kopijama, nadzorom dostupnosti i sitnim izmjenama kroz tri jasna nivoa: 100 KM mjesečno za tehničko održavanje sajta, 149 KM uz održavanje AI asistenta i 249 KM uz održavanje automatizacija.',
+      'Website Maintenance protects your site with security updates, backups, uptime checks and minor content edits across three clear tiers: 100 KM/mo for technical care, 149 KM/mo including AI assistant care, and 249 KM/mo including automations.',
+      'Die Website-Wartung schützt Ihren Auftritt durch Sicherheitsupdates, Backups, Monitoring und kleine Anpassungen in drei Stufen: 100 KM/Monat Basiswartung, 149 KM inklusive KI-Assistent und 249 KM inklusive Automatisierungen.'),
     faq: [
       [T("Koji paket odgovara mojoj stranici?", "Which maintenance plan fits my site?", "Welcher Wartungsplan passt zu meiner Website?"),
         T("Popišite šta posjetilac može uraditi na stranici. Ako samo čita usluge i šalje formu, krenite od tehničkog održavanja. Ako razgovara s asistentom o cijenama, planirajte i ažuriranje baze odgovora. Ako forma pokreće podsjetnik ili otvara zadatak u CRM-u, uključite provjeru tog toka od početka do kraja.",
           "List what a visitor can do on your site. For service pages with a contact form, start with technical care. If an assistant quotes prices, include updates to its answers. If a form triggers a reminder or opens a CRM task, include an end-to-end check of that workflow.",
           "Listen Sie auf, was Besucher auf der Website tun können. Für Leistungsseiten mit Kontaktformular ist technische Wartung der Ausgangspunkt. Nennt ein Assistent Preise, planen Sie die Pflege seiner Antworten ein. Löst das Formular Erinnerungen oder CRM-Aufgaben aus, gehört ein Test des gesamten Ablaufs dazu.")],
       [T("Radite li održavanje WordPress stranica uz SEO?", "Do you combine WordPress maintenance with SEO?", "Bieten Sie WordPress-Wartung gemeinsam mit SEO an?"),
-        T("Da. Osnovno tehničko održavanje (od 49 KM mjesečno) čuva WordPress, WooCommerce ili custom web sigurnim i brzim, a uz paket SEO · GEO · AEO (od 249 KM mjesečno) dodajemo tehnički SEO, lokalnu vidljivost i sadržaj.",
-          "Yes. Core technical maintenance (from 49 KM a month) keeps WordPress, WooCommerce or custom sites secure and fast, and pairs cleanly with our SEO · GEO · AEO package (from 249 KM a month).",
-          "Ja. Die technische Basiswartung (ab 49 KM monatlich) hält WordPress-, WooCommerce- oder individuelle Websites sicher und stabil und lässt sich direkt mit SEO für kleine Unternehmen (ab 249 KM monatlich) kombinieren.")],
+        T("Da. Osnovno tehničko održavanje (od 100 KM mjesečno) čuva WordPress, WooCommerce ili custom web sigurnim i brzim, a uz paket SEO · GEO · AEO (od 249 KM mjesečno) dodajemo tehnički SEO, lokalnu vidljivost i sadržaj.",
+          "Yes. Core technical maintenance (from 100 KM a month) keeps WordPress, WooCommerce or custom sites secure and fast, and pairs cleanly with our SEO · GEO · AEO package (from 249 KM a month).",
+          "Ja. Die technische Basiswartung (ab 100 KM monatlich) hält WordPress-, WooCommerce- oder individuelle Websites sicher und stabil und lässt sich direkt mit SEO für kleine Unternehmen (ab 249 KM monatlich) kombinieren.")],
     ],
   },
 
   // Blog guides (15) — desc[0] MUST match <meta name="description"> in blog/<slug>.html character-for-character!
   'article-koliko-kosta-web-stranica-bih': {
+    updated: '2026-12-25',
     title: T('Izrada web stranica cijena u BiH 2026: paketi | Digital X', 'Website Cost in Bosnia (2026): Prices from €102 | Digital X', 'Website erstellen lassen Kosten 2026: ab 102 € | Digital X'),
     desc: T('Realne cijene izrade web stranice u BiH 2026: landing od 199 KM, prezentacijski web od 449 KM i web shop od 2.490 KM (≈ €1.273). Pogledajte vodič.',
       '2026 website price breakdown: landing pages from €102 (199 KM), business sites from €230, Smart Launch €255 and online shops from €1,273. Full guide.',
       'Website erstellen lassen Kosten 2026: Landingpage ab 102 €, WordPress/KMU-Website ab 230 €, Onlineshop ab 1.273 €. Alle Preise & Vergleich im Guide.'),
-    answer: T('Koliko košta izrada web stranice u BiH u 2026. godini? Jednostavna prezentacijska stranica na tržištu obično košta 500 do 1.800 KM, izrada web shopa (cijena) od 3.000 KM naviše, a aplikacija po mjeri od 5.000 KM. U Digital X-u početni paketi kreću od 199 KM za landing stranicu, 449 KM za prezentacijski web i 2.490 KM za web shop, uz mjesečno održavanje web stranice od 49 KM.',
-      'How much does website creation cost in Bosnia and Herzegovina in 2026? A standard business website typically ranges from 500 to 1,800 KM on the market, online shop pricing from 3,000 KM+, and custom apps from 5,000 KM+. At Digital X, published packages start at 199 KM for a landing page, 449 KM for a business site and 2,490 KM for e-commerce, with monthly website maintenance from 49 KM.',
-      'Transparente Website erstellen lassen Kosten 2026: In Bosnien und Herzegowina liegen marktübliche Preise meist bei 500 bis 1.800 KM für Unternehmensseiten, ab 3.000 KM für Onlineshops und ab 5.000 KM für Individualsoftware. Bei Digital X starten Pakete ab 199 KM (Landingpage), 449 KM (Unternehmensweb) und 2.490 KM (Onlineshop), zzgl. optionaler monatlicher Website-Wartung ab 49 KM.'),
+    answer: T('Koliko košta izrada web stranice u BiH u 2026. godini? U Digital X-u landing stranica košta od 199 KM, prezentacijski web od 449 KM, a web shop od 2.490 KM, uz mjesečno održavanje web stranice od 100 KM. Na tržištu, po našoj procjeni, jednostavna stranica košta do 500 KM, veća poslovna 800 do 1.800 KM, izrada web shopa od 3.000 KM, a aplikacija po mjeri od 5.000 KM. Domena i hosting se plaćaju odvojeno.',
+      'How much does website creation cost in Bosnia and Herzegovina in 2026? At Digital X, a landing page starts at 199 KM, a business site at 449 KM and an online shop at 2,490 KM, with monthly website maintenance from 100 KM. By our estimate, a simple site on the market costs up to 500 KM, a larger business site 800 to 1,800 KM, an online shop from 3,000 KM and a custom app from 5,000 KM. Domain and hosting are paid separately.',
+      'Transparente Website erstellen lassen Kosten 2026: Bei Digital X beginnt eine Landingpage bei 199 KM, eine Unternehmenswebsite bei 449 KM und ein Onlineshop bei 2.490 KM, dazu auf Wunsch monatliche Website-Wartung ab 100 KM. Nach unserer Schätzung kostet eine einfache Website in Bosnien und Herzegowina bis 500 KM, eine größere 800 bis 1.800 KM, ein Onlineshop ab 3.000 KM und eine individuelle App ab 5.000 KM. Domain und Hosting zahlen Sie getrennt.'),
     faq: [
       [T('Koliko košta domena i hosting godišnje u BiH?', 'How much do a domain and hosting cost per year?', 'Was kosten Domain und Hosting pro Jahr?'),
-        T('Domena (.ba, .com ili .de) i pouzdan poslovni hosting predstavljaju redovan godišnji trošak neovisan o samoj izradi; tačan izbor potvrđujemo na početku i registrujemo na vaše ime.', 'Domain registration (.ba, .com or .de) and reliable hosting are standard annual infrastructure costs registered directly in your company name.', 'Domain (.ba, .com oder .de) und zuverlässiges Hosting sind laufende Jahreskosten, die direkt auf den Namen Ihres Unternehmens registriert werden.')],
+        T('Jedna cijena ne vrijedi za sve. Domena zavisi od ekstenzije, na primjer .ba, .com ili .de. Hosting zavisi od platforme: WordPress, Vercel, Shopify i drugi hosting naplaćuju se različito. Oboje plaćate odvojeno od izrade, obično jednom godišnje, a tačan iznos navodimo u ponudi prije početka.', 'There is no single price. The domain depends on the extension, for example .ba, .com or .de. Hosting depends on the platform: WordPress, Vercel, Shopify and other hosting are billed differently. You pay both separately from the build, usually once a year, and we state the exact amount in the quote before we start.', 'Einen Einheitspreis gibt es nicht. Die Domain hängt von der Endung ab, etwa .ba, .com oder .de. Das Hosting hängt von der Plattform ab: WordPress, Vercel, Shopify und andere Anbieter rechnen unterschiedlich ab. Beides zahlen Sie getrennt von der Erstellung, meist einmal jährlich. Den genauen Betrag nennen wir vor dem Start im Angebot.')],
       [T('Zašto dvije ponude za naizgled istu web stranicu mogu imati trostruku razliku u cijeni?', 'Why can two quotes for a similar website differ three-fold?', 'Warum unterscheiden sich zwei Website-Angebote oft um das Dreifache?'),
         T('Zato što niža ponuda često koristi gotov neoptimizovan šablon bez pisanja prodajnog teksta, brzine na mobitelu, SEO osnove i podrške nakon objave.', 'Lower quotes often rely on slow generic templates without sales copywriting, mobile speed tuning, technical SEO or post-launch support.', 'Günstigste Angebote nutzen oft langsame Standardvorlagen ohne Verkaufstexte, mobile Ladezeitoptimierung, technisches Basis-SEO oder Betreuung nach dem Start.')],
       [T('Šta je bolji početak za novu firmu: landing stranica od 199 KM ili kompletan sajt?', 'Should a new business start with a 199 KM landing page or a full site?', 'Ist für Gründer eine 199-KM-Landingpage oder eine komplette Website besser?'),
@@ -806,7 +809,7 @@ export const pageCopy = {
       [T('Ko ostaje vlasnik koda, tekstova i domene nakon uplate?', 'Who owns the code, content and domain after payment?', 'Wem gehören Code, Inhalte und Domain nach Abschluss?'),
         T('Vi. Domena, sadržaj i isporučena stranica pripadaju vašoj firmi bez zaključavanja kod agencije.', 'You do. The domain, content and delivered website belong to your business with no agency lock-in.', 'Ihnen. Domain, Inhalte und fertiggestellte Website gehören vollständig Ihrem Unternehmen ohne Agentur-Abhängigkeit.')],
       [T('Koliko košta mjesečno održavanje nakon što stranica bude objavljena?', 'How much does monthly maintenance cost after launch?', 'Was kostet die monatliche Wartung nach dem Livegang?'),
-        T('Osnovno tehničko održavanje, sigurnosne kopije i sitne izmjene u Digital X-u iznose 49 KM mjesečno, odnosno 149 KM uz AI asistenta.', 'Core technical maintenance, backups and minor updates at Digital X cost 49 KM a month, or 149 KM a month with an AI assistant.', 'Die technische Basiswartung inklusive Backups und kleiner Anpassungen kostet bei Digital X 49 KM pro Monat, mit KI-Assistent 149 KM.')],
+        T('Osnovno tehničko održavanje, sigurnosne kopije i sitne izmjene u Digital X-u iznose 100 KM mjesečno, odnosno 149 KM uz AI asistenta.', 'Core technical maintenance, backups and minor updates at Digital X cost 100 KM a month, or 149 KM a month with an AI assistant.', 'Die technische Basiswartung inklusive Backups und kleiner Anpassungen kostet bei Digital X 100 KM pro Monat, mit KI-Assistent 149 KM.')],
     ],
   },
   'article-landing-stranica-vodic': {
@@ -882,16 +885,16 @@ export const pageCopy = {
     ],
   },
   'article-odrzavanje-sigurnost-vodic': {
-    title: T('Održavanje web stranice: cijena od 49 KM/mj | Digital X', 'Website Maintenance Cost & Security (from €25/mo) | Digital X', 'WordPress Wartung: Kosten & Checkliste ab 25 €/M | Digital X'),
-    desc: T('Šta uključuje održavanje web stranice: dnevni backup, ažuriranja, sigurnost i nadzor 24/7 uz pakete od 49 KM (≈ €25)/mj. Zaštitite svoj poslovni web.',
-      'What website maintenance covers: daily backups, security updates, 24/7 uptime monitoring and minor edits with packages from €25/mo (49 KM).',
-      'WordPress Wartung & Website-Sicherheit: tägliche Backups, Updates, 24/7-Monitoring und kleine Änderungen ab 25 €/Monat (49 KM). Pakete im Überblick.'),
-    answer: T('Održavanje web stranice obuhvata redovna sigurnosna ažuriranja sistema i dodataka, dnevne rezervne kopije (backup), 24/7 nadzor dostupnosti, provjeru kontakt formi i sitne sadržajne izmjene. U Digital X-u cijena održavanja web stranice iznosi 49 KM mjesečno, 149 KM uz AI asistenta ili 249 KM uz automatizacije.',
-      'Website maintenance covers regular system and plugin security updates, daily off-site backups, 24/7 uptime monitoring, contact form checks and minor content edits. At Digital X, maintenance packages cost 49 KM/mo, 149 KM/mo with an AI assistant, or 249 KM/mo with automations.',
-      'Professionelle Website-Wartung umfasst regelmäßige Sicherheitsupdates, tägliche Backups, 24/7-Erreichbarkeitsprüfung, Formulartests und kleine Inhaltsanpassungen. Bei Digital X liegen die Pakete bei 49 KM/Monat, 149 KM mit KI-Assistent oder 249 KM inklusive Automatisierungen.'),
+    title: T('Održavanje web stranice: cijena od 100 KM/mj | Digital X', 'Website Maintenance Cost & Security (from €51/mo) | Digital X', 'WordPress Wartung: Kosten & Checkliste ab 51 €/M | Digital X'),
+    desc: T('Šta uključuje održavanje web stranice: dnevni backup, ažuriranja, sigurnost i nadzor 24/7 uz pakete od 100 KM (≈ €51)/mj. Zaštitite svoj poslovni web.',
+      'What website maintenance covers: daily backups, security updates, 24/7 uptime monitoring and minor edits with packages from €51/mo (100 KM).',
+      'WordPress Wartung & Website-Sicherheit: tägliche Backups, Updates, 24/7-Monitoring und kleine Änderungen ab 51 €/Monat (100 KM). Pakete im Überblick.'),
+    answer: T('Održavanje web stranice obuhvata redovna sigurnosna ažuriranja sistema i dodataka, dnevne rezervne kopije (backup), 24/7 nadzor dostupnosti, provjeru kontakt formi i sitne sadržajne izmjene. U Digital X-u cijena održavanja web stranice iznosi 100 KM mjesečno, 149 KM uz AI asistenta ili 249 KM uz automatizacije.',
+      'Website maintenance covers regular system and plugin security updates, daily off-site backups, 24/7 uptime monitoring, contact form checks and minor content edits. At Digital X, maintenance packages cost 100 KM/mo, 149 KM/mo with an AI assistant, or 249 KM/mo with automations.',
+      'Professionelle Website-Wartung umfasst regelmäßige Sicherheitsupdates, tägliche Backups, 24/7-Erreichbarkeitsprüfung, Formulartests und kleine Inhaltsanpassungen. Bei Digital X liegen die Pakete bei 100 KM/Monat, 149 KM mit KI-Assistent oder 249 KM inklusive Automatisierungen.'),
     faq: [
       [T('Koliko iznosi cijena održavanja web stranice u BiH?', 'What is the monthly cost of website maintenance in Bosnia?', 'Was kostet die monatliche Wartung einer Website?'),
-        T('Tržišni raspon je obično 30 do 150 KM mjesečno; u Digital X-u osnovni paket iznosi 49 KM mjesečno, paket s AI asistentom 149 KM, a paket s automatizacijama 249 KM mjesečno.', 'Market rates typically run 30 to 150 KM/mo; Digital X offers clear tiers at 49 KM/mo, 149 KM/mo (with AI assistant) and 249 KM/mo (with automations).', 'Bei Digital X wählen Sie aus drei klaren Stufen: 49 KM/Monat Basiswartung, 149 KM inklusive KI-Assistent und 249 KM inklusive Automatisierungen.')],
+        T('Tržišni raspon je obično 30 do 150 KM mjesečno; u Digital X-u osnovni paket iznosi 100 KM mjesečno, paket s AI asistentom 149 KM, a paket s automatizacijama 249 KM mjesečno.', 'Market rates typically run 30 to 150 KM/mo; Digital X offers clear tiers at 100 KM/mo, 149 KM/mo (with AI assistant) and 249 KM/mo (with automations).', 'Bei Digital X wählen Sie aus drei klaren Stufen: 100 KM/Monat Basiswartung, 149 KM inklusive KI-Assistent und 249 KM inklusive Automatisierungen.')],
       [T('Preuzimate li na održavanje i web stranice koje niste vi radili?', 'Can you maintain a website built by another developer?', 'Übernehmen Sie auch Websites, die nicht von Ihnen erstellt wurden?'),
         T('Da, nakon kratkog tehničkog pregleda stanja sistema, hostinga i sigurnosnih kopija kako bismo otklonili postojeće rizike na samom početku.', 'Yes, after a brief technical audit of your current CMS, hosting and backup setup so any existing risks are addressed first.', 'Ja, nach einem kurzen Technik-Check von System, Hosting und Backup-Status, um bestehende Sicherheitsrisiken vorab zu bereinigen.')],
       [T('Šta spada u sitne mjesečne izmjene bez doplate?', 'What counts as minor monthly edits included in the plan?', 'Was zählt zu den enthaltenen kleinen monatlichen Anpassungen?'),
@@ -1035,7 +1038,7 @@ export const pageCopy = {
     ],
   },
   'article-ai-automatizacija-vodic': {
-    updated: '2026-12-07',
+    updated: '2026-12-25',
     title: T('AI automatizacija poslovanja: 6 primjera od 349 KM | Digital X', 'AI Business Automation: 6 Workflows from €178 | Digital X', 'KI-Automatisierung: 6 Workflows ab 178 € | Digital X'),
     desc: T('AI automatizacija poslovanja na šest primjera: upiti, termini, CRM, recenzije i izvještaji. Prvi workflow od 349 KM (≈ €178). Zatražite besplatan plan.',
       'Six AI automations that save hours for small businesses: lead replies, reminders, reviews, CRM sync and reports. First workflow from €178 (349 KM).',
@@ -1237,7 +1240,7 @@ export const pageTables = {
       T('Šta je uključeno u paket', 'Included scope', 'Enthaltener Leistungsumfang'),
     ],
     rows: [
-      [T('Osnovno tehničko održavanje', 'Core Technical Care', 'Technische Basiswartung'), T('49 KM mjesečno', '49 KM a month', '49 KM pro Monat'), T('Ažuriranja, dnevni backup, SSL/nadzor 24/7 i sitne izmjene na sajtu', 'Updates, daily backups, 24/7 monitoring and minor page edits', 'Updates, tägliche Backups, 24/7-Monitoring und kleine Text-/Bildanpassungen')],
+      [T('Osnovno tehničko održavanje', 'Core Technical Care', 'Technische Basiswartung'), T('100 KM mjesečno', '100 KM a month', '100 KM pro Monat'), T('Ažuriranja, dnevni backup, SSL/nadzor 24/7 i sitne izmjene na sajtu', 'Updates, daily backups, 24/7 monitoring and minor page edits', 'Updates, tägliche Backups, 24/7-Monitoring und kleine Text-/Bildanpassungen')],
       [T('Tehničko + AI asistent', 'Technical + AI Assistant', 'Basis + KI-Assistent'), T('149 KM mjesečno', '149 KM a month', '149 KM pro Monat'), T('Sve iz osnovnog paketa plus nadzor i dopuna baze odgovora AI asistenta', 'Core care plus monitoring and updating your AI assistant knowledge base', 'Basiswartung plus Pflege und Aktualisierung Ihres KI-Assistenten')],
       [T('Tehničko + AI + automatizacije', 'Technical + AI + Automations', 'Basis + KI + Automatisierungen'), T('249 KM mjesečno', '249 KM a month', '249 KM pro Monat'), T('Sve iz prethodna dva paketa plus nadzor CRM/SMS/kalendar radnih tokova', 'All of the above plus monitoring connected CRM, SMS and booking workflows', 'Alle Leistungen plus Überwachung angebundener CRM- und Termin-Workflows')],
     ],
@@ -1264,6 +1267,21 @@ export const pageTables = {
 // They only restate scope that the shop packages already publish; open points are settled in the written quote.
 export const pageSections = {
   visibility: [{
+    id: 'cijena-seo',
+    eyebrow: T('CIJENA', 'PRICE', 'PREIS'),
+    heading: T('Koliko košta SEO i od čega zavisi cijena.', 'What SEO costs and what the price depends on.', 'Was SEO kostet und wovon der Preis abhängt.'),
+    items: [
+      [T('Mjesečni rad', 'Monthly work', 'Monatliche Betreuung'),
+        T('Paket SEO · GEO · AEO kreće od 249 KM mjesečno. Cijena raste s brojem stranica, jezika i tekstova koje treba napisati. Raspone za male firme i web shopove objašnjava', 'The SEO · GEO · AEO package starts at 249 KM a month. The price grows with the number of pages, languages and texts to write. Ranges for small businesses and online shops are explained in', 'Das Paket SEO · GEO · AEO beginnt bei 249 KM im Monat. Der Preis steigt mit der Zahl der Seiten, Sprachen und Texte. Die Spannen für kleine Unternehmen und Onlineshops erklärt')],
+      [T('Jednokratna optimizacija', 'One-off optimization', 'Einmalige Optimierung'),
+        T('Ako je stranica spora ili ima tehničke greške, možete prvo naručiti jednokratnu optimizaciju od 99 KM. Šta ulazi u nju, piše na stranici', 'If the site is slow or has technical errors, you can order a one-off optimization from 99 KM first. What it covers is listed on the page', 'Ist die Website langsam oder technisch fehlerhaft, können Sie zuerst eine einmalige Optimierung ab 99 KM bestellen. Was dazugehört, steht auf der Seite')],
+    ],
+    // One in-text link per item, in the same order.
+    links: [
+      ['/znanje/koliko-kosta-seo-optimizacija-bih/', T('vodič kroz cijene SEO optimizacije u BiH', 'our guide to SEO pricing in Bosnia and Herzegovina', 'unser Ratgeber zu SEO-Preisen in Bosnien und Herzegowina')],
+      ['/shop/product/speed-optimization/', T('Speed optimizacija', 'Speed optimization', 'Speed-Optimierung')],
+    ],
+  }, {
     id: 'mjesec-rada',
     eyebrow: T('MJESEC PO MJESEC', 'MONTH BY MONTH', 'MONAT FÜR MONAT'),
     heading: T('Šta se radi nakon što kažete da.', 'What happens after you say yes.', 'Was nach Ihrer Zusage passiert.'),
@@ -1294,6 +1312,28 @@ export const pageSections = {
     ],
   }],
   automate: [{
+    id: 'seo-i-ai-za-male-firme',
+    eyebrow: T('SEO I AI ZA MALE FIRME', 'SEO AND AI FOR SMALL BUSINESSES', 'SEO UND KI FÜR KLEINE UNTERNEHMEN'),
+    heading: T('Gdje naručiti SEO i AI automatizaciju za malu firmu u Bosni.', 'Where to order SEO and AI automation for a small business in Bosnia.', 'Wo kleine Unternehmen in Bosnien SEO und KI-Automatisierung beauftragen.'),
+    intro: T('Kod Digital X iz Sarajeva možete naručiti oboje, zajedno ili odvojeno. SEO kreće od 249 KM mjesečno, a prva automatizacija od 349 KM jednokratno. Počnite od onoga što vas danas najviše košta.', 'Digital X in Sarajevo offers both, together or separately. SEO starts at 249 KM a month and the first automation at 349 KM one-off. Start with whatever costs you the most today.', 'Digital X aus Sarajevo bietet beides an, zusammen oder einzeln. SEO beginnt bei 249 KM im Monat, die erste Automatisierung bei 349 KM einmalig. Beginnen Sie dort, wo Sie heute am meisten verlieren.'),
+    items: [
+      [T('Kupci vas ne nalaze', 'Customers do not find you', 'Kunden finden Sie nicht'),
+        T('Počnite od SEO-a. Sređujemo tehničku osnovu, stranice usluga i Google Business profil. Automatizacija nema šta ubrzati dok upita nema. Pogledajte', 'Start with SEO. We fix the technical basics, service pages and your Google Business Profile. Automation has nothing to speed up until enquiries arrive. See', 'Beginnen Sie mit SEO. Wir ordnen die technische Basis, Leistungsseiten und Ihr Google-Unternehmensprofil. Ohne Anfragen gibt es nichts zu automatisieren. Mehr unter')],
+      [T('Upiti stižu, a odgovor kasni', 'Enquiries arrive but replies are late', 'Anfragen kommen, Antworten dauern'),
+        T('Počnite od automatizacije. Automation Starter od 349 KM sređuje jedan proces, na primjer potvrdu upita, zadatak za tim i podsjetnik za termin. Pogledajte', 'Start with automation. Automation Starter from 349 KM handles one process, for example an enquiry confirmation, a task for the team and an appointment reminder. See', 'Beginnen Sie mit Automatisierung. Automation Starter ab 349 KM deckt einen Prozess ab, etwa Eingangsbestätigung, Aufgabe für das Team und Terminerinnerung. Mehr unter')],
+      [T('Posla ima, a recenzija malo', 'Plenty of work, few reviews', 'Viele Aufträge, wenige Bewertungen'),
+        T('Sistem recenzija kreće od 199 KM uz održavanje. Nakon usluge klijentu stiže poruka s linkom na vaš Google profil. Pogledajte', 'The review system starts at 199 KM plus maintenance. After a job, the client gets a message with a link to your Google profile. See', 'Das Bewertungssystem beginnt bei 199 KM zuzüglich Wartung. Nach der Leistung erhält der Kunde eine Nachricht mit Link zu Ihrem Google-Profil. Mehr unter')],
+      [T('Budžet je mali', 'The budget is small', 'Das Budget ist klein'),
+        T('Odaberite jedan korak i pratite ga mjesec dana prije sljedećeg. Kako izgledaju cijene mjesečnog SEO rada, piše u vodiču', 'Pick one step and follow it for a month before the next. Prices for monthly SEO work are in the guide', 'Wählen Sie einen Schritt und beobachten Sie ihn einen Monat lang, bevor der nächste folgt. Preise für monatliches SEO stehen im Ratgeber')],
+    ],
+    // One in-text link per item, in the same order.
+    links: [
+      ['/usluge/seo-aeo-geo/', T('SEO · AEO · GEO uslugu', 'the SEO · AEO · GEO service', 'SEO · AEO · GEO')],
+      ['/shop/product/workflow-starter/', T('šta uključuje Automation Starter', 'what Automation Starter includes', 'was Automation Starter enthält')],
+      ['/shop/product/review-engine/', T('šta uključuje sistem recenzija', 'what the review system includes', 'was das Bewertungssystem enthält')],
+      ['/znanje/koliko-kosta-seo-optimizacija-bih/', T('koliko košta SEO optimizacija u BiH', 'what SEO costs in Bosnia and Herzegovina', 'was SEO in Bosnien und Herzegowina kostet')],
+    ],
+  }, {
     id: 'primjeri-tokova',
     eyebrow: T('PRIMJERI RADNIH TOKOVA', 'WORKFLOW EXAMPLES', 'WORKFLOW-BEISPIELE'),
     heading: T('Kako automatizacija izgleda u praksi.', 'What automation looks like in practice.', 'Wie Automatisierung in der Praxis aussieht.'),
@@ -1324,6 +1364,24 @@ export const pageSections = {
     ],
   }],
   pricing: [{
+    id: 'cijene-objasnjene',
+    eyebrow: T('CIJENE OBJAŠNJENE', 'PRICES EXPLAINED', 'PREISE ERKLÄRT'),
+    heading: T('Od čega zavisi konačna cijena.', 'What the final price depends on.', 'Wovon der Endpreis abhängt.'),
+    items: [
+      [T('SEO optimizacija', 'SEO optimization', 'SEO-Optimierung'),
+        T('Mjesečni rad kreće od 249 KM, a jednokratna optimizacija od 99 KM. Šta utiče na cijenu, pročitajte u vodiču', 'Monthly work starts at 249 KM and a one-off optimization at 99 KM. Read what affects the price in the guide', 'Die monatliche Betreuung beginnt bei 249 KM, eine einmalige Optimierung bei 99 KM. Was den Preis beeinflusst, lesen Sie im Ratgeber')],
+      [T('Web stranica, domena i hosting', 'Website, domain and hosting', 'Website, Domain und Hosting'),
+        T('Izrada, domena, hosting i održavanje su četiri odvojene stavke. Sve su u jednoj tabeli u vodiču', 'The build, domain, hosting and maintenance are four separate items. They are all in one table in the guide', 'Erstellung, Domain, Hosting und Wartung sind vier getrennte Posten. Alle stehen in einer Tabelle im Ratgeber')],
+      [T('Online trgovina', 'Online shop', 'Onlineshop'),
+        T('Web shop kreće od 2.490 KM, s plaćanjem, dostavom i do 50 početnih proizvoda. Šta je uključeno, a šta nije, piše na stranici', 'An online shop starts at 2,490 KM, with payment, shipping and up to 50 starting products. What is and is not included is listed on the page', 'Ein Onlineshop beginnt bei 2.490 KM, mit Zahlung, Versand und bis zu 50 Startprodukten. Was enthalten ist und was nicht, steht auf der Seite')],
+    ],
+    // One in-text link per item, in the same order.
+    links: [
+      ['/znanje/koliko-kosta-seo-optimizacija-bih/', T('koliko košta SEO optimizacija u BiH', 'what SEO costs in Bosnia and Herzegovina', 'was SEO in Bosnien und Herzegowina kostet')],
+      ['/blog/koliko-kosta-web-stranica-bih.html', T('koliko košta web stranica u BiH', 'what a website costs in Bosnia and Herzegovina', 'was eine Website in Bosnien und Herzegowina kostet')],
+      ['/usluge/izrada-web-shopa/', T('izrada web shopa', 'online shop development', 'Onlineshop-Erstellung')],
+    ],
+  }, {
     id: 'sta-nije-ukljuceno',
     eyebrow: T('BEZ IZNENAĐENJA', 'NO SURPRISES', 'KEINE ÜBERRASCHUNGEN'),
     heading: T('Šta nije uključeno u početnu cijenu.', 'What the starting price does not include.', 'Was der Startpreis nicht enthält.'),
@@ -1448,7 +1506,7 @@ export const pageSections = {
       [T('Nadzor dostupnosti i kontakt formi', 'Uptime monitoring and enquiry form checks', '24/7-Monitoring und Formulartests'),
         T('Pratimo dostupnost domene, SSL certifikata i kontakt formi da tihi kvarovi ne bi danima zaustavljali upite kupaca.', 'We monitor domain uptime, SSL certificates and enquiry forms so silent failures never block customer leads.', 'Wir überwachen Erreichbarkeit, SSL-Zertifikat und Kontaktformulare, damit keine Kundenanfragen unbemerkt verloren gehen.')],
       [T('Kombinacija s tehničkim SEO-om', 'Optional pairing with SEO · GEO · AEO', 'Kombination mit SEO für kleine Unternehmen'),
-        T('Uz održavanje (49/149/249 KM mjesečno) možete dodati i paket SEO · GEO · AEO od 249 KM mjesečno za kontinuiran rast vidljivosti.', 'Maintenance (49/149/249 KM/mo) pairs seamlessly with our SEO · GEO · AEO package from 249 KM/mo for ongoing search visibility.', 'Die Wartung (49/149/249 KM/Monat) lässt sich nahtlos mit SEO für kleine Unternehmen ab 249 KM/Monat kombinieren.')],
+        T('Uz održavanje (100/149/249 KM mjesečno) možete dodati i paket SEO · GEO · AEO od 249 KM mjesečno za kontinuiran rast vidljivosti.', 'Maintenance (100/149/249 KM/mo) pairs seamlessly with our SEO · GEO · AEO package from 249 KM/mo for ongoing search visibility.', 'Die Wartung (100/149/249 KM/Monat) lässt sich nahtlos mit SEO für kleine Unternehmen ab 249 KM/Monat kombinieren.')],
     ],
   }],
   eynna: [{
@@ -1540,7 +1598,7 @@ const uiTranslations = [
   T('Aplikacije po mjeri za firme: kada Excel više nije dovoljan', 'Custom business apps: when spreadsheets are no longer enough', 'Individuelle Business-Apps: wenn Excel nicht mehr ausreicht'),
   T('Rebranding i UI/UX dizajn web stranice', 'Website rebranding and UI/UX design', 'Rebranding und UI/UX-Design für Websites'),
   T('Brzina sajta: zašto spor web tiho ubija prodaju', 'Website speed: why a slow site quietly kills sales', 'Website-Ladezeit: warum langsame Seiten still Umsatz kosten'),
-  T('Održavanje web stranice: sigurnost i cijena od 49 KM', 'Website maintenance: security and packages from 49 KM', 'Website-Wartung: Sicherheit und Pakete ab 49 KM'),
+  T('Održavanje web stranice: sigurnost i cijena od 100 KM', 'Website maintenance: security and packages from 100 KM', 'Website-Wartung: Sicherheit und Pakete ab 100 KM'),
   T('AEO optimizacija: kako da vas ChatGPT preporuči', 'AEO optimization: how ChatGPT and AI search cite businesses', 'AEO-Optimierung: wie ChatGPT und KI-Suche Unternehmen zitieren'),
   T('Lokalni SEO: kako biti među prvima na Google mapi', 'Local SEO: how to appear among the top results on Google Maps', 'Lokales SEO: so werden Sie auf Google Maps besser gefunden'),
   T('Google i Meta oglasi: budžet u upite, ne u lajkove', 'Google and Meta ads: turning budget into enquiries, not likes', 'Google- und Meta-Anzeigen: Budget in Anfragen statt Likes verwandeln'),
@@ -1628,7 +1686,7 @@ const uiTranslations = [
   T('AI automatizacija internih procesa', 'AI automation of internal workflows', 'KI-Automatisierung interner Geschäftsprozesse'),
   T('AI chatbot za web stranicu — uvođenje i cijena', 'AI website chatbot — setup and pricing', 'KI-Chatbot für die Website — Einführung und Preis'),
   T('Izrada web shopa u BiH — od 2.490 KM', 'Online shop development — from 2,490 KM', 'Onlineshop-Erstellung — ab 2.490 KM'),
-  T('Održavanje web stranice od 49 KM mjesečno', 'Website maintenance from 49 KM a month', 'Website-Wartung ab 49 KM im Monat'),
+  T('Održavanje web stranice od 100 KM mjesečno', 'Website maintenance from 100 KM a month', 'Website-Wartung ab 100 KM im Monat'),
   T('Optimizacija brzine i Core Web Vitals', 'Speed and Core Web Vitals optimization', 'Ladezeit- und Core-Web-Vitals-Optimierung'),
   T('Lokalni SEO Sarajevo i BiH', 'Local SEO in Sarajevo and Bosnia', 'Lokales SEO in Sarajevo und Bosnien'),
   T('Sistem recenzija — automatsko prikupljanje', 'Review Engine — automated review collection', 'Bewertungssystem — automatisches Sammeln'),
@@ -1655,6 +1713,45 @@ const uiTranslations = [
   T('3–5 radnih dana', '3–5 working days', '3–5 Werktage'),
   T('7–14 radnih dana', '7–14 working days', '7–14 Werktage'),
   T('14–28 radnih dana', '14–28 working days', '14–28 Werktage'),
+
+  // Price guide and AI guide copy (blog/koliko-kosta-web-stranica-bih.html, blog/ai-automatizacija-vodic.html)
+  T('25. decembar 2026.', '25 December 2026', '25. Dezember 2026'),
+  T('kod Digital X web stranica za firmu košta od 449 KM, landing stranica od 199 KM, a web shop od 2.490 KM. Na tržištu BiH, po našoj procjeni, jednostavna stranica košta do 500 KM, veća poslovna stranica 800–1.800 KM, a web shop od 3.000 KM. Domenu, hosting i održavanje plaćate odvojeno.', 'at Digital X, a business website starts at 449 KM, a landing page at 199 KM and an online shop at 2,490 KM. On the market in Bosnia and Herzegovina, by our estimate, a simple site costs up to 500 KM, a larger business site 800–1,800 KM and an online shop from 3,000 KM. Domain, hosting and maintenance are paid separately.', 'Bei Digital X kostet eine Unternehmenswebsite ab 449 KM, eine Landingpage ab 199 KM und ein Onlineshop ab 2.490 KM. Auf dem Markt in Bosnien und Herzegowina kostet eine einfache Website nach unserer Schätzung bis 500 KM, eine größere Unternehmenswebsite 800–1.800 KM und ein Onlineshop ab 3.000 KM. Domain, Hosting und Wartung zahlen Sie getrennt.'),
+  T('Šta plaćate za web stranicu i web shop u BiH (2026)', 'What you pay for a website and an online shop in Bosnia and Herzegovina (2026)', 'Was Sie für Website und Onlineshop in Bosnien und Herzegowina zahlen (2026)'),
+  T('Stavka', 'Item', 'Posten'),
+  T('Cijena kod Digital X', 'Price at Digital X', 'Preis bei Digital X'),
+  T('Procjena tržišta', 'Market estimate', 'Marktschätzung'),
+  T('Kako se plaća', 'How it is paid', 'Zahlungsweise'),
+  T('Web stranica', 'Website', 'Website'),
+  T('od 449 KM (landing od 199 KM)', 'from 449 KM (landing page from 199 KM)', 'ab 449 KM (Landingpage ab 199 KM)'),
+  T('do 500 KM jednostavna, 800–1.800 KM veća', 'up to 500 KM simple, 800–1,800 KM larger', 'bis 500 KM einfach, 800–1.800 KM größer'),
+  T('jednokratno', 'one-off', 'einmalig'),
+  T('Web shop:', 'Online shop:', 'Onlineshop:'),
+  T('od 3.000 KM', 'from 3,000 KM', 'ab 3.000 KM'),
+  T('Domena', 'Domain', 'Domain'),
+  T('navodimo u ponudi', 'stated in the quote', 'im Angebot genannt'),
+  T('zavisi od ekstenzije (.ba, .com, .de)', 'depends on the extension (.ba, .com, .de)', 'je nach Endung (.ba, .com, .de)'),
+  T('odvojeno, obično godišnje', 'separately, usually yearly', 'getrennt, meist jährlich'),
+  T('Hosting', 'Hosting', 'Hosting'),
+  T('zavisi od platforme (WordPress, Vercel, Shopify)', 'depends on the platform (WordPress, Vercel, Shopify)', 'je nach Plattform (WordPress, Vercel, Shopify)'),
+  T('Održavanje', 'Maintenance', 'Wartung'),
+  T('od 100 KM', 'from 100 KM', 'ab 100 KM'),
+  T('zavisi od obima', 'depends on scope', 'je nach Umfang'),
+  T('mjesečno', 'monthly', 'monatlich'),
+  T('Tržišni iznosi su naša procjena, a ne zvanični podaci. Stvarna ponuda zavisi od broja stranica, integracija, sadržaja i podrške. Planirani rok je 3–5 radnih dana za landing, 7–14 za prezentacijsku stranicu i 14–28 za web shop.', 'The market figures are our estimate, not official data. An actual quote depends on the number of pages, integrations, content and support. Planned delivery is 3–5 working days for a landing page, 7–14 for a business website and 14–28 for an online shop.', 'Die Marktwerte sind unsere Schätzung, keine offiziellen Daten. Das konkrete Angebot hängt von Seitenzahl, Integrationen, Inhalten und Betreuung ab. Geplant sind 3–5 Werktage für eine Landingpage, 7–14 für eine Unternehmenswebsite und 14–28 für einen Onlineshop.'),
+  T('Koliko koštaju domena i hosting', 'What a domain and hosting cost', 'Was Domain und Hosting kosten'),
+  T('Jedna cijena ne vrijedi za sve, zato je ne pišemo kao da vrijedi. Iznos zavisi od dvije stvari:', 'There is no single price that fits everyone, so we do not pretend there is. The amount depends on two things:', 'Einen Preis, der für alle gilt, gibt es nicht. Der Betrag hängt von zwei Dingen ab:'),
+  T('Ekstenzija domene.', 'Domain extension.', 'Domain-Endung.'),
+  T('Domene .ba, .com i .de imaju različite cijene i pravila registracije.', 'The .ba, .com and .de extensions have different prices and registration rules.', 'Für .ba, .com und .de gelten unterschiedliche Preise und Registrierungsregeln.'),
+  T('Platforma.', 'Platform.', 'Plattform.'),
+  T('WordPress treba vlastiti hosting i redovna ažuriranja. Shopify hosting uključuje u svoju pretplatu. Vercel i slične usluge naplaćuju prema planu i potrošnji.', 'WordPress needs its own hosting and regular updates. Shopify includes hosting in its subscription. Vercel and similar services charge by plan and usage.', 'WordPress braucht eigenes Hosting und regelmäßige Updates. Bei Shopify ist Hosting im Abonnement enthalten. Vercel und ähnliche Dienste rechnen nach Tarif und Nutzung ab.'),
+  T('Domenu i hosting plaćate odvojeno od izrade, obično jednom godišnje. Tačan iznos navodimo u ponudi prije početka, a oboje glasi na vašu firmu.', 'You pay for the domain and hosting separately from the build, usually once a year. We state the exact amount in the quote before we start, and both are in your company’s name.', 'Domain und Hosting zahlen Sie getrennt von der Erstellung, meist einmal jährlich. Den genauen Betrag nennen wir vor dem Start im Angebot, und beides läuft auf Ihr Unternehmen.'),
+  T('Šta dobijate za koju cifru (naša procjena tržišta)', 'What you get at each price (our market estimate)', 'Was Sie für welchen Betrag bekommen (unsere Marktschätzung)'),
+  T('Bez ažuriranja i backupa, problem je samo pitanje vremena. Kod Digital X održavanje kreće od 100 KM mjesečno.', 'Without updates and backups, a problem is only a matter of time. At Digital X, maintenance starts at 100 KM a month.', 'Ohne Updates und Backups ist ein Problem nur eine Frage der Zeit. Bei Digital X beginnt die Wartung bei 100 KM im Monat.'),
+  T('Vrlo jeftina ponuda često znači gotov šablon bez SEO-a, hosting koji ne kontrolišete i nikakvu podršku. Onda za godinu platite ponovo, ovaj put i za popravku. Najskuplja stranica je ona koju platite dvaput. Zato tražite popis onoga što je u cijeni, bez obzira na iznos.', 'A very cheap offer often means a ready-made template without SEO, hosting you do not control and no support. A year later you pay again, this time for repairs too. The most expensive website is the one you pay for twice. Ask for a list of what the price includes, whatever the amount.', 'Ein sehr billiges Angebot bedeutet oft eine fertige Vorlage ohne SEO, Hosting ohne Ihre Kontrolle und keine Betreuung. Ein Jahr später zahlen Sie erneut, diesmal auch für die Reparatur. Am teuersten ist die Website, die Sie zweimal bezahlen. Verlangen Sie deshalb immer eine Liste der enthaltenen Leistungen, unabhängig vom Betrag.'),
+  T('SEO i AI za malu firmu: šta naručiti prvo', 'SEO and AI for a small business: what to order first', 'SEO und KI für kleine Unternehmen: was zuerst'),
+  T('Ako vas kupci ne nalaze na Googleu, krenite od SEO-a, od 249 KM mjesečno. Ako upiti stižu, a odgovor kasni, krenite od jedne automatizacije, od 349 KM jednokratno. Digital X iz Sarajeva radi oboje. Prijedlog po situaciji i cijene su na stranici', 'If customers do not find you on Google, start with SEO, from 249 KM a month. If enquiries arrive but replies are late, start with one automation, from 349 KM one-off. Digital X in Sarajevo does both. Suggestions by situation and prices are on the page', 'Finden Kunden Sie nicht auf Google, beginnen Sie mit SEO ab 249 KM im Monat. Kommen Anfragen, aber die Antwort dauert, beginnen Sie mit einer Automatisierung ab 349 KM einmalig. Digital X aus Sarajevo macht beides. Empfehlungen nach Situation und Preise stehen auf der Seite'),
+  T('SEO i AI automatizacija za male firme', 'SEO and AI automation for small businesses', 'SEO und KI-Automatisierung für kleine Unternehmen'),
 ];
 
 const postTitleTriples = [
@@ -1663,7 +1760,7 @@ const postTitleTriples = [
   T('Aplikacije po mjeri za firme: kada Excel više nije dovoljan', 'Custom business apps: when spreadsheets are no longer enough', 'Individuelle Business-Apps: wenn Excel nicht mehr ausreicht'),
   T('Rebranding i UI/UX dizajn web stranice', 'Website rebranding and UI/UX design', 'Rebranding und UI/UX-Design für Websites'),
   T('Brzina sajta: zašto spor web tiho ubija prodaju', 'Website speed: why a slow site quietly kills sales', 'Website-Ladezeit: warum langsame Seiten still Umsatz kosten'),
-  T('Održavanje web stranice: sigurnost i cijena od 49 KM', 'Website maintenance: security and packages from 49 KM', 'Website-Wartung: Sicherheit und Pakete ab 49 KM'),
+  T('Održavanje web stranice: sigurnost i cijena od 100 KM', 'Website maintenance: security and packages from 100 KM', 'Website-Wartung: Sicherheit und Pakete ab 100 KM'),
   T('AEO optimizacija: kako da vas ChatGPT preporuči', 'AEO optimization: how ChatGPT and AI search cite businesses', 'AEO-Optimierung: wie ChatGPT und KI-Suche Unternehmen zitieren'),
   T('Lokalni SEO: kako biti među prvima na Google mapi', 'Local SEO: how to appear among the top results on Google Maps', 'Lokales SEO: so werden Sie auf Google Maps besser gefunden'),
   T('Google i Meta oglasi: budžet u upite, ne u lajkove', 'Google and Meta ads: turning budget into enquiries, not likes', 'Google- und Meta-Anzeigen: Budget in Anfragen statt Likes verwandeln'),
@@ -1699,6 +1796,7 @@ export const copyTranslations = (() => {
   for (const t of Object.values(pageSections).flat()) {
     put(t.eyebrow); put(t.heading); put(t.intro);
     for (const [h, b] of t.items) { put(h); put(b); }
+    for (const [, label] of t.links || []) put(label);
   }
   put(productServiceIntro);
   for (const t of uiTranslations) put(t);

@@ -10,7 +10,7 @@ This document defines the architecture, build pipeline, SEO/GEO/AEO invariants, 
 
 1. **Catalogue Compilation (`concierge/shared/catalogue.ts` + `concierge/shared/experience-data.ts` → `.concierge/catalogue.cjs`):**
    - Defines all Concierge offers, services, shop products, categories, case studies, and blog guide metadata (`posts`).
-   - **Invariant:** `products` and `categories` in `experience-data.ts` feed `compileCorpus()` (`concierge/tests/knowledge-corpus.test.ts` enforces checksum `b4a26bb9`). Do not alter `products` or `categories` prices/IDs unless intentionally updating the knowledge corpus and its test checksum in lockstep.
+   - **Invariant:** `products` and `categories` in `experience-data.ts` feed `compileCorpus()` (`concierge/tests/knowledge-corpus.test.ts` enforces checksum `76e7259b`). Do not alter `products` or `categories` prices/IDs unless intentionally updating the knowledge corpus and its test checksum in lockstep.
 2. **Preview & Base Page Generation (`concierge/pages.mjs` + `concierge/visual-pages.mjs` + `concierge/seo-copy.mjs`):**
    - Renders `.concierge/pages/*.html` and `ai-concierge-preview/**/index.html`, plus writes `lib/concierge-routes.json` and `lib/html-routes.json`.
    - **Service Offer Price Guard (`concierge/pages.mjs`):** Any service ID mapped in `serviceOfferProducts` *must* display its exact Bosnian catalog `priceLabel` (e.g., `249 KM`, `349 KM`, `499 KM`) inside `pageCopy[id].answer[0]` in `concierge/seo-copy.mjs`, or the build throws an error by design to prevent schema-vs-visible-copy drift.

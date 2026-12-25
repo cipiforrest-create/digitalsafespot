@@ -89,7 +89,7 @@ export function withEuro(text,lang){
  if(!text||!text.includes('KM'))return text;
  const number='\\d{1,3}(?:[.,]\\d{3})+|\\d+';
  const toEuro=amount=>Math.round(Number(amount.replace(/[.,]/g,''))/KM_PER_EUR).toLocaleString(lang==='de'?'de-DE':'en-GB');
- // Handles single prices ("499 KM"), slash lists ("49/149/249 KM") and en-dash/hyphen ranges ("300–1.500 KM", "600–1,000 KM").
+ // Handles single prices ("499 KM"), slash lists ("100/149/249 KM") and en-dash/hyphen ranges ("300–1.500 KM", "600–1,000 KM").
  // Never matches fractional exchange-rate digits ("1,95583 KM") or prices already paired with an approximate euro value.
  return text.replace(new RegExp(`(?<![\\d.,])((?:${number})(?:\\s*(?:[\\/-]|[–—])\\s*(?:${number}))*)(\\s?)KM\\b(?!\\s*[,(]?\\s*≈)`,'g'),(match,amounts,space,offset,fullText)=>{
   const prevWide=fullText.slice(Math.max(0,offset-35),offset);

@@ -98,13 +98,21 @@ export const guides = [
     related: [['/usluge/', 'Sve usluge Digital X'], ['/usluge/x-signal/', 'Besplatna analiza sajta'], ['/cjenovnik/', 'Cjenovnik']],
   },
   {
-    slug: 'kako-odabrati-digitalnu-agenciju', cluster: 'strategija', stage: 'planirati', minutes: 5,
+    slug: 'kako-odabrati-digitalnu-agenciju', updated: '2026-12-25', cluster: 'strategija', stage: 'planirati', minutes: 5,
     title: 'Kako odabrati digitalnu agenciju: 9 pitanja',
     h1: 'Kako odabrati digitalnu ili marketing agenciju: pitanja koja vrijedi postaviti',
     desc: 'Praktična lista za izbor digitalne agencije u Sarajevu i BiH: šta pitati, koje odgovore tražiti i koji su znakovi da treba otići.',
     keywords: ['marketing agencija', 'marketing agencija sarajevo', 'digitalna agencija', 'kako odabrati agenciju'],
     answer: 'Dobru agenciju prepoznajete po tome što prvo pita o vašem poslu i ciljevima, jasno kaže šta je uključeno u cijenu, pokaže radove i brojeve s izvorom, i ne obećava ono što ne kontroliše — poput prvog mjesta na Googleu. Tražite pisani obim rada, vlasništvo nad domenom i nalozima i dogovoreno mjerenje prije početka.',
     sections: [
+      ['Šta zapravo znači „najbolja“ agencija za izradu web stranice?', `<p>Najbolja agencija za vašu web stranicu je ona koja pisano navede šta je uključeno u cijenu, pokaže stvarne radove i ostavi domenu i naloge u vašem vlasništvu. Riječ „najbolja“ na sajtu agencije, pa i na našem, nije dokaz. Ovih šest stvari možete provjeriti sami prije uplate:</p>
+<ol><li><strong>Ponuda ima popis.</strong> U njoj piše broj stranica, ko piše tekstove, koliko izmjena je uključeno i šta se doplaćuje.</li>
+<li><strong>Radovi se mogu otvoriti.</strong> Otvorite dvije ili tri stranice klijenata na telefonu. Provjerite brzinu, čitljivost i put do kontakta.</li>
+<li><strong>Domena i nalozi su vaši.</strong> Pitajte na čije se ime registruju domena, hosting, Google Business profil i Search Console.</li>
+<li><strong>Početne cijene su javne.</strong> Tako prije poziva znate da li se uklapate u budžet.</li>
+<li><strong>Zna se šta slijedi nakon objave.</strong> Održavanje ima cijenu, sadržaj i rok otkazivanja.</li>
+<li><strong>Nema garancije prvog mjesta.</strong> Ko garantuje poziciju na Googleu, obećava nešto što ne kontroliše.</li></ol>
+<p>Digital X iz Sarajeva izrađuje web stranice od 449 KM i web shopove od 2.490 KM, uz SEO i AI automatizaciju. Među klijentima su EYNNA Hair, STAR Parfimerija, DIP Studio i Ajla Weddings. Cijene, rokove i radove možete provjeriti na stranici ${a('/usluge/izrada-web-stranica/sarajevo/', 'izrada web stranica Sarajevo')}, po istih šest tačaka.</p>`],
       ['Devet pitanja koja razdvajaju ozbiljne od ostalih', `<ol><li><strong>Šta je tačno uključeno u cijenu?</strong> Tražite popis: broj stranica, tekstovi, slike, SEO osnova, izmjene.</li>
 <li><strong>Ko je vlasnik domene, hostinga i naloga?</strong> Odgovor mora biti: vi.</li>
 <li><strong>Mogu li vidjeti slične projekte?</strong> Ne samo slike — pitajte šta je bio cilj i šta se promijenilo.</li>
@@ -172,7 +180,7 @@ export const guides = [
 <tr><th>Brzina</th><td>Zavisi od teme i dodataka</td><td>Dobra</td><td>Najbolja kad je dobro urađena</td></tr>
 <tr><th>Rizik</th><td>Zastarjeli dodaci</td><td>Vezanost za platformu</td><td>Vezanost za izvođača</td></tr></tbody></table></div>`],
       ['Kada odabrati WordPress', `<p>Izrada web stranica u WordPressu dobar je izbor kad želite sami dodavati tekstove i stranice, kad vam treba blog i kad budžet traži provjereno rješenje. Uz dobru strukturu, brz hosting i čist kod, WordPress SEO optimizacija daje solidan temelj za Google pretragu. Uslov je ${a('/blog/odrzavanje-sigurnost-vodic.html', 'redovno održavanje')} — WordPress bez ažuriranja postaje sigurnosni problem. Za online prodaju tu je WooCommerce, koji daje slobodu za lokalna plaćanja u BiH, ali traži više tehničke brige.</p>`],
-      ['Kada odabrati Shopify', `<p>Kad je prodaja glavni posao i želite da plaćanje, korpa i sigurnost jednostavno rade. Platite pretplatu, ali ne brinete o serveru. Prije odluke provjerite koje načine plaćanja i dostave trebate — detalji su u vodiču ${a('/znanje/kako-otvoriti-web-shop-bih/', 'kako otvoriti web shop u BiH')}.</p>`],
+      ['Kada odabrati Shopify', `<p>Kad je prodaja glavni posao i želite da plaćanje, korpa i sigurnost jednostavno rade. Platite pretplatu, ali ne brinete o serveru. Prije odluke provjerite koje načine plaćanja i dostave trebate — detalji su u vodiču ${a('/znanje/kako-otvoriti-web-shop-bih/', 'kako otvoriti web shop u BiH')}. Ako trgovinu ne želite postavljati sami, pogledajte šta uključuje ${a('/usluge/izrada-web-shopa/', 'izrada web shopa')}.</p>`],
       ['Kada se isplati stranica po mjeri', `<p>Kad je prvi dojam dio proizvoda (hotel, nekretnine, premium brend), kad vam treba funkcija koju gotove platforme nemaju ili kad je brzina presudna. Ovako nastaju ${a('/usluge/cinematic-web-stranice/', 'cinematic web stranice')} i ${a('/blog/aplikacije-po-mjeri.html', 'aplikacije po mjeri')}.</p>`],
       ['Tri pitanja za odluku', `<ol><li>Ko će mijenjati sadržaj i koliko često?</li><li>Šta stranica mora raditi osim prikaza — prodaja, rezervacije, prijave?</li><li>Koliki je ukupni trošak za tri godine, ne samo za izradu?</li></ol><p>Ako niste sigurni, ${a('/kontakt.html', 'opišite nam cilj')} i dobićete preporuku s obrazloženjem.</p>`],
     ],
@@ -181,7 +189,7 @@ export const guides = [
       ['Mogu li kasnije promijeniti platformu?', 'Možete, ali selidba traži rad: prenos sadržaja, preusmjerenja starih adresa i provjeru SEO-a. Zato je bolje odabrati pažljivo na početku.'],
       ['Koja platforma je najbolja za SEO?', 'Sve tri mogu biti dobre. Razliku prave brzina, struktura sadržaja i tehnička izvedba, a ne ime platforme.'],
     ],
-    related: [['/shop/product/web-presence/', 'Premium web prisustvo — od 449 KM'], ['/shop/product/ecommerce-launch/', 'E-commerce Launch — od 2.490 KM'], ['/shop/product/site-care/', 'Održavanje stranice — od 49 KM']],
+    related: [['/shop/product/web-presence/', 'Premium web prisustvo — od 449 KM'], ['/shop/product/ecommerce-launch/', 'E-commerce Launch — od 2.490 KM'], ['/shop/product/site-care/', 'Održavanje stranice — od 100 KM']],
   },
   {
     slug: 'kako-otvoriti-web-shop-bih', cluster: 'shop', stage: 'izgraditi', minutes: 7,
@@ -398,20 +406,20 @@ export const guides = [
     related: [['/usluge/x-signal/', 'Besplatna analiza sajta'], ['/usluge/ai-visibility-tracker/', 'AI Visibility Tracker'], ['/shop/product/digital-partner/', 'Digitalni partner — od 899 KM mjesečno']],
   },
   {
-    slug: 'koliko-kosta-seo-optimizacija-bih', cluster: 'seo', stage: 'pronadjen', minutes: 7,
+    slug: 'koliko-kosta-seo-optimizacija-bih', updated: '2026-12-25', cluster: 'seo', stage: 'pronadjen', minutes: 7,
     title: 'SEO optimizacija cijena u BiH (2026): paketi',
     h1: 'SEO optimizacija cijena u BiH (2026): realni paketi i troškovi',
-    desc: 'SEO optimizacija cijena i cena u BiH 2026: realni paketi od 249 KM/mj za male firme, 500–900 KM za shopove i jednokratni audit od 99 KM.',
+    desc: 'SEO optimizacija cijena u BiH 2026: mjesečni paket od 249 KM, jednokratna optimizacija od 99 KM i naša procjena raspona za male firme i web shopove.',
     keywords: ['seo optimizacija cijena', 'seo optimizacija cena', 'seo optimizacija', 'koliko košta seo optimizacija bih', 'seo cijena sarajevo'],
-    answer: 'Cijena SEO optimizacije u Bosni i Hercegovini u 2026. najčešće iznosi od 249 KM do 800 KM mjesečno za mala i srednja preduzeća, dok veći web shopovi i regionalni projekti koštaju 1.000 KM do 2.500+ KM mjesečno. Jednokratna Speed i tehnička optimizacija kreću od 99 KM. Kod Digital X paket SEO · GEO · AEO kreće od 249 KM mjesečno (≈ €127).',
+    answer: 'SEO optimizacija kod Digital X košta od 249 KM mjesečno (≈ €127), a jednokratna optimizacija brzine i tehničkih grešaka od 99 KM. Po našoj procjeni, male i srednje firme u BiH za SEO najčešće plaćaju 249 do 800 KM mjesečno, a veći web shopovi i višejezični projekti 1.000 do 2.500 KM i više. Tačna cijena zavisi od veličine stranice, konkurencije i toga ko piše sadržaj.',
     sections: [
-      ['Pregled tržišnih cijena SEO usluga u BiH', `<p>Koliko košta SEO optimizacija u BiH (često pretraživano i kao <em>SEO optimizacija cena</em>) zavisi od veličine sajta, on-page optimizacije, konkurencije i toga da li ciljate lokalno tržište ili više jezika. Za firme koje žele stabilne pozicije na Googleu, mjesečni SEO spaja tehničko zdravlje, sadržaj i lokalne signale. Tabela ispod prikazuje realne tržišne raspone i šta svaki nivo obično uključuje, a detaljno poređenje modela pogledajte na stranici ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO cijene')}.</p>
-<div class="table-wrap"><table><thead><tr><th>Nivo usluge</th><th>Okvirni raspon u BiH</th><th>Kome je namijenjeno</th><th>Šta obično uključuje</th></tr></thead><tbody>
-<tr><th>Jednokratni tehnički popravak / Speed</th><td>99 – 600 KM jednokratno</td><td>Spori sajtovi ili greške indeksacije</td><td>Core Web Vitals, slike, cache, sitemap, robots.txt, osnovna schema</td></tr>
+      ['Pregled cijena SEO usluga u BiH: naša procjena', `<p>Koliko košta SEO optimizacija u BiH (često pretraživano i kao <em>SEO optimizacija cena</em>) zavisi od veličine sajta, on-page optimizacije, konkurencije i toga da li ciljate lokalno tržište ili više jezika. Za firme koje žele stabilne pozicije na Googleu, mjesečni SEO spaja tehničko zdravlje, sadržaj i lokalne signale. Rasponi u tabeli su naša procjena, a ne zvanični podaci o tržištu. Uz svaki nivo piše šta obično uključuje, a detaljno poređenje modela je na stranici ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO cijene')}.</p>
+<div class="table-wrap"><table><thead><tr><th>Nivo usluge</th><th>Raspon u BiH (procjena)</th><th>Kome je namijenjeno</th><th>Šta obično uključuje</th></tr></thead><tbody>
+<tr><th>Jednokratna optimizacija (brzina i tehnika)</th><td>99 – 600 KM jednokratno</td><td>Spori sajtovi ili greške indeksacije</td><td>Core Web Vitals, slike, cache, sitemap, robots.txt, osnovna schema</td></tr>
 <tr><th>Lokalni SEO + AEO/GEO start</th><td>249 – 450 KM / mj</td><td>Ordinacije, advokati, saloni, servisi</td><td>Google Business Profile, lokalne stranice usluga, FAQ/AEO struktura, schema</td></tr>
 <tr><th>Rast i sadržajni SEO (SME / Shop)</th><td>500 – 900 KM / mj</td><td>Web shopovi i firme za cijelu BiH</td><td>Tehnički SEO, 2–4 vodiča mjesečno, optimizacija kategorija, autoritet</td></tr>
 <tr><th>Višejezični / DACH SEO + GEO</th><td>1.000 – 2.500+ KM / mj</td><td>Firme koje ciljaju BiH, EU i dijasporu</td><td>BS/EN/DE klasteri, digitalni citati, praćenje AI vidljivosti</td></tr></tbody></table></div>`],
-      ['Zašto se ponude razlikuju od 249 KM do 1.200 KM', `<p>Cijenu ne određuje „tajna formula“, nego broj radnih sati i obim isporuka u četiri oblasti: tehničko stanje sajta (čist kod naspram sporog WordPressa s desetinama dodataka), pisanje novih stranica i vodiča, jačina konkurencije u vašoj niši i uključeni AEO/GEO sloj za AI pretraživače.</p>
+      ['Zašto se SEO ponude toliko razlikuju', `<p>Cijenu ne određuje „tajna formula“, nego broj radnih sati i obim isporuka u četiri oblasti: tehničko stanje sajta (čist kod naspram sporog WordPressa s desetinama dodataka), pisanje novih stranica i vodiča, jačina konkurencije u vašoj niši i uključeni AEO/GEO sloj za AI pretraživače.</p>
 <p>Kod Digital X paket ${a('/usluge/seo-aeo-geo/', 'SEO · GEO · AEO')} kreće od 249 KM mjesečno, a jednokratna ${a('/usluge/optimizacija-brzine-sajta/', 'Speed optimizacija')} od 99 KM.</p>`],
       ['Pet znakova da plaćate loš SEO', `<ol><li><strong>Garancija prvog mjesta za 30 dana.</strong> Niko ne kontroliše Googleov algoritam ni AI modele.</li>
 <li><strong>Nema pristupa Search Consoleu i GA4.</strong> Svi nalozi moraju ostati u vlasništvu vaše firme.</li>
@@ -423,7 +431,7 @@ export const guides = [
     faq: [
       ['Koliko košta najjeftiniji ozbiljan SEO paket u BiH?', 'Ozbiljan mjesečni rad koji uključuje tehničku osnovu, lokalni SEO, AEO/GEO strukturu i mjerenje u BiH kreće od 249 KM mjesečno kod Digital X.'],
       ['Da li je bolje uložiti u SEO ili u Google Ads?', 'Ako vam upiti trebaju odmah, krenite s Google Ads kampanjom i landing stranicom. Ako želite smanjiti cijenu po kupcu na duži rok, SEO/AEO/GEO gradite paralelno od prvog mjeseca.'],
-      ['Šta je uključeno u jednokratnu Speed optimizaciju od 99 KM?', 'Mjerenje prije intervencije, optimizacija slika, čišćenje blokirajućih skripti i CSS-a, podešavanje cachea i stabilizacija mobilnog prikaza, uz izvještaj prije i poslije.'],
+      ['Šta je uključeno u jednokratnu Speed optimizaciju od 99 KM?', 'Mjerenje prije intervencije, optimizacija slika, čišćenje blokirajućih skripti i CSS-a, podešavanje cachea i stabilizacija mobilnog prikaza, uz izvještaj prije i poslije. Plaća se jednom, nije mjesečna pretplata.'],
     ],
     related: [['/usluge/seo-aeo-geo/', 'SEO · AEO · GEO usluga'], ['/usluge/seo-aeo-geo-cijena/', 'Poređenje SEO, GEO i AEO paketa'], ['/shop/product/seo-aeo/', 'SEO paket — od 249 KM mjesečno'], ['/cjenovnik/', 'Kompletan cjenovnik'], ['/znanje/seo-aeo-geo-razlika/', 'SEO, AEO i GEO: razlika']],
   },
@@ -445,7 +453,7 @@ export const guides = [
 <p>Detaljan spisak pitanja prije potpisa nalazi se u vodiču ${a('/znanje/kako-odabrati-digitalnu-agenciju/', 'kako odabrati digitalnu agenciju u BiH')}.</p>`],
       ['Šta uvijek morate provjeriti prije uplate', `<ol><li>Da su domena, hosting i Google nalozi registrovani na vašu firmu.</li>
 <li>Da je u cijenu uključena osnovna SEO struktura, SSL i mobilna optimizacija.</li>
-<li>Koliko košta održavanje nakon objave — kod Digital X ${a('/shop/product/site-care/', 'održavanje stranice')} kreće od 49 KM mjesečno.</li></ol>`],
+<li>Koliko košta održavanje nakon objave — kod Digital X ${a('/shop/product/site-care/', 'održavanje stranice')} kreće od 100 KM mjesečno.</li></ol>`],
     ],
     faq: [
       ['Da li je agencija uvijek skuplja od freelancera?', 'Ne nužno. Kod Digital X landing stranica kreće od 199 KM, a prezentacijska stranica od 449 KM, što je često u rangu ili povoljnije od pojedinačnih ponuda freelancera, uz uključen osnovni SEO i 30 dana podrške.'],

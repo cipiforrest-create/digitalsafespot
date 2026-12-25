@@ -98,6 +98,8 @@ for(const p of [{id:'home',name:'Digital X',intro:'Strategija, cinematic web, AI
  if(signalPage)addAnswerSignal($);
  if(studioPage)$('.offer-hero').first().after(silverStudio());
  if(signalPage||studioPage)$('head').append('<link rel="stylesheet" href="/ai-concierge-preview/x-signal.css">');
+ // An article can carry one table style block marked data-publish; keep it on the published page.
+ if(sourceArticle){const css=load(readFileSync('.'+sourceArticle.url,'utf8'))('style[data-publish]').html();if(css)$('head').append(`<style id="dx-guide-table">${css}</style>`);}
  const ogType=sourceArticle?'article':'website';
  $('head').append(`<link rel="canonical" href="${canonical}"><meta property="og:type" content="${ogType}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://digital-x-marketing.com/media/poster/journey-beat-2.webp">`);
  const focusKeywords=keywords[p.id]||[p.name,p.id.startsWith('article-')?'Digital X vodič':p.id.startsWith('product-')?'cijena i obim usluge':'digitalne usluge Sarajevo'];

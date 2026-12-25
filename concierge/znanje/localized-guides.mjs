@@ -88,17 +88,18 @@ export const localizedGuides = [
   },
   {
     path: '/znanje/koliko-kosta-seo-optimizacija-bih/',
+    updated: '2026-12-25',
     article: true,
     en: {
       crumbs: [['Blog', '/en/blog/'], ['SEO pricing in BiH', '/en/znanje/koliko-kosta-seo-optimizacija-bih/']],
       eyebrow: 'GUIDE · SEO, AEO & GEO PRICING',
       title: 'SEO, AEO & GEO Cost in Bosnia (2026) | Digital X',
       h1: 'How much does SEO, AEO and GEO cost in Bosnia: realistic ranges and deliverables',
-      desc: 'Realistic SEO, AEO and GEO pricing in Bosnia and Herzegovina: from 249 KM to 1,500+ KM/month, what is included and how to spot weak offers.',
+      desc: 'SEO cost in Bosnia and Herzegovina: monthly package from 249 KM, one-off optimization from 99 KM and our estimate of market ranges for SMEs and shops.',
       keywords: ['seo cost bosnia', 'seo pricing sarajevo', 'aeo geo pricing', 'seo agency bosnia'],
-      answer: 'Monthly SEO in Bosnia and Herzegovina typically costs between 249 KM and 800 KM a month for small and mid-sized businesses, while larger online shops and multilingual DACH projects range from 1,000 KM to 2,500+ KM a month. One-off speed or technical fixes start at 99 KM. At Digital X, SEO · GEO · AEO starts at 249 KM a month.',
+      answer: 'At Digital X, SEO starts at 249 KM a month and a one-off speed and technical optimization at 99 KM. By our estimate, small and mid-sized businesses in Bosnia and Herzegovina usually pay 249 to 800 KM a month for SEO, while larger online shops and multilingual projects pay 1,000 to 2,500 KM or more. The exact price depends on site size, competition and who writes the content.',
       sections: [
-        ['Market price tiers in Bosnia and the DACH diaspora', `<p>Pricing depends on technical site condition, content volume, competition and multilingual scope. The table below summarizes typical tiers and deliverables.</p><div class="table-wrap"><table><thead><tr><th scope="col">Tier</th><th scope="col">Indicative range</th><th scope="col">Best for</th></tr></thead><tbody><tr><th>One-off technical / speed fix</th><td>99 – 600 KM one-off</td><td>Slow sites or indexing issues</td></tr><tr><th>Local SEO + AEO/GEO start</th><td>249 – 450 KM / month</td><td>Clinics, law firms, salons, local services</td></tr><tr><th>Growth &amp; content SEO (SME / Shop)</th><td>500 – 900 KM / month</td><td>Online stores and nationwide BiH brands</td></tr><tr><th>Multilingual / DACH SEO + GEO</th><td>1.000 – 2.500+ KM / month</td><td>Exporters targeting BiH, EU and DACH</td></tr></tbody></table></div>`],
+        ['Price tiers in Bosnia and the DACH diaspora: our estimate', `<p>Pricing depends on technical site condition, content volume, competition and multilingual scope. The ranges in the table are our own estimate, not official market data.</p><div class="table-wrap"><table><thead><tr><th scope="col">Tier</th><th scope="col">Range (estimate)</th><th scope="col">Best for</th></tr></thead><tbody><tr><th>One-off optimization (speed and technical)</th><td>99 – 600 KM one-off</td><td>Slow sites or indexing issues</td></tr><tr><th>Local SEO + AEO/GEO start</th><td>249 – 450 KM / month</td><td>Clinics, law firms, salons, local services</td></tr><tr><th>Growth &amp; content SEO (SME / Shop)</th><td>500 – 900 KM / month</td><td>Online stores and nationwide BiH brands</td></tr><tr><th>Multilingual / DACH SEO + GEO</th><td>1.000 – 2.500+ KM / month</td><td>Exporters targeting BiH, EU and DACH</td></tr></tbody></table></div>`],
       ],
       faq: [
         ['What is the entry price for serious SEO in BiH?', 'At Digital X, monthly SEO · GEO · AEO covering technical SEO, local visibility, answer structure and reporting starts at 249 KM a month.'],
@@ -111,11 +112,11 @@ export const localizedGuides = [
       eyebrow: 'RATGEBER · SEO-, AEO- & GEO-PREISE',
       title: 'Was kostet SEO, AEO & GEO in Bosnien (2026/2027) | Digital X',
       h1: 'Was kostet SEO, AEO und GEO in Bosnien: realistische Preise und Leistungen',
-      desc: 'Realistische Preise für SEO, AEO und GEO in Bosnien und Herzegowina: von 249 KM bis 1.500+ KM monatlich, Leistungsumfang und Warnsignale.',
+      desc: 'SEO-Kosten in Bosnien und Herzegowina: Monatspaket ab 249 KM, einmalige Optimierung ab 99 KM und unsere Schätzung der Preisspannen für KMU und Shops.',
       keywords: ['seo kosten bosnien', 'seo preise sarajevo', 'aeo geo preise', 'seo agentur bosnien'],
-      answer: 'Monatliches SEO in Bosnien und Herzegowina kostet für KMU meist zwischen 249 KM und 800 KM im Monat, während größere Onlineshops und mehrsprachige DACH-Projekte bei 1.000 KM bis 2.500+ KM monatlich liegen. Einmalige Speed- oder Technik-Korrekturen beginnen bei 99 KM. Bei Digital X startet SEO · GEO · AEO ab 249 KM im Monat.',
+      answer: 'Bei Digital X kostet SEO ab 249 KM im Monat, eine einmalige Optimierung von Ladezeit und Technik ab 99 KM. Nach unserer Schätzung zahlen kleine und mittlere Unternehmen in Bosnien und Herzegowina meist 249 bis 800 KM im Monat, größere Onlineshops und mehrsprachige Projekte 1.000 bis 2.500 KM oder mehr. Der genaue Preis hängt von Umfang der Website, Wettbewerb und Texterstellung ab.',
       sections: [
-        ['Marktpreisspannen in Bosnien und für DACH-Exporteure', `<p>Der Preis richtet sich nach technischem Zustand, Inhaltsumfang, Wettbewerb und Sprachversionen. Die Übersicht zeigt typische Stufen.</p><div class="table-wrap"><table><thead><tr><th scope="col">Stufe</th><th scope="col">Richtwert</th><th scope="col">Geeignet für</th></tr></thead><tbody><tr><th>Einmalige Technik- / Speed-Korrektur</th><td>99 – 600 KM einmalig</td><td>Langsame Websites oder Indexierungsfehler</td></tr><tr><th>Lokales SEO + AEO/GEO Start</th><td>249 – 450 KM / Monat</td><td>Praxen, Kanzleien, Salons, lokale Betriebe</td></tr><tr><th>Wachstums- &amp; Content-SEO (KMU / Shop)</th><td>500 – 900 KM / Monat</td><td>Onlineshops und landesweite Marken</td></tr><tr><th>Mehrsprachiges / DACH SEO + GEO</th><td>1.000 – 2.500+ KM / Monat</td><td>Unternehmen mit Fokus auf BiH, EU und DACH</td></tr></tbody></table></div>`],
+        ['Preisspannen in Bosnien und für DACH-Exporteure: unsere Schätzung', `<p>Der Preis richtet sich nach technischem Zustand, Inhaltsumfang, Wettbewerb und Sprachversionen. Die Spannen in der Tabelle sind unsere eigene Schätzung, keine offiziellen Marktdaten.</p><div class="table-wrap"><table><thead><tr><th scope="col">Stufe</th><th scope="col">Spanne (Schätzung)</th><th scope="col">Geeignet für</th></tr></thead><tbody><tr><th>Einmalige Optimierung (Ladezeit und Technik)</th><td>99 – 600 KM einmalig</td><td>Langsame Websites oder Indexierungsfehler</td></tr><tr><th>Lokales SEO + AEO/GEO Start</th><td>249 – 450 KM / Monat</td><td>Praxen, Kanzleien, Salons, lokale Betriebe</td></tr><tr><th>Wachstums- &amp; Content-SEO (KMU / Shop)</th><td>500 – 900 KM / Monat</td><td>Onlineshops und landesweite Marken</td></tr><tr><th>Mehrsprachiges / DACH SEO + GEO</th><td>1.000 – 2.500+ KM / Monat</td><td>Unternehmen mit Fokus auf BiH, EU und DACH</td></tr></tbody></table></div>`],
       ],
       faq: [
         ['Was kostet ein seriöser SEO-Einstieg in BiH?', 'Bei Digital X beginnt das monatliche SEO · GEO · AEO Paket inklusive Technik, lokaler Sichtbarkeit, Antwortstruktur und Reporting bei 249 KM im Monat.'],
