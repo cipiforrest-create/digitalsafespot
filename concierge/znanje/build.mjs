@@ -80,6 +80,7 @@ function guidePage(g, i) {
   const siblings = guides.filter(x => x.cluster === g.cluster && x !== g);
   const words = strip(g.answer + g.sections.map(s => s[1]).join(' ') + g.faq.flat().join(' ')).split(' ').length;
   const pubDate = g.published || published;
+  const modDate = g.updated || pubDate;
   const coverSrc = g.cover ? guideImage(g) : null;
   const coverSmall = coverSrc ? smallVariant(coverSrc) : null;
   const coverHtml = g.cover ? `<figure class="guide-cover"><img src="${coverSrc}"${coverSmall ? ` srcset="${coverSmall} 768w, ${coverSrc} 1536w" sizes="(max-width:760px) 92vw, 1100px"` : ''} width="1536" height="1024" fetchpriority="high" decoding="async" alt="${esc(g.cover.alt)}">${g.cover.caption ? `<figcaption>${esc(g.cover.caption)}</figcaption>` : ''}</figure>` : '';
@@ -98,7 +99,7 @@ function guidePage(g, i) {
   const body = `<article class="guide" style="--accent:${c.color}">
 <header class="guide-hero"><nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a><span>/</span><a href="/blog/">Blog</a><span>/</span><a href="/blog/#${c.id}">${esc(c.name)}</a></nav>
 <p class="eyebrow">KORAK ${si + 1} OD ${stages.length} · ${esc(stages[si][1]).toUpperCase()}</p><h1>${esc(g.h1)}</h1>
-<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X SEO &amp; Web tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${pubDate}">${formatDateBs(pubDate)}</time> · ${g.minutes} min čitanja</p>
+<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X SEO &amp; Web tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${modDate}">${formatDateBs(modDate)}</time> · ${g.minutes} min čitanja</p>
 <ol class="journey" aria-label="Koraci puta">${stages.map(([id, name], n) => { const first = guides.find(x => x.stage === id); return `<li${n === si ? ' class="is-current" aria-current="step"' : n < si ? ' class="is-done"' : ''}><a href="${first ? url(first) : '/blog/'}"><span>${n + 1}</span>${esc(name)}</a></li>`; }).join('')}</ol>${coverHtml}</header>
 <div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>U ovom vodiču</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
 <div class="guide-body"><div class="answer"><p class="eyebrow">KRATAK ODGOVOR</p><p>${esc(g.answer)}</p></div>
@@ -109,11 +110,11 @@ ${siblings.length || c.blog.length ? `<h3>Još iz teme „${esc(c.name)}“</h3>
 <nav class="step-nav" aria-label="Prethodni i sljedeći korak">${prev ? `<a rel="prev" href="${url(prev)}"><small>← Prethodni korak</small>${esc(prev.title)}</a>` : `<a href="/blog/"><small>← Početak</small>Blog</a>`}${next ? `<a rel="next" href="${url(next)}"><small>Sljedeći korak →</small>${esc(next.title)}</a>` : `<a href="/kontakt.html"><small>Kraj puta →</small>Razgovarajte s Digital X</a>`}</nav>
 </div></div></article>${cta}`;
   const schema = [
-    { '@type': 'Article', '@id': origin + path + '#article', headline: g.h1, description: g.desc, inLanguage: 'bs', datePublished: pubDate, dateModified: pubDate, wordCount: words, articleSection: c.name, keywords: g.keywords.join(', '), mainEntityOfPage: origin + path, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: EDITORIAL_POLICY_URL, isPartOf: { '@id': origin + '/blog/#hub' } },
+    { '@type': 'Article', '@id': origin + path + '#article', headline: g.h1, description: g.desc, inLanguage: 'bs', datePublished: pubDate, dateModified: modDate, wordCount: words, articleSection: c.name, keywords: g.keywords.join(', '), mainEntityOfPage: origin + path, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: EDITORIAL_POLICY_URL, isPartOf: { '@id': origin + '/blog/#hub' } },
     crumbs([['Digital X', '/'], ['Blog', '/blog/'], [g.title, path]]),
     faqSchema(g.faq),
   ];
-  return page({ path, title: `${g.title} | Digital X`, desc: g.desc, keywords: g.keywords, image: ogImg, preload, type: 'article', schema, body, bodyClass: 'is-guide', dateModified: pubDate });
+  return page({ path, title: `${g.title} | Digital X`, desc: g.desc, keywords: g.keywords, image: ogImg, preload, type: 'article', schema, body, bodyClass: 'is-guide', dateModified: modDate });
 }
 
 // Each guide has its own cover so no image repeats among the Blog cards (the 15 articles keep theirs).
@@ -217,7 +218,7 @@ function cityPage(c) {
   const body = `<article class="guide" style="--accent:#9fc4ff">
 <header class="guide-hero"><nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a><span>/</span><a href="/usluge/">Usluge</a><span>/</span><a href="/usluge/izrada-web-stranica/">Izrada web stranica</a><span>/</span><span>${esc(c.city)}</span></nav>
 <p class="eyebrow">IZRADA WEB STRANICA · ${esc(c.city).toUpperCase()}</p><h1>${esc(c.h1)}</h1>
-<p class="guide-meta">Digital X, Sarajevo · ažurirano <time datetime="${published}">21. 11. 2026.</time></p>
+<p class="guide-meta">Digital X, Sarajevo · ažurirano <time datetime="${c.updated || published}">${formatDateBs(c.updated || published)}</time></p>
 <div class="hub-actions"><a class="btn btn-primary" href="/kontakt.html">Besplatne konzultacije</a><a class="btn" href="/usluge/x-signal/">Besplatna analiza sajta</a></div></header>
 <div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>Na ovoj stranici</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
 <div class="guide-body"><div class="answer"><p class="eyebrow">KRATAK ODGOVOR</p><p>${esc(c.answer)}</p></div>
@@ -231,7 +232,7 @@ ${c.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>$
     crumbs([['Digital X', '/'], ['Usluge', '/usluge/'], ['Izrada web stranica', '/usluge/izrada-web-stranica/'], [c.city, path]]),
     faqSchema(c.faq),
   ];
-  return page({ path, title: c.title, desc: c.desc, keywords: c.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide' });
+  return page({ path, title: c.title, desc: c.desc, keywords: c.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide', dateModified: c.updated || published });
 }
 
 const digitalShipping = DIGITAL_SHIPPING_DETAILS;
@@ -246,7 +247,7 @@ function landingPage(l) {
   const body = `<article class="guide" style="--accent:#9fc4ff">
 <header class="guide-hero"><nav class="crumbs" aria-label="Putanja">${trail.map(([n, h], i) => i === trail.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a><span>/</span>`).join('')}</nav>
 <p class="eyebrow">${esc(l.eyebrow)}</p><h1>${esc(l.h1)}</h1>
-<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${published}">21. 11. 2026.</time></p>
+<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${l.updated || published}">${formatDateBs(l.updated || published)}</time></p>
 <div class="hub-actions"><a class="btn btn-primary" href="/kontakt.html">Besplatne konzultacije</a><a class="btn" href="/usluge/x-signal/">Besplatna analiza sajta</a></div></header>
 <div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>Na ovoj stranici</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
 <div class="guide-body"><div class="answer"><p class="eyebrow">KRATAK ODGOVOR</p><p>${esc(l.answer)}</p></div>
@@ -266,7 +267,7 @@ ${l.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>$
     crumbs([['Digital X', '/'], ...l.crumbs]),
     faqSchema(l.faq),
   ];
-  return page({ path: l.path, title: l.title, desc: l.desc, keywords: l.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide' });
+  return page({ path: l.path, title: l.title, desc: l.desc, keywords: l.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide', dateModified: l.updated || published });
 }
 function industryHubPage() {
   const items = landings.filter(l => l.path.startsWith('/industrije/'));
@@ -322,5 +323,5 @@ mkdirSync('blog', { recursive: true }); writeGeneratedFile('blog/index.html', hu
 rmSync('znanje/index.html', { force: true });
 guides.forEach((g, i) => { mkdirSync(`znanje/${g.slug}`, { recursive: true }); writeGeneratedFile(`znanje/${g.slug}/index.html`, guidePage(g, i)); });
 // Shared with publish.mjs so the sitemap and llms.txt list the same pages.
-export const znanjePages = [{ path: '/blog/', title: 'Blog', desc: 'Mapa svih vodiča po temama i koracima.', lastmod: published }, { path: '/pojmovnik/', title: 'Pojmovnik: SEO, AEO, GEO i AI', desc: 'Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.', lastmod: published }, ...guides.map(g => ({ path: url(g), title: g.title, desc: g.desc, lastmod: g.published || published })), ...cities.map(c => ({ path: cityUrl(c), title: c.title.replace(' | Digital X', ''), desc: c.desc, lastmod: published })), ...[...landings, industryHub].map(l => ({ path: l.path, title: l.title.replace(' | Digital X', ''), desc: l.desc, lastmod: published }))];
+export const znanjePages = [{ path: '/blog/', title: 'Blog', desc: 'Mapa svih vodiča po temama i koracima.', lastmod: published }, { path: '/pojmovnik/', title: 'Pojmovnik: SEO, AEO, GEO i AI', desc: 'Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.', lastmod: published }, ...guides.map(g => ({ path: url(g), title: g.title, desc: g.desc, lastmod: g.updated || g.published || published })), ...cities.map(c => ({ path: cityUrl(c), title: c.title.replace(' | Digital X', ''), desc: c.desc, lastmod: c.updated || published })), ...[...landings, industryHub].map(l => ({ path: l.path, title: l.title.replace(' | Digital X', ''), desc: l.desc, lastmod: l.updated || published }))];
 console.log(`Blog: hub + ${guides.length} guides.`);

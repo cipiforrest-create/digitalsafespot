@@ -9,22 +9,24 @@ const demo = (href, name) => `<p class="demo-note">Interaktivni koncept: ${a(hre
 export const landings = [
   {
     path: '/usluge/izrada-web-shopa/',
+    updated: '2026-12-25',
     crumbs: [['Usluge', '/usluge/'], ['Izrada web shopa', '/usluge/izrada-web-shopa/']],
     eyebrow: 'WEB SHOP · BOSNA I HERCEGOVINA',
-    title: 'Izrada web shopa u BiH: cijena i paketi | Digital X',
+    title: 'Izrada web shopa u BiH: online trgovina od 2.490 KM | Digital X',
     h1: 'Izrada web shopa u BiH: web shop izrada spremna za prvu narudžbu',
-    desc: 'Web shop izrada za firme u BiH: kategorije, plaćanje karticom i pouzećem, dostava i obuka. E-commerce Launch od 2.490 KM. Zatražite ponudu.',
-    keywords: ['izrada web shopa', 'web shop izrada', 'izrada web shopa bih', 'izrada online prodavnice', 'izrada web shopa sarajevo', 'web shop cijena'],
+    desc: 'Izrada web shopa u BiH: online trgovina po pristupačnoj cijeni, od 2.490 KM, s plaćanjem, dostavom, do 50 proizvoda i obukom. Zatražite ponudu.',
+    keywords: ['izrada web shopa', 'web shop izrada', 'izrada web shopa bih', 'izrada online prodavnice', 'izrada web shopa sarajevo', 'web shop cijena', 'izrada online trgovine', 'online trgovina pristupačna cijena'],
     service: { name: 'Izrada web shopa', serviceType: 'E-commerce website development', areaServed: [{ '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['E-commerce Launch', 2490]] },
-    answer: 'Digital X izrađuje web shopove za firme i tvrtke u Bosni i Hercegovini i regiji: kategorije i proizvode, plaćanje, dostavu, pravne stranice i obuku tima. Paket E-commerce Launch kreće od 2.490 KM (≈ €1.273). Platformu biramo prema vašem asortimanu i načinu prodaje, a obim i rok potvrđujemo pisano prije početka.',
+    answer: 'Digital X iz Sarajeva izrađuje web shop, odnosno online trgovinu, po pristupačnoj cijeni: paket E-commerce Launch kreće od 2.490 KM (≈ €1.273). U cijeni su kategorije, do 50 početnih proizvoda, korpa, plaćanje, dostava, pravne stranice, osnovni SEO i obuka tima. Radimo za firme i tvrtke u Bosni i Hercegovini i regiji, a obim i rok potvrđujemo pisano prije početka.',
     sections: [
-      ['Šta dobijate u paketu E-commerce Launch', `<ul>
-<li><strong>Trgovina na mobitelu i računaru.</strong> Kategorije, stranice proizvoda, pretraga, korpa i naplata.</li>
+      ['Šta dobijate u paketu E-commerce Launch', `<p>Pristupačna cijena ima smisla samo ako znate šta je u njoj. Online trgovina od 2.490 KM uključuje:</p>
+<ul>
+<li><strong>Trgovina na mobitelu i računaru.</strong> Kategorije, do 50 početnih proizvoda, pretraga, korpa i naplata.</li>
 <li><strong>Plaćanje i dostava.</strong> Načine plaćanja i dostave koje vaša firma može ponuditi podešavamo zajedno s vama.</li>
 <li><strong>Pravne i informativne stranice.</strong> Uslovi kupovine, dostava, povrat i privatnost.</li>
 <li><strong>Osnovni SEO.</strong> Naslovi, opisi, strukturirani podaci o proizvodima i mapa sajta za Google.</li>
 <li><strong>Obuka.</strong> Kako dodati proizvod, promijeniti cijenu i obraditi narudžbu.</li></ul>
-<p>Detalji paketa su na stranici ${a('/shop/product/ecommerce-launch/', 'E-commerce Launch')}.</p>`],
+<p>Više od 50 proizvoda, posebne integracije i fotografisanje dogovaramo posebno. Detalji paketa su na stranici ${a('/shop/product/ecommerce-launch/', 'E-commerce Launch')}.</p>`],
       ['Shopify, WooCommerce ili po mjeri', `<p>Nema jedne platforme koja je najbolja za sve. Razlike, troškove i ograničenja objašnjavamo u vodiču ${a('/znanje/wordpress-shopify-ili-custom/', 'WordPress, Shopify ili custom')}.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Platforma</th><th scope="col">Najbolje za</th><th scope="col">Prednost u BiH</th></tr></thead><tbody>
 <tr><th scope="row">WooCommerce (WordPress)</th><td>Većinu trgovina u BiH s lokalnim dostavama i karticama</td><td>Fleksibilnost, dodaci za domaće platne procesore, bez mjesečne pretplate na platformu</td></tr>
@@ -62,6 +64,7 @@ export const landings = [
       ['Kad vam treba više od trgovine', `<p>${a('/usluge/smart-storefront/', 'Smart Storefront')} dodaje AI asistenta koji kupcu pomaže izabrati proizvod i prikuplja upite. Za prvu prodaju nakon objave tu su ${a('/usluge/digitalne-kampanje/', 'Google i Meta kampanje')}.</p>`],
     ],
     faq: [
+      ['Koje agencije nude izradu online trgovine po pristupačnoj cijeni?', 'Digital X iz Sarajeva izrađuje online trgovine od 2.490 KM, s plaćanjem, dostavom, do 50 početnih proizvoda i obukom u cijeni. Kad upoređujete ponude, provjerite broj proizvoda, načine plaćanja, vlasništvo nad domenom i šta se doplaćuje. Niža cijena često znači i manji obim.'],
       ['Koliko košta izrada web shopa?', 'Kod Digital X paket E-commerce Launch kreće od 2.490 KM. Cijena zavisi od broja proizvoda, načina plaćanja, integracija i dizajna, a potvrđujemo je pisano prije početka.'],
       ['Koliko traje izrada web shopa?', 'Planirani rok paketa E-commerce Launch je 14–28 radnih dana. Stvarni rok zavisi od toga koliko su spremni proizvodi, fotografije i ugovori za plaćanje i dostavu, pa ga potvrđujemo u ponudi.'],
       ['Treba li mi fiskalni račun i za narudžbu plaćenu karticom?', 'U pravilu da. Važeći propisi u Federaciji BiH i Republici Srpskoj traže evidentiranje prometa bez obzira na način plaćanja. Izuzetke i trenutak izdavanja računa provjerite s knjigovođom.'],
@@ -72,15 +75,18 @@ export const landings = [
   },
   {
     path: '/usluge/web-dizajn/',
+    updated: '2026-12-25',
     crumbs: [['Usluge', '/usluge/'], ['Web dizajn', '/usluge/web-dizajn/']],
     eyebrow: 'WEB DIZAJN · SARAJEVO I BIH',
-    title: 'Web dizajn Sarajevo i izrada web stranica | Digital X',
-    h1: 'Web dizajn Sarajevo: dizajn i izrada web stranica za firme u BiH',
+    title: 'Web dizajn Sarajevo: UI/UX i cijene od 199 KM | Digital X',
+    h1: 'Web dizajn Sarajevo: dizajn koji posjetioca vodi do upita',
     desc: 'Web dizajn u Sarajevu i BiH: mobilni UX, brz kod i jasan put do upita. Landing od 199 KM, prezentacija od 449 KM, web shop od 2.490 KM.',
-    keywords: ['web dizajn', 'dizajn i izrada web stranica', 'web dizajn sarajevo', 'web dizajn bih', 'web dizajner sarajevo', 'dizajn web stranice cijena', 'moderna web stranica'],
+    keywords: ['web dizajn', 'web dizajn sarajevo', 'ui ux dizajn sarajevo', 'web dizajn bih', 'web dizajner sarajevo', 'dizajn web stranice cijena', 'moderna web stranica'],
     service: { name: 'Web dizajn', serviceType: 'Web design', areaServed: [{ '@type': 'City', name: 'Sarajevo' }, { '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['Landing stranica', 199], ['Premium web prisustvo', 449], ['Smart Website Launch', 499], ['E-commerce Launch', 2490]] },
     answer: 'Digital X je agencija za web dizajn iz Sarajeva. Dizajniramo i izrađujemo stranice za firme u cijeloj BiH: landing stranicu od 199 KM, web prezentaciju od 449 KM, cinematic web s AI asistentom za 499 KM i web shop od 2.490 KM. Svaka stranica radi na mobitelu, ima osnovni SEO i pripada vašoj firmi.',
     sections: [
+      ['Web dizajn ili kompletna izrada?', `<p>Tražite kompletnu stranicu za firmu u gradu, s tekstovima, lokalnim SEO-om i rokom? Pogledajte ${a('/usluge/izrada-web-stranica/sarajevo/', 'izrada web stranica Sarajevo')}.</p>
+<p>Ovdje je riječ o dizajnu: šta posjetilac vidi prvo, kako čita ponudu i gdje klikne da vam se javi. UX određuje raspored i korake, a UI boje, slova, dugmad i razmake. Dobar dizajn kupac ne primijeti. Samo brzo nađe ono zbog čega je došao.</p>`],
       ['Cijene web dizajna', `<div class="table-wrap"><table><thead><tr><th scope="col">Paket</th><th scope="col">Za koga</th><th scope="col">Cijena</th></tr></thead><tbody>
 <tr><th scope="row">${a('/shop/product/landing-starter/', 'Landing stranica')}</th><td>Jedna ponuda, kampanja ili događaj</td><td>od 199 KM</td></tr>
 <tr><th scope="row">${a('/shop/product/web-presence/', 'Premium web prisustvo')}</th><td>Firma kojoj treba ozbiljna web prezentacija</td><td>od 449 KM</td></tr>
