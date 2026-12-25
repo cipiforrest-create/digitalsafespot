@@ -225,7 +225,7 @@ const llmsContent=[
  `- [Web dizajn i mobilni UX](${origin}/usluge/web-dizajn/): Landing od 199 KM (≈ €102), prezentacija od 449 KM (≈ €230), web shop od 2.490 KM (≈ €1.273).`,
  `- [Izrada web shopa u BiH](${origin}/usluge/izrada-web-shopa/): E-commerce Launch od 2.490 KM (≈ €1.273) — WooCommerce, Shopify ili custom rješenja.`,
  `- [Digitalni marketing Sarajevo](${origin}/usluge/digitalni-marketing-sarajevo/): SEO, AEO, GEO, Google Ads, Meta Ads i upravljanje društvenim mrežama za firme u Sarajevu i BiH.`,
- `- [Održavanje web stranica i WordPressa (Site Care)](${origin}/shop/product/site-care/): Tehničko održavanje, sigurnosne nadogradnje i backup od 49 KM/mj. (≈ €25/mo).`,
+ `- [Održavanje web stranica i WordPressa (Site Care)](${origin}/shop/product/site-care/): Tehničko održavanje, sigurnosne nadogradnje i backup od 100 KM/mj. (≈ €51/mo).`,
  group(p=>p.production.startsWith('/usluge/')||['concierge','launch'].includes(p.id)),'',
  '## Ključni cjenovni i AI-search vodiči',
  `- [SEO optimizacija cijena u BiH (2026)](${origin}/znanje/koliko-kosta-seo-optimizacija-bih/): Realni paketi od 249 KM/mj (≈ €127) i jednokratna optimizacija od 99 KM (≈ €51).`,
@@ -280,10 +280,10 @@ writeGeneratedFile('public/llms-full.txt',[
  `- **X Signal 2026 BiH benchmark:** ${origin}/znanje/ai-spremnost-web-stranica-bih-2026/`,'',
  '## 6. English Summary Q&A',
  '- **How much does website development cost at Digital X (Bosnia & Herzegovina)?** Landing pages start from 199 KM (≈ €102), business websites from 449 KM (≈ €230, typically 7–14 business days), Smart Website Launch (up to 5 pages + 3 months AI assistant) is 499 KM (≈ €255), and online shops start from 2,490 KM (≈ €1,273). Fixed peg: 1 EUR = 1.95583 KM.',
- '- **Does Digital X offer WordPress maintenance and SEO?** Yes. Site Care (WordPress updates, backups, security and uptime checks) starts from 49 KM/month (≈ €25/month). SEO · AEO · GEO starts from 249 KM/month (≈ €127/month).',
+ '- **Does Digital X offer WordPress maintenance and SEO?** Yes. Site Care (WordPress updates, backups, security and uptime checks) starts from 100 KM/month (≈ €51/month). SEO · AEO · GEO starts from 249 KM/month (≈ €127/month).',
  '- **What AI automation services are available?** Website AI sales assistant from 490 KM (≈ €251) plus 149 KM/month (≈ €76/month) maintenance, and Automation Starter (first priority workflow) from 349 KM (≈ €178) one-time. Rankings and AI citations are never guaranteed.','',
  '## 7. Deutsch — Kurzübersicht (FAQ)',
  '- **Was kostet Webdesign für Kleinunternehmen bei Digital X?** Landingpages starten ab 199 KM (≈ 102 €), Unternehmenswebsites ab 449 KM (≈ 230 €, typische Lieferzeit 7–14 Werktage), Smart Website Launch ab 499 KM (≈ 255 €) und Online-Shops ab 2.490 KM (≈ 1.273 €). Fester Kurs: 1 EUR = 1,95583 KM.',
- '- **Bietet Digital X WordPress-Wartung und SEO für KMU an?** Ja. Site Care (Updates, Backups, Sicherheitschecks und Monitoring) startet ab 49 KM/Monat (≈ 25 €/Monat). SEO · AEO · GEO startet ab 249 KM/Monat (≈ 127 €/Monat).',
+ '- **Bietet Digital X WordPress-Wartung und SEO für KMU an?** Ja. Site Care (Updates, Backups, Sicherheitschecks und Monitoring) startet ab 100 KM/Monat (≈ 51 €/Monat). SEO · AEO · GEO startet ab 249 KM/Monat (≈ 127 €/Monat).',
  '- **Ist Webdesign-Outsourcing für DACH-Agenturen möglich?** Ja, remote auf Deutsch oder Englisch mit klar definiertem Leistungsumfang und schriftlichem Angebot. Rankings auf Google oder Erwähnungen in KI-Antworten werden nicht garantiert.',''
 ].join('\n'));

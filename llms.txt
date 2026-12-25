@@ -37,14 +37,14 @@ English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovi
 - [Digitalni partner](https://digital-x-marketing.com/shop/product/digital-partner/): od 899 KM (≈ €460, mjesečno). Kombinovana saradnja za web, rast, sadržaj, automatizaciju i kontinuirano poboljšanje.
 - [Smart Website Launch](https://digital-x-marketing.com/shop/product/smart-website-launch/): 499 KM (≈ €255, jednokratno). Cinematic web do pet stranica i AI Lead Assistant uključen prva tri mjeseca.
 - [Landing stranica](https://digital-x-marketing.com/shop/product/landing-starter/): od 199 KM (≈ €102, jednokratno). Jedna stranica, jedan cilj. Ponuda spremna za upit i kampanju.
-- [Održavanje stranice](https://digital-x-marketing.com/shop/product/site-care/): od 49 KM (≈ €25, mjesečno). Tri paketa: 49 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.
+- [Održavanje stranice](https://digital-x-marketing.com/shop/product/site-care/): od 100 KM (≈ €51, mjesečno). Tri paketa: 100 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.
 
 ## Usluge
 - [Izrada web stranica za firme u BiH](https://digital-x-marketing.com/usluge/izrada-web-stranica/): Profesionalna izrada web stranica od 449 KM (≈ €230) za 7–14 radnih dana.
 - [Web dizajn i mobilni UX](https://digital-x-marketing.com/usluge/web-dizajn/): Landing od 199 KM (≈ €102), prezentacija od 449 KM (≈ €230), web shop od 2.490 KM (≈ €1.273).
 - [Izrada web shopa u BiH](https://digital-x-marketing.com/usluge/izrada-web-shopa/): E-commerce Launch od 2.490 KM (≈ €1.273) — WooCommerce, Shopify ili custom rješenja.
 - [Digitalni marketing Sarajevo](https://digital-x-marketing.com/usluge/digitalni-marketing-sarajevo/): SEO, AEO, GEO, Google Ads, Meta Ads i upravljanje društvenim mrežama za firme u Sarajevu i BiH.
-- [Održavanje web stranica i WordPressa (Site Care)](https://digital-x-marketing.com/shop/product/site-care/): Tehničko održavanje, sigurnosne nadogradnje i backup od 49 KM/mj. (≈ €25/mo).
+- [Održavanje web stranica i WordPressa (Site Care)](https://digital-x-marketing.com/shop/product/site-care/): Tehničko održavanje, sigurnosne nadogradnje i backup od 100 KM/mj. (≈ €51/mo).
 - [X Visibility](https://digital-x-marketing.com/usluge/seo-aeo-geo/): Budite tamo gdje počinje pitanje. SEO, AEO i GEO daju vašoj stručnosti jasnu, provjerljivu strukturu — za ljude, pretraživače i AI sisteme.
 - [X Convert](https://digital-x-marketing.com/usluge/x-convert/): Povezujemo dizajn, sadržaj i razgovor u web iskustvo koje ljudima olakšava odluku.
 - [X Growth](https://digital-x-marketing.com/usluge/digitalne-kampanje/): Oglasi, sadržaj i konverzije trebaju zajednički cilj, a ne tri odvojena izvještaja.
@@ -80,7 +80,7 @@ English summary: Digital X is a digital agency in Sarajevo, Bosnia and Herzegovi
 - [Aplikacije po mjeri za firme: kada Excel više nije dovoljan](https://digital-x-marketing.com/blog/aplikacije-po-mjeri.html): Kada Excel i sveske više nisu dovoljni.
 - [Rebranding i UI/UX dizajn web stranice](https://digital-x-marketing.com/blog/uiux-rebranding-vodic.html): Prvi utisak se ne ponavlja.
 - [Brzina sajta: zašto spor web tiho ubija prodaju](https://digital-x-marketing.com/blog/brzina-sajta.html): Svaka sekunda čekanja povećava broj posjetilaca koji odu.
-- [Održavanje web stranice: sigurnost i cijena od 49 KM](https://digital-x-marketing.com/blog/odrzavanje-sigurnost-vodic.html): Šta se dešava sa sajtom koji niko ne dira.
+- [Održavanje web stranice: sigurnost i cijena od 100 KM](https://digital-x-marketing.com/blog/odrzavanje-sigurnost-vodic.html): Šta se dešava sa sajtom koji niko ne dira.
 - [AEO optimizacija: kako da vas ChatGPT preporuči](https://digital-x-marketing.com/blog/aeo-vodic.html): Novo bojno polje vidljivosti.
 - [Lokalni SEO: kako biti među prvima na Google mapi](https://digital-x-marketing.com/blog/lokalni-seo-google-mapa.html): Top 3 na mapi dobijaju većinu poziva.
 - [Google i Meta oglasi: budžet u upite, ne u lajkove](https://digital-x-marketing.com/blog/google-meta-oglasi-vodic.html): Kako izgleda profesionalno vođenje kampanja.

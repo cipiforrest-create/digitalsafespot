@@ -27,7 +27,7 @@ export const cities = [
 <tr><th>${a('/shop/product/web-presence/', 'Premium web prisustvo')}</th><td>Prezentacijska stranica, mobilni dizajn, osnovni SEO i kontakt</td><td>od 449 KM</td></tr>
 <tr><th>${a('/shop/product/smart-website-launch/', 'Smart Website Launch')}</th><td>Cinematic web do pet stranica i AI asistent prva tri mjeseca</td><td>499 KM</td></tr>
 <tr><th>${a('/shop/product/ecommerce-launch/', 'E-commerce Launch')}</th><td>Web shop s kategorijama, plaćanjem, dostavom i obukom</td><td>od 2.490 KM</td></tr>
-<tr><th>${a('/shop/product/site-care/', 'Održavanje')}</th><td>Ažuriranja, sigurnosne kopije i tehnička podrška</td><td>od 49 KM mjesečno</td></tr></tbody></table></div>
+<tr><th>${a('/shop/product/site-care/', 'Održavanje')}</th><td>Ažuriranja, sigurnosne kopije i tehnička podrška</td><td>od 100 KM mjesečno</td></tr></tbody></table></div>
 <p>Šira slika tržišnih cijena i od čega se razlike sastoje je u vodiču ${a('/blog/koliko-kosta-web-stranica-bih.html', 'koliko košta web stranica u BiH')}.</p>`],
       ['Radovi za firme iz Sarajeva', `<p>Ovo su stvarni klijenti, a za svaki projekat možete otvoriti studiju. Ne navodimo rast prodaje ili posjeta, jer za to nemamo objavljene podatke.</p>
 <ul><li><strong>${a('/projekti/eynna-hair/', 'EYNNA Hair')}</strong> — web shop za perike, ekstenzije i toppere, s pregledom modela, dužina i nijansi.</li>

@@ -95,8 +95,8 @@ export const landings = [
       ['Primjeri i koncepti', `<p>Pogledajte ${a('/primjeri-web-stranica/', 'primjere web stranica')} i ${a('/projekti/', 'naše radove')}. Za hotele, nekretnine i luksuzne brendove radimo i ${a('/usluge/cinematic-web-stranice/', 'cinematic web stranice')} koje se pokreću dok posjetilac skrola.</p>
 ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
       ['Web dizajn za vašu industriju', `<p>Stranica ordinacije, advokatske kancelarije ili hotela odgovara na različita pitanja. Pogledajte šta preporučujemo za ${a('/industrije/stomatologija/', 'stomatologe')}, ${a('/industrije/advokati/', 'advokate')}, ${a('/industrije/hoteli-i-turizam/', 'hotele i turizam')} i ${a('/industrije/nekretnine/', 'nekretnine')}.</p>`],
-      ['Već imate stranicu?', `<p>Ako stranica postoji, ali ne donosi upite, često je dovoljan ${a('/usluge/redizajn-web-stranice/', 'redizajn web stranice')} (Sarajevo i cijela BiH), a ne izrada od nule. Uz redizajn nudimo i tehničku podršku te održavanje web stranice od 49 KM mjesečno. ${a('/usluge/x-signal/', 'Besplatna analiza sajta')} pokazuje šta prvo popraviti.</p>`],
-      ['WordPress, Shopify ili custom web za male firme', `<p>Izbor platforme zavisi od toga ko održava stranicu i šta prodajete: WordPress je fleksibilan za prezentacije i blogove uz redovno ${a('/shop/product/site-care/', 'održavanje stranice od 49 KM mjesečno')}, Shopify je najjednostavniji za ${a('/usluge/izrada-web-shopa/', 'web shop')} usmjeren na EU/DACH prodaju, dok custom HTML/JS rješenja daju najveću brzinu i kontrolu. Detaljno poređenje je u vodiču ${a('/znanje/wordpress-shopify-ili-custom/', 'WordPress, Shopify ili custom')}.</p>`],
+      ['Već imate stranicu?', `<p>Ako stranica postoji, ali ne donosi upite, često je dovoljan ${a('/usluge/redizajn-web-stranice/', 'redizajn web stranice')} (Sarajevo i cijela BiH), a ne izrada od nule. Uz redizajn nudimo i tehničku podršku te održavanje web stranice od 100 KM mjesečno. ${a('/usluge/x-signal/', 'Besplatna analiza sajta')} pokazuje šta prvo popraviti.</p>`],
+      ['WordPress, Shopify ili custom web za male firme', `<p>Izbor platforme zavisi od toga ko održava stranicu i šta prodajete: WordPress je fleksibilan za prezentacije i blogove uz redovno ${a('/shop/product/site-care/', 'održavanje stranice od 100 KM mjesečno')}, Shopify je najjednostavniji za ${a('/usluge/izrada-web-shopa/', 'web shop')} usmjeren na EU/DACH prodaju, dok custom HTML/JS rješenja daju najveću brzinu i kontrolu. Detaljno poređenje je u vodiču ${a('/znanje/wordpress-shopify-ili-custom/', 'WordPress, Shopify ili custom')}.</p>`],
     ],
     faq: [
       ['Koliko košta web dizajn u Sarajevu?', 'Kod Digital X landing stranica kreće od 199 KM, web prezentacija od 449 KM, cinematic web s AI asistentom košta 499 KM, a web shop kreće od 2.490 KM. Cijenu potvrđujemo pisano prije početka.'],
@@ -449,7 +449,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
 <tr><th scope="row">CLS</th><td>Koliko elementi skaču tokom učitavanja</td><td>do 0,1</td></tr>
 </tbody></table></div>
 <p>To su Core Web Vitals, mjere koje Google koristi da ocijeni iskustvo na stranici. Zašto su važne za prodaju objašnjavamo u vodiču ${a('/blog/brzina-sajta.html', 'zašto spor sajt ubija prodaju')}.</p>`],
-      ['Kad brzina nije dovoljna', `<p>Ako je stranica zastarjela i u dizajnu i u kodu, ubrzavanje daje ograničen rezultat. Tada je isplativiji ${a('/usluge/redizajn-web-stranice/', 'redizajn')}. Da brzina ne bi opet pala nakon izmjena, tu je ${a('/shop/product/site-care/', 'održavanje stranice')} od 49 KM mjesečno.</p>`],
+      ['Kad brzina nije dovoljna', `<p>Ako je stranica zastarjela i u dizajnu i u kodu, ubrzavanje daje ograničen rezultat. Tada je isplativiji ${a('/usluge/redizajn-web-stranice/', 'redizajn')}. Da brzina ne bi opet pala nakon izmjena, tu je ${a('/shop/product/site-care/', 'održavanje stranice')} od 100 KM mjesečno.</p>`],
     ],
     faq: [
       ['Koliko košta optimizacija brzine sajta?', 'Speed optimizacija kod Digital X kreće od 99 KM jednokratno. Konačan obim i cijenu potvrđujemo nakon prvog mjerenja.'],
@@ -630,7 +630,7 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
 <tr><th scope="row">${a('/shop/product/workflow-starter/', 'Automation Starter')}</th><td>349 KM</td><td>jednokratno</td></tr>
 <tr><th scope="row">${a('/shop/product/review-engine/', 'Sistem recenzija')}</th><td>199 KM</td><td>plus održavanje</td></tr>
 <tr><th scope="row">${a('/shop/product/speed-optimization/', 'Speed optimizacija')}</th><td>99 KM</td><td>jednokratno</td></tr>
-<tr><th scope="row">${a('/shop/product/site-care/', 'Održavanje stranice')}</th><td>49 KM</td><td>mjesečno</td></tr>
+<tr><th scope="row">${a('/shop/product/site-care/', 'Održavanje stranice')}</th><td>100 KM</td><td>mjesečno</td></tr>
 <tr><th scope="row">${a('/shop/product/digital-partner/', 'Digitalni partner')}</th><td>899 KM</td><td>mjesečno</td></tr>
 </tbody></table></div>
 <p>Cijene su početne. Konačnu cijenu i obim potvrđujemo pisano prije početka rada.</p>`],

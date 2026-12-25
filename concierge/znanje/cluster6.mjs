@@ -34,7 +34,7 @@ ${table(['', 'Premium web prisustvo', 'Smart Website Launch'], [
 <p>Jedna razlika u formulaciji je bitna. ${a('/shop/product/web-presence/', 'Premium web prisustvo')} košta <strong>„od 449 KM“</strong>, pa cijena raste ako dogovorimo više stranica ili posebnu integraciju. ${a('/shop/product/smart-website-launch/', 'Smart Website Launch')} košta <strong>499 KM za do pet stranica</strong>, s fiksnom gornjom granicom obima.</p>`],
       ['Šta se dešava nakon tri mjeseca AI asistenta', `<p>U cjenovniku piše: nakon tri mjeseca stranica ostaje vaša. Asistenta možete isključiti ili nastaviti uz održavanje za 149 KM mjesečno.</p>
 <ul><li><strong>Ako isključite asistenta</strong>, i dalje imate cinematic stranicu do pet stranica na vašoj domeni, s kontakt formom, bez mjesečnog troška za asistenta.</li>
-<li><strong>Ako nastavite</strong>, prelazite na ${a('/shop/product/site-care/', 'održavanje stranice')} od 149 KM mjesečno. Održavanje ima tri nivoa: 49 KM (osnovno tehničko), 149 KM (uz održavanje AI asistenta) i 249 KM (uz održavanje automatizacija).</li></ul>
+<li><strong>Ako nastavite</strong>, prelazite na ${a('/shop/product/site-care/', 'održavanje stranice')} od 149 KM mjesečno. Održavanje ima tri nivoa: 100 KM (osnovno tehničko), 149 KM (uz održavanje AI asistenta) i 249 KM (uz održavanje automatizacija).</li></ul>
 <p>Tri mjeseca su dovoljna da vidite koliko upita asistent zaista primi i koliko ih je korisno. O nastavku odlučujete na osnovu toga, a ne obećanja. Kako asistent odgovara samo iz odobrenih izvora, objašnjavamo u vodiču ${a('/znanje/ai-chatbot-rag-za-web-stranicu/', 'AI chatbot za web (RAG)')}.</p>`],
       ['Koliko košta prva godina: primjer računice', `<p>Ovo je primjer, ne ponuda. Računamo standardni obim bez dodataka. Domenu, hosting i eventualne doplate potvrđujemo pisano prije početka.</p>
 ${fig('cluster6-first-year-cost-diagram', 'Stubičasti grafikon troška prve godine: Premium 449 KM, Premium s osnovnim održavanjem 1.037 KM, Smart bez asistenta nakon tri mjeseca 499 KM, Smart s asistentom cijelu godinu 1.840 KM', 'Prva godina u četiri scenarija, izračunato iz javnih cijena (15. 12. 2026).')}
@@ -150,7 +150,7 @@ ${fig('cluster6-hreflang-map-diagram', 'Mapa hreflang veza: bosanska, engleska i
       ['Cijene u KM, uz EUR po fiksnom kursu', `<p>Konvertibilna marka je fiksno vezana za euro: <strong>1 EUR = 1,95583 KM</strong>. Zato na engleskoj i njemačkoj verziji prikazujemo cijenu u KM i ekvivalent u eurima, izračunat automatski:</p>
 ${table(['Na bosanskom', 'Na engleskom', 'Na njemačkom'], [
   ['499 KM', '499 KM (≈ €255)', '499 KM (≈ 255 €)'],
-  ['49/149/249 KM', '≈ €25/€76/€127', '≈ 25/76/127 €'],
+  ['100/149/249 KM', '≈ €51/€76/€127', '≈ 51/76/127 €'],
 ])}
 <p>KM je cijena, euro je orijentacija. Ne zaokružujemo ručno na svakoj stranici, jer se onda iste cijene razlikuju od stranice do stranice. Pazite i na format: na njemačkom je <code>255 €</code>, na engleskom <code>€255</code>. Primjer je naš ${a('/cjenovnik/', 'cjenovnik')} na sva tri jezika.</p>`],
       ['Prevod je nacrt, provjera je obavezna', `<p>Naš proces ima tri sloja:</p>

@@ -181,7 +181,7 @@ export const guides = [
       ['Mogu li kasnije promijeniti platformu?', 'Možete, ali selidba traži rad: prenos sadržaja, preusmjerenja starih adresa i provjeru SEO-a. Zato je bolje odabrati pažljivo na početku.'],
       ['Koja platforma je najbolja za SEO?', 'Sve tri mogu biti dobre. Razliku prave brzina, struktura sadržaja i tehnička izvedba, a ne ime platforme.'],
     ],
-    related: [['/shop/product/web-presence/', 'Premium web prisustvo — od 449 KM'], ['/shop/product/ecommerce-launch/', 'E-commerce Launch — od 2.490 KM'], ['/shop/product/site-care/', 'Održavanje stranice — od 49 KM']],
+    related: [['/shop/product/web-presence/', 'Premium web prisustvo — od 449 KM'], ['/shop/product/ecommerce-launch/', 'E-commerce Launch — od 2.490 KM'], ['/shop/product/site-care/', 'Održavanje stranice — od 100 KM']],
   },
   {
     slug: 'kako-otvoriti-web-shop-bih', cluster: 'shop', stage: 'izgraditi', minutes: 7,
@@ -445,7 +445,7 @@ export const guides = [
 <p>Detaljan spisak pitanja prije potpisa nalazi se u vodiču ${a('/znanje/kako-odabrati-digitalnu-agenciju/', 'kako odabrati digitalnu agenciju u BiH')}.</p>`],
       ['Šta uvijek morate provjeriti prije uplate', `<ol><li>Da su domena, hosting i Google nalozi registrovani na vašu firmu.</li>
 <li>Da je u cijenu uključena osnovna SEO struktura, SSL i mobilna optimizacija.</li>
-<li>Koliko košta održavanje nakon objave — kod Digital X ${a('/shop/product/site-care/', 'održavanje stranice')} kreće od 49 KM mjesečno.</li></ol>`],
+<li>Koliko košta održavanje nakon objave — kod Digital X ${a('/shop/product/site-care/', 'održavanje stranice')} kreće od 100 KM mjesečno.</li></ol>`],
     ],
     faq: [
       ['Da li je agencija uvijek skuplja od freelancera?', 'Ne nužno. Kod Digital X landing stranica kreće od 199 KM, a prezentacijska stranica od 449 KM, što je često u rangu ili povoljnije od pojedinačnih ponuda freelancera, uz uključen osnovni SEO i 30 dana podrške.'],
