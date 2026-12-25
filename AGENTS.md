@@ -17,6 +17,7 @@ This document defines the architecture, build pipeline, SEO/GEO/AEO invariants, 
    - **HowTo Step Guard (`concierge/pages.mjs`):** `blog/aeo-vodic.html` must keep its exact heading `Pet koraka koje možete uraditi već ovaj mjesec` followed by an `<ol>` of `<li>` steps so `HowTo` JSON-LD mirrors visible HTML.
 3. **Knowledge Hub Generation (`concierge/znanje/build.mjs`):**
    - Generates the Bosnian `/blog/` interactive galaxy hub, `/znanje/*` guides, `/industrije/*` verticals, `/tim/`, `/cinjenice/`, `/pojmovnik/`, and `/uredjivacka-politika/`.
+   - Also renders the Bosnian-only `/3d-proizvodi/` gallery. Its eight product viewers are written into `public/3d-proizvodi/` after `publish.mjs` by `tools/dx-studio/build.mjs` (see `tools/dx-studio/README.md`). The gallery is indexable and in the sitemap; the viewers are `noindex,follow`. The `3D Studio` tab sits between examples and shop in every menu (`tests/dx-studio.test.mjs`).
 4. **Client & API Bundles (`esbuild`):**
    - Cleans stale hashed `.js` chunks in `ai-concierge-preview/assets/` and bundles `concierge/client/main.ts` + serverless handlers (`.concierge/*.cjs`).
 5. **Workspace Copy & Exclusion (`concierge/build.mjs`):**

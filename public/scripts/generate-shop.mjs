@@ -82,7 +82,7 @@ function gtmNoscript() {
 }
 
 function nav(base) {
-  return `<nav><div class="nav-in"><a class="logo" href="${base}/">DIGITAL <b>X</b></a><button class="burger" aria-label="Meni">☰</button><div class="nav-links"><a href="/#usluge">Usluge</a><a href="/#cjenovnik">Cjenovnik</a><a href="/#radovi">Radovi</a><a href="/primjeri-web-stranica/">Primjeri</a><a href="/shop/">Shop</a><a href="/blog/">Blog</a><button class="cart-button" type="button" data-cart-open>Korpa <span data-cart-count>0</span></button></div></div></nav>`;
+  return `<nav><div class="nav-in"><a class="logo" href="${base}/">DIGITAL <b>X</b></a><button class="burger" aria-label="Meni">☰</button><div class="nav-links"><a href="/#usluge">Usluge</a><a href="/#cjenovnik">Cjenovnik</a><a href="/#radovi">Radovi</a><a href="/primjeri-web-stranica/">Primjeri</a><a href="/3d-proizvodi/" hreflang="bs">3D Studio</a><a href="/shop/">Shop</a><a href="/blog/">Blog</a><button class="cart-button" type="button" data-cart-open>Korpa <span data-cart-count>0</span></button></div></div></nav>`;
 }
 
 function categoryNav(base) {
