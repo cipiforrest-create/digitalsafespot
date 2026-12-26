@@ -291,30 +291,11 @@ sitemap = sitemap.replace(
 
 const vercelPath = resolve(site, "vercel.json");
 const vercel = JSON.parse(await readFile(vercelPath, "utf8"));
-const exactLegacyRedirects = [
-  ...catalog.products.map((product) => ({
-    source: "/shop/product.html",
-    has: [{ type: "query", key: "id", value: product.id }],
-    destination: `/${catalog.productPath(product.id)}`,
-    permanent: true,
-  })),
-  ...categoryEntries.map(([id]) => ({
-    source: "/shop/category.html",
-    has: [{ type: "query", key: "category", value: id }],
-    destination: `/${catalog.categoryPath(id)}`,
-    permanent: true,
-  })),
-];
-const legacyFallbackRedirects = [
-  { source: "/shop/product.html", destination: "/shop/", permanent: true },
-  { source: "/shop/category.html", destination: "/shop/", permanent: true },
-];
-vercel.redirects = [
-  ...exactLegacyRedirects,
-  ...legacyFallbackRedirects,
-  ...vercel.redirects.filter((redirect) =>
-    !["/shop/product.html", "/shop/category.html"].includes(redirect.source)),
-];
+// Legacy /shop/product.html?id=... and /shop/category.html?category=... redirects are handled in
+// one hop by middleware.js (lib/routing-policy.mjs) so query parameters are stripped cleanly.
+vercel.redirects = vercel.redirects.filter(
+  (redirect) => !["/shop/product.html", "/shop/category.html"].includes(redirect.source),
+);
 const vercelOutput = `${JSON.stringify(vercel, null, 2)}\n`;
 
 if (process.argv.includes("--check")) {
@@ -323,7 +304,7 @@ if (process.argv.includes("--check")) {
     assert.equal(actual, expected, `${relative} has drifted; run npm run generate:shop`);
   }
   assert.equal(await readFile(sitemapPath, "utf8"), sitemap, "sitemap.xml has drifted; run npm run generate:shop");
-  assert.equal(await readFile(vercelPath, "utf8"), vercelOutput, "vercel.json legacy redirects have drifted; run npm run generate:shop");
+  assert.equal((await readFile(vercelPath, "utf8")).replace(/\r\n/g, "\n"), vercelOutput, "vercel.json legacy redirects have drifted; run npm run generate:shop");
   console.log(`Verified 1 catalog, ${categoryEntries.length} category, and ${catalog.products.length} product pages.`);
 } else {
   await rm(resolve(site, "shop", "product"), { recursive: true, force: true });

@@ -187,6 +187,16 @@ for(const file of htmlFiles('public')){
   const links=[['bs',pretty],['en',`/en${pretty}`],['de',`/de${pretty}`],['x-default',pretty]].map(([l,p])=>`<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('\n');
   html=html.replace(/<\/head>/i,`${links}\n</head>`);
  }
+ // Commercial cards/navigation links on indexable pages should point to the indexed /shop/product/ai-concierge/
+ // page instead of funnelling equity into noindex /ai-concierge-preview/. Explicit live-demo links stay intact.
+ if(!/^\/(?:(?:en|de)\/)?ai-concierge-preview(?:\/|$)/.test(prettyPath)){
+  const conciergeTarget=fileLang?`/${fileLang}/shop/product/ai-concierge/`:'/shop/product/ai-concierge/';
+  html=html.replace(/<a\b([^>]*?)\shref="(?:\/(?:en|de))?\/ai-concierge-preview\/"([^>]*)>([\s\S]*?)<\/a>/gi,(full,before,after,inner)=>{
+   const plain=inner.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+   if(/\b(?:demo|isprobaj|isprobajte|try|testen)\b/i.test(plain))return full;
+   return `<a${before} href="${conciergeTarget}"${after}>${inner}</a>`;
+  });
+ }
  // Last, so translation keys above still match the source markup.
  html=addEntityDisambiguation(spaceHeadingBreaks(html),prettyPath);
  if(html!==before)writeGeneratedFile(file,html);

@@ -1764,6 +1764,38 @@
     "schema": 1
   },
   {
+    "file": "./tools/previews/imgtool/crop.html",
+    "title": "",
+    "robots": "",
+    "h1": [],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/imgtool/patch.html",
+    "title": "",
+    "robots": "",
+    "h1": [],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/studio/option-a.html",
+    "title": "Silver Studio – opcija A (bogatiji prije/poslije)",
+    "robots": "",
+    "h1": [
+      "Ista ordinacija. Potpuno drugačiji utisak."
+    ],
+    "schema": 0
+  },
+  {
+    "file": "./tools/previews/studio/option-b.html",
+    "title": "Silver Studio – opcija B (3D scena)",
+    "robots": "",
+    "h1": [
+      "Gledajte kako se stara stranica pretvara u novu."
+    ],
+    "schema": 0
+  },
+  {
     "file": "./uredjivacka-politika/index.html",
     "title": "Urednička politika i metodologija | Digital X",
     "canonical": "https://digital-x-marketing.com/uredjivacka-politika/",
@@ -1805,7 +1837,7 @@
   },
   {
     "file": "./usluge/izrada-web-shopa/index.html",
-    "title": "Izrada web shopa u BiH: cijena i paketi | Digital X",
+    "title": "Izrada web shopa u BiH od 2.490 KM (14–28 dana)",
     "canonical": "https://digital-x-marketing.com/usluge/izrada-web-shopa/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
@@ -1815,7 +1847,7 @@
   },
   {
     "file": "./usluge/izrada-web-stranica/sarajevo/index.html",
-    "title": "Izrada web stranica Sarajevo: cijene i rokovi | Digital X",
+    "title": "Izrada web stranica Sarajevo od 449 KM (7–14 dana)",
     "canonical": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
@@ -2125,7 +2157,7 @@
   },
   {
     "file": "./znanje/koliko-kosta-seo-optimizacija-bih/index.html",
-    "title": "SEO optimizacija cijena u BiH (2026): paketi | Digital X",
+    "title": "SEO optimizacija cijena u BiH 2026: od 249 KM/mj | Digital X",
     "canonical": "https://digital-x-marketing.com/znanje/koliko-kosta-seo-optimizacija-bih/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [

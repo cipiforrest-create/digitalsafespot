@@ -27,6 +27,12 @@ function gitDate(file){
  }catch{return null;}
 }
 
+function stripInjectedTracking(html){
+ return html
+  .replace(/<!-- dx-tracking-head --><script>[\s\S]*?<\/script><script src="\/js\/dx-tracking\.js" defer><\/script>/g,'')
+  .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=[^"]+"[^>]*><\/iframe><\/noscript>/g,'');
+}
+
 const xml=readFileSync('public/sitemap.xml','utf8');
 const next={};let dated=0;
 const out=xml.replace(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<\/url>/g,(block,loc,given)=>{
@@ -34,7 +40,7 @@ const out=xml.replace(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<
  if(!file)return given?block:`<url><loc>${loc}</loc></url>`;
  const raw=readFileSync(file);
  const legacyHash=createHash('sha1').update(raw).digest('hex').slice(0,16);
- const normalized=raw.toString('utf8').replace(/\r\n/g,'\n');
+ const normalized=stripInjectedTracking(raw.toString('utf8').replace(/\r\n/g,'\n'));
  const hash=createHash('sha1').update(normalized).digest('hex').slice(0,16);
  const known=store[loc];
  const unchanged=known&&(known.hash===hash||known.hash===legacyHash);

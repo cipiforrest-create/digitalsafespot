@@ -216,6 +216,22 @@ export function localizePage(source,lang,route,routes){
  $('meta[property="og:locale"],link[rel="alternate"][hreflang]').remove();
  $('head').append(`<meta property="og:locale" content="${lang==='de'?'de_DE':'en_US'}">`);
  for(const code of ['bs','en','de','x-default'])$('head').append(`<link rel="alternate" hreflang="${code}" href="${origin}${code==='bs'||code==='x-default'?'':`/${code}`}${route}">`);
+ if(lang==='de'&&route==='/'){
+  const dachSection=`<aside class="wrap dach-overview" id="dach-einstieg" aria-labelledby="dach-einstieg-title" style="margin:3rem auto;padding:2rem;border:1px solid rgba(186,202,217,.22);border-radius:18px;background:rgba(12,18,28,.72)">`+
+   `<p class="eyebrow">DACH &amp; SARAJEVO · TRANSPARENTE ZUSAMMENARBEIT</p>`+
+   `<h2 id="dach-einstieg-title">Ihr Umsetzungsteam aus Sarajevo für Deutschland, Österreich &amp; Schweiz</h2>`+
+   `<p>Digital X (Patriotske lige bb, 71000 Sarajevo) arbeitet remote auf Deutsch, Englisch und BKS mit KMU im gesamten DACH-Raum. Jedes Projekt startet mit schriftlichem Leistungsumfang, vollem Eigentum an Domain und Daten, festem Euro-Richtkurs (1 EUR = 1,95583 KM) und ohne Ranking-Garantien.</p>`+
+   `<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:1.25rem">`+
+   `<a class="text-link" href="/de/cjenovnik/">Preisliste ansehen ↗</a>`+
+   `<a class="text-link" href="/de/projekti/">Projekte &amp; Fallstudien ↗</a>`+
+   `<a class="text-link" href="/de/usluge/izrada-web-shopa/">Onlineshop-Erstellung ab 2.490 KM (≈ 1.273 €) ↗</a>`+
+   `<a class="text-link" href="/de/cinjenice/">Fakten über Digital X ↗</a>`+
+   `<a class="text-link" href="/de/shop/product/seo-aeo/">SEO · GEO · AEO ab 249 KM/Monat (≈ 127 €) ↗</a>`+
+   `<a class="text-link" href="/de/tim/">Team &amp; Fachbereiche ↗</a>`+
+   `<a class="text-link" href="/de/znanje/seo-aeo-geo-razlika/">Ratgeber: SEO, AEO &amp; GEO Unterschied ↗</a>`+
+   `</div></aside>`;
+  if($('#main').length)$('#main').append(dachSection);
+ }
  $('.language-nav a').each((_,node)=>{
   const code=$(node).attr('lang');
   $(node).attr('href',`${code==='bs'?'':`/${code}`}${route}`).attr('hreflang',code).removeAttr('target rel aria-current');

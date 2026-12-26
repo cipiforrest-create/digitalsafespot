@@ -20,10 +20,17 @@ test('homepage and service schemas carry complete entity, geo, hours, founder Di
   const org = schemas(home).find(n => [n['@type']].flat().includes('Organization'));
   assert.equal(org.legalName, 'Digital X Marketing');
   assert.equal(org.founder?.name, 'Digital X');
+  assert.equal(org.founder?.['@id'], 'https://digital-x-marketing.com/#organization');
   assert.equal(org.hasMerchantReturnPolicy?.['@type'], 'MerchantReturnPolicy');
   assert.equal(org.address.streetAddress, 'Patriotske lige bb');
   assert.equal(org.address.postalCode, '71000');
   assert.ok(org.geo && org.openingHoursSpecification);
+  const serviceNodes = schemas(read('/usluge/seo-aeo-geo/index.html'));
+  const lb = serviceNodes.find(n => [n['@type']].flat().includes('LocalBusiness'));
+  assert.equal(lb?.image, 'https://digital-x-marketing.com/media/live/hero-portal.jpg');
+  const sOrg = serviceNodes.find(n => [n['@type']].flat().includes('Organization'));
+  assert.equal(sOrg?.founder?.['@id'], 'https://digital-x-marketing.com/#organization');
+  assert.equal(sOrg?.image, 'https://digital-x-marketing.com/media/live/hero-portal.jpg');
 });
 
 test('localized landing pages have valid JSON-LD without HTML leakage', () => {

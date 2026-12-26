@@ -3,7 +3,7 @@ import { writeGeneratedFile } from '../write-generated-file.mjs';
 import { dirname } from 'node:path';
 import { load } from 'cheerio';
 import { withEuro } from '../localize-pages.mjs';
-import { BUSINESS_GEO, DIGITAL_SHIPPING_DETAILS, GBP_MAP_URL, LOCAL_BUSINESS_ID, ORGANIZATION_KNOWS_ABOUT, ROBOTS_INDEX_CONTENT, SAME_AS, SERVICE_COUNTRIES, SOCIAL_PROFILES, SPEAKABLE_SPEC, WHATSAPP_URL, merchantReturnPolicy } from '../../lib/entity-profile.mjs';
+import { BUSINESS_GEO, DIGITAL_SHIPPING_DETAILS, GBP_MAP_URL, LOCAL_BUSINESS_ID, LOCAL_BUSINESS_IMAGE, ORGANIZATION_KNOWS_ABOUT, ROBOTS_INDEX_CONTENT, SAME_AS, SERVICE_COUNTRIES, SOCIAL_PROFILES, SPEAKABLE_SPEC, WHATSAPP_URL, merchantReturnPolicy } from '../../lib/entity-profile.mjs';
 import { localizedServices } from './localized-services.mjs';
 import { localizedGuides } from './localized-guides.mjs';
 
@@ -27,7 +27,8 @@ const buildOrganization = (lang) => ({
   email: 'marketing@digital-x-marketing.com',
   telephone: '+387644383566',
   logo: origin + '/assets/icon-512.png',
-  founder: { '@type': 'Organization', name: 'Digital X' },
+  image: LOCAL_BUSINESS_IMAGE,
+  founder: { '@type': 'Organization', '@id': origin + '/#organization', name: 'Digital X' },
   publishingPrinciples: `${origin}/${lang}/uredjivacka-politika/`,
   hasMerchantReturnPolicy: merchantReturnPolicy(lang),
   sameAs: [...SAME_AS],
@@ -41,6 +42,7 @@ const buildLocalBusiness = () => ({
   '@id': LOCAL_BUSINESS_ID,
   name: 'Digital X Sarajevo',
   url: origin + '/',
+  image: LOCAL_BUSINESS_IMAGE,
   email: 'marketing@digital-x-marketing.com',
   telephone: '+387644383566',
   hasMap: GBP_MAP_URL,

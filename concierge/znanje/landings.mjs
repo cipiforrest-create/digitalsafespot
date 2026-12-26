@@ -11,14 +11,15 @@ export const landings = [
     path: '/usluge/izrada-web-shopa/',
     crumbs: [['Usluge', '/usluge/'], ['Izrada web shopa', '/usluge/izrada-web-shopa/']],
     eyebrow: 'WEB SHOP · BOSNA I HERCEGOVINA',
-    title: 'Izrada web shopa u BiH: cijena i paketi | Digital X',
+    title: 'Izrada web shopa u BiH od 2.490 KM (14–28 dana)',
     h1: 'Izrada web shopa u BiH: web shop izrada spremna za prvu narudžbu',
-    desc: 'Web shop izrada za firme u BiH: kategorije, plaćanje karticom i pouzećem, dostava i obuka. E-commerce Launch od 2.490 KM. Zatražite ponudu.',
+    desc: 'Izrada web shopa i web trgovine za firme u BiH i regiji: kartice, pouzeće, dostava i obuka. E-commerce Launch od 2.490 KM (14–28 dana).',
     keywords: ['izrada web shopa', 'web shop izrada', 'izrada web shopa bih', 'izrada online prodavnice', 'izrada web shopa sarajevo', 'web shop cijena'],
     service: { name: 'Izrada web shopa', serviceType: 'E-commerce website development', areaServed: [{ '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['E-commerce Launch', 2490]] },
     answer: 'Digital X izrađuje web shopove za firme i tvrtke u Bosni i Hercegovini i regiji: kategorije i proizvode, plaćanje, dostavu, pravne stranice i obuku tima. Paket E-commerce Launch kreće od 2.490 KM (≈ €1.273). Platformu biramo prema vašem asortimanu i načinu prodaje, a obim i rok potvrđujemo pisano prije početka.',
     sections: [
-      ['Šta dobijate u paketu E-commerce Launch', `<ul>
+      ['Šta dobijate u paketu E-commerce Launch', `<p>Detaljan opis paketa: ${a('/shop/product/ecommerce-launch/', 'E-commerce Launch od 2.490 KM')} · Primjer realizovane trgovine: ${a('/projekti/eynna-hair/', 'EYNNA Hair web shop')}.</p>
+<ul>
 <li><strong>Trgovina na mobitelu i računaru.</strong> Kategorije, stranice proizvoda, pretraga, korpa i naplata.</li>
 <li><strong>Plaćanje i dostava.</strong> Načine plaćanja i dostave koje vaša firma može ponuditi podešavamo zajedno s vama.</li>
 <li><strong>Pravne i informativne stranice.</strong> Uslovi kupovine, dostava, povrat i privatnost.</li>
@@ -282,7 +283,8 @@ ${demo('/cinematic-dentist/', 'cinematic web za dentalnu ordinaciju')}
 <li><strong>Direktan upit.</strong> Obrazac, WhatsApp ili veza na sistem za rezervacije koji već koristite.</li></ul>`],
       ['Cinematic prikaz prostora', `<p>Za hotele i luksuzni smještaj radimo ${a('/usluge/cinematic-web-stranice/', 'cinematic web stranice')} koje prostor pokazuju kroz pokret dok gost skrola.</p>
 ${demo('/cinematic-hotel/', 'HALCYON, cinematic web za luksuzni hotel')}`],
-      ['Upiti na više jezika i u svako doba', `<p>${a('/usluge/ai-receptionist/', 'AI recepcionar')} odgovara gostima na njihovom jeziku o terminima, parkingu ili doručku i prikuplja upit za vaš tim. Cijene i dostupnost potvrđuje vaš tim.</p>`],
+      ['Upiti na više jezika i u svako doba', `<p>${a('/usluge/ai-receptionist/', 'AI recepcionar')} odgovara gostima na njihovom jeziku o terminima, parkingu ili doručku i prikuplja upit za vaš tim. Cijene i dostupnost potvrđuje vaš tim.</p>
+<p><strong>Početni paketi i upit:</strong> ${a('/shop/product/web-presence/', 'Premium web prisustvo od 449 KM')}, ${a('/shop/product/smart-website-launch/', 'Smart Website Launch (499 KM)')} ili ${a('/kontakt.html', 'zatražite ponudu za svoj objekat')}.</p>`],
       ['Pronađeni na Googleu i mapi', `<p>Gosti traže „apartman Sarajevo centar“ ili „hotel Mostar“. Lokalni SEO i Google Business profil pomažu da se pojavite i izvan platformi. Više na stranici ${a('/usluge/lokalni-seo-sarajevo/', 'lokalni SEO')}.</p>`],
     ],
     faq: [
@@ -392,7 +394,8 @@ ${demo('/cinematic-clothes/', 'cinematic web za modni brend')}
 <li><strong>Tim ljekara.</strong> Biografije, specijalizacije i radno vrijeme ordiniranja.</li>
 <li><strong>Priprema i cijene.</strong> Jasne upute prije dolaska smanjuju broj nepotrebnih poziva recepciji.</li>
 <li><strong>Zakazivanje 24/7.</strong> Forma, klik-za-poziv ili ${a('/usluge/ai-receptionist/', 'AI recepcionar')} koji prikuplja zahtjev za termin i van radnog vremena bez davanja medicinskih savjeta.</li></ul>`],
-      ['Lokalni SEO i Google Mape za klinike', `<p>Pacijenti najčešće pretražuju „poliklinika Sarajevo“ ili „ultrazvuk blizu mene“. Uređujemo ${a('/usluge/google-business-profile/', 'Google Business profil')}, kategorije po odjelima i ${a('/shop/product/review-engine/', 'sistem recenzija')}.</p>`],
+      ['Lokalni SEO i Google Mape za klinike', `<p>Pacijenti najčešće pretražuju „poliklinika Sarajevo“ ili „ultrazvuk blizu mene“. Uređujemo ${a('/usluge/google-business-profile/', 'Google Business profil')}, kategorije po odjelima i ${a('/shop/product/review-engine/', 'sistem recenzija')}.</p>
+<p><strong>Početni paketi i upit:</strong> ${a('/shop/product/web-presence/', 'Premium web prisustvo od 449 KM')}, ${a('/shop/product/smart-website-launch/', 'Smart Website Launch (499 KM)')} ili ${a('/kontakt.html', 'zatražite ponudu za svoju kliniku')}.</p>`],
     ],
     faq: [
       ['Koliko košta web stranica za privatnu kliniku ili polikliniku?', 'Prezentacijska stranica kreće od 449 KM, a Smart Website Launch s AI asistentom košta 499 KM. Veće poliklinike s više odjela i integracijom zakazivanja dobijaju ponudu po obimu.'],

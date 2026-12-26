@@ -1,133 +1,516 @@
 {
-  "TechBehemoths Verification": ["TechBehemoths Verification","TechBehemoths Verification"],
-  "Premium Web Presence — 449 KM": ["Premium Web Presence — 449 KM","Premium Web Presence — 449 KM"],
-  "Smart Website Launch — 499 KM": ["Smart Website Launch — 499 KM","Smart Website Launch — 499 KM"],
-  "Koji web paket odabrati?": ["Which website package fits your needs?","Welches Website-Paket passt zu Ihnen?"],
-  "Za predstavljanje usluga i direktne upite. Uključuje mobilni dizajn, osnovni SEO i kontakt obrazac.": ["For showcasing services and receiving enquiries directly. Includes mobile design, basic SEO and a contact form.","Für die Präsentation Ihrer Leistungen und direkte Anfragen. Mit mobilem Design, Basis-SEO und Kontaktformular."],
-  "Za firme koje žele da AI asistent odgovara na pitanja i prikuplja upite. Uključuje cinematic web do pet stranica i prva tri mjeseca AI asistenta.": ["For businesses that want an AI assistant to answer questions and collect enquiries. Includes a cinematic website of up to five pages and the first three months of the assistant.","Für Unternehmen, die Fragen beantworten und Anfragen mit KI erfassen möchten. Enthalten sind eine Cinematic-Website mit bis zu fünf Seiten und drei Monate KI-Assistenz."],
-  "Nakon tri mjeseca stranica ostaje vaša. Asistenta možete isključiti ili nastaviti uz održavanje za 149 KM mjesečno.": ["After three months the website stays yours. Switch off the assistant or keep it with maintenance for 149 KM per month.","Nach drei Monaten bleibt die Website Ihre. Sie können den Assistenten abschalten oder mit Wartung für 149 KM pro Monat weiter nutzen."],
-  "Pogledajte projekat Eynna Hair": ["See the Eynna Hair project","Projekt Eynna Hair ansehen"],
-  "Besplatno provjerite postojeći sajt uz X Signal": ["Check your existing site for free with X Signal","Bestehende Website kostenlos mit X Signal prüfen"],
-
-  "Šest primjera i računica za prvi probni proces.": ["Six examples and a worked calculation for a first pilot.","Sechs Beispiele und eine Musterrechnung für den ersten Testlauf."],
-  "Kako provjeriti odgovore i predaju upita prije objave.": ["How to test answers and handoffs before launch.","So testen Sie Antworten und Übergaben vor dem Start."],
-  "decembar 2026.": ["December 2026","Dezember 2026"],
-  "3. decembar 2026.": ["3 December 2026","3. Dezember 2026"],
-  "Samostalni odgovori na konkretna pitanja kupaca": ["Self-contained answers to specific buyer questions","Eigenständig verständliche Antworten auf konkrete Kundenfragen"],
-  "Za svako pitanje kupca objavite odgovor koji se može razumjeti zasebno. Navedite na koju se uslugu odnosi, pod kojim uslovima vrijedi i gdje čitalac može provjeriti cijenu ili izvor.": ["Give each buyer question an answer that makes sense on its own. Name the service, explain when the answer applies and show where readers can check the price or source.","Beantworten Sie jede Kundenfrage so, dass die Antwort für sich verständlich ist. Nennen Sie die Leistung, die geltenden Bedingungen und eine Stelle, an der Leser den Preis oder die Quelle prüfen können."],
-  "Navedite broj stranica i jezika, ko priprema tekst i fotografije te treba li vam forma za upit, rezervacija termina ili naplata karticom. Tražite da ponuda odvojeno prikaže jednokratnu izradu, obnovu domene, hosting i održavanje. Tako možete porediti isti obim i planirati trošak prve godine.": ["List the pages and languages you need, who will supply the copy and images, and whether customers need an enquiry form, appointment booking or card payments. Ask for separate amounts for the build, domain renewal, hosting and maintenance so you can compare the same scope and budget for the first year.","Nennen Sie Seitenzahl, Sprachen und die Zuständigkeit für Texte und Bilder. Geben Sie an, ob Sie ein Anfrageformular, eine Terminbuchung oder Kartenzahlung benötigen. Lassen Sie Erstellung, Domainverlängerung, Hosting und Wartung einzeln ausweisen. So vergleichen Sie denselben Leistungsumfang und können die Kosten des ersten Jahres planen."],
-  "Šta poslati za uporedivu ponudu": ["What to send for a comparable website quote","Welche Angaben Angebote vergleichbar machen"],
-  "Počnite s pitanjem koje kupac postavi prije narudžbe. Ako pita koliko košta dostava, chatbot može pročitati iznos iz odobrenog cjenovnika. Ako traži dostavu izvan zone, vašem timu treba poslati zahtjev za procjenu.": ["Start with a question a customer asks before ordering. A chatbot can look up standard delivery in your approved price list. If the address is outside the delivery area, it should send your team a request for a quote.","Beginnen Sie mit einer Frage vor der Bestellung. Die Kosten für eine Standardlieferung kann der Chatbot der freigegebenen Preisliste entnehmen. Liegt die Adresse außerhalb des Liefergebiets, sollte Ihr Team eine Anfrage zur Kalkulation erhalten."],
-  "Za pitanja o cijeni, radnom vremenu i dostavi koristite podatke koje redovno ažurira osoba odgovorna za ponudu.": ["For prices, hours and delivery, use information maintained by the person responsible for the offer.","Nutzen Sie für Preise, Öffnungszeiten und Versand Angaben, die die zuständige Person regelmäßig pflegt."],
-  "Kada je kalendar povezan, ponudite slobodan termin i pošaljite potvrdu tek nakon što je rezervacija upisana.": ["With a connected calendar, offer an available slot and send confirmation only after the booking has been recorded.","Bieten Sie bei angebundenem Kalender einen freien Termin an und versenden Sie die Bestätigung erst nach erfolgreicher Buchung."],
-  "Za posebne zahtjeve pitajte kupca kako želi da ga kontaktirate i timu proslijedite sažetak razgovora.": ["For a custom request, ask how the customer wants to be contacted and pass a summary to the team.","Fragen Sie bei Sonderwünschen nach dem bevorzugten Kontaktweg und leiten Sie eine Zusammenfassung an das Team weiter."],
-  "Dogovorite na kojim kanalima tim prima upite i ko prati odgovore nakon predaje.": ["Agree which channels the team monitors and who follows up after a handoff.","Legen Sie fest, welche Kanäle das Team betreut und wer nach einer Übergabe antwortet."],
-  "Meni s dugmadima vodi kupca kroz unaprijed određene opcije. AI chatbot može povezati slobodno postavljeno pitanje s pravilima firme. Kada odgovor zavisi od izuzetka ili odobrenja popusta, kupcu treba ponuditi razgovor s osobom.": ["A button menu guides customers through preset choices. An AI chatbot can match a question in the customer's own words to a company policy. When an exception or discount needs approval, offer a conversation with a person.","Ein Menü führt Kunden durch vorgegebene Optionen. Ein KI-Chatbot kann eine frei gestellte Frage einer Unternehmensregel zuordnen. Braucht eine Ausnahme oder ein Rabatt eine Freigabe, sollte er ein Gespräch mit einem Menschen anbieten."],
-  "Kako provjeriti chatbot prije puštanja u rad": ["How to test a business chatbot before launch","So testen Sie einen Chatbot vor dem Start"],
-  "Isprobajte tri upita iz prethodnih razgovora: cijenu iz cjenovnika, proizvod kojeg više nema i zahtjev za poseban popust. Zapišite očekivani odgovor za svaki slučaj. Provjerite iznos i valutu, način objašnjenja nedostupnosti i da li je zahtjev za popust stigao do osobe koja ga može odobriti.": ["Try three questions from past conversations: a listed price, a discontinued product and a request for a special discount. Write down the expected answer for each. Check the amount and currency, how the bot explains availability and whether the discount request reaches someone who can approve it.","Testen Sie drei Fragen aus früheren Gesprächen: einen Listenpreis, einen ausgelisteten Artikel und einen Sonderrabatt. Halten Sie die erwarteten Antworten fest. Prüfen Sie Betrag und Währung, die Auskunft zur Verfügbarkeit und ob die Rabattanfrage bei einer entscheidungsbefugten Person eingeht."],
-  "Za početak pratite jedan upit od web forme do osobe koja odgovara. Zapišite gdje neko prepisuje podatke, koliko često se to ponavlja i šta se događa kad nedostaje broj telefona. Tako dobijate prvi proces za probu i način da izmjerite rezultat.": ["Follow one enquiry from the web form to the person who replies. Record where someone copies information, how often it happens and what happens when a phone number is missing. This gives you a process to pilot and a way to measure the result.","Verfolgen Sie eine Anfrage vom Webformular bis zur zuständigen Person. Halten Sie fest, wo Daten übertragen werden, wie oft das passiert und was bei fehlender Telefonnummer geschieht. Daraus ergeben sich ein erster Testprozess und ein Maß für seinen Erfolg."],
-  "Šest primjera automatizacije poslovnih procesa": ["Six examples of business process automation","Sechs Beispiele für die Automatisierung von Geschäftsprozessen"],
-  "Primjer obračuna: ako tim sedmično obradi 30 upita i skrati unos svakog za četiri minute, oslobodi dva sata sedmično. U probnom periodu zabilježite vrijeme za provjeru i ispravke. Vrijednost preostalog vremena uporedite s troškom postavke, održavanja i poruka.": ["For example, if a team handles 30 enquiries a week and saves four minutes of data entry on each, it frees up two hours a week. During the pilot, record time spent reviewing and correcting entries. Compare the value of the remaining time with setup, maintenance and messaging costs.","Bearbeitet ein Team zum Beispiel 30 Anfragen pro Woche und spart pro Eingabe vier Minuten, werden zwei Stunden pro Woche frei. Erfassen Sie im Testlauf den Aufwand für Kontrollen und Korrekturen. Vergleichen Sie den Wert der verbleibenden Zeit mit den Kosten für Einrichtung, Wartung und Nachrichten."],
-  "AI chatbot odgovara iz odobrenog cjenovnika i prosljeđuje posebne zahtjeve timu.": ["An AI chatbot answers from an approved price list and passes custom requests to the team.","Ein KI-Chatbot beantwortet Fragen anhand der freigegebenen Preisliste und leitet Sonderwünsche an das Team weiter."],
-  "Podsjetnik za termin šalje se nakon potvrđene rezervacije. Ako se termin promijeni, provjerite da se ažurira i zakazana poruka.": ["Send an appointment reminder after the booking is confirmed. When a booking changes, check that the scheduled message is updated too.","Versenden Sie die Terminerinnerung nach der Buchungsbestätigung. Prüfen Sie bei einer Terminänderung, ob auch die geplante Nachricht aktualisiert wird."],
-  "Nakon novog upita pošaljite potvrdu prijema i dodijelite odgovornu osobu. Kada kupac odgovori, zaustavite zakazane poruke za taj upit.": ["Acknowledge a new enquiry and assign an owner. When the customer replies, stop the scheduled follow-up messages for that enquiry.","Bestätigen Sie den Eingang einer Anfrage und weisen Sie eine zuständige Person zu. Stoppen Sie geplante Folgenachrichten, sobald der Kunde antwortet."],
-  "Besplatna provjera stranice. Jasni prioriteti.": ["Free website check. Clear priorities.","Kostenloser Website-Check. Klare Prioritäten."],
-  "Stručna pomoć kad vam zatreba.": ["Expert help when you need it.","Fachkundige Hilfe, wenn Sie sie brauchen."],
-  "Adresa vaše web stranice": ["Your website address","Ihre Website-Adresse"],
-  "Besplatno provjeri": ["Check for free","Kostenlos prüfen"],
-  "Prvi nalazi bez e-maila.": ["Get your first results without an email address.","Erste Ergebnisse ohne E-Mail-Adresse."],
-  "Pogledaj primjer ↗": ["View an example ↗","Beispiel ansehen ↗"],
-  "Provedi me kroz stranicu": ["Guide me through the site","Website-Rundgang starten"],
-  "AI Concierge vodi vas kroz Digital X usluge.": ["The AI concierge guides you through Digital X services.","Der KI-Concierge führt Sie durch die Leistungen von Digital X."],
-  "Još nemate web stranicu?": ["Don’t have a website yet?","Sie haben noch keine Website?"],
-  "Primjer izvještaja": ["Sample report","Musterbericht"],
-  "Kružite po prstenu ili koristite strelice.": ["Drag around the ring or use the arrow keys.","Ziehen Sie am Ring oder verwenden Sie die Pfeiltasten."],
-  "Tri prioriteta za početak": ["Three priorities to start with","Drei Prioritäten für den Einstieg"],
-  "Olakšajte put do kontakta": ["Make it easier to get in touch","Erleichtern Sie die Kontaktaufnahme"],
-  "Dopunite opise slika": ["Add missing image descriptions","Ergänzen Sie fehlende Bildbeschreibungen"],
-  "Pojasnite ponudu na stranici": ["Clarify what your site offers","Erklären Sie Ihr Angebot auf der Website"],
-  "Pogledajte preporuke": ["View recommendations","Empfehlungen ansehen"],
-  "Istražite usluge ↓": ["Explore our services ↓","Leistungen entdecken ↓"],
-  "Tri načina naprijed.": ["Three ways forward.","Drei Wege zum nächsten Schritt."],
-  "Izaberite šta vašem poslovanju treba.": ["Choose what your business needs.","Wählen Sie, was Ihr Unternehmen braucht."],
-  "Web stranice": ["Websites","Websites"],
-  "Pretvorite posjete u upite i kupovine.": ["Turn visits into enquiries and sales.","Machen Sie aus Besuchen Anfragen und Verkäufe."],
-  "Istražite web stranice ↗": ["Explore website services ↗","Website-Leistungen ansehen ↗"],
-  "Vidljivost i rast": ["Visibility and growth","Sichtbarkeit und Wachstum"],
-  "Budite tamo gdje vas kupci traže.": ["Show up where your customers are looking.","Seien Sie dort präsent, wo Ihre Kunden suchen."],
-  "Istražite mogućnosti rasta ↗": ["Explore growth opportunities ↗","Wachstumschancen entdecken ↗"],
-  "Skratite put od novog upita do odgovora.": ["Shorten the time from enquiry to reply.","Verkürzen Sie die Zeit von der Anfrage bis zur Antwort."],
-  "Istražite automatizaciju ↗": ["Explore automation ↗","Automatisierung entdecken ↗"],
-  "Pitaj Concierge ↗": ["Ask the concierge ↗","Concierge fragen ↗"],
-  "Nazad": ["Back","Zurück"],
-  "Sljedeća usluga →": ["Next service →","Nächste Leistung →"],
-  "Digitalni asistent": ["Digital assistant","Digitaler Assistent"],
-  "Baza znanja": ["Knowledge base","Wissensdatenbank"],
-  "3D web iskustva": ["3D web experiences","3D-Web-Erlebnisse"],
-  "Web iskustva": ["Web experiences","Web-Erlebnisse"],
-  "Prijem upita": ["Enquiry intake","Anfrageannahme"],
-  "Vaš cilj": ["Your goal","Ihr Ziel"],
-  "Preskoči ↓": ["Skip ahead ↓","Überspringen ↓"],
-  "Od cilja do rješenja.": ["From goal to solution.","Vom Ziel zur Lösung."],
-  "Povežite ono što nudite sa sljedećim korakom kupca.": ["Connect what you offer with your customer’s next step.","Verknüpfen Sie Ihr Angebot mit dem nächsten Schritt Ihrer Kunden."],
-  "Pogledaj put kroz X Core ↓": ["Explore the path through X Core ↓","Den Weg durch X Core ansehen ↓"],
-  "Od prvog dojma do upita.": ["From first impression to enquiry.","Vom ersten Eindruck zur Anfrage."],
-  "Pomozite posjetiocu da razumije ponudu, odabere uslugu ili proizvod i lako vam se javi.": ["Help visitors understand your offer, choose a service or product and get in touch.","Helfen Sie Ihren Besuchern, Ihr Angebot zu verstehen, eine Leistung oder ein Produkt auszuwählen und Kontakt aufzunehmen."],
-  "Jasna ponuda": ["A clear offer","Ein klares Angebot"],
-  "Izbor usluge ili proizvoda": ["Choose a service or product","Leistung oder Produkt auswählen"],
-  "Upit ili kupovina": ["Enquiry or purchase","Anfrage oder Kauf"],
-  "Promijeni smjer": ["Change direction","Richtung ändern"],
-  "Pojasni uslugu ↗": ["Explain this service ↗","Leistung erklären ↗"],
-  "Povezani sistemi": ["Connected systems","Verbundene Systeme"],
-  "Jedan povezan sistem.": ["One connected system.","Ein vernetztes System."],
-  "Web iskustvo i prijem upita povezuju ono što posjetilac vidi s onim što vaš tim dobije.": ["Your website and enquiry form connect what visitors see with what your team receives.","Ihre Website und die Anfrageannahme verbinden das, was Besucher sehen, mit dem, was bei Ihrem Team ankommt."],
-  "Dokaz iza obećanja.": ["See our work in practice.","Unsere Arbeit in der Praxis."],
-  "Izvedeni projekti": ["Completed projects","Realisierte Projekte"],
-  "Od istraživanja perika do izbora proizvoda i narudžbe.": ["From exploring wigs to choosing a product and placing an order.","Von der Suche nach einer Perücke über die Produktauswahl bis zur Bestellung."],
-  "Pogledaj studiju slučaja ↗": ["View case study ↗","Fallstudie ansehen ↗"],
-  "Trgovina povezuje katalog s informacijama o izboru perike. Posjetilac može nastaviti na proizvod ili otvoriti upit za prilagođenu izradu.": ["The shop pairs its catalogue with advice on choosing a wig. Visitors can open a product page or enquire about a custom piece.","Der Shop verbindet seinen Katalog mit einer Beratung zur Perückenwahl. Besucher können eine Produktseite öffnen oder eine Maßanfertigung anfragen."],
-  "Otvori projekat ↗": ["Open project ↗","Projekt öffnen ↗"],
-  "Može li nešto slično za moj posao? ↗": ["Could this work for my business? ↗","Passt das zu meinem Unternehmen? ↗"],
-  "Rasvjeta i efekti": ["Lighting and effects","Licht und Effekte"],
-  "Od inspiracije za vjenčanje do konkretnog upita za događaj.": ["From wedding inspiration to an enquiry about a specific event.","Von der Inspiration für die Hochzeit zur konkreten Veranstaltungsanfrage."],
-  "Prikazi efekata i rasvjete pomažu paru ili organizatoru da izabere atmosferu i javi se studiju s datumom i potrebama događaja.": ["Lighting and effects previews help couples and planners choose an atmosphere and contact the studio with their date and event requirements.","Beispiele für Licht und Effekte helfen Paaren und Veranstaltern, eine Atmosphäre auszuwählen und dem Studio Termin und Wünsche mitzuteilen."],
-  "Pomoć oko izbora": ["Help me choose","Hilfe bei der Auswahl"],
-  "Pitanje za asistenta": ["Your question for the assistant","Ihre Frage an den Assistenten"],
-  "Pošalji pitanje ↗": ["Send question ↗","Frage senden ↗"],
-  "Unesite adresu stranice": ["Enter your website address","Website-Adresse eingeben"],
-  "Primjer X Signal izvještaja": ["Sample X Signal report","X Signal Musterbericht"],
-  "Istraži primjer ocjene": ["Explore the sample score","Beispielbewertung erkunden"],
-  "Rezultat provjere": ["Check results","Prüfergebnis"],
-  "Zatvori obilazak": ["Close tour","Rundgang schließen"],
-  "Povezano oko vašeg cilja": ["Connected around your goal","Auf Ihr Ziel ausgerichtet"],
-  "Stakleni orb na stijeni": ["Glass orb on a rock","Glaskugel auf einem Felsen"],
-  "Usluge digitalnog asistenta": ["Digital assistant services","Leistungen des digitalen Assistenten"],
-  "Web usluge X Core": ["X Core web services","Web-Leistungen von X Core"],
-  "Povezani servisni moduli": ["Connected service modules","Verbundene Leistungsmodule"],
-  "Poglavlja": ["Chapters","Kapitel"],
-  "Otvori projekat EYNNA Hair": ["Open the EYNNA Hair project","Projekt EYNNA Hair öffnen"],
-  "Prikaz početne stranice trgovine EYNNA Hair": ["Homepage of the EYNNA Hair online shop","Startseite des Onlineshops EYNNA Hair"],
-  "EYNNA Hair — Od istraživanja perika do izbora proizvoda i narudžbe.": ["EYNNA Hair — From exploring wigs to choosing a product and placing an order.","EYNNA Hair — Von der Suche nach einer Perücke über die Produktauswahl bis zur Bestellung."],
-  "Otvori projekat DIP Studio": ["Open the DIP Studio project","Projekt DIP Studio öffnen"],
-  "Prikaz projekta DIP Studio za događaje": ["DIP Studio’s event website","Veranstaltungswebsite von DIP Studio"],
-  "DIP Studio — Od inspiracije za vjenčanje do konkretnog upita za događaj.": ["DIP Studio — From wedding inspiration to an enquiry about a specific event.","DIP Studio — Von der Inspiration für die Hochzeit zur konkreten Veranstaltungsanfrage."],
-  "Zatvori": ["Close","Schließen"],
-  "→": ["→","→"],
-  "×": ["×","×"],
-  "X SIGNAL": ["X SIGNAL","X SIGNAL"],
-  "72": ["72","72"],
-  "/ 100": ["/ 100","/ 100"],
-  "EYNNA Hair ↓": ["EYNNA Hair ↓","EYNNA Hair ↓"],
-  "DIP Studio ↓": ["DIP Studio ↓","DIP Studio ↓"],
-  "eynna-hair.ba": ["eynna-hair.ba","eynna-hair.ba"],
-  "dipstudio.ba": ["dipstudio.ba","dipstudio.ba"],
-  "Digital X Concierge": ["Digital X Concierge","Digital X Concierge"],
-  "Digital X AI ·": ["Digital X AI ·","Digital X AI ·"],
-  "Kako pripremiti projekat web stranice": ["How to prepare a website project", "So bereiten Sie ein Websiteprojekt vor"],
-  "Kako radi AI chatbot za firme i male biznise 24/7: prijem upita, termini i cijena od 490 KM (≈ €251) uz održavanje. Isprobajte demo za vaš web.": ["How an AI chatbot for small business works 24/7: answering buyer questions, qualifying leads and booking slots from 490 KM (≈ €251). Try a live demo.", "Wie ein KI-Chatbot für Unternehmen und KMU 24/7 Kundenfragen beantwortet, Leads qualifiziert und Termine vorbereitet – ab 490 KM (≈ 251 €)."],
-  "Lokalni SEO vodič za firme u BiH i regionu: Google Business profil, recenzije i NAP podaci za više poziva s mape. Provjerite sajt besplatno.": ["Local SEO guide for businesses: Google Business Profile categories, reviews and consistent NAP citations to earn more calls from Google Maps.", "Leitfaden für lokales SEO: Google-Unternehmensprofil, Bewertungen und einheitliche Standortdaten für mehr Anrufe über Google Maps. Jetzt prüfen."],
-  "Vodič kroz ciljeve, sadržaj i funkcije koje treba dogovoriti prije izrade.": ["A guide to the goals, content and features to agree before development.", "Ein Leitfaden zu den Zielen, Inhalten und Funktionen, die Sie vor der Entwicklung festlegen."],
-  "Digital X cinematic demo": ["Digital X cinematic demo", "Digital X Cinematic-Demo"],
+  "72": [
+    "72",
+    "72"
+  ],
+  "TechBehemoths Verification": [
+    "TechBehemoths Verification",
+    "TechBehemoths Verification"
+  ],
+  "Premium Web Presence — 449 KM": [
+    "Premium Web Presence — 449 KM",
+    "Premium Web Presence — 449 KM"
+  ],
+  "Smart Website Launch — 499 KM": [
+    "Smart Website Launch — 499 KM",
+    "Smart Website Launch — 499 KM"
+  ],
+  "Koji web paket odabrati?": [
+    "Which website package fits your needs?",
+    "Welches Website-Paket passt zu Ihnen?"
+  ],
+  "Za predstavljanje usluga i direktne upite. Uključuje mobilni dizajn, osnovni SEO i kontakt obrazac.": [
+    "For showcasing services and receiving enquiries directly. Includes mobile design, basic SEO and a contact form.",
+    "Für die Präsentation Ihrer Leistungen und direkte Anfragen. Mit mobilem Design, Basis-SEO und Kontaktformular."
+  ],
+  "Za firme koje žele da AI asistent odgovara na pitanja i prikuplja upite. Uključuje cinematic web do pet stranica i prva tri mjeseca AI asistenta.": [
+    "For businesses that want an AI assistant to answer questions and collect enquiries. Includes a cinematic website of up to five pages and the first three months of the assistant.",
+    "Für Unternehmen, die Fragen beantworten und Anfragen mit KI erfassen möchten. Enthalten sind eine Cinematic-Website mit bis zu fünf Seiten und drei Monate KI-Assistenz."
+  ],
+  "Nakon tri mjeseca stranica ostaje vaša. Asistenta možete isključiti ili nastaviti uz održavanje za 149 KM mjesečno.": [
+    "After three months the website stays yours. Switch off the assistant or keep it with maintenance for 149 KM per month.",
+    "Nach drei Monaten bleibt die Website Ihre. Sie können den Assistenten abschalten oder mit Wartung für 149 KM pro Monat weiter nutzen."
+  ],
+  "Pogledajte projekat Eynna Hair": [
+    "See the Eynna Hair project",
+    "Projekt Eynna Hair ansehen"
+  ],
+  "Besplatno provjerite postojeći sajt uz X Signal": [
+    "Check your existing site for free with X Signal",
+    "Bestehende Website kostenlos mit X Signal prüfen"
+  ],
+  "Šest primjera i računica za prvi probni proces.": [
+    "Six examples and a worked calculation for a first pilot.",
+    "Sechs Beispiele und eine Musterrechnung für den ersten Testlauf."
+  ],
+  "Kako provjeriti odgovore i predaju upita prije objave.": [
+    "How to test answers and handoffs before launch.",
+    "So testen Sie Antworten und Übergaben vor dem Start."
+  ],
+  "decembar 2026.": [
+    "December 2026",
+    "Dezember 2026"
+  ],
+  "3. decembar 2026.": [
+    "3 December 2026",
+    "3. Dezember 2026"
+  ],
+  "Samostalni odgovori na konkretna pitanja kupaca": [
+    "Self-contained answers to specific buyer questions",
+    "Eigenständig verständliche Antworten auf konkrete Kundenfragen"
+  ],
+  "Za svako pitanje kupca objavite odgovor koji se može razumjeti zasebno. Navedite na koju se uslugu odnosi, pod kojim uslovima vrijedi i gdje čitalac može provjeriti cijenu ili izvor.": [
+    "Give each buyer question an answer that makes sense on its own. Name the service, explain when the answer applies and show where readers can check the price or source.",
+    "Beantworten Sie jede Kundenfrage so, dass die Antwort für sich verständlich ist. Nennen Sie die Leistung, die geltenden Bedingungen und eine Stelle, an der Leser den Preis oder die Quelle prüfen können."
+  ],
+  "Navedite broj stranica i jezika, ko priprema tekst i fotografije te treba li vam forma za upit, rezervacija termina ili naplata karticom. Tražite da ponuda odvojeno prikaže jednokratnu izradu, obnovu domene, hosting i održavanje. Tako možete porediti isti obim i planirati trošak prve godine.": [
+    "List the pages and languages you need, who will supply the copy and images, and whether customers need an enquiry form, appointment booking or card payments. Ask for separate amounts for the build, domain renewal, hosting and maintenance so you can compare the same scope and budget for the first year.",
+    "Nennen Sie Seitenzahl, Sprachen und die Zuständigkeit für Texte und Bilder. Geben Sie an, ob Sie ein Anfrageformular, eine Terminbuchung oder Kartenzahlung benötigen. Lassen Sie Erstellung, Domainverlängerung, Hosting und Wartung einzeln ausweisen. So vergleichen Sie denselben Leistungsumfang und können die Kosten des ersten Jahres planen."
+  ],
+  "Šta poslati za uporedivu ponudu": [
+    "What to send for a comparable website quote",
+    "Welche Angaben Angebote vergleichbar machen"
+  ],
+  "Počnite s pitanjem koje kupac postavi prije narudžbe. Ako pita koliko košta dostava, chatbot može pročitati iznos iz odobrenog cjenovnika. Ako traži dostavu izvan zone, vašem timu treba poslati zahtjev za procjenu.": [
+    "Start with a question a customer asks before ordering. A chatbot can look up standard delivery in your approved price list. If the address is outside the delivery area, it should send your team a request for a quote.",
+    "Beginnen Sie mit einer Frage vor der Bestellung. Die Kosten für eine Standardlieferung kann der Chatbot der freigegebenen Preisliste entnehmen. Liegt die Adresse außerhalb des Liefergebiets, sollte Ihr Team eine Anfrage zur Kalkulation erhalten."
+  ],
+  "Za pitanja o cijeni, radnom vremenu i dostavi koristite podatke koje redovno ažurira osoba odgovorna za ponudu.": [
+    "For prices, hours and delivery, use information maintained by the person responsible for the offer.",
+    "Nutzen Sie für Preise, Öffnungszeiten und Versand Angaben, die die zuständige Person regelmäßig pflegt."
+  ],
+  "Kada je kalendar povezan, ponudite slobodan termin i pošaljite potvrdu tek nakon što je rezervacija upisana.": [
+    "With a connected calendar, offer an available slot and send confirmation only after the booking has been recorded.",
+    "Bieten Sie bei angebundenem Kalender einen freien Termin an und versenden Sie die Bestätigung erst nach erfolgreicher Buchung."
+  ],
+  "Za posebne zahtjeve pitajte kupca kako želi da ga kontaktirate i timu proslijedite sažetak razgovora.": [
+    "For a custom request, ask how the customer wants to be contacted and pass a summary to the team.",
+    "Fragen Sie bei Sonderwünschen nach dem bevorzugten Kontaktweg und leiten Sie eine Zusammenfassung an das Team weiter."
+  ],
+  "Dogovorite na kojim kanalima tim prima upite i ko prati odgovore nakon predaje.": [
+    "Agree which channels the team monitors and who follows up after a handoff.",
+    "Legen Sie fest, welche Kanäle das Team betreut und wer nach einer Übergabe antwortet."
+  ],
+  "Meni s dugmadima vodi kupca kroz unaprijed određene opcije. AI chatbot može povezati slobodno postavljeno pitanje s pravilima firme. Kada odgovor zavisi od izuzetka ili odobrenja popusta, kupcu treba ponuditi razgovor s osobom.": [
+    "A button menu guides customers through preset choices. An AI chatbot can match a question in the customer's own words to a company policy. When an exception or discount needs approval, offer a conversation with a person.",
+    "Ein Menü führt Kunden durch vorgegebene Optionen. Ein KI-Chatbot kann eine frei gestellte Frage einer Unternehmensregel zuordnen. Braucht eine Ausnahme oder ein Rabatt eine Freigabe, sollte er ein Gespräch mit einem Menschen anbieten."
+  ],
+  "Kako provjeriti chatbot prije puštanja u rad": [
+    "How to test a business chatbot before launch",
+    "So testen Sie einen Chatbot vor dem Start"
+  ],
+  "Isprobajte tri upita iz prethodnih razgovora: cijenu iz cjenovnika, proizvod kojeg više nema i zahtjev za poseban popust. Zapišite očekivani odgovor za svaki slučaj. Provjerite iznos i valutu, način objašnjenja nedostupnosti i da li je zahtjev za popust stigao do osobe koja ga može odobriti.": [
+    "Try three questions from past conversations: a listed price, a discontinued product and a request for a special discount. Write down the expected answer for each. Check the amount and currency, how the bot explains availability and whether the discount request reaches someone who can approve it.",
+    "Testen Sie drei Fragen aus früheren Gesprächen: einen Listenpreis, einen ausgelisteten Artikel und einen Sonderrabatt. Halten Sie die erwarteten Antworten fest. Prüfen Sie Betrag und Währung, die Auskunft zur Verfügbarkeit und ob die Rabattanfrage bei einer entscheidungsbefugten Person eingeht."
+  ],
+  "Za početak pratite jedan upit od web forme do osobe koja odgovara. Zapišite gdje neko prepisuje podatke, koliko često se to ponavlja i šta se događa kad nedostaje broj telefona. Tako dobijate prvi proces za probu i način da izmjerite rezultat.": [
+    "Follow one enquiry from the web form to the person who replies. Record where someone copies information, how often it happens and what happens when a phone number is missing. This gives you a process to pilot and a way to measure the result.",
+    "Verfolgen Sie eine Anfrage vom Webformular bis zur zuständigen Person. Halten Sie fest, wo Daten übertragen werden, wie oft das passiert und was bei fehlender Telefonnummer geschieht. Daraus ergeben sich ein erster Testprozess und ein Maß für seinen Erfolg."
+  ],
+  "Šest primjera automatizacije poslovnih procesa": [
+    "Six examples of business process automation",
+    "Sechs Beispiele für die Automatisierung von Geschäftsprozessen"
+  ],
+  "Primjer obračuna: ako tim sedmično obradi 30 upita i skrati unos svakog za četiri minute, oslobodi dva sata sedmično. U probnom periodu zabilježite vrijeme za provjeru i ispravke. Vrijednost preostalog vremena uporedite s troškom postavke, održavanja i poruka.": [
+    "For example, if a team handles 30 enquiries a week and saves four minutes of data entry on each, it frees up two hours a week. During the pilot, record time spent reviewing and correcting entries. Compare the value of the remaining time with setup, maintenance and messaging costs.",
+    "Bearbeitet ein Team zum Beispiel 30 Anfragen pro Woche und spart pro Eingabe vier Minuten, werden zwei Stunden pro Woche frei. Erfassen Sie im Testlauf den Aufwand für Kontrollen und Korrekturen. Vergleichen Sie den Wert der verbleibenden Zeit mit den Kosten für Einrichtung, Wartung und Nachrichten."
+  ],
+  "AI chatbot odgovara iz odobrenog cjenovnika i prosljeđuje posebne zahtjeve timu.": [
+    "An AI chatbot answers from an approved price list and passes custom requests to the team.",
+    "Ein KI-Chatbot beantwortet Fragen anhand der freigegebenen Preisliste und leitet Sonderwünsche an das Team weiter."
+  ],
+  "Podsjetnik za termin šalje se nakon potvrđene rezervacije. Ako se termin promijeni, provjerite da se ažurira i zakazana poruka.": [
+    "Send an appointment reminder after the booking is confirmed. When a booking changes, check that the scheduled message is updated too.",
+    "Versenden Sie die Terminerinnerung nach der Buchungsbestätigung. Prüfen Sie bei einer Terminänderung, ob auch die geplante Nachricht aktualisiert wird."
+  ],
+  "Nakon novog upita pošaljite potvrdu prijema i dodijelite odgovornu osobu. Kada kupac odgovori, zaustavite zakazane poruke za taj upit.": [
+    "Acknowledge a new enquiry and assign an owner. When the customer replies, stop the scheduled follow-up messages for that enquiry.",
+    "Bestätigen Sie den Eingang einer Anfrage und weisen Sie eine zuständige Person zu. Stoppen Sie geplante Folgenachrichten, sobald der Kunde antwortet."
+  ],
+  "Besplatna provjera stranice. Jasni prioriteti.": [
+    "Free website check. Clear priorities.",
+    "Kostenloser Website-Check. Klare Prioritäten."
+  ],
+  "Stručna pomoć kad vam zatreba.": [
+    "Expert help when you need it.",
+    "Fachkundige Hilfe, wenn Sie sie brauchen."
+  ],
+  "Adresa vaše web stranice": [
+    "Your website address",
+    "Ihre Website-Adresse"
+  ],
+  "Besplatno provjeri": [
+    "Check for free",
+    "Kostenlos prüfen"
+  ],
+  "Prvi nalazi bez e-maila.": [
+    "Get your first results without an email address.",
+    "Erste Ergebnisse ohne E-Mail-Adresse."
+  ],
+  "Pogledaj primjer ↗": [
+    "View an example ↗",
+    "Beispiel ansehen ↗"
+  ],
+  "Provedi me kroz stranicu": [
+    "Guide me through the site",
+    "Website-Rundgang starten"
+  ],
+  "AI Concierge vodi vas kroz Digital X usluge.": [
+    "The AI concierge guides you through Digital X services.",
+    "Der KI-Concierge führt Sie durch die Leistungen von Digital X."
+  ],
+  "Još nemate web stranicu?": [
+    "Don’t have a website yet?",
+    "Sie haben noch keine Website?"
+  ],
+  "Primjer izvještaja": [
+    "Sample report",
+    "Musterbericht"
+  ],
+  "Kružite po prstenu ili koristite strelice.": [
+    "Drag around the ring or use the arrow keys.",
+    "Ziehen Sie am Ring oder verwenden Sie die Pfeiltasten."
+  ],
+  "Tri prioriteta za početak": [
+    "Three priorities to start with",
+    "Drei Prioritäten für den Einstieg"
+  ],
+  "Olakšajte put do kontakta": [
+    "Make it easier to get in touch",
+    "Erleichtern Sie die Kontaktaufnahme"
+  ],
+  "Dopunite opise slika": [
+    "Add missing image descriptions",
+    "Ergänzen Sie fehlende Bildbeschreibungen"
+  ],
+  "Pojasnite ponudu na stranici": [
+    "Clarify what your site offers",
+    "Erklären Sie Ihr Angebot auf der Website"
+  ],
+  "Pogledajte preporuke": [
+    "View recommendations",
+    "Empfehlungen ansehen"
+  ],
+  "Istražite usluge ↓": [
+    "Explore our services ↓",
+    "Leistungen entdecken ↓"
+  ],
+  "Tri načina naprijed.": [
+    "Three ways forward.",
+    "Drei Wege zum nächsten Schritt."
+  ],
+  "Izaberite šta vašem poslovanju treba.": [
+    "Choose what your business needs.",
+    "Wählen Sie, was Ihr Unternehmen braucht."
+  ],
+  "Web stranice": [
+    "Websites",
+    "Websites"
+  ],
+  "Pretvorite posjete u upite i kupovine.": [
+    "Turn visits into enquiries and sales.",
+    "Machen Sie aus Besuchen Anfragen und Verkäufe."
+  ],
+  "Istražite web stranice ↗": [
+    "Explore website services ↗",
+    "Website-Leistungen ansehen ↗"
+  ],
+  "Vidljivost i rast": [
+    "Visibility and growth",
+    "Sichtbarkeit und Wachstum"
+  ],
+  "Budite tamo gdje vas kupci traže.": [
+    "Show up where your customers are looking.",
+    "Seien Sie dort präsent, wo Ihre Kunden suchen."
+  ],
+  "Istražite mogućnosti rasta ↗": [
+    "Explore growth opportunities ↗",
+    "Wachstumschancen entdecken ↗"
+  ],
+  "Skratite put od novog upita do odgovora.": [
+    "Shorten the time from enquiry to reply.",
+    "Verkürzen Sie die Zeit von der Anfrage bis zur Antwort."
+  ],
+  "Istražite automatizaciju ↗": [
+    "Explore automation ↗",
+    "Automatisierung entdecken ↗"
+  ],
+  "Pitaj Concierge ↗": [
+    "Ask the concierge ↗",
+    "Concierge fragen ↗"
+  ],
+  "Nazad": [
+    "Back",
+    "Zurück"
+  ],
+  "Sljedeća usluga →": [
+    "Next service →",
+    "Nächste Leistung →"
+  ],
+  "Digitalni asistent": [
+    "Digital assistant",
+    "Digitaler Assistent"
+  ],
+  "Baza znanja": [
+    "Knowledge base",
+    "Wissensdatenbank"
+  ],
+  "3D web iskustva": [
+    "3D web experiences",
+    "3D-Web-Erlebnisse"
+  ],
+  "Web iskustva": [
+    "Web experiences",
+    "Web-Erlebnisse"
+  ],
+  "Prijem upita": [
+    "Enquiry intake",
+    "Anfrageannahme"
+  ],
+  "Vaš cilj": [
+    "Your goal",
+    "Ihr Ziel"
+  ],
+  "Preskoči ↓": [
+    "Skip ahead ↓",
+    "Überspringen ↓"
+  ],
+  "Od cilja do rješenja.": [
+    "From goal to solution.",
+    "Vom Ziel zur Lösung."
+  ],
+  "Povežite ono što nudite sa sljedećim korakom kupca.": [
+    "Connect what you offer with your customer’s next step.",
+    "Verknüpfen Sie Ihr Angebot mit dem nächsten Schritt Ihrer Kunden."
+  ],
+  "Pogledaj put kroz X Core ↓": [
+    "Explore the path through X Core ↓",
+    "Den Weg durch X Core ansehen ↓"
+  ],
+  "Od prvog dojma do upita.": [
+    "From first impression to enquiry.",
+    "Vom ersten Eindruck zur Anfrage."
+  ],
+  "Pomozite posjetiocu da razumije ponudu, odabere uslugu ili proizvod i lako vam se javi.": [
+    "Help visitors understand your offer, choose a service or product and get in touch.",
+    "Helfen Sie Ihren Besuchern, Ihr Angebot zu verstehen, eine Leistung oder ein Produkt auszuwählen und Kontakt aufzunehmen."
+  ],
+  "Jasna ponuda": [
+    "A clear offer",
+    "Ein klares Angebot"
+  ],
+  "Izbor usluge ili proizvoda": [
+    "Choose a service or product",
+    "Leistung oder Produkt auswählen"
+  ],
+  "Upit ili kupovina": [
+    "Enquiry or purchase",
+    "Anfrage oder Kauf"
+  ],
+  "Promijeni smjer": [
+    "Change direction",
+    "Richtung ändern"
+  ],
+  "Pojasni uslugu ↗": [
+    "Explain this service ↗",
+    "Leistung erklären ↗"
+  ],
+  "Povezani sistemi": [
+    "Connected systems",
+    "Verbundene Systeme"
+  ],
+  "Jedan povezan sistem.": [
+    "One connected system.",
+    "Ein vernetztes System."
+  ],
+  "Web iskustvo i prijem upita povezuju ono što posjetilac vidi s onim što vaš tim dobije.": [
+    "Your website and enquiry form connect what visitors see with what your team receives.",
+    "Ihre Website und die Anfrageannahme verbinden das, was Besucher sehen, mit dem, was bei Ihrem Team ankommt."
+  ],
+  "Dokaz iza obećanja.": [
+    "See our work in practice.",
+    "Unsere Arbeit in der Praxis."
+  ],
+  "Izvedeni projekti": [
+    "Completed projects",
+    "Realisierte Projekte"
+  ],
+  "Od istraživanja perika do izbora proizvoda i narudžbe.": [
+    "From exploring wigs to choosing a product and placing an order.",
+    "Von der Suche nach einer Perücke über die Produktauswahl bis zur Bestellung."
+  ],
+  "Pogledaj studiju slučaja ↗": [
+    "View case study ↗",
+    "Fallstudie ansehen ↗"
+  ],
+  "Trgovina povezuje katalog s informacijama o izboru perike. Posjetilac može nastaviti na proizvod ili otvoriti upit za prilagođenu izradu.": [
+    "The shop pairs its catalogue with advice on choosing a wig. Visitors can open a product page or enquire about a custom piece.",
+    "Der Shop verbindet seinen Katalog mit einer Beratung zur Perückenwahl. Besucher können eine Produktseite öffnen oder eine Maßanfertigung anfragen."
+  ],
+  "Otvori projekat ↗": [
+    "Open project ↗",
+    "Projekt öffnen ↗"
+  ],
+  "Može li nešto slično za moj posao? ↗": [
+    "Could this work for my business? ↗",
+    "Passt das zu meinem Unternehmen? ↗"
+  ],
+  "Rasvjeta i efekti": [
+    "Lighting and effects",
+    "Licht und Effekte"
+  ],
+  "Od inspiracije za vjenčanje do konkretnog upita za događaj.": [
+    "From wedding inspiration to an enquiry about a specific event.",
+    "Von der Inspiration für die Hochzeit zur konkreten Veranstaltungsanfrage."
+  ],
+  "Prikazi efekata i rasvjete pomažu paru ili organizatoru da izabere atmosferu i javi se studiju s datumom i potrebama događaja.": [
+    "Lighting and effects previews help couples and planners choose an atmosphere and contact the studio with their date and event requirements.",
+    "Beispiele für Licht und Effekte helfen Paaren und Veranstaltern, eine Atmosphäre auszuwählen und dem Studio Termin und Wünsche mitzuteilen."
+  ],
+  "Pomoć oko izbora": [
+    "Help me choose",
+    "Hilfe bei der Auswahl"
+  ],
+  "Pitanje za asistenta": [
+    "Your question for the assistant",
+    "Ihre Frage an den Assistenten"
+  ],
+  "Pošalji pitanje ↗": [
+    "Send question ↗",
+    "Frage senden ↗"
+  ],
+  "Unesite adresu stranice": [
+    "Enter your website address",
+    "Website-Adresse eingeben"
+  ],
+  "Primjer X Signal izvještaja": [
+    "Sample X Signal report",
+    "X Signal Musterbericht"
+  ],
+  "Istraži primjer ocjene": [
+    "Explore the sample score",
+    "Beispielbewertung erkunden"
+  ],
+  "Rezultat provjere": [
+    "Check results",
+    "Prüfergebnis"
+  ],
+  "Zatvori obilazak": [
+    "Close tour",
+    "Rundgang schließen"
+  ],
+  "Povezano oko vašeg cilja": [
+    "Connected around your goal",
+    "Auf Ihr Ziel ausgerichtet"
+  ],
+  "Stakleni orb na stijeni": [
+    "Glass orb on a rock",
+    "Glaskugel auf einem Felsen"
+  ],
+  "Usluge digitalnog asistenta": [
+    "Digital assistant services",
+    "Leistungen des digitalen Assistenten"
+  ],
+  "Web usluge X Core": [
+    "X Core web services",
+    "Web-Leistungen von X Core"
+  ],
+  "Povezani servisni moduli": [
+    "Connected service modules",
+    "Verbundene Leistungsmodule"
+  ],
+  "Poglavlja": [
+    "Chapters",
+    "Kapitel"
+  ],
+  "Otvori projekat EYNNA Hair": [
+    "Open the EYNNA Hair project",
+    "Projekt EYNNA Hair öffnen"
+  ],
+  "Prikaz početne stranice trgovine EYNNA Hair": [
+    "Homepage of the EYNNA Hair online shop",
+    "Startseite des Onlineshops EYNNA Hair"
+  ],
+  "EYNNA Hair — Od istraživanja perika do izbora proizvoda i narudžbe.": [
+    "EYNNA Hair — From exploring wigs to choosing a product and placing an order.",
+    "EYNNA Hair — Von der Suche nach einer Perücke über die Produktauswahl bis zur Bestellung."
+  ],
+  "Otvori projekat DIP Studio": [
+    "Open the DIP Studio project",
+    "Projekt DIP Studio öffnen"
+  ],
+  "Prikaz projekta DIP Studio za događaje": [
+    "DIP Studio’s event website",
+    "Veranstaltungswebsite von DIP Studio"
+  ],
+  "DIP Studio — Od inspiracije za vjenčanje do konkretnog upita za događaj.": [
+    "DIP Studio — From wedding inspiration to an enquiry about a specific event.",
+    "DIP Studio — Von der Inspiration für die Hochzeit zur konkreten Veranstaltungsanfrage."
+  ],
+  "Zatvori": [
+    "Close",
+    "Schließen"
+  ],
+  "→": [
+    "→",
+    "→"
+  ],
+  "×": [
+    "×",
+    "×"
+  ],
+  "X SIGNAL": [
+    "X SIGNAL",
+    "X SIGNAL"
+  ],
+  "/ 100": [
+    "/ 100",
+    "/ 100"
+  ],
+  "EYNNA Hair ↓": [
+    "EYNNA Hair ↓",
+    "EYNNA Hair ↓"
+  ],
+  "DIP Studio ↓": [
+    "DIP Studio ↓",
+    "DIP Studio ↓"
+  ],
+  "eynna-hair.ba": [
+    "eynna-hair.ba",
+    "eynna-hair.ba"
+  ],
+  "dipstudio.ba": [
+    "dipstudio.ba",
+    "dipstudio.ba"
+  ],
+  "Digital X Concierge": [
+    "Digital X Concierge",
+    "Digital X Concierge"
+  ],
+  "Digital X AI ·": [
+    "Digital X AI ·",
+    "Digital X AI ·"
+  ],
+  "Kako pripremiti projekat web stranice": [
+    "How to prepare a website project",
+    "So bereiten Sie ein Websiteprojekt vor"
+  ],
+  "Kako radi AI chatbot za firme i male biznise 24/7: prijem upita, termini i cijena od 490 KM (≈ €251) uz održavanje. Isprobajte demo za vaš web.": [
+    "How an AI chatbot for small business works 24/7: answering buyer questions, qualifying leads and booking slots from 490 KM (≈ €251). Try a live demo.",
+    "Wie ein KI-Chatbot für Unternehmen und KMU 24/7 Kundenfragen beantwortet, Leads qualifiziert und Termine vorbereitet – ab 490 KM (≈ 251 €)."
+  ],
+  "Lokalni SEO vodič za firme u BiH i regionu: Google Business profil, recenzije i NAP podaci za više poziva s mape. Provjerite sajt besplatno.": [
+    "Local SEO guide for businesses: Google Business Profile categories, reviews and consistent NAP citations to earn more calls from Google Maps.",
+    "Leitfaden für lokales SEO: Google-Unternehmensprofil, Bewertungen und einheitliche Standortdaten für mehr Anrufe über Google Maps. Jetzt prüfen."
+  ],
+  "Vodič kroz ciljeve, sadržaj i funkcije koje treba dogovoriti prije izrade.": [
+    "A guide to the goals, content and features to agree before development.",
+    "Ein Leitfaden zu den Zielen, Inhalten und Funktionen, die Sie vor der Entwicklung festlegen."
+  ],
+  "Digital X cinematic demo": [
+    "Digital X cinematic demo",
+    "Digital X Cinematic-Demo"
+  ],
   "Šta vaša web stranica": [
     "What could your website",
     "Was könnte Ihre Website"
@@ -4353,8 +4736,8 @@
     "Mobile Optimierung"
   ],
   "AI prodajni asistent": [
-    "AI sales assistant",
-    "KI-Vertriebsassistent"
+    "AI Sales Assistant",
+    "KI-Verkaufsassistent"
   ],
   "Asistent za web i kanale komunikacije koji odgovara, kvalifikuje i prikuplja upite.": [
     "An assistant for your website and messaging channels that answers, qualifies and collects enquiries.",
@@ -7620,21 +8003,124 @@
     "YouTube",
     "YouTube"
   ],
-  "Asistent, znanje i radovi": ["Assistant, knowledge and our work","Assistent, Wissen und Projekte"],
-  "Cinematic web stranice": ["Cinematic websites","Cinematic-Websites"],
-  "Naši radovi": ["Our work","Unsere Projekte"],
-  "Kanali prvog dojma": ["First-impression channels","Kanäle für den ersten Eindruck"],
-  "Google profil firme": ["Google Business Profile","Google-Unternehmensprofil"],
-  "Web shop": ["Online shop","Onlineshop"],
-  "Foto i video sadržaj": ["Photo and video content","Foto- und Videoinhalte"],
-  "Put kupca u šest koraka": ["The customer path in six steps","Der Kundenweg in sechs Schritten"],
-  "01 Pronađe vas": ["01 Finds you","01 Findet Sie"],
-  "02 Razumije ponudu": ["02 Understands the offer","02 Versteht das Angebot"],
-  "03 Dobije odgovor": ["03 Gets an answer","03 Erhält eine Antwort"],
-  "04 Pošalje upit": ["04 Sends an enquiry","04 Sendet eine Anfrage"],
-  "05 Zakaže termin": ["05 Books an appointment","05 Bucht einen Termin"],
-  "06 Vi vidite rezultat": ["06 You see the result","06 Sie sehen das Ergebnis"],
-  "Put kupca": ["Customer path","Kundenweg"],
-  "Od pretrage do prodaje.": ["From search to sale.","Von der Suche zum Verkauf."],
-  "Web stranica radi na koracima 02 i 04: kupac brzo razumije ponudu i lako pošalje upit.": ["A website works on steps 02 and 04: customers quickly understand the offer and easily send an enquiry.","Eine Website wirkt bei den Schritten 02 und 04: Kunden verstehen das Angebot schnell und senden leicht eine Anfrage."]
+  "Asistent, znanje i radovi": [
+    "Assistant, knowledge and our work",
+    "Assistent, Wissen und Projekte"
+  ],
+  "Cinematic web stranice": [
+    "Cinematic websites",
+    "Cinematic-Websites"
+  ],
+  "Naši radovi": [
+    "Our work",
+    "Unsere Projekte"
+  ],
+  "Kanali prvog dojma": [
+    "First-impression channels",
+    "Kanäle für den ersten Eindruck"
+  ],
+  "Google profil firme": [
+    "Google Business Profile",
+    "Google-Unternehmensprofil"
+  ],
+  "Web shop": [
+    "Online shop",
+    "Onlineshop"
+  ],
+  "Foto i video sadržaj": [
+    "Photo and video content",
+    "Foto- und Videoinhalte"
+  ],
+  "Put kupca u šest koraka": [
+    "The customer path in six steps",
+    "Der Kundenweg in sechs Schritten"
+  ],
+  "01 Pronađe vas": [
+    "01 Finds you",
+    "01 Findet Sie"
+  ],
+  "02 Razumije ponudu": [
+    "02 Understands the offer",
+    "02 Versteht das Angebot"
+  ],
+  "03 Dobije odgovor": [
+    "03 Gets an answer",
+    "03 Erhält eine Antwort"
+  ],
+  "04 Pošalje upit": [
+    "04 Sends an enquiry",
+    "04 Sendet eine Anfrage"
+  ],
+  "05 Zakaže termin": [
+    "05 Books an appointment",
+    "05 Bucht einen Termin"
+  ],
+  "06 Vi vidite rezultat": [
+    "06 You see the result",
+    "06 Sie sehen das Ergebnis"
+  ],
+  "Put kupca": [
+    "Customer path",
+    "Kundenweg"
+  ],
+  "Od pretrage do prodaje.": [
+    "From search to sale.",
+    "Von der Suche zum Verkauf."
+  ],
+  "Web stranica radi na koracima 02 i 04: kupac brzo razumije ponudu i lako pošalje upit.": [
+    "A website works on steps 02 and 04: customers quickly understand the offer and easily send an enquiry.",
+    "Eine Website wirkt bei den Schritten 02 und 04: Kunden verstehen das Angebot schnell und senden leicht eine Anfrage."
+  ],
+  "paket košta od 199 KM": [
+    "package starts from 199 KM",
+    "Paket startet ab 199 KM"
+  ],
+  "i gotov je za 3–5 dana (šira ponuda:": [
+    "and is ready in 3–5 days (broader offer:",
+    "und ist in 3–5 Tagen fertig (breiteres Angebot:"
+  ],
+  "izrada web stranica": [
+    "website development",
+    "Website-Erstellung"
+  ],
+  "Vaša početna stranica je kao izlog — nudi sve i vodi svugdje. Landing stranica je kao prodavač koji priča samo o jednoj stvari: nema meni, nema deset linkova, nema distrakcija. Posjetilac ima dvije opcije — ostavi upit ili ode. Zvuči jednostavno, ali upravo uklanjanje suvišnih linkova i fokus na jednu ponudu smanjuje rasipanje plaćenih klikova u odnosu na opštu početnu stranicu.": [
+    "Your homepage is like a shop window — it offers everything and leads everywhere. A landing page is like a salesperson who talks about only one thing: no menu, no ten links, no distractions. The visitor has two options — leave an enquiry or leave. It sounds simple, yet removing extra links and focusing on one offer reduces wasted paid clicks compared with a general homepage.",
+    "Ihre Startseite ist wie ein Schaufenster — sie zeigt alles und führt überallhin. Eine Landingpage ist wie ein Verkäufer, der nur über eine Sache spricht: kein Menü, keine zehn Links, keine Ablenkung. Der Besucher hat zwei Optionen — eine Anfrage senden oder gehen. Das klingt einfach, doch gerade der Verzicht auf überflüssige Links und der Fokus auf ein Angebot reduzieren Streuverluste bei bezahlten Klicks gegenüber einer allgemeinen Startseite."
+  ],
+  "Za svakoga ko vodi (ili planira) oglase: majstore, servise, salone, ordinacije, kurseve, event ponude. Kad plaćate svaki klik, razlika između opšte početne stranice i fokusirane landing stranice direktno utiče na cijenu jednog upita — zato je dobro postaviti jasan landing prije pokretanja kampanje.": [
+    "For anyone who runs (or plans) ads: tradespeople, repair services, salons, clinics, courses and event offers. When you pay for every click, the difference between a general homepage and a focused landing page directly affects your cost per enquiry — which is why building a clear landing page before launching campaigns pays off.",
+    "Für alle, die Anzeigen schalten (oder planen): Handwerker, Servicebetriebe, Salons, Praxen, Kurse und Event-Angebote. Wenn Sie für jeden Klick zahlen, beeinflusst der Unterschied zwischen einer allgemeinen Startseite und einer fokussierten Landingpage direkt Ihre Kosten pro Anfrage — deshalb lohnt sich eine klare Landingpage vor dem Kampagnenstart."
+  ],
+  "format koji organski najlakše dolazi do novih ljudi izvan postojećih pratilaca.": [
+    "the format that most easily reaches new people organically beyond your existing followers.",
+    "das Format, das organisch am leichtesten neue Menschen außerhalb bestehender Follower erreicht."
+  ],
+  "Tražite brzu stranicu na mobitelu: laboratorijski PageSpeed test pomaže pri provjeri, a stvarno korisničko iskustvo mjere Core Web Vitals (LCP, INP, CLS).": [
+    "Look for a fast mobile experience: a lab PageSpeed test helps diagnose bottlenecks, while real-user experience is measured by Core Web Vitals (LCP, INP, CLS).",
+    "Achten Sie auf eine schnelle mobile Seite: Ein Labor-PageSpeed-Test hilft bei der Diagnose, während die tatsächliche Nutzererfahrung durch Core Web Vitals (LCP, INP, CLS) gemessen wird."
+  ],
+  "Prva faza (MVP) obuhvata dogovoreni osnovni modul — na primjer booking, jednostavan CRM ili interne naloge — dok se licence trećih alata i složenije ERP integracije procjenjuju zasebno. Pregled paketa:": [
+    "The first phase (MVP) covers one agreed core module — such as booking, a simple CRM or internal work orders — while third-party tool licences and complex ERP integrations are quoted separately. Package overview:",
+    "Die erste Phase (MVP) umfasst ein vereinbartes Kernmodul — etwa Buchung, ein einfaches CRM oder interne Aufträge —, während Drittanbieter-Lizenzen und komplexere ERP-Integrationen separat kalkuliert werden. Paketübersicht:"
+  ],
+  "Aplikacija po mjeri (MVP)": [
+    "Custom Application (MVP)",
+    "Individuelle App (MVP)"
+  ],
+  "i interaktivni demo": [
+    "and interactive demo",
+    "und interaktive Demo"
+  ],
+  "Za prvu godinu to iznosi 490 KM + 12 × 149 KM = 2.278 KM. Posebne ERP/CRM API integracije i plaćene poruke na WhatsApp Business API-ju nisu uključene u početnu cijenu i procjenjuju se zasebno. Detalji paketa:": [
+    "Over the first 12 months that totals 490 KM + 12 × 149 KM = 2,278 KM. Custom ERP/CRM API integrations and paid WhatsApp Business API messaging fees are not included in the starting price and are quoted separately. Package details:",
+    "Im ersten Jahr entspricht das 490 KM + 12 × 149 KM = 2.278 KM. Individuelle ERP-/CRM-API-Integrationen sowie kostenpflichtige Nachrichten über die WhatsApp Business API sind im Einstiegspreis nicht enthalten und werden separat kalkuliert. Paketdetails:"
+  ],
+  "landing stranica je jedna jedina stranica s jednim jedinim ciljem — da posjetioca pretvori u upit, rezervaciju ili kupovinu. Kod nas": [
+    "a landing page is a single page with one clear goal — to turn a visitor into an enquiry, booking or purchase. With us, the",
+    "Eine Landingpage ist eine einzige Seite mit einem klaren Ziel — Besucher in eine Anfrage, Buchung oder einen Kauf zu verwandeln. Bei uns gilt:"
+  ],
+  "GrowthOS": [
+    "GrowthOS",
+    "GrowthOS"
+  ]
 }
