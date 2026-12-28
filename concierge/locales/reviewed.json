@@ -6063,9 +6063,9 @@
     "Offer:",
     "Angebot:"
   ],
-  "ime i telefon — ništa više. Svako dodatno polje smanjuje broj upita.": [
-    "name and phone — nothing more. Every extra field reduces the number of enquiries.",
-    "Name und Telefon — mehr nicht. Jedes zusätzliche Feld senkt die Zahl der Anfragen."
+  "za povratni poziv tražite broj telefona. Ako dodate pitanje o budžetu, uporedite koliko posjetilaca pošalje obrazac i koliko upita odgovara vašoj ponudi.": [
+    "for a callback, ask for a phone number. If you add a budget question, compare how many visitors submit the form and how many enquiries fit your offer.",
+    "Für einen Rückruf reicht die Telefonnummer. Wenn Sie zusätzlich nach dem Budget fragen, vergleichen Sie, wie viele Besucher das Formular absenden und wie viele Anfragen zu Ihrem Angebot passen."
   ],
   "Forma:": [
     "Form:",
@@ -8075,9 +8075,9 @@
     "package starts from 199 KM",
     "Paket startet ab 199 KM"
   ],
-  "i gotov je za 3–5 dana (šira ponuda:": [
-    "and is ready in 3–5 days (broader offer:",
-    "und ist in 3–5 Tagen fertig (breiteres Angebot:"
+  "i u opisu paketa možete provjeriti planirani rok (šira ponuda:": [
+    "and the package details list the estimated turnaround (broader offer:",
+    "und die Paketbeschreibung nennt den geplanten Zeitrahmen (weiteres Angebot:"
   ],
   "izrada web stranica": [
     "website development",
