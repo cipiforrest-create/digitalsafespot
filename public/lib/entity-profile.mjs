@@ -34,7 +34,6 @@ export const SAME_AS = Object.freeze([
   LINKEDIN_URL,
   'https://www.threads.com/@digitalxmarketing.ba',
   YOUTUBE_CHANNEL_URL,
-  'https://github.com/cipiforrest-create',
   GBP_MAP_URL,
 ]);
 
