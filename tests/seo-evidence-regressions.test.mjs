@@ -147,3 +147,25 @@ for (const prefix of ['', '/en', '/de']) {
     assert.match(store.$('script[type="application/ld+json"]').text(), example);
   });
 }
+
+for (const path of [
+  '/de/cinjenice/',
+  ...['de', 'en'].flatMap(lang => [
+    'industrije/hoteli-i-turizam/', 'industrije/nekretnine/',
+    'industrije/stomatologija/', 'usluge/web-dizajn/',
+  ].map(route => '/' + lang + '/' + route)),
+]) {
+  test(path + ' renders ampersands once and preserves existing section anchors', () => {
+    const { $ } = page(path);
+    const links = $('.guide-toc a[href*="-amp-"]');
+    assert.equal(links.length, /nekretnine|stomatologija/.test(path) ? 1 : 2);
+    links.each((_, link) => {
+      const label = $(link).text().trim();
+      const target = $($(link).attr('href'));
+      assert.equal(target.length, 1);
+      assert.equal(target.children('h2').first().text().trim(), label);
+      assert.match(label, / & /);
+      assert.doesNotMatch(label, /&amp;/);
+    });
+  });
+}
