@@ -10,7 +10,7 @@ import {
 const doc = (body, head = "") => `<!doctype html><html><head>${head}</head><body><main>${body}</main></body></html>`;
 
 test("indexing policy targets only the audited noindex URLs", () => {
-  assert.equal(NOINDEX_PATHS.size, 17);
+  assert.equal(NOINDEX_PATHS.size, 16);
   assert.ok(NOINDEX_PATHS.has("/shop/category/ai/"));
   assert.ok(NOINDEX_PATHS.has("/en/shop/category/web/"));
   assert.ok(NOINDEX_PATHS.has("/de/shop/category/ai/"));
@@ -18,6 +18,7 @@ test("indexing policy targets only the audited noindex URLs", () => {
   assert.ok(NOINDEX_PATHS.has("/kolacici.html"));
   assert.ok(NOINDEX_PATHS.has("/en/kolacici.html"));
   assert.ok(NOINDEX_PATHS.has("/de/kolacici.html"));
+  assert.equal(NOINDEX_PATHS.has("/shop/category/automation/"), false);
   assert.equal(NOINDEX_PATHS.has("/otkazivanje-povrat.html"), false);
   assert.equal(NOINDEX_PATHS.has("/en/otkazivanje-povrat.html"), false);
   assert.equal(NOINDEX_PATHS.has("/de/otkazivanje-povrat.html"), false);

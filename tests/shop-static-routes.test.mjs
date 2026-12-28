@@ -120,7 +120,7 @@ test("sitemap and internal destinations use only static shop routes", () => {
   }
 });
 
-test("legacy query identities map to their exact static routes before safe fallbacks", () => {
+test("legacy query identities map to their exact static routes before safe fallbacks", async () => {
   const cases = [
     {
       relative: "shop/product.html",
@@ -157,36 +157,37 @@ test("legacy query identities map to their exact static routes before safe fallb
     assert.equal(unknownDestination, "index.html", `${relative} unknown fallback`);
   }
 
-  const vercel = JSON.parse(read("vercel.json"));
+  const { legacyServiceTarget } = await import("../lib/routing-policy.mjs");
   for (const { source, key, values, destination } of [
     {
       source: "/shop/product.html",
       key: "id",
       values: catalog.products.map((product) => product.id),
-      destination: (value) => `/${catalog.productPath(value)}`,
+      destination: (value) => `${catalog.origin}/${catalog.productPath(value)}`,
     },
     {
       source: "/shop/category.html",
       key: "category",
       values: Object.keys(catalog.categories),
-      destination: (value) => `/${catalog.categoryPath(value)}`,
+      destination: (value) => `${catalog.origin}/${catalog.categoryPath(value)}`,
     },
   ]) {
-    const fallbackIndex = vercel.redirects.findIndex((redirect) =>
-      redirect.source === source && !redirect.has);
-    assert.ok(fallbackIndex >= 0, `${source} needs an unknown/no-query fallback`);
-    assert.equal(vercel.redirects[fallbackIndex].destination, "/shop/");
+    assert.equal(legacyServiceTarget(`${catalog.origin}${source}`), `${catalog.origin}/shop/`, `${source} no-query fallback`);
+    assert.equal(legacyServiceTarget(`${catalog.origin}${source}?${key}=unknown`), `${catalog.origin}/shop/`, `${source} unknown fallback`);
     for (const value of values) {
-      const exactIndex = vercel.redirects.findIndex((redirect) =>
-        redirect.source === source &&
-        redirect.has?.some((condition) =>
-          condition.type === "query" && condition.key === key && condition.value === value));
-      assert.ok(exactIndex >= 0, `missing exact redirect for ${source}?${key}=${value}`);
-      assert.ok(exactIndex < fallbackIndex, `fallback misroutes ${source}?${key}=${value}`);
-      assert.equal(vercel.redirects[exactIndex].destination, destination(value));
-      assert.equal(vercel.redirects[exactIndex].permanent, true);
+      const target = legacyServiceTarget(`${catalog.origin}${source}?${key}=${value}`);
+      assert.equal(target, destination(value), `single-hop redirect for ${source}?${key}=${value}`);
+      assert.doesNotMatch(target, new RegExp(`[?&]${key}=`), `strips ${key} query param for ${source}?${key}=${value}`);
     }
+    const withUtm = legacyServiceTarget(`https://www.digital-x-marketing.com${source}?${key}=${values[0]}&utm_source=gsc`);
+    assert.equal(withUtm, `${destination(values[0])}?utm_source=gsc`, `preserves utm and strips host/${key} in one hop`);
   }
+  const vercel = JSON.parse(read("vercel.json"));
+  assert.equal(
+    vercel.redirects.some((redirect) => redirect.source === "/shop/product.html" || redirect.source === "/shop/category.html"),
+    false,
+    "vercel.json must not retain query-appending legacy shop redirects; middleware handles them in one hop",
+  );
 });
 
 // NOTE: Three codex-branch tests were intentionally not carried over with this

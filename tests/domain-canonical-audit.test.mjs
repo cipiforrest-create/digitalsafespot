@@ -88,6 +88,14 @@ test('routing policy and middleware enforce non-www canonical host without loops
     'https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/',
   );
   assert.equal(
+    legacyServiceTarget('https://digital-x-marketing.com/shop/product.html?id=application-mvp'),
+    'https://digital-x-marketing.com/shop/product/application-mvp/',
+  );
+  assert.equal(
+    legacyServiceTarget('https://www.digital-x-marketing.com/shop/category.html?category=automation&utm_source=gsc'),
+    'https://digital-x-marketing.com/shop/category/automation/?utm_source=gsc',
+  );
+  assert.equal(
     cleanShopQueryTarget('https://www.digital-x-marketing.com/shop/product/second-brain-os/?id=second-brain-os&utm_source=gsc'),
     'https://digital-x-marketing.com/shop/product/second-brain-os/?utm_source=gsc',
   );

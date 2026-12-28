@@ -204,8 +204,10 @@ test('tag gateway proxies /metrics to the fps.goog origin with Vercel geo header
   let seen = '';
   const res = await proxyTagGateway(new Request('https://digital-x-marketing.com/metrics/healthy'), 'GTM-MRZ2SZT7', { fetchImpl: async (url: string) => { seen = url; return new Response('ok'); } });
   assert.equal(seen, 'https://gtm-mrz2szt7.fps.goog/metrics/healthy'); assert.equal(await res.text(), 'ok');
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
   const down = await proxyTagGateway(new Request('https://digital-x-marketing.com/metrics/'), 'GTM-MRZ2SZT7', { fetchImpl: async () => { throw new Error('x'); } });
   assert.equal(down.status, 502);
+  assert.equal(down.headers.get('x-robots-tag'), 'noindex, nofollow');
 });
 
 function invokeCapi(body: unknown, headers: Record<string, string> = {}) {

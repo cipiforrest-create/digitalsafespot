@@ -164,7 +164,8 @@ export const guides = [
     keywords: ['izrada web stranica u wordpressu', 'izrada web stranica wordpress', 'wordpress seo optimizacija', 'wordpress ili shopify', 'woocommerce bih'],
     answer: 'WordPress je najbolji izbor za prezentacijske stranice i blogove koje želite sami uređivati. Shopify je najbrži put do pouzdane web trgovine. Stranica po mjeri isplati se kad su brzina, poseban dizajn ili nestandardne funkcije dio vaše prednosti. Birajte prema tome ko će stranicu održavati i šta ona treba raditi za tri godine, a ne prema početnoj cijeni.',
     sections: [
-      ['Poređenje na jednom mjestu', `<div class="table-wrap"><table><thead><tr><th>Kriterij</th><th>WordPress</th><th>Shopify</th><th>Po mjeri</th></tr></thead><tbody>
+      ['Poređenje na jednom mjestu', `<p>U praksi kod Digital X prezentacijske stranice kreću ${a('/usluge/izrada-web-stranica/', 'od 449 KM')}, web shopovi ${a('/usluge/izrada-web-shopa/', 'od 2.490 KM')}, a održavanje WordPressa i stranica ${a('/shop/product/site-care/', 'od 49 KM mjesečno')}.</p>
+<div class="table-wrap"><table><thead><tr><th>Kriterij</th><th>WordPress</th><th>Shopify</th><th>Po mjeri</th></tr></thead><tbody>
 <tr><th>Najbolje za</th><td>Prezentacije, blog, manje trgovine</td><td>Web trgovine</td><td>Poseban dizajn, brzinu, aplikacije</td></tr>
 <tr><th>Samostalno uređivanje</th><td>Lako</td><td>Lako</td><td>Prema dogovoru</td></tr>
 <tr><th>Stalni troškovi</th><td>Hosting, dodaci, održavanje</td><td>Mjesečna pretplata i naknade</td><td>Hosting, održavanje</td></tr>
@@ -399,13 +400,13 @@ export const guides = [
   },
   {
     slug: 'koliko-kosta-seo-optimizacija-bih', cluster: 'seo', stage: 'pronadjen', minutes: 7,
-    title: 'SEO optimizacija cijena u BiH (2026): paketi',
+    title: 'SEO optimizacija cijena u BiH 2026: od 249 KM/mj',
     h1: 'SEO optimizacija cijena u BiH (2026): realni paketi i troškovi',
-    desc: 'SEO optimizacija cijena i cena u BiH 2026: realni paketi od 249 KM/mj za male firme, 500–900 KM za shopove i jednokratni audit od 99 KM.',
+    desc: 'SEO optimizacija cijena i cena u BiH 2026: paketi od 249 KM/mj za male firme, 500–900 KM za shopove i jednokratni audit od 99 KM. Pogledajte obim rada.',
     keywords: ['seo optimizacija cijena', 'seo optimizacija cena', 'seo optimizacija', 'koliko košta seo optimizacija bih', 'seo cijena sarajevo'],
     answer: 'Cijena SEO optimizacije u Bosni i Hercegovini u 2026. najčešće iznosi od 249 KM do 800 KM mjesečno za mala i srednja preduzeća, dok veći web shopovi i regionalni projekti koštaju 1.000 KM do 2.500+ KM mjesečno. Jednokratna Speed i tehnička optimizacija kreću od 99 KM. Kod Digital X paket SEO · GEO · AEO kreće od 249 KM mjesečno (≈ €127).',
     sections: [
-      ['Pregled tržišnih cijena SEO usluga u BiH', `<p>Koliko košta SEO optimizacija u BiH (često pretraživano i kao <em>SEO optimizacija cena</em>) zavisi od veličine sajta, on-page optimizacije, konkurencije i toga da li ciljate lokalno tržište ili više jezika. Za firme koje žele stabilne pozicije na Googleu, mjesečni SEO spaja tehničko zdravlje, sadržaj i lokalne signale. Tabela ispod prikazuje realne tržišne raspone i šta svaki nivo obično uključuje, a detaljno poređenje modela pogledajte na stranici ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO cijene')}.</p>
+      ['Pregled tržišnih cijena SEO usluga u BiH', `<p>Koliko košta SEO optimizacija u BiH (često pretraživano i kao <em>SEO optimizacija cena</em>) zavisi od veličine sajta, on-page optimizacije, konkurencije i toga da li ciljate lokalno tržište ili više jezika. Za firme koje žele stabilne pozicije na Googleu, mjesečni SEO spaja tehničko zdravlje, sadržaj i lokalne signale — pogledajte našu uslugu ${a('/usluge/seo-aeo-geo/', 'SEO · AEO · GEO')}, paket ${a('/shop/product/seo-aeo/', 'SEO · GEO · AEO od 249 KM mjesečno')} i detaljno poređenje modela na stranici ${a('/usluge/seo-aeo-geo-cijena/', 'SEO, GEO i AEO cijene')}.</p>
 <div class="table-wrap"><table><thead><tr><th>Nivo usluge</th><th>Okvirni raspon u BiH</th><th>Kome je namijenjeno</th><th>Šta obično uključuje</th></tr></thead><tbody>
 <tr><th>Jednokratni tehnički popravak / Speed</th><td>99 – 600 KM jednokratno</td><td>Spori sajtovi ili greške indeksacije</td><td>Core Web Vitals, slike, cache, sitemap, robots.txt, osnovna schema</td></tr>
 <tr><th>Lokalni SEO + AEO/GEO start</th><td>249 – 450 KM / mj</td><td>Ordinacije, advokati, saloni, servisi</td><td>Google Business Profile, lokalne stranice usluga, FAQ/AEO struktura, schema</td></tr>
@@ -481,7 +482,7 @@ export const guides = [
     related: [['/usluge/optimizacija-meta-oglasa/', 'Optimizacija Meta oglasa'], ['/usluge/meta-ads/', 'Meta Ads usluga'], ['/znanje/kako-smanjiti-cijenu-facebook-oglasa/', 'Kako smanjiti cijenu oglasa']],
   },
   {
-    slug: 'ai-spremnost-web-stranica-bih-2026', cluster: 'ai-pretraga', stage: 'mjeriti', minutes: 8,
+    slug: 'ai-spremnost-web-stranica-bih-2026', cluster: 'ai-pretraga', stage: 'mjeriti', minutes: 8, published: '2026-11-22',
     title: 'X Signal 2026 benchmark: AI spremnost sajta',
     h1: 'X Signal 2026 benchmark: šta zaista odlučuje o vidljivosti u Google AI Modeu i LLM odgovorima',
     desc: 'X Signal metodologija 2026: Google Search Central pravila za AI Overviews, GEO-bench nalazi, Core Web Vitals pragovi i 18-tačkasta provjera.',

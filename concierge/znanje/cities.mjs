@@ -6,13 +6,14 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const cities = [
   {
     slug: 'sarajevo', city: 'Sarajevo', locative: 'Sarajevu',
-    title: 'Izrada web stranica Sarajevo: cijene i rokovi | Digital X',
+    title: 'Izrada web stranica Sarajevo od 449 KM (7–14 dana)',
     h1: 'Izrada web stranica Sarajevo: cijene, rokovi i lokalni SEO',
-    desc: 'Izrada web stranica u Sarajevu: prezentacija od 449 KM, web s AI asistentom 499 KM, web shop od 2.490 KM. Lokalni SEO, Google mapa i sastanak uživo.',
+    desc: 'Izrada web stranica Sarajevo: prezentacija od 449 KM, web + AI 499 KM, web shop od 2.490 KM. Rok 7–14 dana, lokalni SEO i sastanak uživo.',
     keywords: ['izrada web stranica sarajevo', 'web dizajn sarajevo', 'izrada sajta sarajevo', 'web stranica za firmu sarajevo'],
     answer: 'Digital X je agencija iz Sarajeva koja izrađuje web stranice, web shopove i cinematic web iskustva za firme u gradu i okolini. Prezentacijska stranica kreće od 449 KM, cinematic web s AI asistentom košta 499 KM, a web shop kreće od 2.490 KM. Sastanak može biti uživo u Sarajevu ili online.',
     sections: [
-      ['Šta je drugačije kad se traži u Sarajevu', `<p>U Sarajevu se na malom prostoru takmiči mnogo firmi iste branše: ordinacije, saloni, advokatske kancelarije, apartmani i restorani često su udaljeni nekoliko ulica jedni od drugih. Kad neko upiše „stomatolog Sarajevo“ ili „frizer blizu mene“, Google bira između njih prema relevantnosti, udaljenosti i ugledu profila.</p>
+      ['Šta je drugačije kad se traži u Sarajevu', `<p>Odmah uporedite paket ${a('/shop/product/web-presence/', 'Premium web prisustvo od 449 KM')} ili pogledajte ${a('/projekti/', 'izvedene projekte iz Sarajeva')} prije prvog razgovora.</p>
+<p>U Sarajevu se na malom prostoru takmiči mnogo firmi iste branše: ordinacije, saloni, advokatske kancelarije, apartmani i restorani često su udaljeni nekoliko ulica jedni od drugih. Kad neko upiše „stomatolog Sarajevo“ ili „frizer blizu mene“, Google bira između njih prema relevantnosti, udaljenosti i ugledu profila.</p>
 <p>Zato web stranica u Sarajevu rijetko radi sama. Treba je povezati s Google Business profilom, dosljednim podacima o firmi i recenzijama. Kako se to radi, korak po korak, opisano je u vodiču ${a('/blog/lokalni-seo-google-mapa.html', 'kako biti prvi na Google mapi')}.</p>`],
       ['Kome treba kakva stranica', `<ul>
 <li><strong>Ordinacije i klinike.</strong> Pacijenti porede usluge, cijene i iskustva prije poziva. Stranica treba jasne usluge, tim, lokaciju i jednostavno zakazivanje; ${a('/usluge/ai-receptionist/', 'AI recepcionar')} može primati upite i van radnog vremena.</li>

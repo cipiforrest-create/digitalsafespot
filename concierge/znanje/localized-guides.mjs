@@ -49,6 +49,7 @@ export const localizedGuides = [
   {
     path: '/znanje/ai-spremnost-web-stranica-bih-2026/',
     article: true,
+    published: '2026-11-22',
     en: {
       crumbs: [['Blog', '/en/blog/'], ['X Signal 2026 benchmark', '/en/znanje/ai-spremnost-web-stranica-bih-2026/']],
       eyebrow: 'BENCHMARK · AI SEARCH READINESS 2026',
