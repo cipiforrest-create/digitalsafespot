@@ -194,7 +194,8 @@
       "Koje načine plaćanja i dostave podržavate?",
       "Shopify, WooCommerce ili rješenje po mjeri?",
       "Mogu li sam dodavati proizvode?",
-      "Kako pripremate web shop za Google Merchant Center?"
+      "Kako pripremate web shop za Google Merchant Center?",
+      "Kako bi izgledala provjera nove cijene prije objave?"
     ],
     "links": [
       "cinematic",
@@ -1415,7 +1416,7 @@
     "id": "article-landing-stranica-vodic",
     "preview": "/blog/landing-stranica-vodic.html",
     "production": "/blog/landing-stranica-vodic.html",
-    "title": "Izrada landing stranice od 199 KM (rok 3–5 dana) | Digital X",
+    "title": "Izrada landing stranice od 199 KM za oglase | Digital X",
     "description": "Jedna stranica, jedan cilj — od 199 KM.",
     "primaryIntent": "Izrada landing stranice: najbrži put od oglasa do upita",
     "secondaryKeywords": [

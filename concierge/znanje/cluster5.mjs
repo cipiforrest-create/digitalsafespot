@@ -3,31 +3,31 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 export const cluster5Guides = [
   {
     slug: 'ai-chatbot-rag-za-web-stranicu', cluster: 'ai', stage: 'automatizovati', minutes: 7, published: '2026-11-23',
-    title: 'AI chatbot za web (RAG): tačni odgovori 24/7',
-    h1: 'AI chatbot za web stranicu s RAG arhitekturom: tačni odgovori iz vaših dokumenata bez halucinacija',
-    desc: 'Kako RAG (Retrieval-Augmented Generation) sprječava izmišljanje cijena i usluga kod AI chatbota na web stranici, uz OWASP LLM zaštitu i predaju timu.',
-    keywords: ['ai chatbot za web stranicu', 'rag chatbot', 'ai asistent bez halucinacija', 'ai prodajni asistent cijena', 'owasp llm sigurnost'],
+    title: 'AI chatbot za web stranicu uz RAG i provjeru cijena',
+    h1: 'Kako RAG chatbot koristi vaš cjenovnik i kada odgovor treba provjeriti',
+    desc: 'Saznajte kako AI chatbot pretražuje odobrene dokumente, gdje može pogriješiti i kada pitanje o cijeni ili popustu treba proslijediti timu.',
+    keywords: ['ai chatbot za web stranicu', 'rag chatbot', 'provjera odgovora AI asistenta', 'ai prodajni asistent cijena', 'owasp llm sigurnost'],
     cover: {
-      alt: 'RAG AI chatbot za web stranicu: pretraga odobrenih dokumenata, zaštita od halucinacija i predaja upita timu',
-      caption: 'RAG arhitektura ograničava AI asistenta na vaše odobrene cjenovnike i FAQ dokumente uz jasnu predaju čovjeku.',
+      alt: 'AI chatbot pretražuje odobrene dokumente i prosljeđuje upit timu',
+      caption: 'RAG povezuje pitanje s odobrenim dokumentima. Kada nema pouzdanog izvora, odgovor treba provjeriti s timom.',
     },
     diagram: '/media/znanje/cluster5-rag-architecture-diagram.webp',
-    answer: 'AI chatbot zasnovan na RAG (Retrieval-Augmented Generation) arhitekturi ne nagađa odgovore iz opšteg znanja modela, nego prije svakog odgovora pretražuje vaše odobrene cjenovnike, opise usluga i FAQ dokumente. Uz stroge granice dozvoljenih akcija i pregled sažetka prije slanja, asistent odgovara na pet jezika bez izmišljanja popusta ili rokova.',
+    answer: 'RAG (Retrieval-Augmented Generation) omogućava chatbotu da prije odgovora potraži relevantne dijelove cjenovnika, opisa usluga i čestih pitanja. To može smanjiti rizik od greške, ali chatbot i dalje može pogrešno protumačiti cijenu ili uslove. Ako izvor ne potvrđuje popust ili rok, upit treba proslijediti timu.',
     sections: [
-      ['Zašto obični LLM chatbot izmišlja cijene i kako RAG to rješava', `<p>Generički chatbot bez kontrole izvora često pokušava biti „ljubazan“ tako što izmisli popust, obeća rok isporuke ili pogrešno opiše uslugu. RAG arhitektura razdvaja jezički model od vaših poslovnih činjenica: model smije formulisati odgovor isključivo na osnovu odobrenih dokumenata koje mu sistem dostavi za konkretno pitanje.</p>
-<figure class="guide-figure"><img src="/media/znanje/cluster5-rag-architecture-diagram.webp" srcset="/media/znanje/cluster5-rag-architecture-diagram-768.webp 768w, /media/znanje/cluster5-rag-architecture-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Četiri sloja RAG AI asistenta: pitanje posjetioca, pretraga odobrenog korpusa, sigurnosne granice i predaja timu"><figcaption>Četiri sloja sigurnog AI asistenta: od pitanja na pet jezika do provjerenog odgovora i ljudske predaje.</figcaption></figure>
+      ['Kako provjeriti odgovor o cijeni', `<p>Kupac pita važi li popust za njegov paket. Chatbot može pronaći stari cjenovnik ili zamijeniti dva paketa sličnog naziva. Provjerite naziv paketa, datum važenja i uslove popusta u aktuelnom cjenovniku. Ako se izvori ne slažu, neka tim potvrdi ponudu prije narudžbe.</p>
+<figure class="guide-figure"><img src="/media/znanje/cluster5-rag-architecture-diagram.webp" srcset="/media/znanje/cluster5-rag-architecture-diagram-768.webp 768w, /media/znanje/cluster5-rag-architecture-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Četiri sloja RAG AI asistenta: pitanje posjetioca, pretraga odobrenog korpusa, sigurnosne granice i predaja timu"><figcaption>Od pitanja do odgovora u četiri koraka, uz provjeru izvora i mogućnost predaje upita timu.</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th scope="col">Kriterij</th><th scope="col">Obični „klikni dugme“ bot</th><th scope="col">Neograničeni LLM chat</th><th scope="col">Digital X RAG asistent</th></tr></thead><tbody>
-<tr><th scope="row">Izvor istine</th><td>Zaključana stabla dugmadi</td><td>Opšte znanje modela (rizik halucinacija)</td><td>Isključivo vaši odobreni dokumenti i cjenovnik</td></tr>
+<tr><th scope="row">Izvor istine</th><td>Zaključana stabla dugmadi</td><td>Opšte znanje modela (rizik halucinacija)</td><td>Odobreni dokumenti i cjenovnik kao izvori za odgovor</td></tr>
 <tr><th scope="row">Jezici</th><td>Ručni prevod svakog koraka</td><td>Više jezika bez kontrole termina</td><td>BS / HR / SR / EN / DE uz usklađene pojmove</td></tr>
 <tr><th scope="row">Sigurnost i akcije</th><td>Nema fleksibilnosti</td><td>Rizik prompt injectiona i curenja</td><td>Samo odobrene javne akcije i potvrda upita</td></tr></tbody></table></div>`],
-      ['Sigurnosne granice prema OWASP Top 10 za LLM aplikacije', `<p>Prema standardu <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>, poslovni AI asistenti moraju biti zaštićeni od manipulacije uputama (<em>LLM01 Prompt Injection</em>), curenja internih podataka (<em>LLM02 Sensitive Information Disclosure</em>) i prekomjernih ovlaštenja (<em>LLM06 Excessive Agency</em>). Zato javni web asistent nikada nema pristup privatnim fajlovima firme niti može samostalno mijenjati cijene ili rezervacije bez potvrde.</p>
+      ['Sigurnosne granice prema OWASP Top 10 za LLM aplikacije', `<p>Prema standardu <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>, poslovni AI asistenti moraju biti zaštićeni od manipulacije uputama (<em>LLM01 Prompt Injection</em>), curenja internih podataka (<em>LLM02 Sensitive Information Disclosure</em>) i prekomjernih ovlaštenja (<em>LLM06 Excessive Agency</em>). Ograničite pristup na dokumente namijenjene javnosti i tražite potvrdu osobe prije promjene cijena ili rezervacija.</p>
 <ul><li><strong>Jasna oznaka da je asistent AI.</strong> Posjetilac uvijek zna da razgovara s automatizovanim vodičem, a ne s osobom.</li>
 <li><strong>Pregled prije slanja.</strong> Kada posjetilac želi ponudu, pregleda pripremljeni sažetak i potvrđuje slanje vašem timu.</li>
 <li><strong>Eskalacija na čovjeka.</strong> Pitanja izvan odobrenog opsega ili osjetljivi zahtjevi odmah se preusmjeravaju osobi.</li></ul>`],
       ['Cijena, rok postavljanja i demo uživo', `<p>Kod Digital X ${a('/shop/product/ai-concierge/', 'AI prodajni asistent')} kreće od 490 KM uz održavanje od 149 KM mjesečno, a osnovno postavljanje na postojeću stranicu traje 5 do 10 radnih dana nakon prijema odobrenih materijala. Ako pravite novu stranicu, ${a('/shop/product/smart-website-launch/', 'Smart Website Launch (499 KM)')} uključuje asistenta prva tri mjeseca. Detalje pogledajte na ${a('/usluge/ai-chatbot-za-web-stranicu/', 'AI chatbot za web stranicu')} ili isprobajte ${a('/ai-concierge-preview/', 'interaktivni AI Concierge')}.</p>`],
     ],
     faq: [
-      ['Može li AI chatbot izmisliti cijenu ili obećati popust koji ne nudimo?', 'Ne ako je pravilno ograničen RAG korpusom i pravilima odgovora: asistent navodi samo objavljene početne cijene i napomenu da se konačan obim potvrđuje ponudom.'],
+      ['Može li AI chatbot izmisliti cijenu ili obećati popust koji ne nudimo?', 'Da. Čak i uz RAG, chatbot može navesti pogrešnu cijenu ili ponuditi neodobren popust. Provjerite iznos u važećem cjenovniku i zatražite pisanu potvrdu tima za izuzetke.'],
       ['Koliko traje postavljanje AI asistenta na postojeću web stranicu?', 'Osnovno postavljanje traje 5 do 10 radnih dana nakon što dostavite i odobrite cjenovnik, opise usluga i česta pitanja.'],
       ['Na kojim jezicima radi Digital X AI asistent?', 'Podržava bosanski, hrvatski, srpski, engleski i njemački jezik, što je posebno korisno za firme koje rade s dijasporom i DACH tržištem.'],
     ],

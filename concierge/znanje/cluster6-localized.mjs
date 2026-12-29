@@ -48,10 +48,10 @@ ${table(['', 'Premium Web Presence', 'Smart Website Launch'], [
 <li><strong>If you keep it</strong>, you move to ${a('/en/shop/product/site-care/', 'website maintenance')} at 149 KM per month. Maintenance has three tiers: 100 KM (basic technical), 149 KM (including the AI assistant) and 249 KM (including automations).</li></ul>
 <p>Three months is enough to see how many enquiries the assistant actually receives and how many are useful. How the assistant answers only from approved sources is explained in our ${a('/en/znanje/ai-chatbot-rag-za-web-stranicu/', 'RAG website chatbot guide')}.</p>`],
         ['First-year cost: a worked example', `<p>This is an example, not an offer. It assumes the standard scope without extras. Domain, hosting and any surcharges are confirmed in writing before work starts.</p>
-${fig('cluster6-first-year-cost-diagram', 'Bar chart of first-year cost: Premium 449 KM, Premium with basic maintenance 1,037 KM, Smart with the assistant switched off after three months 499 KM, Smart with the assistant all year 1,840 KM', 'First year in four scenarios, calculated from public prices (15 Dec 2026).')}
+${fig('cluster6-first-year-cost-diagram', 'Bar chart of first-year cost: Premium 449 KM, Premium with basic maintenance 1,649 KM, Smart with the assistant switched off after three months 499 KM, Smart with the assistant all year 1,840 KM', 'First year in four scenarios, calculated from public prices (29 Dec 2026).')}
 ${table(['Scenario', 'Calculation', 'First year'], [
   ['Premium, no maintenance', '449', '<strong>449 KM</strong>'],
-  ['Premium + basic maintenance for 12 months', '449 + 12 × 49', '<strong>1,037 KM</strong>'],
+  ['Premium + basic maintenance for 12 months', '449 + 12 × 100', '<strong>1,649 KM</strong>'],
   ['Smart, assistant off after 3 months', '499', '<strong>499 KM</strong>'],
   ['Smart, assistant kept from month 4', '499 + 9 × 149', '<strong>1,840 KM</strong>'],
 ])}
@@ -106,10 +106,10 @@ ${table(['', 'Premium Web Presence', 'Smart Website Launch'], [
 <li><strong>Wenn Sie weitermachen</strong>, wechseln Sie zur ${a('/de/shop/product/site-care/', 'Website-Wartung')} für 149 KM pro Monat. Die Wartung hat drei Stufen: 100 KM (technische Basis), 149 KM (inklusive KI-Assistent) und 249 KM (inklusive Automatisierungen).</li></ul>
 <p>Drei Monate reichen, um zu sehen, wie viele Anfragen der Assistent tatsächlich erhält und wie viele davon nützlich sind. Wie er nur aus freigegebenen Quellen antwortet, erklärt unser ${a('/de/znanje/ai-chatbot-rag-za-web-stranicu/', 'Ratgeber zum RAG-Chatbot')}.</p>`],
         ['Kosten im ersten Jahr: ein Rechenbeispiel', `<p>Dies ist ein Beispiel, kein Angebot. Angenommen ist der Standardumfang ohne Extras. Domain, Hosting und eventuelle Aufpreise bestätigen wir vor Beginn schriftlich.</p>
-${fig('cluster6-first-year-cost-diagram', 'Balkendiagramm der Kosten im ersten Jahr: Premium 449 KM, Premium mit Basiswartung 1.037 KM, Smart mit Abschaltung des Assistenten nach drei Monaten 499 KM, Smart mit Assistent das ganze Jahr 1.840 KM', 'Das erste Jahr in vier Szenarien, berechnet aus öffentlichen Preisen (15.12.2026).')}
+${fig('cluster6-first-year-cost-diagram', 'Balkendiagramm der Kosten im ersten Jahr: Premium 449 KM, Premium mit Basiswartung 1.649 KM, Smart mit Abschaltung des Assistenten nach drei Monaten 499 KM, Smart mit Assistent das ganze Jahr 1.840 KM', 'Das erste Jahr in vier Szenarien, berechnet aus öffentlichen Preisen (29.12.2026).')}
 ${table(['Szenario', 'Berechnung', 'Erstes Jahr'], [
   ['Premium, ohne Wartung', '449', '<strong>449 KM</strong>'],
-  ['Premium + Basiswartung 12 Monate', '449 + 12 × 49', '<strong>1.037 KM</strong>'],
+  ['Premium + Basiswartung 12 Monate', '449 + 12 × 100', '<strong>1.649 KM</strong>'],
   ['Smart, Assistent nach 3 Monaten aus', '499', '<strong>499 KM</strong>'],
   ['Smart, Assistent ab Monat 4 weiter', '499 + 9 × 149', '<strong>1.840 KM</strong>'],
 ])}

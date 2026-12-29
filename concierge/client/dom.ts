@@ -7,17 +7,19 @@ export async function post(path: string, body: unknown, signal?: AbortSignal) {
   if (!response.ok) { const value = await response.json().catch(() => ({})) as { message?: string }; throw new Error(value.message || 'Zahtjev nije završen. Pokušajte ponovo.'); } return response;
 }
 export type ConsentChoice = 'all' | 'analytics' | 'granted' | 'denied';
+let currentChoice: ConsentChoice | null = null;
 export function getConsent(): ConsentChoice | null {
+  if (currentChoice) return currentChoice;
   try {
     const v = localStorage.getItem('dx-consent');
-    return v === 'all' || v === 'analytics' || v === 'granted' || v === 'denied' ? v : null;
+    return v === 'all' || v === 'analytics' || v === 'denied' ? v : null;
   } catch {
     return null;
   }
 }
-/** Without strict consent (the default) every visitor is measured; see lib/tracking-head.mjs. */
+// Explicit choices also apply to the current page if storage is unavailable.
 function strictConsent() { return Boolean(window.__dxStrictConsent); }
-function hasConsent() { if (!strictConsent()) return true; const v = getConsent(); return v === 'analytics' || v === 'granted' || v === 'all'; }
+function hasConsent() { const v = getConsent(); return v === null ? !strictConsent() : v === 'analytics' || v === 'all'; }
 // Keep the established Google consent-command queue format used by the existing site.
 let consentBootstrapped = false;
 // eslint-disable-next-line prefer-rest-params
@@ -50,6 +52,8 @@ export function trackPage() { if (hasConsent() || !getConsent()) void window.DXT
 export function loadAnalytics() { ensureConsentDefaults(); if (hasConsent()) window.__dxLoadGtm?.(); }
 export function applyConsent(choice: ConsentChoice) {
   ensureConsentDefaults();
+  if (choice === 'granted') choice = 'analytics'; // legacy analytics button, never an ad opt-in
+  currentChoice = choice;
   try { localStorage.setItem('dx-consent', choice); } catch { /* Optional storage. */ }
   gtag('consent', 'update', consentPayload(choice));
   if (hasConsent()) loadAnalytics();

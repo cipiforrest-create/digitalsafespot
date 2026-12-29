@@ -59,19 +59,19 @@ export const cluster3Localized = [
     cover: '/media/znanje/cluster3-redesign-seo-cover.webp',
     diagram: '/media/znanje/cluster3-redesign-migration-diagram.webp',
     en: {
-      crumbs: [['Blog', '/en/blog/'], ['Website Redesign Without Losing SEO', '/en/znanje/redizajn-web-stranice-bez-gubitka-seo/']],
+      crumbs: [['Blog', '/en/blog/'], ['Website Redesign SEO Checklist', '/en/znanje/redizajn-web-stranice-bez-gubitka-seo/']],
       eyebrow: 'GUIDE · SITE MIGRATION & REDESIGN',
-      title: 'Website Redesign Without Losing SEO: 301 | Digital X',
-      h1: 'Website redesign without losing Google rankings and traffic: complete protocol',
-      desc: 'How to redesign a site without traffic drops: URL inventory, single-hop 301 redirect map, staging noindex protection and Search Console checks.',
+      title: 'Website Redesign SEO Checklist & 301 Redirects | Digital X',
+      h1: 'How to reduce SEO risks during a website redesign',
+      desc: 'Website redesign SEO checklist: URL inventory, single-hop 301 redirect map, staging noindex protection and Search Console checks.',
       keywords: ['website redesign seo', '301 redirect map', 'site migration checklist', 'redesign without losing traffic'],
       cover: {
-        alt: 'Website redesign without losing SEO rankings: 301 redirect map, canonical parity and staging protection',
+        alt: 'Website redesign checklist: 301 redirect map, canonical parity and staging protection',
         caption: 'Preserving winning URLs, 1:1 301 redirects and canonical parity protects earned Google authority during a redesign.',
       },
-      answer: 'A website redesign loses Google rankings when URLs change without 301 redirects, service copy and H1 headings are stripped out, or a staging noindex tag leaks into production. A safe redesign starts with a full URL inventory, a 1:1 301 redirect map, JSON-LD entity parity and immediate Search Console monitoring after launch.',
+      answer: 'Rankings can fluctuate as Google recrawls your site. Changing URLs without redirects, removing important content or leaving a staging noindex tag in place can put search traffic at risk. Start with a full URL inventory, a 1:1 301 redirect map, JSON-LD entity parity and immediate Search Console monitoring after launch.',
       sections: [
-        ['Four-phase SEO-safe redesign workflow', `<p>Under <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">Google Search Central: Site Moves with URL Changes</a>, any changed URL without a permanent redirect is treated as a brand-new page with zero history. Export all indexed URLs, preserve winning slugs, map changed routes 1:1 via single-hop <code>301</code>/<code>308</code> redirects, block staging cleanly and submit your updated sitemap plus IndexNow on launch day (<a href="/en/usluge/web-dizajn/">Web design packages</a>).</p>
+        ['Four SEO checks for a redesign', `<p>The <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">Google Search Central: Site Moves with URL Changes</a> guide recommends permanent redirects from old URLs to their new destinations. Export all indexed URLs, preserve winning slugs, map changed routes 1:1 via single-hop <code>301</code>/<code>308</code> redirects, block staging cleanly and submit your updated sitemap plus IndexNow on launch day (<a href="/en/usluge/web-dizajn/">Web design packages</a>).</p>
 <figure class="guide-figure"><img src="/media/znanje/cluster3-redesign-migration-diagram.webp" srcset="/media/znanje/cluster3-redesign-migration-diagram-768.webp 768w, /media/znanje/cluster3-redesign-migration-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Four-phase SEO-safe website redesign workflow: URL inventory, 1:1 301 map, staging QA and post-launch monitoring"><figcaption>Four phases of an SEO-safe redesign: from URL inventory to 7-day Search Console monitoring.</figcaption></figure>
 <p>After launch, also check that the www and HTTP variants of the domain reach the new site in one hop, as shown in <a href="/en/znanje/preusmjerenja-www-http-301-308/">www, HTTP and 301/308 redirects</a>.</p>`],
       ],
@@ -82,19 +82,19 @@ export const cluster3Localized = [
       related: [['/en/usluge/web-dizajn/', 'Web design packages — from 199 KM'], ['/en/znanje/tehnicki-seo-audit-checklist/', '15-minute technical SEO audit'], ['/en/usluge/x-signal/', 'Free X Signal audit']],
     },
     de: {
-      crumbs: [['Blog', '/de/blog/'], ['Website-Relaunch ohne SEO-Verlust', '/de/znanje/redizajn-web-stranice-bez-gubitka-seo/']],
+      crumbs: [['Blog', '/de/blog/'], ['SEO-Checkliste für den Website-Relaunch', '/de/znanje/redizajn-web-stranice-bez-gubitka-seo/']],
       eyebrow: 'RATGEBER · RELAUNCH & MIGRATION',
-      title: 'Website-Relaunch ohne SEO-Verlust: 301 | Digital X',
-      h1: 'Website-Relaunch ohne Verlust von Google-Rankings und Traffic: vollständiges Protokoll',
-      desc: 'Wie ein Website-Redesign ohne Traffic-Einbruch gelingt: URL-Inventar, 1:1-301-Weiterleitungen, Staging-Noindex-Schutz und Search-Console-Kontrolle.',
+      title: 'Website-Relaunch: SEO-Checkliste und 301-Plan | Digital X',
+      h1: 'So reduzieren Sie SEO-Risiken beim Website-Relaunch',
+      desc: 'SEO-Checkliste für den Website-Relaunch: URL-Inventar, 1:1-301-Weiterleitungen, Staging-Noindex-Schutz und Search-Console-Kontrolle.',
       keywords: ['website relaunch seo', '301 weiterleitung relaunch', 'website redesign ohne rankingverlust'],
       cover: {
-        alt: 'Website-Relaunch ohne SEO-Verlust: 301-Weiterleitungsplan, Canonical-Parität und Staging-Schutz',
+        alt: 'SEO-Checkliste für den Website-Relaunch: 301-Weiterleitungsplan, Canonical-Parität und Staging-Schutz',
         caption: 'Bestehende URLs, saubere 1:1-301-Weiterleitungen und Canonical-Parität schützen gewonnene Google-Autorität beim Relaunch.',
       },
-      answer: 'Ein Website-Relaunch verliert Google-Rankings, wenn URLs ohne 301-Weiterleitung geändert, Leistungstexte und H1-Überschriften gekürzt oder Staging-Noindex-Tags live geschaltet werden. Ein sicherer Relaunch beginnt mit einem vollständigen URL-Inventar, einer 1:1-301-Mapping-Tabelle, JSON-LD-Parität und sofortiger Search-Console-Prüfung nach dem Go-Live.',
+      answer: 'Rankings können schwanken, während Google die Seiten erneut crawlt. Geänderte URLs ohne Weiterleitung, fehlende Inhalte und versehentlich übernommene Noindex-Tags können den Suchtraffic beeinträchtigen. Die Vorbereitung beginnt mit einem vollständigen URL-Inventar, einer 1:1-301-Mapping-Tabelle, JSON-LD-Parität und sofortiger Search-Console-Prüfung nach dem Go-Live.',
       sections: [
-        ['Vier Phasen für einen SEO-sicheren Website-Relaunch', `<p>Laut <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">Google Search Central: Website-Umzug mit URL-Änderungen</a> behandelt Google jede geänderte URL ohne Weiterleitung als neue Seite ohne Historie. Exportieren Sie alle indexierten URLs, behalten Sie starke Slugs bei, leiten Sie geänderte Pfade 1:1 per <code>301</code>/<code>308</code> weiter und prüfen Sie Sitemap sowie IndexNow direkt beim Launch (<a href="/de/usluge/web-dizajn/">Webdesign-Pakete</a>).</p>
+        ['Vier SEO-Prüfungen für den Website-Relaunch', `<p>Laut <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">Google Search Central: Website-Umzug mit URL-Änderungen</a> empfiehlt Google bei einer URL-Änderung eine dauerhafte Weiterleitung auf die entsprechende neue Adresse. Exportieren Sie alle indexierten URLs, behalten Sie starke Slugs bei, leiten Sie geänderte Pfade 1:1 per <code>301</code>/<code>308</code> weiter und prüfen Sie Sitemap sowie IndexNow direkt beim Launch (<a href="/de/usluge/web-dizajn/">Webdesign-Pakete</a>).</p>
 <figure class="guide-figure"><img src="/media/znanje/cluster3-redesign-migration-diagram.webp" srcset="/media/znanje/cluster3-redesign-migration-diagram-768.webp 768w, /media/znanje/cluster3-redesign-migration-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Vier Phasen eines SEO-sicheren Website-Relaunchs: URL-Inventar, 1:1-301-Plan, Staging-QA und Launch-Monitoring"><figcaption>Vier Phasen eines sicheren Relaunchs: vom URL-Inventar bis zum 7-Tage-Monitoring in der Search Console.</figcaption></figure>
 <p>Prüfen Sie nach dem Launch auch, dass www- und HTTP-Varianten der Domain in einem Sprung auf die neue Website führen, wie in <a href="/de/znanje/preusmjerenja-www-http-301-308/">www, HTTP und 301/308-Weiterleitungen</a> gezeigt.</p>`],
       ],

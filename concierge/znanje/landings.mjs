@@ -57,6 +57,7 @@ export const landings = [
 <li><strong>Posebne integracije</strong>, na primjer s ERP-om ili skladištem.</li>
 <li><strong>Budžet za oglase</strong> nakon objave.</li></ul>
 <p>Stavke koje vam trebaju navodimo u ponudi prije početka. Ostale cijene su u ${a('/cjenovnik/', 'cjenovniku')}.</p>`],
+      ['20 ili 200 proizvoda u ponudi', `<p>Primjer za pripremu upita: 20 proizvoda je unutar početnog unosa do 50 proizvoda. Kod kataloga od 200 proizvoda zatražite zasebnu procjenu za preostalih 150. Priložite uzorak tabele s varijantama i navedite platformu.</p><p>Posebno navedite trebaju li vam fotografije, povezivanje s ERP-om ili uvoz podataka. Troškove banke, procesora plaćanja i dostave uporedite odvojeno.</p>`],
       ['Prije prve narudžbe', `<ol><li><strong>Asortiman.</strong> Popis proizvoda, varijanti i cijena u tabeli.</li>
 <li><strong>Fotografije.</strong> Dobre fotografije prodaju više od opisa. Po potrebi radimo ${a('/usluge/fotografija-proizvoda/', 'fotografisanje proizvoda')}.</li>
 <li><strong>Plaćanje i dostava.</strong> Ugovor s bankom ili procesorom plaćanja i dogovor s dostavnom službom.</li>
@@ -119,17 +120,17 @@ ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
     eyebrow: 'REDIZAJN · X CONVERT',
     title: 'Redizajn web stranice: kad ima smisla i šta košta | Digital X',
     h1: 'Redizajn web stranice: od stare stranice do stranice koja donosi upite',
-    desc: 'Redizajn web stranice za firme u BiH metodom X Convert: analiza, nova struktura, brža stranica i jasniji put do upita. Bez gubitka pozicija na Googleu.',
+    desc: 'Redizajn web stranice za firme u BiH metodom X Convert: analiza, nova struktura, brža stranica i jasniji put do upita. Plan preusmjerenja za nove adrese.',
     keywords: ['redizajn web stranice', 'redizajn sajta', 'novi dizajn web stranice', 'osvježavanje web stranice', 'redizajn web stranice cijena'],
     service: { name: 'Redizajn web stranice (X Convert)', serviceType: 'Website redesign and conversion optimization', areaServed: [{ '@type': 'Country', name: 'Bosna i Hercegovina' }], offers: [['Premium web prisustvo', 449], ['Smart Website Launch', 499]] },
-    answer: 'Redizajn ima smisla kad stranica izgleda zastarjelo, sporo se učitava, loše radi na mobitelu ili ne donosi upite. Digital X redizajn radi metodom X Convert: prvo besplatna analiza, zatim nova struktura, dizajn i brža stranica, uz preusmjerenja da ne izgubite pozicije na Googleu. Nova stranica kreće od 449 KM.',
+    answer: 'Redizajn ima smisla kad stranica izgleda zastarjelo, sporo se učitava, loše radi na mobitelu ili ne donosi upite. Digital X redizajn radi metodom X Convert: prvo besplatna analiza, zatim nova struktura, dizajn i brža stranica, uz preusmjerenja sa starih adresa na odgovarajuće nove stranice. Nova stranica kreće od 449 KM.',
     sections: [
       ['Znakovi da vam treba redizajn', `<ul><li>Stranica je spora ili se raspada na mobitelu.</li><li>Posjetioci ne nalaze cijene, kontakt ili ponudu.</li><li>Stranica ne donosi upite iako ima posjeta.</li><li>Dizajn više ne odgovara kvalitetu vaše usluge.</li></ul>
 <p>Ponekad redizajn nije potreban. Bolja ponuda, jasniji obrazac ili nova ${a('/shop/product/landing-starter/', 'landing stranica')} mogu biti dovoljni.</p>`],
       ['Kako radi X Convert', `<ol><li><strong>Analiza.</strong> ${a('/usluge/x-signal/', 'Besplatna analiza sajta')} provjerava brzinu, SEO i put do upita.</li>
 <li><strong>Struktura.</strong> Planiramo stranice prema pitanjima koja kupci stvarno postavljaju.</li>
 <li><strong>Dizajn i razvoj.</strong> Nova stranica, brža i prilagođena mobitelu.</li>
-<li><strong>Prelazak bez gubitka.</strong> Za stare adrese postavljamo preusmjerenja kako Google ne bi izgubio vaše stranice.</li></ol>
+<li><strong>Preusmjerenja.</strong> Ako se adresa promijeni, povezujemo je s novom adresom iste stranice.</li></ol>
 <p>Više o metodi na stranici ${a('/usluge/x-convert/', 'X Convert')}.</p>`],
       ['Šta košta redizajn', `<p>Nova web prezentacija kreće od 449 KM, a cinematic web s AI asistentom košta 499 KM. Ako redizajn uključuje web shop ili mnogo stranica, cijenu potvrđujemo nakon analize. Pregled svih paketa je na stranici ${a('/usluge/web-dizajn/', 'web dizajn')}.</p>`],
       ['Kako povećati broj upita redizajnom (CRO i tehnička provjera)', `<p>Vizuelni izgled sam po sebi rijetko povećava broj upita. Zato prije dizajna uklanjamo glavne prepreke za odluku kupca:</p>
@@ -138,16 +139,16 @@ ${demo('/cinematic-hotel/', 'cinematic hotel')}`],
 <li><strong>Brzina i stabilnost:</strong> uklanjamo spore skripte i prevelike slike kako bi stranica radila glatko na mobilnim mrežama.</li>
 <li><strong>Dokazi povjerenja:</strong> ističemo stvarne radove, transparentan obim i odgovore na česta pitanja bez nagađanja.</li></ul>
 <p>Više konkretnih koraka pročitajte u vodiču ${a('/znanje/konverzija-web-stranice-cro-vodic/', 'CRO optimizacija konverzije web stranice')}.</p>`],
-      ['Kontrolna lista prelaska bez pada SEO pozicija', `<p>Najveća greška kod redizajna jeste brisanje starih adresa bez preusmjerenja. Svaki Digital X redizajn prolazi sljedeću provjeru:</p>
+      ['SEO provjere pri prelasku na novu stranicu', `<p>Najveća greška kod redizajna jeste brisanje starih adresa bez preusmjerenja. Svaki Digital X redizajn prolazi sljedeću provjeru:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Korak prelaska</th><th scope="col">Šta provjeravamo</th><th scope="col">Zašto je važno</th></tr></thead><tbody>
 <tr><th scope="row">Popis postojećih URL-ova</th><td>Sve indeksirane stranice i adrese s posjetama iz Search Consolea</td><td>Da nijedna važna stranica ne nestane pri objavi</td></tr>
 <tr><th scope="row">301 preusmjerenja u jednom skoku</th><td>Svaki promijenjeni URL vodi direktno na novu relevantnu stranicu</td><td>Čuva signale pretraživača i stare eksterne linkove</td></tr>
 <tr><th scope="row">Core Web Vitals i HTML</th><td>LCP, INP, CLS, tačan H1, kanonske oznake i JSON-LD</td><td>Brza i čitljiva stranica odmah od prvog indeksiranja</td></tr>
 <tr><th scope="row">Search Console nadzor</th><td>Obnova sitemapa i provjera 404 grešaka nakon objave</td><td>Brzo hvatanje sitnih tehničkih problema</td></tr></tbody></table></div>
-<p>Cijeli postupak opisan je u vodiču ${a('/znanje/redizajn-web-stranice-bez-gubitka-seo/', 'redizajn web stranice bez gubitka SEO pozicija')}.</p>`],
+<p>Cijeli postupak opisan je u vodiču ${a('/znanje/redizajn-web-stranice-bez-gubitka-seo/', 'SEO provjere za redizajn web stranice')}.</p>`],
     ],
     faq: [
-      ['Hoću li izgubiti pozicije na Googleu nakon redizajna?', 'Ne bi trebalo, ako se za svaku staru adresu postavi preusmjerenje na novu i sačuvaju važni sadržaji. To je dio svakog Digital X redizajna.'],
+      ['Hoću li izgubiti pozicije na Googleu nakon redizajna?', 'Pozicije mogu oscilirati dok Google ponovo obrađuje stranice. Rizik smanjujemo tako što zadržavamo važne sadržaje i preusmjeravamo stare adrese na odgovarajuće nove stranice.'],
       ['Koliko košta redizajn web stranice?', 'Nova web prezentacija kreće od 449 KM, a cinematic web s AI asistentom košta 499 KM. Veći projekti dobijaju cijenu nakon besplatne analize.'],
       ['Može li se zadržati postojeći sadržaj?', 'Da. Dobar sadržaj prenosimo i uređujemo, a ono što ne pomaže kupcu skraćujemo ili uklanjamo.'],
       ['Koliko traje redizajn postojeće stranice?', 'Tipičan redizajn prezentacijske stranice traje 7–14 radnih dana nakon prijema sadržaja i odobrenja strukture. Web shopovi i veći portali rade se u fazama.'],

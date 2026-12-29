@@ -1,3 +1,5 @@
+import { readFileSync as readFileSyncForConsent } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -174,12 +176,12 @@ test('link intents and service pages', () => {
 
 test('tracking head: consent defaults before GTM, first-party gateway, idempotent, legacy container removed', () => {
   const cfg = trackingConfigFromEnv({});
-  assert.deepEqual(cfg, { gtmId: 'GTM-MRZ2SZT7', pixelId: '1167934509327239', gatewayPath: '/metrics', strict: false });
+  assert.deepEqual(cfg, { gtmId: 'GTM-MRZ2SZT7', pixelId: '1167934509327239', gatewayPath: '/metrics', strict: true });
   assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '1' }).strict, true);
   assert.throws(() => trackingConfigFromEnv({ NEXT_PUBLIC_GTM_ID: 'bad' }));
   const head = trackingHead(cfg);
   assert.ok(head.indexOf("gtag('consent','default'") < head.indexOf("'/metrics/?id='"), 'consent default comes first');
-  assert.match(head, /analytics_storage:g/); assert.doesNotMatch(head, /googletagmanager\.com\/gtm\.js/);
+  assert.match(head, /analytics_storage:d/); assert.doesNotMatch(head, /googletagmanager\.com\/gtm\.js/);
   assert.match(trackingHead({ ...cfg, strict: true }), /var d='denied'/);
   const legacy = `<!DOCTYPE html><html><head><meta charset="UTF-8">
 <!-- Consent Mode v2 default (before GTM) --><script>window.dataLayer=window.dataLayer||[];gtag('consent','default',{});</script>
@@ -188,7 +190,7 @@ test('tracking head: consent defaults before GTM, first-party gateway, idempoten
   const out = injectTracking(legacy, cfg);
   assert.doesNotMatch(out, /GTM-5JT2X695|Consent Mode v2 default/);
   assert.equal(out.match(/dx-tracking-head/g)!.length, 1);
-  assert.equal(out.match(/ns\.html\?id=GTM-MRZ2SZT7/g)!.length, 1);
+  assert.doesNotMatch(out, /googletagmanager\.com\/ns\.html/);
   assert.equal(injectTracking(out, cfg), out, 'idempotent');
   assert.equal(injectTracking('<p>fragment</p>', cfg), '<p>fragment</p>');
   assert.equal(stripLegacyTracking('<p>x</p>'), '<p>x</p>');
@@ -280,4 +282,141 @@ test('GTM container: tags read the same dataLayer keys, Ads uses hashed enhanced
   assert.equal(p.orderId, '{{DLV - event_id}}'); assert.equal(p.enableEnhancedConversion, 'true'); assert.equal(p.cssProvidedEnhancedConversionValue, '{{UPD - Enhanced Conversions (hashed)}}');
   const varNames = new Set(c.variable.map((v: { name: string }) => v.name));
   for (const ref of json.match(/\{\{[^}]+\}\}/g)!) { const n = ref.slice(2, -2); if (!['_event', 'Event'].includes(n)) assert.ok(varNames.has(n), 'undefined variable ' + n); }
+});
+
+function headQueue(strict: boolean, value: string | null, blocked = false) {
+  const doc = trackingHead({ ...trackingConfigFromEnv({}), strict });
+  const src = doc.match(/<script>([\s\S]+?)<\/script>/)![1];
+  const log: string[] = [];
+  const context: Record<string, unknown> = {
+    dataLayer: [], localStorage: { getItem: () => { if (blocked) throw Error('blocked'); return value; } },
+    addEventListener() {}, document: {
+      readyState: 'loading', createElement: () => ({}),
+      getElementsByTagName: () => [{ parentNode: { insertBefore: () => log.push('loader') } }],
+    },
+  };
+  context.window = context;
+  runInNewContext(src, context, { timeout: 300 });
+  (context.__dxLoadGtm as () => void)();
+  const rows = context.dataLayer as Array<Record<string, unknown>>;
+  assert.equal(rows.at(-1)?.event, 'gtm.js');
+  assert.deepEqual(log, ['loader']);
+  const commands = rows.filter(row => row[0] === 'consent');
+  assert.equal(commands[0][1], 'default');
+  const signals = (row: Record<string, unknown>) => ['analytics_storage', 'ad_storage', 'ad_user_data', 'ad_personalization'].map(key => (row[2] as Record<string, string>)[key]);
+  return { initial: signals(commands[0]), final: signals(commands.at(-1)!), count: commands.length };
+}
+const deniedSignals = Array(4).fill('denied');
+test('opt-in clean visit starts denied before any loader request', () => {
+  assert.deepEqual(headQueue(true, null).initial, deniedSignals);
+  assert.deepEqual(headQueue(false, null).final, deniedSignals);
+  assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '0' }).strict, true);
+});
+for (const strict of [false, true]) {
+  for (const state of ['all', 'analytics', 'denied']) {
+    test('saved ' + state + ' precedes the loader, strict=' + strict, () => {
+      const q = headQueue(strict, state);
+      assert.deepEqual(q.initial, deniedSignals);
+      assert.equal(q.count, 2);
+      assert.deepEqual(q.final, state === 'all' ? Array(4).fill('granted') : state === 'analytics' ? ['granted', 'denied', 'denied', 'denied'] : deniedSignals);
+    });
+  }
+}
+test('blocked, malformed and ambiguous legacy storage cannot become advertising permission', () => {
+  for (const state of ['granted', 'unknown', '']) assert.deepEqual(headQueue(false, state).final, deniedSignals);
+  assert.deepEqual(headQueue(false, null, true).final, deniedSignals);
+});
+
+for (const choice of ['denied','analytics']) {
+  test('saved ' + choice + ' limits storage, event enrichment and CAPI in legacy mode', async t => {
+    const b = fakeBrowser(t, 'https://digital-x-marketing.com/?utm_source=test&gclid=AD01&fbclid=AD02', { 'dx-consent': choice });
+    const tracker = createTracker(trackerConfig(false));
+    await tracker.pageView();
+    await tracker.trackLead({ formSource: 'mock', email: 'qa@example.invalid' });
+    assert.equal(b.capiCalls.length, 0);
+    assert.deepEqual(b.jar, {});
+    assert.ok(!b.stored.dx_vid);
+    assert.doesNotMatch(JSON.stringify([b.stored, b.dataLayer, tracker.leadTracking()]), /AD01|AD02|user_data/);
+    if (choice === 'analytics') assert.ok(b.stored.dx_attribution.includes('utm_source'));
+    else assert.deepEqual(Object.keys(b.stored), ['dx-consent']);
+  });
+}
+test('analytics only strips ad IDs from an old campaign before storage and event push', async t => {
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/?gclid=NEW', {
+    'dx-consent': 'analytics', dx_attribution: JSON.stringify({ utm_source: 'example', fbclid: 'OLD' })
+  });
+  const tracker = createTracker(trackerConfig(true));
+  await tracker.pageView();
+  assert.doesNotMatch(JSON.stringify([b.stored, b.dataLayer]), /OLD|NEW/);
+  assert.equal(tracker.attribution.utm_source, 'example');
+});
+test('refusal in the same page takes precedence over previous permission', async t => {
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/?fbclid=OLD', { 'dx-consent': 'all' });
+  const tracker = createTracker(trackerConfig(false));
+  await tracker.pageView();
+  assert.equal(b.capiCalls.length, 1);
+  b.choose('denied');
+  await tracker.trackLead({ formSource: 'mock', email: 'qa@example.invalid' });
+  assert.equal(b.capiCalls.length, 1);
+  assert.doesNotMatch(JSON.stringify(b.dataLayer.at(-1)), /user_data|OLD/);
+  assert.deepEqual(Object.keys(tracker.leadTracking()).sort(), ['consent', 'event_id', 'page']);
+});
+
+test('preference dialog persists analytics, all and refusal and announces each change', async t => {
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/');
+  const { applyConsent, getConsent } = await import('../client/dom');
+  const tracker = createTracker(trackerConfig(true));
+  Object.assign(window, { __dxTrackingConfig: trackerConfig(true), __dxStrictConsent: true });
+  for (const choice of ['analytics', 'all', 'denied'] as const) {
+    applyConsent(choice);
+    const cmd = b.dataLayer.at(-1)!;
+    assert.equal(cmd[1], 'update');
+    const signals = cmd[2] as Record<string, string>;
+    assert.equal(signals.analytics_storage, choice === 'denied' ? 'denied' : 'granted');
+    for (const key of ['ad_storage', 'ad_user_data', 'ad_personalization']) assert.equal(signals[key], choice === 'all' ? 'granted' : 'denied');
+    assert.equal(b.stored['dx-consent'], choice);
+    assert.equal(getConsent(), choice);
+    assert.equal(tracker.leadTracking().consent, choice);
+  }
+});
+
+test('cookie notice control reopens after refusal without replaying the stored update', () => {
+  const src = readFileSyncForConsent(new URL('../../js/consent.js', import.meta.url), 'utf8');
+  const rows: Record<string, unknown>[] = [];
+  let open = () => {};
+  let click: (e: unknown) => void = () => {};
+  let visible = false;
+  let stored = 'denied';
+  const doc = {
+    documentElement: { lang: 'bs' },
+    querySelectorAll: () => [{ addEventListener: (_: string, fn: () => void) => { open = fn; } }],
+    querySelector: () => visible,
+    getElementById: () => null,
+    createElement: () => ({ setAttribute() {}, remove() { visible = false; }, addEventListener(_: string, fn: typeof click) { click = fn; } }),
+    head: { appendChild() {} }, body: { appendChild() { visible = true; } },
+  };
+  const win = { __dxStrictConsent: true, dataLayer: rows, dispatchEvent() {} };
+  runInNewContext(src, { window: win, document: doc, CustomEvent, localStorage: {
+    getItem: () => stored, setItem: (_: string, value: string) => { stored = value; },
+  } }, { timeout: 300 });
+  assert.equal(visible, false);
+  assert.equal(rows.length, 0);
+  for (const next of ['analytics', 'all', 'denied']) {
+    open();
+    assert.equal(visible, true);
+    click({ target: { closest: () => ({ getAttribute: () => next }) } });
+    assert.equal(visible, false);
+    assert.equal(stored, next);
+  }
+  assert.equal(rows.filter(row => row[1] === 'update').length, 3);
+});
+
+test('a withdrawal during hashing prevents enriched data and CAPI for that event', async t => {
+  const b = fakeBrowser(t, 'https://digital-x-marketing.com/?fbclid=OLD', { 'dx-consent': 'all' });
+  const tracker = createTracker(trackerConfig(false));
+  const lead = tracker.trackLead({ formSource: 'mock', email: 'test@example.invalid' });
+  b.choose('denied');
+  await lead;
+  assert.equal(b.capiCalls.length, 0);
+  assert.doesNotMatch(JSON.stringify(b.dataLayer), /OLD|user_data/);
 });

@@ -73,11 +73,11 @@ export const pageCopy = {
   convert: {
     title: T('Redizajn web stranice i CRO od 449 KM | Digital X', 'Website Redesign & CRO from €230 | Digital X', 'Website-Redesign & CRO ab 230 € | Digital X'),
     desc: T('Redizajn postojeće web stranice za više upita: jasnija ponuda, brže učitavanje i bolji put do kontakta od 449 KM (≈ €230). Zatražite besplatnu analizu.',
-      'Redesign your existing website for more enquiries without losing SEO rankings: faster mobile pages and clear forms from €230 (449 KM). Free site audit.',
-      'Redesign Ihrer bestehenden Website ohne SEO-Verlust: klares Angebot, schnelle Ladezeit und mehr Anfragen ab 230 € (449 KM). Kostenlose Prüfung starten.'),
-    answer: T('X Convert je redizajn postojeće web stranice s jednim ciljem: da posjetilac u prvim sekundama razumije ponudu i pošalje upit. Unapređujemo strukturu, prodajni tekst, mobilni prikaz i obrasce uz očuvanje postojećih SEO pozicija i adresa, dok izrada novog prezentacijskog weba kreće od 449 KM jednokratno.',
-      'X Convert redesigns an existing website with one goal: visitors understand your offer in seconds and send an enquiry. We improve structure, sales copy, mobile layout and forms while preserving existing SEO rankings and URLs, and a new business website build starts at 449 KM.',
-      'X Convert überarbeitet Ihre bestehende Website mit einem klaren Ziel: Besucher verstehen Ihr Angebot sofort und senden eine Anfrage. Wir verbessern Struktur, Texte, mobile Darstellung und Formulare unter Erhalt Ihrer SEO-URLs; ein neuer Unternehmensauftritt beginnt bei 449 KM.'),
+      'Website redesign from €230 (449 KM) with faster mobile pages, clearer forms and a plan for URL changes. Request a free site audit.',
+      'Website-Redesign ab 230 € (449 KM) mit klarer Angebotsstruktur, kurzen Ladezeiten und einem Plan für Weiterleitungen. Kostenlose Prüfung starten.'),
+    answer: T('X Convert je redizajn postojeće web stranice s jednim ciljem: da posjetilac u prvim sekundama razumije ponudu i pošalje upit. Unapređujemo strukturu, prodajni tekst, mobilni prikaz i obrasce uz provjeru postojećih adresa i plan preusmjerenja, dok izrada novog prezentacijskog weba kreće od 449 KM jednokratno.',
+      'X Convert redesigns an existing website with one goal: visitors understand your offer in seconds and send an enquiry. We improve structure, sales copy, mobile layout and forms and plan redirects for any URLs that change. A new business website starts at 449 KM.',
+      'X Convert überarbeitet Ihre bestehende Website mit einem klaren Ziel: Besucher verstehen Ihr Angebot sofort und senden eine Anfrage. Wir verbessern Struktur, Texte, mobile Darstellung und Formulare und planen Weiterleitungen für geänderte URLs. Ein neuer Unternehmensauftritt beginnt bei 449 KM.'),
     faq: [
       [T('Koliko traje redizajn?', 'How long does a redesign take?', 'Wie lange dauert ein Redesign?'),
         T('Zavisi od broja stranica i od toga koliko brzo stignu tekstovi i fotografije. Rok i obim potvrđujemo pisano prije početka.', 'It depends on the number of pages and how quickly the copy and photos arrive. We confirm the timeline and scope in writing before we start.', 'Das hängt von der Seitenzahl ab und davon, wie schnell Texte und Fotos vorliegen. Zeitplan und Umfang bestätigen wir vor dem Start schriftlich.')],
@@ -176,6 +176,8 @@ export const pageCopy = {
         T('Da. Obuka za dodavanje proizvoda, cijena i zaliha dio je E-commerce Launch paketa.', 'Yes. Training on adding products, prices and stock is part of the E-commerce Launch package.', 'Ja. Eine Schulung zu Produkten, Preisen und Lagerbestand ist Teil des Pakets E-Commerce Launch.')],
       [T('Kako pripremate web shop za Google Merchant Center?', 'How do you prepare the shop for Google Merchant Center?', 'Wie bereiten Sie den Shop für das Google Merchant Center vor?'),
         T('Postavljamo čiste podatke o cijeni, dostupnosti, uslovima dostave i pravilima povrata kako bi proizvodi bili jasni kupcima i pretraživačima.', 'We configure clean product price, availability, shipping details and return policy metadata so products are clear to shoppers and search engines.', 'Wir hinterlegen saubere Angaben zu Preis, Verfügbarkeit, Versandbedingungen und Rückgaberecht für Käufer und Suchmaschinen.')],
+      [T('Kako bi izgledala provjera nove cijene prije objave?', 'How could a team review a new price before publishing it?', 'Wie könnte ein Team einen neuen Preis vor der Veröffentlichung prüfen?'),
+        T('Ilustrativni primjer, bez obećanja o integraciji. Ako je uvezena nabavna cijena 80 novčanih jedinica, za bruto maržu od 20% prodajna cijena prije poreza i drugih troškova iznosi 80 ÷ 0,80 = 100 novčanih jedinica. Sačuvajte staru cijenu, tražite ručno odobrenje i provjerite kako vratiti prethodnu vrijednost.', 'Illustration only. For an imported cost of 80 currency units and a target gross margin of 20%, the selling price before taxes and other costs is 80 ÷ 0.80 = 100 currency units. Save the previous price, require manual approval and test how to restore it. Confirm integration separately.', 'Rechenbeispiel: Bei einem importierten Einkaufspreis von 80 Geldeinheiten und einer Bruttomarge von 20% beträgt der Verkaufspreis vor Steuern und weiteren Kosten 80 ÷ 0,80 = 100 Geldeinheiten. Alten Preis sichern, manuelle Freigabe einholen und die Wiederherstellung testen. Die Integration ist gesondert zu klären.')],
     ],
   },
   signal: {
@@ -623,7 +625,7 @@ export const pageCopy = {
   // Shop products (15)
   'product-landing-starter': {
     updated: '2026-12-07',
-    title: T('Izrada landing stranice: paket od 199 KM | Digital X Shop', 'Landing Page Package from €102 (3–5 Days) | Digital X', 'Landingpage-Paket erstellen ab 102 € | Digital X Shop'),
+    title: T('Izrada landing stranice: paket od 199 KM | Digital X Shop', 'Landing Page Package from €102 | Digital X', 'Landingpage-Paket erstellen ab 102 € | Digital X Shop'),
     desc: T('Namjenska landing stranica za Google i Meta kampanje: prodajni copy, mobilni dizajn, brza kontakt forma i osnovni SEO od 199 KM (≈ €102) jednokratno.',
       'Dedicated campaign landing page for Google and Meta ads: conversion copy, mobile design, fast lead form and basic SEO from €102 (199 KM) one-off.',
       'Zielgerichtete Kampagnen-Landingpage für Google- und Meta-Anzeigen: Verkaufstext, Mobildesign, Formular und Basis-SEO ab 102 € (199 KM) einmalig.'),
@@ -813,10 +815,10 @@ export const pageCopy = {
     ],
   },
   'article-landing-stranica-vodic': {
-    title: T('Izrada landing stranice od 199 KM (rok 3–5 dana) | Digital X', 'Landing Page Design from €102 (3–5 Days): 2026 Guide | Digital X', 'Landingpage erstellen lassen ab 102 €: Guide 2026 | Digital X'),
+    title: T('Izrada landing stranice od 199 KM za oglase | Digital X', 'Landing Page Design from €102 for Ad Campaigns | Digital X', 'Landingpage erstellen lassen ab 102 €: Guide 2026 | Digital X'),
     desc: T('Kako izrada landing stranice pretvara Google i Meta klikove u upite: struktura, primjeri i cijena od 199 KM (≈ €102). Naručite prodajni landing.',
-      'How a dedicated landing page turns Google and Meta ad clicks into leads: structure, examples and pricing from €102 (199 KM) in 3–5 days. Order online.',
-      'Wie eine fokussierte Landingpage Klicks aus Google- und Meta-Anzeigen in Anfragen verwandelt: Aufbau und Festpreis ab 102 € (199 KM) in 3–5 Tagen.'),
+      'How a dedicated landing page turns Google and Meta ad clicks into leads: structure, examples and pricing from €102 (199 KM). Order online.',
+      'Wie eine fokussierte Landingpage Klicks aus Google- und Meta-Anzeigen in Anfragen verwandelt: Aufbau und Preise ab 102 € (199 KM).'),
     answer: T('Izrada landing stranice podrazumijeva kreiranje jedne fokusirane prodajne stranice bez suvišnog menija i odvraćanja pažnje, čiji je jedini zadatak da posjetioce s Google ili Meta oglasa pretvori u upit ili poziv. U Digital X-u paket Landing stranica kreće od 199 KM jednokratno.',
       'Building a landing page means creating one focused conversion page without menu distractions, designed solely to turn Google or Meta ad clicks into an enquiry or phone call. At Digital X, the Landing Page package starts at 199 KM one-off.',
       'Die Erstellung einer Landingpage bedeutet eine fokussierte Zielseite ohne ablenkende Menüs, die Besucher aus Google- oder Meta-Anzeigen gezielt zur Anfrage führt. Bei Digital X beginnt das Paket Landingpage bei 199 KM einmalig.'),

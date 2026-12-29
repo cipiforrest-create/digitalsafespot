@@ -37,10 +37,10 @@ ${table(['', 'Premium web prisustvo', 'Smart Website Launch'], [
 <li><strong>Ako nastavite</strong>, prelazite na ${a('/shop/product/site-care/', 'održavanje stranice')} od 149 KM mjesečno. Održavanje ima tri nivoa: 100 KM (osnovno tehničko), 149 KM (uz održavanje AI asistenta) i 249 KM (uz održavanje automatizacija).</li></ul>
 <p>Tri mjeseca su dovoljna da vidite koliko upita asistent zaista primi i koliko ih je korisno. O nastavku odlučujete na osnovu toga, a ne obećanja. Kako asistent odgovara samo iz odobrenih izvora, objašnjavamo u vodiču ${a('/znanje/ai-chatbot-rag-za-web-stranicu/', 'AI chatbot za web (RAG)')}.</p>`],
       ['Koliko košta prva godina: primjer računice', `<p>Ovo je primjer, ne ponuda. Računamo standardni obim bez dodataka. Domenu, hosting i eventualne doplate potvrđujemo pisano prije početka.</p>
-${fig('cluster6-first-year-cost-diagram', 'Stubičasti grafikon troška prve godine: Premium 449 KM, Premium s osnovnim održavanjem 1.037 KM, Smart bez asistenta nakon tri mjeseca 499 KM, Smart s asistentom cijelu godinu 1.840 KM', 'Prva godina u četiri scenarija, izračunato iz javnih cijena (15. 12. 2026).')}
+${fig('cluster6-first-year-cost-diagram', 'Stubičasti grafikon troška prve godine: Premium 449 KM, Premium s osnovnim održavanjem 1.649 KM, Smart bez asistenta nakon tri mjeseca 499 KM, Smart s asistentom cijelu godinu 1.840 KM', 'Prva godina u četiri scenarija, izračunato iz javnih cijena (29. 12. 2026).')}
 ${table(['Scenarij', 'Izračun', 'Prva godina'], [
   ['Premium, bez održavanja', '449', '<strong>449 KM</strong>'],
-  ['Premium + osnovno održavanje 12 mjeseci', '449 + 12 × 49', '<strong>1.037 KM</strong>'],
+  ['Premium + osnovno održavanje 12 mjeseci', '449 + 12 × 100', '<strong>1.649 KM</strong>'],
   ['Smart, asistent isključen nakon 3 mjeseca', '499', '<strong>499 KM</strong>'],
   ['Smart, asistent nastavljen od 4. mjeseca', '499 + 9 × 149', '<strong>1.840 KM</strong>'],
 ])}

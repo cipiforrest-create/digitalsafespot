@@ -8,21 +8,21 @@ export const cluster5Localized = [
     en: {
       crumbs: [['Blog', '/en/blog/'], ['RAG AI Website Chatbot', '/en/znanje/ai-chatbot-rag-za-web-stranicu/']],
       eyebrow: 'GUIDE · AI ASSISTANTS & RAG',
-      title: 'RAG AI Website Chatbot: Accurate Answers | Digital X',
-      h1: 'RAG AI chatbot for websites: accurate answers from your approved documents without hallucinations',
-      desc: 'How Retrieval-Augmented Generation (RAG) prevents AI chatbots from inventing prices or promises, with OWASP LLM security guardrails and human handoff.',
-      keywords: ['rag ai chatbot', 'website ai assistant', 'prevent chatbot hallucinations', 'owasp llm security'],
+      title: 'RAG Chatbots for Websites and Price Checks | Digital X',
+      h1: 'How a RAG chatbot uses your price list and when to check its answer',
+      desc: 'Learn how a website chatbot retrieves approved documents, why it can still quote the wrong price and when to pass a question to your team.',
+      keywords: ['rag ai chatbot', 'website ai assistant', 'check chatbot answers', 'owasp llm security'],
       cover: {
-        alt: 'RAG AI website chatbot: approved document retrieval, hallucination guardrails and human handoff',
-        caption: 'RAG architecture restricts the AI assistant to your approved pricing and FAQ documents with clear human escalation.',
+        alt: 'A website chatbot retrieves approved documents and passes a question to the team',
+        caption: 'RAG connects a question to relevant documents. Ask a person to check the answer when the source is unclear.',
       },
-      answer: 'A RAG (Retrieval-Augmented Generation) website chatbot does not guess answers from general model memory; before replying, it retrieves facts strictly from your approved price lists, service scopes and FAQs. Combined with allowlisted public actions and summary confirmation before submission, it answers in five languages without inventing discounts or timelines.',
+      answer: 'A RAG (Retrieval-Augmented Generation) chatbot looks up relevant passages in approved price lists, service descriptions and FAQs before replying. This can reduce errors, but the chatbot can still confuse two packages or use an outdated price. Ask your team to confirm any discount or deadline the sources do not cover.',
       sections: [
-        ['How RAG and OWASP LLM guardrails prevent hallucinations', `<p>Under <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>, business assistants must mitigate prompt injection (LLM01), sensitive data disclosure (LLM02) and excessive agency (LLM06). Our <a href="/en/shop/product/ai-concierge/">AI Sales Assistant (from 490 KM)</a> answers strictly from approved public sources, discloses that it is an AI guide and hands complex requests to your team (<a href="/en/ai-concierge-preview/">try AI Concierge</a>).</p>
-<figure class="guide-figure"><img src="/media/znanje/cluster5-rag-architecture-diagram.webp" srcset="/media/znanje/cluster5-rag-architecture-diagram-768.webp 768w, /media/znanje/cluster5-rag-architecture-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Four layers of a grounded RAG AI assistant: visitor prompt, approved corpus retrieval, OWASP guardrails and human handoff"><figcaption>Four layers of a safe website AI assistant: from five-language questions to grounded answers and human handoff.</figcaption></figure>`],
+        ['Checking a price and limiting what the chatbot can do', `<p>If a customer asks about a discount, check the package name, effective date and eligibility in the current price list. When two documents disagree, have a person confirm the offer.</p><p>Under <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>, business assistants must mitigate prompt injection (LLM01), sensitive data disclosure (LLM02) and excessive agency (LLM06). Our <a href="/en/shop/product/ai-concierge/">AI Sales Assistant (from 490 KM)</a> uses approved public sources, discloses that it is an AI guide and hands complex requests to your team (<a href="/en/ai-concierge-preview/">try AI Concierge</a>).</p>
+<figure class="guide-figure"><img src="/media/znanje/cluster5-rag-architecture-diagram.webp" srcset="/media/znanje/cluster5-rag-architecture-diagram-768.webp 768w, /media/znanje/cluster5-rag-architecture-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Four layers of a grounded RAG AI assistant: visitor prompt, approved corpus retrieval, OWASP guardrails and human handoff"><figcaption>Four steps from a question to a reply, including source checks and a handoff to a person.</figcaption></figure>`],
       ],
       faq: [
-        ['Can a RAG chatbot invent prices or unapproved discounts?', 'No, when properly grounded in your approved catalogue and response rules, it quotes only published starting prices and notes that final scope is confirmed in writing.'],
+        ['Can a RAG chatbot invent prices or unapproved discounts?', 'Yes. Even with RAG, a chatbot can quote an incorrect price or offer an unapproved discount. Check the current price list and ask the team to confirm exceptions in writing.'],
         ['How long does setup take on an existing website?', 'Basic setup takes 5 to 10 business days after receiving your approved pricing, service descriptions and FAQs.'],
       ],
       related: [['/en/shop/product/ai-concierge/', 'AI Sales Assistant — from 490 KM'], ['/en/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/en/ai-concierge-preview/', 'Try AI Concierge']],
@@ -30,21 +30,21 @@ export const cluster5Localized = [
     de: {
       crumbs: [['Blog', '/de/blog/'], ['RAG KI-Chatbot für Websites', '/de/znanje/ai-chatbot-rag-za-web-stranicu/']],
       eyebrow: 'RATGEBER · KI-ASSISTENTEN & RAG',
-      title: 'RAG KI-Chatbot für Websites ohne Fehler | Digital X',
-      h1: 'RAG KI-Chatbot für Websites: verlässliche Antworten aus Ihren Dokumenten ohne Halluzinationen',
-      desc: 'Wie Retrieval-Augmented Generation (RAG) erfundene Preise bei Website-Chatbots verhindert — inklusive OWASP-LLM-Schutz und Team-Übergabe.',
-      keywords: ['rag ki chatbot', 'website ki assistent', 'chatbot ohne halluzinationen', 'owasp llm sicherheit'],
+      title: 'RAG-Chatbots für Websites und Preisprüfung | Digital X',
+      h1: 'Wie ein RAG-Chatbot Ihre Preisliste nutzt und wann Sie nachprüfen sollten',
+      desc: 'Wie ein KI-Chatbot freigegebene Dokumente durchsucht, warum er dennoch falsche Preise nennen kann und wann Ihr Team die Anfrage übernehmen sollte.',
+      keywords: ['rag ki chatbot', 'website ki assistent', 'chatbot antworten prüfen', 'owasp llm sicherheit'],
       cover: {
-        alt: 'RAG KI-Chatbot für Websites: Abruf freigegebener Dokumente, Schutz vor Halluzinationen und Team-Übergabe',
-        caption: 'Die RAG-Architektur begrenzt den KI-Assistenten auf Ihre freigegebenen Preislisten und FAQs mit klarer Übergabe ans Team.',
+        alt: 'Ein KI-Chatbot durchsucht freigegebene Dokumente und übergibt eine Anfrage an das Team',
+        caption: 'RAG sucht passende Textstellen zur Frage. Bei unklaren Quellen sollte Ihr Team die Antwort prüfen.',
       },
-      answer: 'Ein RAG-basierter Website-Chatbot (Retrieval-Augmented Generation) rät keine Antworten aus dem allgemeinen Modellwissen, sondern durchsucht vor jeder Antwort ausschließlich Ihre freigegebenen Preislisten, Leistungsbeschreibungen und FAQs. Mit erlaubten öffentlichen Aktionen und Zusammenfassungs-Bestätigung antwortet er in fünf Sprachen ohne erfundene Rabatte.',
+      answer: 'Ein Chatbot mit RAG (Retrieval-Augmented Generation) sucht vor der Antwort passende Informationen in freigegebenen Preislisten, Leistungsbeschreibungen und FAQ. Das kann Fehler reduzieren. Der Chatbot kann aber Pakete verwechseln oder veraltete Preise nennen. Lassen Sie Rabatte und Fristen vom Team bestätigen, wenn dafür ein Beleg fehlt.',
       sections: [
-        ['Wie RAG und OWASP-LLM-Schutz Halluzinationen verhindern', `<p>Gemäß den <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 für LLM-Anwendungen</a> müssen geschäftliche Assistenten gegen Prompt Injection (LLM01), Datenabfluss (LLM02) und übermäßige Berechtigungen (LLM06) abgesichert sein. Unser <a href="/de/shop/product/ai-concierge/">KI-Verkaufsassistent (ab 490 KM)</a> nutzt nur freigegebene öffentliche Quellen und übergibt komplexe Anfragen ans Team (<a href="/de/ai-concierge-preview/">AI Concierge testen</a>).</p>
-<figure class="guide-figure"><img src="/media/znanje/cluster5-rag-architecture-diagram.webp" srcset="/media/znanje/cluster5-rag-architecture-diagram-768.webp 768w, /media/znanje/cluster5-rag-architecture-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Vier Ebenen eines geerdeten RAG-KI-Assistenten: Besucherfrage, freigegebener Korpus, OWASP-Schutz und Team-Übergabe"><figcaption>Vier Ebenen eines sicheren Website-KI-Assistenten: von fünfsprachigen Fragen bis zur menschlichen Übergabe.</figcaption></figure>`],
+        ['Preisangaben prüfen und die Rechte des Chatbots begrenzen', `<p>Fragt ein Kunde nach einem Rabatt, prüfen Sie den Paketnamen, den Gültigkeitszeitraum und die Bedingungen in der aktuellen Preisliste. Bei widersprüchlichen Angaben sollte Ihr Team das Angebot bestätigen.</p><p>Gemäß den <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 für LLM-Anwendungen</a> müssen geschäftliche Assistenten gegen Prompt Injection (LLM01), Datenabfluss (LLM02) und übermäßige Berechtigungen (LLM06) abgesichert sein. Unser <a href="/de/shop/product/ai-concierge/">KI-Verkaufsassistent (ab 490 KM)</a> nutzt freigegebene öffentliche Quellen und übergibt komplexe Anfragen ans Team (<a href="/de/ai-concierge-preview/">AI Concierge testen</a>).</p>
+<figure class="guide-figure"><img src="/media/znanje/cluster5-rag-architecture-diagram.webp" srcset="/media/znanje/cluster5-rag-architecture-diagram-768.webp 768w, /media/znanje/cluster5-rag-architecture-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Vier Ebenen eines geerdeten RAG-KI-Assistenten: Besucherfrage, freigegebener Korpus, OWASP-Schutz und Team-Übergabe"><figcaption>Vier Schritte von der Frage zur Antwort mit Quellenprüfung und Übergabe an das Team.</figcaption></figure>`],
       ],
       faq: [
-        ['Kann ein RAG-Chatbot Preise oder Rabatte erfinden?', 'Nein, bei sauberer Erdung im freigegebenen Katalog nennt er nur veröffentlichte Einstiegspreise mit dem Hinweis auf schriftliche Angebotsbestätigung.'],
+        ['Kann ein RAG-Chatbot Preise oder Rabatte erfinden?', 'Ja. Auch mit RAG kann ein Chatbot falsche Preise nennen oder unzulässige Rabatte anbieten. Prüfen Sie die aktuelle Preisliste und lassen Sie Ausnahmen schriftlich vom Team bestätigen.'],
         ['Wie lange dauert die Einrichtung auf einer bestehenden Website?', 'Die Grundeinrichtung dauert 5 bis 10 Werktage nach Erhalt Ihrer freigegebenen Preise, Leistungsbeschreibungen und FAQs.'],
       ],
       related: [['/de/shop/product/ai-concierge/', 'KI-Verkaufsassistent — ab 490 KM'], ['/de/shop/product/smart-website-launch/', 'Smart Website Launch — 499 KM'], ['/de/ai-concierge-preview/', 'AI Concierge testen']],

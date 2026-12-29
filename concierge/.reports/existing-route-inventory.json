@@ -1914,11 +1914,11 @@
   },
   {
     "file": "./znanje/ai-chatbot-rag-za-web-stranicu/index.html",
-    "title": "AI chatbot za web (RAG): tačni odgovori 24/7 | Digital X",
+    "title": "AI chatbot za web stranicu uz RAG i provjeru cijena | Digital X",
     "canonical": "https://digital-x-marketing.com/znanje/ai-chatbot-rag-za-web-stranicu/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "AI chatbot za web stranicu s RAG arhitekturom: tačni odgovori iz vaših dokumenata bez halucinacija"
+      "Kako RAG chatbot koristi vaš cjenovnik i kada odgovor treba provjeriti"
     ],
     "schema": 1
   },
@@ -2244,11 +2244,11 @@
   },
   {
     "file": "./znanje/redizajn-web-stranice-bez-gubitka-seo/index.html",
-    "title": "Redizajn web stranice bez gubitka SEO pozicija | Digital X",
+    "title": "Redizajn web stranice: SEO i 301 preusmjerenja | Digital X",
     "canonical": "https://digital-x-marketing.com/znanje/redizajn-web-stranice-bez-gubitka-seo/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Redizajn web stranice bez gubitka Google pozicija i prometa: kompletan protokol"
+      "Kako smanjiti SEO rizike pri redizajnu web stranice"
     ],
     "schema": 1
   },
