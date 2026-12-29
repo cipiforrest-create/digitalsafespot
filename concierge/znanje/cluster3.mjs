@@ -33,24 +33,24 @@ export const cluster3Guides = [
   },
   {
     slug: 'redizajn-web-stranice-bez-gubitka-seo', cluster: 'web', stage: 'izgraditi', minutes: 7, published: '2026-11-23',
-    title: 'Redizajn web stranice bez gubitka SEO pozicija',
-    h1: 'Redizajn web stranice bez gubitka Google pozicija i prometa: kompletan protokol',
-    desc: 'Kako uraditi redizajn web stranice bez pada posjeta: popis URL-ova, 301 preusmjerenja u jednom skoku, staging noindex i Search Console provjera.',
+    title: 'Redizajn web stranice: SEO i 301 preusmjerenja',
+    h1: 'Kako smanjiti SEO rizike pri redizajnu web stranice',
+    desc: 'SEO kontrolna lista za redizajn web stranice: popis URL-ova, 301 preusmjerenja u jednom skoku, staging noindex i Search Console provjera.',
     keywords: ['redizajn web stranice seo', '301 preusmjerenja redizajn', 'migracija sajta bez gubitka pozicija', 'redizajn sajta cijena bih'],
     cover: {
-      alt: 'Redizajn web stranice bez gubitka SEO pozicija: 301 mapa preusmjerenja, kanonski URL-ovi i staging zaštita',
+      alt: 'SEO provjere pri redizajnu web stranice: 301 mapa preusmjerenja, kanonski URL-ovi i staging zaštita',
       caption: 'Čuvanje postojećih URL-ova, 1:1 301 preusmjerenja i provjera kanonskih oznaka štite stečeni Google autoritet tokom redizajna.',
     },
     diagram: '/media/znanje/cluster3-redesign-migration-diagram.webp',
-    answer: 'Redizajn web stranice gubi Google pozicije kada se promijene URL adrese bez 301 preusmjerenja, obrišu postojeći tekstovi i H1 naslovi ili se na produkciji slučajno ostavi noindex oznaka sa testnog servera. Siguran redizajn počinje popisom svih indeksiranih URL-ova, 1:1 mapom 301 preusmjerenja, očuvanjem JSON-LD entiteta i praćenjem Search Consolea odmah nakon objave.',
+    answer: 'Pozicije mogu oscilirati dok Google ponovo obrađuje stranice. Promjena adresa bez preusmjerenja, brisanje važnog sadržaja i zaboravljena oznaka noindex povećavaju rizik od pada posjeta. Priprema za redizajn počinje popisom svih indeksiranih URL-ova, 1:1 mapom 301 preusmjerenja, očuvanjem JSON-LD entiteta i praćenjem Search Consolea odmah nakon objave.',
     sections: [
-      ['Četiri faze redizajna koji čuva postojeći promet', `<p>Prema zvaničnom <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">Google Search Central vodiču za promjenu URL-ova</a>, pretraživač svaku novu adresu bez preusmjerenja tretira kao potpuno novu stranicu bez historije. Zato prije pisanja prvog reda novog dizajna izvozimo sve postojeće URL-ove iz sitemapa, Google Search Consolea i analitike.</p>
+      ['Četiri faze pripreme i provjere redizajna', `<p>Prema zvaničnom <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">Google Search Central vodiču za promjenu URL-ova</a>, pri promjeni adrese treba postaviti trajno preusmjerenje sa stare na odgovarajuću novu adresu. Zato prije pisanja prvog reda novog dizajna izvozimo sve postojeće URL-ove iz sitemapa, Google Search Consolea i analitike.</p>
 <figure class="guide-figure"><img src="/media/znanje/cluster3-redesign-migration-diagram.webp" srcset="/media/znanje/cluster3-redesign-migration-diagram-768.webp 768w, /media/znanje/cluster3-redesign-migration-diagram.webp 1200w" sizes="(max-width:760px) 92vw, 740px" width="1200" height="675" loading="lazy" decoding="async" alt="Četiri faze SEO-sigurnog redizajna web stranice: popis URL-ova, 1:1 301 mapa, staging provjera i nadzor nakon objave"><figcaption>Četiri faze sigurnog redizajna: od izvoza postojećih URL-ova do 7-dnevnog nadzora u Search Consoleu.</figcaption></figure>
 <ol><li><strong>Inventar i benchmark.</strong> Sačuvajte listu svih URL-ova koji donose klikove ili imaju vanjske linkove, zajedno s njihovim H1 naslovima, meta opisima i JSON-LD podacima.</li>
 <li><strong>Zadržite URL-ove kad god možete.</strong> Ako stara adresa već rangira (npr. <code>/usluge/web-dizajn/</code>), ne mijenjajte je bez jakog razloga.</li>
 <li><strong>1:1 mapa 301/308 preusmjerenja.</strong> Svaki promijenjeni URL mora u jednom skoku voditi na najbližu tematsku stranicu — nikada sve na početnu stranicu.</li>
 <li><strong>Staging zaštita i objava.</strong> Testnu verziju zaključajte lozinkom ili <code>noindex</code> zaglavljem, a na dan objave odmah uklonite blokadu, osvježite sitemap i pošaljite IndexNow ping.</li></ol>`],
-      ['Pet grešaka koje najčešće obore promet nakon redizajna', `<p>Većina padova nakon redizajna nije „Google kazna“, nego tehnički previd na dan objave. Provjerite ovih pet tačaka prije nego što stari sajt zamijenite novim:</p>
+      ['Pet grešaka koje najčešće obore promet nakon redizajna', `<p>Provjerite ovih pet tačaka prije nego što stari sajt zamijenite novim:</p>
 <ul><li><strong>Zaboravljen <code>noindex</code> ili <code>Disallow: /</code></strong> prenesen sa testnog servera na živu domenu.</li>
 <li><strong>Skraćivanje tekstova na stranicama usluga</strong> radi „minimalističkog dizajna“, čime nestaju ključni pojmovi i odgovori.</li>
 <li><strong>Lanci preusmjerenja</strong> (<code>http</code> → <code>www</code> → <code>non-www</code> → novi slug) umjesto jednog direktnog skoka.</li>
@@ -60,7 +60,7 @@ export const cluster3Guides = [
       ['Koliko košta redizajn i kako provjeriti postojeći sajt', `<p>Kod Digital X ${a('/usluge/redizajn-web-stranice/', 'redizajn web stranice')} kreće od 349 KM kada zadržavate postojeći sadržaj uz moderniji izgled, brzinu i SEO strukturu, dok kompletna nova izrada kreće od 449 KM (${a('/usluge/web-dizajn/', 'Web dizajn paketi')}). Prije početka možete pokrenuti ${a('/usluge/x-signal/', 'besplatnu X Signal analizu')} i pročitati ${a('/blog/uiux-rebranding-vodic.html', 'vodič za UI/UX rebranding')}.</p>`],
     ],
     faq: [
-      ['Da li je normalno da posjete kratko osciliraju nakon redizajna?', 'Ako se mijenjaju URL-ovi, Googleu treba nekoliko dana do nekoliko sedmica da ponovo obradi 301 preusmjerenja. Ako URL-ovi i sadržaj ostanu isti uz brži kod, pad se najčešće izbjegne.'],
+      ['Da li je normalno da posjete kratko osciliraju nakon redizajna?', 'Da. Vrijeme obrade zavisi od toga kada Google ponovo posjeti stare i nove adrese. U Search Consoleu uporedite klikove i prikaze za obje adrese i provjerite gdje završava svako preusmjerenje.'],
       ['Smijem li sve stare URL-ove preusmjeriti na početnu stranicu?', 'Ne. Google masovno preusmjeravanje različitih tema na početnu stranicu često tretira kao soft 404 i ne prenosi autoritet stare stranice.'],
       ['Šta ako je stari sajt već imao lošu strukturu URL-ova?', 'Tada uvodimo čistu novu strukturu uz preciznu 1:1 mapu trajnih 301/308 preusmjerenja, ažuriramo sve interne linkove i uklanjamo stare adrese iz XML sitemapa.'],
     ],

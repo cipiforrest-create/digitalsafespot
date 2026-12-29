@@ -71,6 +71,8 @@ for (const entry of readdirSync('.', { withFileTypes: true })) {
 // separate concierge landing page. The classic index.html stays in the repo as the source of the homepage's
 // search and social head (visual-pages.mjs) and is no longer published.
 await import('./publish.mjs');
+// The eight 3D product viewers behind /3d-proizvodi/ (the gallery page comes from znanje/build.mjs).
+await import('../tools/dx-studio/build.mjs').then(({buildStudio})=>buildStudio('public'));
 // Minify static JS/CSS copies in public/ (source files stay readable).
 {
   const assetDirs = [

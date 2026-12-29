@@ -9,9 +9,11 @@ const { posts } = createRequire(import.meta.url)('../../.concierge/catalogue.cjs
 import { origin, published, stages, clusters, paths, guides, hubFaq } from './content.mjs';
 import { cities } from './cities.mjs';
 import { landings, industryHub } from './landings.mjs';
+import { galleryOrder, products as studioProducts, studioPath } from '../../tools/dx-studio/products.mjs';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const studioPageInfo = { title: '3D Studio: interaktivni 3D prikazi proizvoda | Digital X', desc: 'Isprobajte osam interaktivnih 3D prikaza proizvoda u pregledniku. Rastavite sat, otvorite kuhinju, promijenite boje i dodajte naziv svog brenda.', updated: '2026-12-25' };
 const slugify = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const url = g => `/znanje/${g.slug}/`;
 const cluster = id => clusters.find(c => c.id === id);
@@ -21,13 +23,13 @@ const guide = slug => { const g = guides.find(x => x.slug === slug); if (!g) thr
 const gtmHead = `<!-- Consent Mode v2 default (before GTM) --><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});try{var c=localStorage.getItem('dx-consent');if(c==='granted'||c==='all'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}else if(c==='analytics'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}</script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=false;function go(){if(done)return;done=true;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true});});w.addEventListener('load',function(){setTimeout(go,2500);});})(window,document,'script','dataLayer','GTM-5JT2X695');</script><script src="/js/consent.js" defer></script>`;
 const gtmBody = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JT2X695" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
-const nav = [['/usluge/', 'Usluge'], ['/cjenovnik/', 'Cjenovnik'], ['/projekti/', 'Radovi'], ['/primjeri-web-stranica/', 'Primjeri'], ['/shop/', 'Shop'], ['/blog/', 'Blog'], ['/usluge/x-signal/', 'Analiza'], ['/kontakt.html', 'Kontakt']];
+const nav = [['/usluge/', 'Usluge'], ['/cjenovnik/', 'Cjenovnik'], ['/projekti/', 'Radovi'], ['/primjeri-web-stranica/', 'Primjeri'], ['/3d-proizvodi/', '3D Studio'], ['/shop/', 'Shop'], ['/blog/', 'Blog'], ['/usluge/x-signal/', 'Analiza'], ['/kontakt.html', 'Kontakt']];
 const logo = `<a class="brand" href="/" aria-label="Digital X početna"><img class="brand-logo" src="/assets/brand/digital-x-header.webp" width="371" height="96" alt="" role="presentation" decoding="async"></a>`;
 // Same header as the homepage: the floating bar, the same menu, the BS/EN/DE switch and the consultation button.
 const header = path => {
   const inBlog = path === '/blog/' || path.startsWith('/znanje/');
   const lang = code => path === '/blog/' ? `/${code}/blog/` : `/${code}/`;
-  const links = nav.map(([h, n]) => `<a class="nav-item" href="${h}"${h === '/blog/' && inBlog ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const links = nav.map(([h, n]) => `<a class="nav-item" href="${h}"${(h === '/blog/' && inBlog) || h === studioPath && path === studioPath ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   return `<a class="skip" href="#main">Preskoči na sadržaj</a><header class="zn-header">${logo}<nav class="zn-nav" aria-label="Glavna navigacija">${links}</nav><nav class="zn-lang" aria-label="Jezik"><a href="${path}" lang="bs" hreflang="bs" aria-current="true">BS</a><a href="${lang('en')}" lang="en" hreflang="en" aria-label="English">EN</a><a href="${lang('de')}" lang="de" hreflang="de" aria-label="Deutsch">DE</a></nav><a class="zn-consult" href="/kontakt.html">Besplatne konzultacije ↗</a><button class="zn-menu" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="zn-mobile"><span></span><span></span></button></header><nav id="zn-mobile" id-keep="1" class="zn-mobile" aria-label="Mobilna navigacija" hidden>${nav.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a href="/kontakt.html">Besplatne konzultacije</a></nav>`.replace(' id-keep="1"', '');
 };
 const industryLinks = [
@@ -80,6 +82,7 @@ function guidePage(g, i) {
   const siblings = guides.filter(x => x.cluster === g.cluster && x !== g);
   const words = strip(g.answer + g.sections.map(s => s[1]).join(' ') + g.faq.flat().join(' ')).split(' ').length;
   const pubDate = g.published || published;
+  const modDate = g.updated || pubDate;
   const coverSrc = g.cover ? guideImage(g) : null;
   const coverSmall = coverSrc ? smallVariant(coverSrc) : null;
   const coverHtml = g.cover ? `<figure class="guide-cover"><img src="${coverSrc}"${coverSmall ? ` srcset="${coverSmall} 768w, ${coverSrc} 1536w" sizes="(max-width:760px) 92vw, 1100px"` : ''} width="1536" height="1024" fetchpriority="high" decoding="async" alt="${esc(g.cover.alt)}">${g.cover.caption ? `<figcaption>${esc(g.cover.caption)}</figcaption>` : ''}</figure>` : '';
@@ -98,7 +101,7 @@ function guidePage(g, i) {
   const body = `<article class="guide" style="--accent:${c.color}">
 <header class="guide-hero"><nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a><span>/</span><a href="/blog/">Blog</a><span>/</span><a href="/blog/#${c.id}">${esc(c.name)}</a></nav>
 <p class="eyebrow">KORAK ${si + 1} OD ${stages.length} · ${esc(stages[si][1]).toUpperCase()}</p><h1>${esc(g.h1)}</h1>
-<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X SEO &amp; Web tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${pubDate}">${formatDateBs(pubDate)}</time> · ${g.minutes} min čitanja</p>
+<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X SEO &amp; Web tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${modDate}">${formatDateBs(modDate)}</time> · ${g.minutes} min čitanja</p>
 <ol class="journey" aria-label="Koraci puta">${stages.map(([id, name], n) => { const first = guides.find(x => x.stage === id); return `<li${n === si ? ' class="is-current" aria-current="step"' : n < si ? ' class="is-done"' : ''}><a href="${first ? url(first) : '/blog/'}"><span>${n + 1}</span>${esc(name)}</a></li>`; }).join('')}</ol>${coverHtml}</header>
 <div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>U ovom vodiču</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
 <div class="guide-body"><div class="answer"><p class="eyebrow">KRATAK ODGOVOR</p><p>${esc(g.answer)}</p></div>
@@ -109,11 +112,11 @@ ${siblings.length || c.blog.length ? `<h3>Još iz teme „${esc(c.name)}“</h3>
 <nav class="step-nav" aria-label="Prethodni i sljedeći korak">${prev ? `<a rel="prev" href="${url(prev)}"><small>← Prethodni korak</small>${esc(prev.title)}</a>` : `<a href="/blog/"><small>← Početak</small>Blog</a>`}${next ? `<a rel="next" href="${url(next)}"><small>Sljedeći korak →</small>${esc(next.title)}</a>` : `<a href="/kontakt.html"><small>Kraj puta →</small>Razgovarajte s Digital X</a>`}</nav>
 </div></div></article>${cta}`;
   const schema = [
-    { '@type': 'Article', '@id': origin + path + '#article', headline: g.h1, description: g.desc, inLanguage: 'bs', datePublished: pubDate, dateModified: pubDate, wordCount: words, articleSection: c.name, keywords: g.keywords.join(', '), mainEntityOfPage: origin + path, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: EDITORIAL_POLICY_URL, isPartOf: { '@id': origin + '/blog/#hub' } },
+    { '@type': 'Article', '@id': origin + path + '#article', headline: g.h1, description: g.desc, inLanguage: 'bs', datePublished: pubDate, dateModified: modDate, wordCount: words, articleSection: c.name, keywords: g.keywords.join(', '), mainEntityOfPage: origin + path, image: schemaImages, author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, publishingPrinciples: EDITORIAL_POLICY_URL, isPartOf: { '@id': origin + '/blog/#hub' } },
     crumbs([['Digital X', '/'], ['Blog', '/blog/'], [g.title, path]]),
     faqSchema(g.faq),
   ];
-  return page({ path, title: `${g.title} | Digital X`, desc: g.desc, keywords: g.keywords, image: ogImg, preload, type: 'article', schema, body, bodyClass: 'is-guide', dateModified: pubDate });
+  return page({ path, title: `${g.title} | Digital X`, desc: g.desc, keywords: g.keywords, image: ogImg, preload, type: 'article', schema, body, bodyClass: 'is-guide', dateModified: modDate });
 }
 
 // Each guide has its own cover so no image repeats among the Blog cards (the 15 articles keep theirs).
@@ -217,7 +220,7 @@ function cityPage(c) {
   const body = `<article class="guide" style="--accent:#9fc4ff">
 <header class="guide-hero"><nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a><span>/</span><a href="/usluge/">Usluge</a><span>/</span><a href="/usluge/izrada-web-stranica/">Izrada web stranica</a><span>/</span><span>${esc(c.city)}</span></nav>
 <p class="eyebrow">IZRADA WEB STRANICA · ${esc(c.city).toUpperCase()}</p><h1>${esc(c.h1)}</h1>
-<p class="guide-meta">Digital X, Sarajevo · ažurirano <time datetime="${published}">21. 11. 2026.</time></p>
+<p class="guide-meta">Digital X, Sarajevo · ažurirano <time datetime="${c.updated || published}">${formatDateBs(c.updated || published)}</time></p>
 <div class="hub-actions"><a class="btn btn-primary" href="/kontakt.html">Besplatne konzultacije</a><a class="btn" href="/usluge/x-signal/">Besplatna analiza sajta</a></div></header>
 <div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>Na ovoj stranici</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
 <div class="guide-body"><div class="answer"><p class="eyebrow">KRATAK ODGOVOR</p><p>${esc(c.answer)}</p></div>
@@ -231,7 +234,7 @@ ${c.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>$
     crumbs([['Digital X', '/'], ['Usluge', '/usluge/'], ['Izrada web stranica', '/usluge/izrada-web-stranica/'], [c.city, path]]),
     faqSchema(c.faq),
   ];
-  return page({ path, title: c.title, desc: c.desc, keywords: c.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide' });
+  return page({ path, title: c.title, desc: c.desc, keywords: c.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide', dateModified: c.updated || published });
 }
 
 const digitalShipping = DIGITAL_SHIPPING_DETAILS;
@@ -246,7 +249,7 @@ function landingPage(l) {
   const body = `<article class="guide" style="--accent:#9fc4ff">
 <header class="guide-hero"><nav class="crumbs" aria-label="Putanja">${trail.map(([n, h], i) => i === trail.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a><span>/</span>`).join('')}</nav>
 <p class="eyebrow">${esc(l.eyebrow)}</p><h1>${esc(l.h1)}</h1>
-<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${published}">21. 11. 2026.</time></p>
+<p class="guide-meta">Pripremio i provjerio: <a href="/tim/">Digital X tim</a> · <a href="/uredjivacka-politika/">Urednička metodologija</a> · ažurirano <time datetime="${l.updated || published}">${formatDateBs(l.updated || published)}</time></p>
 <div class="hub-actions"><a class="btn btn-primary" href="/kontakt.html">Besplatne konzultacije</a><a class="btn" href="/usluge/x-signal/">Besplatna analiza sajta</a></div></header>
 <div class="guide-layout"><aside class="guide-toc" aria-label="Sadržaj"><h2>Na ovoj stranici</h2><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}<li><a href="#pitanja">Česta pitanja</a></li></ol></aside>
 <div class="guide-body"><div class="answer"><p class="eyebrow">KRATAK ODGOVOR</p><p>${esc(l.answer)}</p></div>
@@ -266,7 +269,7 @@ ${l.sections.map(([h, html]) => `<section id="${slugify(h)}"><h2>${esc(h)}</h2>$
     crumbs([['Digital X', '/'], ...l.crumbs]),
     faqSchema(l.faq),
   ];
-  return page({ path: l.path, title: l.title, desc: l.desc, keywords: l.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide' });
+  return page({ path: l.path, title: l.title, desc: l.desc, keywords: l.keywords, image: '/media/znanje/znanje-og.jpg', type: 'website', schema, body, bodyClass: 'is-guide', dateModified: l.updated || published });
 }
 function industryHubPage() {
   const items = landings.filter(l => l.path.startsWith('/industrije/'));
@@ -293,6 +296,27 @@ const glossaryTerms = [
   ['Meta Conversions API (CAPI)', 'Server-side slanje konverzijskih događaja prema Meti uz deduplikaciju s Pixelom, čime se nadoknađuju događaji izgubljeni zbog blokatora.', '/znanje/meta-capi-server-side-tracking/'],
   ['Fiskalizacija i plaćanje u web shopu', 'Povezivanje online trgovine u BiH s kartičnim procesorima, pouzećem, kurirskim službama i zakonskim uslovima kupovine i povrata.', '/znanje/kako-otvoriti-web-shop-bih/'],
 ];
+// The 3D Studio gallery. The viewers behind the tiles are built by tools/dx-studio/build.mjs.
+function studioPage() {
+  const tiles = galleryOrder.map((slug, i) => {
+    const p = studioProducts.find(x => x.slug === slug);
+    return `<li><a class="dx3-tile" href="${studioPath}${slug}/"><img src="${studioPath}modeli/${slug}.webp" alt="${esc(`${p.type} ${p.name}, 3D model`)}" width="760" height="760"${i < 2 ? ' fetchpriority="high"' : i < 4 ? '' : ' loading="lazy"'} decoding="async"><span class="dx3-link"><span><strong class="dx3-name">${esc(p.name)}</strong><span class="dx3-info">${esc(p.type)}</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></span></a></li>`;
+  }).join('');
+  const steps = [
+    ['Rastavite proizvod', 'Dodirnite model ili pomjerite klizač. Dijelovi se odvajaju redom, a prikaz možete zaustaviti u svakom trenutku.'],
+    ['Promijenite boju', 'Svaki model ima tri varijante. Kuhinji možete dodati otok, a sofi produžiti sjedište.'],
+    ['Dodajte svoj brend', 'Upišite naziv firme i inicijal se pojavi na modelu. Svoj primjerak možete preuzeti i otvoriti bez interneta.'],
+  ];
+  const body = `<section class="dx3-gallery"><nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a><span>/</span><span>3D Studio</span></nav><div class="dx3-title"><h1>Istražite proizvode <span>u 3D.</span></h1><p class="lead">Otvorite kuhinjske elemente, rastavite sofu ili okrenite sat. Sve radi u pregledniku, bez aplikacije.</p></div><ul class="dx3-grid">${tiles}</ul></section>
+<section class="hub-section dx3-steps"><h2>Šta možete isprobati</h2><div class="paths">${steps.map(([h, p]) => `<article><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div><p class="dx3-note">Modeli su dizajnerski koncepti studija Digital X. Mjere i materijali služe za prikaz mogućnosti i nisu specifikacija stvarnog proizvoda.</p></section>
+<section class="zn-cta"><div><p class="eyebrow">SLJEDEĆI KORAK</p><h2>Želite 3D prikaz svog proizvoda?</h2><p>Pošaljite nam link ili kratak opis proizvoda. Predložit ćemo način izvedbe i šta nam je potrebno za početak.</p></div><div class="zn-cta-actions"><a class="btn btn-primary" href="/kontakt.html">Pošaljite upit</a><a class="btn" href="/primjeri-web-stranica/">Primjeri web stranica</a></div></section>`;
+  const schema = [
+    { '@type': 'CollectionPage', '@id': origin + studioPath + '#page', url: origin + studioPath, name: studioPageInfo.title, description: studioPageInfo.desc, inLanguage: 'bs', dateModified: studioPageInfo.updated, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': origin + '/#organization' }, primaryImageOfPage: { '@type': 'ImageObject', url: origin + studioPath + 'modeli/sat.webp', width: 760, height: 760 }, speakable: SPEAKABLE_SPEC },
+    crumbs([['Digital X', '/'], ['3D Studio', studioPath]]),
+  ];
+  return page({ path: studioPath, title: studioPageInfo.title, desc: studioPageInfo.desc, image: '/3d-proizvodi/modeli/sat.webp', type: 'website', schema, body, bodyClass: 'is-hub is-studio' });
+}
+
 function glossaryPage() {
   const path = '/pojmovnik/';
   const title = 'Pojmovnik: SEO, AEO, GEO, AI i web pojmovi | Digital X';
@@ -318,9 +342,10 @@ for (const c of cities) { mkdirSync(`.${cityUrl(c)}`, { recursive: true }); writ
 for (const l of landings) { mkdirSync(`.${l.path}`, { recursive: true }); writeGeneratedFile(`.${l.path}index.html`, landingPage(l)); }
 mkdirSync(`.${industryHub.path}`, { recursive: true }); writeGeneratedFile(`.${industryHub.path}index.html`, industryHubPage());
 mkdirSync('pojmovnik', { recursive: true }); writeGeneratedFile('pojmovnik/index.html', glossaryPage());
+mkdirSync(studioPath.slice(1), { recursive: true }); writeGeneratedFile(`${studioPath.slice(1)}index.html`, studioPage());
 mkdirSync('blog', { recursive: true }); writeGeneratedFile('blog/index.html', hubPage());
 rmSync('znanje/index.html', { force: true });
 guides.forEach((g, i) => { mkdirSync(`znanje/${g.slug}`, { recursive: true }); writeGeneratedFile(`znanje/${g.slug}/index.html`, guidePage(g, i)); });
 // Shared with publish.mjs so the sitemap and llms.txt list the same pages.
-export const znanjePages = [{ path: '/blog/', title: 'Blog', desc: 'Mapa svih vodiča po temama i koracima.', lastmod: published }, { path: '/pojmovnik/', title: 'Pojmovnik: SEO, AEO, GEO i AI', desc: 'Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.', lastmod: published }, ...guides.map(g => ({ path: url(g), title: g.title, desc: g.desc, lastmod: g.published || published })), ...cities.map(c => ({ path: cityUrl(c), title: c.title.replace(' | Digital X', ''), desc: c.desc, lastmod: published })), ...[...landings, industryHub].map(l => ({ path: l.path, title: l.title.replace(' | Digital X', ''), desc: l.desc, lastmod: published }))];
+export const znanjePages = [{ path: '/blog/', title: 'Blog', desc: 'Mapa svih vodiča po temama i koracima.', lastmod: published }, { path: studioPath, title: '3D Studio', desc: studioPageInfo.desc, lastmod: studioPageInfo.updated }, { path: '/pojmovnik/', title: 'Pojmovnik: SEO, AEO, GEO i AI', desc: 'Jasna objašnjenja ključnih pojmova za digitalni rast u BiH.', lastmod: published }, ...guides.map(g => ({ path: url(g), title: g.title, desc: g.desc, lastmod: g.updated || g.published || published })), ...cities.map(c => ({ path: cityUrl(c), title: c.title.replace(' | Digital X', ''), desc: c.desc, lastmod: c.updated || published })), ...[...landings, industryHub].map(l => ({ path: l.path, title: l.title.replace(' | Digital X', ''), desc: l.desc, lastmod: l.updated || published }))];
 console.log(`Blog: hub + ${guides.length} guides.`);

@@ -10,13 +10,14 @@ This document defines the architecture, build pipeline, SEO/GEO/AEO invariants, 
 
 1. **Catalogue Compilation (`concierge/shared/catalogue.ts` + `concierge/shared/experience-data.ts` → `.concierge/catalogue.cjs`):**
    - Defines all Concierge offers, services, shop products, categories, case studies, and blog guide metadata (`posts`).
-   - **Invariant:** `products` and `categories` in `experience-data.ts` feed `compileCorpus()` (`concierge/tests/knowledge-corpus.test.ts` enforces checksum `b4a26bb9`). Do not alter `products` or `categories` prices/IDs unless intentionally updating the knowledge corpus and its test checksum in lockstep.
+   - **Invariant:** `products` and `categories` in `experience-data.ts` feed `compileCorpus()` (`concierge/tests/knowledge-corpus.test.ts` enforces checksum `76e7259b`). Do not alter `products` or `categories` prices/IDs unless intentionally updating the knowledge corpus and its test checksum in lockstep.
 2. **Preview & Base Page Generation (`concierge/pages.mjs` + `concierge/visual-pages.mjs` + `concierge/seo-copy.mjs`):**
    - Renders `.concierge/pages/*.html` and `ai-concierge-preview/**/index.html`, plus writes `lib/concierge-routes.json` and `lib/html-routes.json`.
    - **Service Offer Price Guard (`concierge/pages.mjs`):** Any service ID mapped in `serviceOfferProducts` *must* display its exact Bosnian catalog `priceLabel` (e.g., `249 KM`, `349 KM`, `499 KM`) inside `pageCopy[id].answer[0]` in `concierge/seo-copy.mjs`, or the build throws an error by design to prevent schema-vs-visible-copy drift.
    - **HowTo Step Guard (`concierge/pages.mjs`):** `blog/aeo-vodic.html` must keep its exact heading `Pet koraka koje možete uraditi već ovaj mjesec` followed by an `<ol>` of `<li>` steps so `HowTo` JSON-LD mirrors visible HTML.
 3. **Knowledge Hub Generation (`concierge/znanje/build.mjs`):**
    - Generates the Bosnian `/blog/` interactive galaxy hub, `/znanje/*` guides, `/industrije/*` verticals, `/tim/`, `/cinjenice/`, `/pojmovnik/`, and `/uredjivacka-politika/`.
+   - Also renders the Bosnian-only `/3d-proizvodi/` gallery. Its eight product viewers are written into `public/3d-proizvodi/` after `publish.mjs` by `tools/dx-studio/build.mjs` (see `tools/dx-studio/README.md`). The gallery is indexable and in the sitemap; the viewers are `noindex,follow`. The `3D Studio` tab sits between examples and shop in every menu (`tests/dx-studio.test.mjs`).
 4. **Client & API Bundles (`esbuild`):**
    - Cleans stale hashed `.js` chunks in `ai-concierge-preview/assets/` and bundles `concierge/client/main.ts` + serverless handlers (`.concierge/*.cjs`).
 5. **Workspace Copy & Exclusion (`concierge/build.mjs`):**

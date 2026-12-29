@@ -7,16 +7,16 @@ import { fileURLToPath } from "node:url";
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const expectedNavigation = {
   bs: {
-    labels: ["Usluge", "Cjenovnik", "Radovi", "Primjeri", "Shop", "Blog"],
-    hrefs: ["/#usluge", "/#cjenovnik", "/#radovi", "/primjeri-web-stranica/", "/shop/", "/blog/"],
+    labels: ["Usluge", "Cjenovnik", "Radovi", "Primjeri", "3D Studio", "Shop", "Blog"],
+    hrefs: ["/#usluge", "/#cjenovnik", "/#radovi", "/primjeri-web-stranica/", "/3d-proizvodi/", "/shop/", "/blog/"],
   },
   en: {
-    labels: ["Services", "Price list", "Work", "Examples", "Shop", "Blog"],
-    hrefs: ["/en/#usluge", "/en/#cjenovnik", "/en/#radovi", "/en/primjeri-web-stranica/", "/en/shop/", "/en/blog/"],
+    labels: ["Services", "Price list", "Work", "Examples", "3D Studio", "Shop", "Blog"],
+    hrefs: ["/en/#usluge", "/en/#cjenovnik", "/en/#radovi", "/en/primjeri-web-stranica/", "/3d-proizvodi/", "/en/shop/", "/en/blog/"],
   },
   de: {
-    labels: ["Dienstleistungen", "Preisliste", "Arbeit", "Beispiele", "Shop", "Blog"],
-    hrefs: ["/de/#usluge", "/de/#cjenovnik", "/de/#radovi", "/de/primjeri-web-stranica/", "/de/shop/", "/de/blog/"],
+    labels: ["Dienstleistungen", "Preisliste", "Arbeit", "Beispiele", "3D Studio", "Shop", "Blog"],
+    hrefs: ["/de/#usluge", "/de/#cjenovnik", "/de/#radovi", "/de/primjeri-web-stranica/", "/3d-proizvodi/", "/de/shop/", "/de/blog/"],
   },
 };
 
@@ -50,7 +50,7 @@ test("every standard page navigation uses the canonical tabs", () => {
         `${relative(site, file)} has inconsistent navigation labels`,
       );
       const currentHrefs = links.map((link) => link.href);
-      const alternateHrefs = [`/${locale}/usluge/`, `/${locale}/cjenovnik/`, `/${locale}/projekti/`, `/${locale}/primjeri-web-stranica/`, `/${locale}/shop/`, `/${locale}/blog/`].map(h => h.replace(/^\/bs\//, '/'));
+      const alternateHrefs = [`/${locale}/usluge/`, `/${locale}/cjenovnik/`, `/${locale}/projekti/`, `/${locale}/primjeri-web-stranica/`, "/3d-proizvodi/", `/${locale}/shop/`, `/${locale}/blog/`].map(h => h.replace(/^\/bs\//, '/'));
       assert.ok(
         JSON.stringify(currentHrefs) === JSON.stringify(expected.hrefs) || JSON.stringify(currentHrefs) === JSON.stringify(alternateHrefs),
         `${relative(site, file)} has inconsistent navigation destinations`,

@@ -296,11 +296,11 @@ export const products = [
     "id": "site-care",
     "category": "web",
     "name": "Održavanje stranice",
-    "priceMinor": 4900,
+    "priceMinor": 10000,
     "billing": "mjesečno",
-    "summary": "Tri paketa: 49 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.",
+    "summary": "Tri paketa: 100 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.",
     "features": [
-      "Osnovno tehničko održavanje — 49 KM",
+      "Osnovno tehničko održavanje — 100 KM",
       "+ održavanje AI asistenta — 149 KM",
       "+ održavanje automatizacija — 249 KM"
     ],
@@ -346,7 +346,7 @@ export const posts = [
   {
     "id": "odrzavanje-sigurnost-vodic",
     "url": "/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Održavanje web stranice: sigurnost i cijena od 49 KM",
+    "title": "Održavanje web stranice: sigurnost i cijena od 100 KM",
     "description": "Šta se dešava sa sajtom koji niko ne dira.",
     "meta": "Održavanje · 4 min"
   },

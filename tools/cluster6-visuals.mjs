@@ -32,8 +32,8 @@ ${[['449 KM', '≈ €230', 'Premium Web Presence', ['Mobile-first', 'SEO · Sch
 <div style="font-size:150px;font-weight:700;letter-spacing:-.04em;line-height:1">${p}</div><div class="mono muted" style="font-size:26px;margin:18px 0 40px">${e}</div>
 <div style="font-size:36px;font-weight:600;margin-bottom:28px">${n}</div>${l.map(x => `<div class="mono" style="font-size:22px;color:#c3cad6;padding:14px 0;border-top:1px solid #222834">${x}</div>`).join('')}</div>`).join('')}</div>`)],
   'cluster6-first-year-cost-diagram': [1200, 675, page(`<div style="position:absolute;left:64px;top:52px;font-size:34px;font-weight:600">12 mj · KM</div>
-<div class="mono muted" style="position:absolute;right:64px;top:62px;font-size:18px">digital-x-marketing.com/cjenovnik · 15.12.2026</div>
-<div style="position:absolute;left:64px;right:64px;top:150px">${bars([['Premium', 449, '449'], ['Premium + Care', 1037, '449 + 12 × 49'], ['Smart', 499, '499'], ['Smart + AI Care', 1840, '499 + 9 × 149']], 1840, 'KM')}</div>`)],
+<div class="mono muted" style="position:absolute;right:64px;top:62px;font-size:18px">digital-x-marketing.com/cjenovnik · 29.12.2026</div>
+<div style="position:absolute;left:64px;right:64px;top:150px">${bars([['Premium', 449, '449'], ['Premium + Care', 1649, '449 + 12 × 100'], ['Smart', 499, '499'], ['Smart + AI Care', 1840, '499 + 9 × 149']], 1840, 'KM')}</div>`)],
   'cluster6-motion-contract-diagram': [1200, 675, page(`<div style="position:absolute;left:64px;top:52px;font-size:34px;font-weight:600">Motion policy</div>
 <div style="position:absolute;left:64px;top:150px;display:grid;gap:18px">${['prefers-reduced-motion', 'pause (body.motion-paused)', 'visibilitychange', 'Save-Data'].map(x => `<div class="mono hair" style="font-size:20px;padding:16px 22px;border-radius:4px;width:380px;background:#0b0e14">${x}</div>`).join('')}</div>
 <svg style="position:absolute;left:444px;top:150px" width="190" height="300" viewBox="0 0 190 300">${[30, 105, 180, 255].map(y => `<path d="M0 ${y} C 90 ${y}, 90 150, 180 150" fill="none" stroke="#6b7484" stroke-width="2"/>`).join('')}</svg>

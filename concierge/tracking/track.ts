@@ -1,4 +1,4 @@
-import { CLICK_IDS, loadAttribution, fbcValue, fbpValue, readCookie } from './attribution';
+import { ATTRIBUTION_PARAMS, CLICK_IDS, loadAttribution, fbcValue, fbpValue, readCookie } from './attribution';
 import { buildDataLayerEvent, currencyForPath, makeEventId } from './datalayer';
 import { callingCode, hashValue, normalizeCity, normalizeCountry, normalizeEmail, normalizeEmailForGoogle, normalizeName, normalizeNameForGoogle, normalizePhone, normalizePhoneForGoogle, normalizePostalCode, normalizeStreet } from './hash';
 import { META_EVENT, type Attribution, type CapiRequestBody, type GoogleUserData, type HashedUserData, type LeadTracking, type RawUserData, type TrackEventName, type TrackOptions } from './types';
@@ -45,10 +45,10 @@ export function visitorId(storage: Pick<Storage, 'getItem' | 'setItem'> | null, 
 /** Splits "Ime Prezime" from a single name field. */
 export function splitName(full = '') { const [firstName, ...rest] = full.trim().split(/\s+/); return { firstName: firstName || undefined, lastName: rest.join(' ') || undefined }; }
 
-/** True when the visitor may be measured by Meta. Without strict consent everyone is measured. */
-export function metaAllowed(strict: boolean, choice: string | null) { return !strict || choice === 'all' || choice === 'granted'; }
+/** True when the visitor may be measured by Meta. A restriction takes precedence over build defaults. */
+export function metaAllowed(strict: boolean, choice: string | null) { return choice === 'all' || (choice === null && !strict); }
 
-/** True when campaign data may be kept on the device: always without strict consent, otherwise after analytics or full consent. */
+/** True when campaign data may be kept on the device: analytics or full permission, or the legacy no-choice configuration. */
 export function storageAllowed(strict: boolean, choice: string | null) { return metaAllowed(strict, choice) || choice === 'analytics'; }
 
 const COOKIE_MAX_AGE = 90 * 24 * 3600;
@@ -62,7 +62,11 @@ export function createTracker(config: TrackingConfig) {
   const store = () => { try { return localStorage; } catch { return null; } };
   const consent = () => { if (chosen) return chosen; try { return localStorage.getItem('dx-consent'); } catch { return null; } };
   const landing = { url: new URL(location.href), referrer: document.referrer };
-  const readCampaign = () => loadAttribution(storageAllowed(config.strict, consent()) ? store() : null, landing.url, landing.referrer);
+  const readCampaign = (): Attribution => {
+    const choice = consent();
+    if (!storageAllowed(config.strict, choice)) return {};
+    return loadAttribution(store(), landing.url, landing.referrer, metaAllowed(config.strict, choice));
+  };
   let attribution: Attribution = readCampaign();
   const visitor = () => metaAllowed(config.strict, consent()) ? (vid ||= visitorId(store())) : undefined;
   const metaOn = () => Boolean(config.pixelId) && metaAllowed(config.strict, consent());
@@ -98,12 +102,31 @@ export function createTracker(config: TrackingConfig) {
 
   async function send(event: TrackEventName, eventId: string, opts: TrackOptions, page: { href: string; pathname: string; title: string }): Promise<string> {
     const currency = opts.value !== undefined ? (opts.currency || currencyForPath(page.pathname, document.documentElement.lang)) : undefined;
-    const raw: RawUserData = { externalId: visitor(), ...opts.user };
-    const [user, googleUser] = await Promise.all([hashUser(raw).catch(() => ({})), hashUserForGoogle(opts.user).catch(() => ({}))]);
+    const mayMatch = metaAllowed(config.strict, consent());
+    const raw: RawUserData | undefined = mayMatch ? { externalId: visitor(), ...opts.user } : undefined;
+    const [user, googleUser] = await Promise.all([hashUser(raw).catch(() => ({})), hashUserForGoogle(mayMatch ? opts.user : undefined).catch(() => ({}))]);
     const params = Object.fromEntries(Object.entries(opts.params || {}).filter(([, v]) => v !== undefined && v !== '')) as Record<string, string | number | boolean>;
     window.dataLayer = window.dataLayer || [];
     const done = new Promise<void>(resolve => {
-      const entry = buildDataLayerEvent({ event, eventId, attribution, location: page, title: page.title, value: opts.value, currency, params, user, googleUser });
+      // Recheck after asynchronous hashing. Never forward stale identifiers on withdrawal.
+      const choice = consent();
+      const ads = mayMatch && metaAllowed(config.strict, choice);
+      const location = ads ? page : { ...page, href: page.href.split(/[?#]/)[0] };
+      const campaign = storageAllowed(config.strict, choice) ? { ...attribution } : {};
+      if (!ads) {
+        for (const key of CLICK_IDS) delete campaign[key];
+        delete campaign.fbclid_seen;
+      }
+      const entry = buildDataLayerEvent({ event, eventId, attribution: campaign, location, title: page.title, value: opts.value, currency, params,
+        user: ads ? user : undefined, googleUser: ads ? googleUser : undefined });
+      if (!ads) {
+        for (const key of CLICK_IDS) entry[key] = undefined;
+        if (!storageAllowed(config.strict, choice)) {
+          for (const key of ATTRIBUTION_PARAMS) entry[key] = undefined;
+          entry.landing_page = entry.referrer = entry.first_seen = undefined;
+        }
+        entry.fbclid_seen = entry.user_data = entry.meta_user_data = undefined;
+      }
       entry.meta_event_name = META_EVENT[event];
       const timer = setTimeout(resolve, 1200);
       entry.eventCallback = () => { clearTimeout(timer); resolve(); };
@@ -112,7 +135,7 @@ export function createTracker(config: TrackingConfig) {
     });
     if (event !== 'page_view') window.__dxLoadGtm?.();
     // The Meta Pixel runs in GTM (gtm/digital-x-container.json) and uses this event_id; the server copy deduplicates against it.
-    if (metaOn()) {
+    if (mayMatch && metaOn()) {
       const { fbp, fbc } = ensureMetaIds();
       sendCapi({ event_name: event, event_id: eventId, event_time: Math.floor(Date.now() / 1000), event_source_url: page.href.split('#')[0],
         ...(opts.value !== undefined ? { value: opts.value, currency } : {}), custom_data: params, user_data: user, fbp, fbc });

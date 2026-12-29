@@ -1,5 +1,15 @@
 [
   {
+    "file": "./3d-proizvodi/index.html",
+    "title": "3D Studio: interaktivni 3D prikazi proizvoda | Digital X",
+    "canonical": "https://digital-x-marketing.com/3d-proizvodi/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Istražite proizvode u 3D."
+    ],
+    "schema": 1
+  },
+  {
     "file": "./404.html",
     "title": "Stranica nije pronađena (404) | Digital X",
     "robots": "noindex,follow",
@@ -148,11 +158,11 @@
   },
   {
     "file": "./blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Održavanje web stranice: cijena od 49 KM/mj | Digital X",
+    "title": "Održavanje web stranice: cijena od 100 KM/mj | Digital X",
     "canonical": "https://digital-x-marketing.com/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Održavanje web stranice: sigurnost i cijena od 49 KM"
+      "Održavanje web stranice: sigurnost i cijena od 100 KM"
     ],
     "schema": 1
   },
@@ -240,15 +250,6 @@
     "schema": 0
   },
   {
-    "file": "./cinematic-kodent/index.html",
-    "title": "KODENT | Stomatološka ordinacija Podgorica",
-    "robots": "noindex, nofollow",
-    "h1": [
-      "Prostor zavaš osmijeh."
-    ],
-    "schema": 1
-  },
-  {
     "file": "./cinematic-kodent/_not-found/index.html",
     "title": "KODENT | Stomatološka ordinacija Podgorica404: This page could not be found.",
     "robots": "noindex",
@@ -256,6 +257,15 @@
       "404"
     ],
     "schema": 0
+  },
+  {
+    "file": "./cinematic-kodent/index.html",
+    "title": "KODENT | Stomatološka ordinacija Podgorica",
+    "robots": "noindex, nofollow",
+    "h1": [
+      "Prostor zavaš osmijeh."
+    ],
+    "schema": 1
   },
   {
     "file": "./cinematic-penthouse/index.html",
@@ -439,11 +449,11 @@
   },
   {
     "file": "./de/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Website-Wartung: Versicherungspolice von 49 KM monatlich Digital X",
+    "title": "Website-Wartung: Versicherungspolice von 100 KM monatlich Digital X",
     "canonical": "https://digital-x-marketing.com/de/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Website-Wartung: Versicherungspolice von 49 KM monatlich"
+      "Website-Wartung: Versicherungspolice von 100 KM monatlich"
     ],
     "schema": 1
   },
@@ -929,11 +939,11 @@
   },
   {
     "file": "./en/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Website maintenance: insurance policy of 49 KM monthly  Digital X",
+    "title": "Website maintenance: insurance policy of 100 KM monthly  Digital X",
     "canonical": "https://digital-x-marketing.com/en/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Website maintenance: insurance policy of 49 KM monthly"
+      "Website maintenance: insurance policy of 100 KM monthly"
     ],
     "schema": 1
   },
@@ -1764,34 +1774,11 @@
     "schema": 1
   },
   {
-    "file": "./tools/previews/imgtool/crop.html",
+    "file": "./tools/dx-studio/src/page.html",
     "title": "",
     "robots": "",
-    "h1": [],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/imgtool/patch.html",
-    "title": "",
-    "robots": "",
-    "h1": [],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/studio/option-a.html",
-    "title": "Silver Studio – opcija A (bogatiji prije/poslije)",
-    "robots": "",
     "h1": [
-      "Ista ordinacija. Potpuno drugačiji utisak."
-    ],
-    "schema": 0
-  },
-  {
-    "file": "./tools/previews/studio/option-b.html",
-    "title": "Silver Studio – opcija B (3D scena)",
-    "robots": "",
-    "h1": [
-      "Gledajte kako se stara stranica pretvara u novu."
+      "Tempo 04"
     ],
     "schema": 0
   },
@@ -1837,7 +1824,7 @@
   },
   {
     "file": "./usluge/izrada-web-shopa/index.html",
-    "title": "Izrada web shopa u BiH od 2.490 KM (14–28 dana)",
+    "title": "Izrada web shopa u BiH: online trgovina od 2.490 KM | Digital X",
     "canonical": "https://digital-x-marketing.com/usluge/izrada-web-shopa/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
@@ -1907,11 +1894,11 @@
   },
   {
     "file": "./usluge/web-dizajn/index.html",
-    "title": "Web dizajn Sarajevo i izrada web stranica | Digital X",
+    "title": "Web dizajn Sarajevo: UI/UX i cijene od 199 KM | Digital X",
     "canonical": "https://digital-x-marketing.com/usluge/web-dizajn/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Web dizajn Sarajevo: dizajn i izrada web stranica za firme u BiH"
+      "Web dizajn Sarajevo: dizajn koji posjetioca vodi do upita"
     ],
     "schema": 1
   },
@@ -1927,11 +1914,11 @@
   },
   {
     "file": "./znanje/ai-chatbot-rag-za-web-stranicu/index.html",
-    "title": "AI chatbot za web (RAG): tačni odgovori 24/7 | Digital X",
+    "title": "AI chatbot za web stranicu uz RAG i provjeru cijena | Digital X",
     "canonical": "https://digital-x-marketing.com/znanje/ai-chatbot-rag-za-web-stranicu/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "AI chatbot za web stranicu s RAG arhitekturom: tačni odgovori iz vaših dokumenata bez halucinacija"
+      "Kako RAG chatbot koristi vaš cjenovnik i kada odgovor treba provjeriti"
     ],
     "schema": 1
   },
@@ -2257,11 +2244,11 @@
   },
   {
     "file": "./znanje/redizajn-web-stranice-bez-gubitka-seo/index.html",
-    "title": "Redizajn web stranice bez gubitka SEO pozicija | Digital X",
+    "title": "Redizajn web stranice: SEO i 301 preusmjerenja | Digital X",
     "canonical": "https://digital-x-marketing.com/znanje/redizajn-web-stranice-bez-gubitka-seo/",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Redizajn web stranice bez gubitka Google pozicija i prometa: kompletan protokol"
+      "Kako smanjiti SEO rizike pri redizajnu web stranice"
     ],
     "schema": 1
   },

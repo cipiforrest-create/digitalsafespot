@@ -308,7 +308,7 @@ export const GMC_PRODUCTS = Object.freeze({
     gmcId: 'DX-WEB-CARE',
     mpn: 'DX-WEB-CARE',
     category: 'web',
-    priceMinor: 4900,
+    priceMinor: 10000,
     monthly: true,
     googleProductCategory: '318',
     isBundle: false,

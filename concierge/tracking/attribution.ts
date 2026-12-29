@@ -18,11 +18,16 @@ export function mergeAttribution(stored: Attribution | null, fresh: Attribution,
   if (!Object.keys(fresh).length) return base;
   return { ...base, ...fresh, first_seen: now.toISOString(), ...(fresh.fbclid ? { fbclid_seen: now.toISOString() } : {}) };
 }
-export function loadAttribution(storage: Pick<Storage,'getItem'|'setItem'> | null, url: URL, referrer: string): Attribution {
+export function loadAttribution(storage: Pick<Storage,'getItem'|'setItem'> | null, url: URL, referrer: string, allowAds = true): Attribution {
   let stored: Attribution | null = null;
   try { stored = JSON.parse(storage?.getItem(ATTRIBUTION_KEY) || 'null'); } catch { stored = null; }
   const merged = mergeAttribution(stored, readAttribution(url, referrer));
-  try { if (Object.keys(merged).length) storage?.setItem(ATTRIBUTION_KEY, JSON.stringify(merged)); } catch { /* storage is optional */ }
+  if (!allowAds) {
+    for (const key of CLICK_IDS) delete merged[key];
+    delete merged.fbclid_seen;
+    if (merged.referrer) merged.referrer = merged.referrer.split(/[?#]/)[0];
+  }
+  try { if (Object.keys(merged).length || (stored && !allowAds)) storage?.setItem(ATTRIBUTION_KEY, JSON.stringify(merged)); } catch { /* storage is optional */ }
   return merged;
 }
 /** Meta browser ID (_fbp) and click ID (_fbc), per Meta's documented cookie formats. */

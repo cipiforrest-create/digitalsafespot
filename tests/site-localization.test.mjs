@@ -11,12 +11,12 @@ const origin = "https://digital-x-marketing.com";
 // Generated output is localized at build time and checked against public/ by other suites, so it is skipped:
 // public/ (build output), dot directories (.concierge build cache), ai-concierge-preview/ and concierge/
 // (preview app and its sources), and the generator-owned sections from concierge/znanje/build.mjs and
-// concierge/publish.mjs (znanje, industrije, usluge, projekti, tim, uredjivacka-politika, cinjenice, pojmovnik).
+// concierge/publish.mjs (znanje, industrije, usluge, projekti, tim, uredjivacka-politika, cinjenice, pojmovnik, and the Bosnian-only 3d-proizvodi).
 // tools/ (render scripts and design prototypes) is never published (see excluded in concierge/build.mjs).
 // Single-language cinematic demos are skipped as well (cinematic-digitalx has EN/DE copies and stays in scope).
 const excludedDirectories = new Set([
   "en", "de", "_preview", "tests", "tools", "seo-intelligence", "node_modules", "public", "ai-concierge-preview", "concierge",
-  "znanje", "industrije", "usluge", "projekti", "tim", "uredjivacka-politika", "cinjenice", "pojmovnik",
+  "znanje", "industrije", "usluge", "projekti", "tim", "uredjivacka-politika", "cinjenice", "pojmovnik", "3d-proizvodi",
   "cinematic-clothes", "cinematic-deepsea", "cinematic-dentist", "cinematic-hotel", "cinematic-penthouse", "cinematic-vanta", "cinematic-watch",
   "cinematic-kodent", "cinematic-perfume", "cinematic-sneakers",
 ]);

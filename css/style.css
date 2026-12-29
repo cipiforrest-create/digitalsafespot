@@ -252,6 +252,9 @@ footer a:hover{color:var(--a2)}
 .image-frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 [data-depth]{--depth-x:0deg;--depth-y:0deg;--depth-lift:0px;--depth-scale:1;transform:perspective(1000px) translate3d(0,var(--depth-lift),0) rotateX(var(--depth-x)) rotateY(var(--depth-y)) scale(var(--depth-scale));transform-origin:center;backface-visibility:hidden;will-change:transform;transition:transform .12s linear,filter .35s ease}
 .nav-links{gap:18px}
+/* Eight tabs in one line: tighter below 1180px, and always in German, where the labels are longest. */
+@media(min-width:901px){.nav-links a{white-space:nowrap}.nav-links:lang(de){gap:13px}.nav-links:lang(de) a{letter-spacing:.05em;font-size:.76rem}}
+@media(min-width:901px) and (max-width:1180px){.nav-links{gap:13px}.nav-links a{letter-spacing:.05em;font-size:.74rem}.nav-links:lang(de){gap:9px}.nav-links:lang(de) a{letter-spacing:0;font-size:.7rem}.nav-links .btn-sm{padding-inline:9px}}
 
 .visual-services{background:linear-gradient(180deg,var(--bg),var(--bg2))}
 .visual-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}

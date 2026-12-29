@@ -226,7 +226,7 @@ document.querySelectorAll('form.lead-form').forEach(form => {
     {
       priority: 3,
       keys: ["cijena", "cijene", "cjenovnik", "koliko kosta", "budzet", "paket"],
-      text: "Početne cijene su: landing stranica od 199 KM, prezentacijska stranica od 449 KM, e-commerce od 2.490 KM, e-commerce + SEO/AEO od 3.490 KM, SEO/GEO/AEO od 249 KM mjesečno, AI chatbot od 490 KM + 149 KM mjesečno, speed optimizacija od 99 KM i održavanje od 49 KM mjesečno. Konačna cijena zavisi od obima.",
+      text: "Početne cijene su: landing stranica od 199 KM, prezentacijska stranica od 449 KM, e-commerce od 2.490 KM, e-commerce + SEO/AEO od 3.490 KM, SEO/GEO/AEO od 249 KM mjesečno, AI chatbot od 490 KM + 149 KM mjesečno, speed optimizacija od 99 KM i održavanje od 100 KM mjesečno. Konačna cijena zavisi od obima.",
       href: linkTo("/cjenovnik/"),
       label: "Otvori cjenovnik",
     },
