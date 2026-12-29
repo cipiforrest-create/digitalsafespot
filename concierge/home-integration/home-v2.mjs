@@ -2,7 +2,7 @@
 //  - X Core: the marble X on its plinth with four service stones (Blender: tools/blender/render-x-core.py). Choosing a
 //    stone lights it and draws a light path from the X's crossing; the matching note and link show below. While
 //    nothing moves, digits fall behind the X, light runs along its veins and the chosen path pulses.
-//  - Digital assistant (phones only): the glass orb, two starting points and "Napišite poruku".
+//    Phones show a bright scene and four cards instead, each with its note and link (no choosing first).
 // Visible strings are Bosnian; EN/DE come from homeV2Translations (registered in seo-copy.mjs) or, for labels the
 // homepage already uses, from concierge/locales/reviewed.json.
 import {readFileSync} from 'node:fs';
@@ -64,7 +64,7 @@ export function xCoreSection(info = readCoreInfo()) {
       + `<span>${esc(m.label)}</span><i aria-hidden="true"></i></button>`;
   }).join('');
   const details = coreModules.map(m => `<div class="core-detail" id="core-detail-${m.id}" data-core-detail="${m.id}"${m.id === CORE_DEFAULT ? '' : ' hidden'}>`
-    + `<p>${esc(m.note)}</p><a class="core-cta" href="${m.href}" target="_self">${esc(m.cta)} <span aria-hidden="true">↗</span></a></div>`).join('');
+    + `<h3>${esc(m.label)}</h3><p>${esc(m.note)}</p><a class="core-cta" href="${m.href}" target="_self"><span class="core-cta-text">${esc(m.cta)}</span> <span aria-hidden="true">↗</span></a></div>`).join('');
   return `<section class="x-core-map" id="x-core-map" data-core aria-labelledby="x-core-title" data-crossing="${info.crossing.join(',')}" data-size="${w},${h}">`
     + `<div class="core-head"><h2 id="x-core-title">X Core</h2><p>Četiri stuba digitalnog rasta. Odaberite jedan.</p></div>`
     + `<div class="core-stage" data-core-stage><div class="core-scene">`
@@ -76,20 +76,5 @@ export function xCoreSection(info = readCoreInfo()) {
     + `<div class="core-pins" role="group" aria-label="Stubovi X Core">${pins}</div>`
     + `</div>`
     + `<div class="core-details" aria-live="polite">${details}</div>`
-    + `</section>`;
-}
-
-const wave = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10v4M6.5 7v10M10 4v16M13.5 8v8M17 6v12M20.5 10v4"/></svg>';
-
-export function assistantSection() {
-  return `<section class="assistant-intro" id="asistent" aria-labelledby="asistent-title">`
-    + `<div class="assistant-copy"><h2 id="asistent-title">Digitalni asistent</h2><p id="asistent-ask">Kako vam mogu pomoći?</p></div>`
-    + `<div class="assistant-orb"><img src="${CORE_MEDIA}/orb-900.webp" srcset="${CORE_MEDIA}/orb-540.webp 540w, ${CORE_MEDIA}/orb-900.webp 900w" sizes="100vw" width="900" height="1300" loading="lazy" decoding="async" alt="" role="presentation"></div>`
-    + `<div class="assistant-options" role="group" aria-labelledby="asistent-ask">`
-    + `<button type="button" data-goal="website"><span>Trebam web stranicu</span><i aria-hidden="true">→</i></button>`
-    + `<button type="button" data-goal="customers"><span>Želim više klijenata</span><i aria-hidden="true">→</i></button>`
-    + `</div>`
-    + `<button type="button" class="assistant-write" data-text>${wave}Napišite poruku</button>`
-    + `<a class="assistant-more" href="#usluge" target="_self">Istražite usluge ↓</a>`
     + `</section>`;
 }

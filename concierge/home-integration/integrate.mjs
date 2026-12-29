@@ -2,7 +2,7 @@ import {mkdirSync, readFileSync} from 'node:fs';
 import {transformSync} from 'esbuild';
 import {load} from 'cheerio';
 import {writeGeneratedFile} from '../write-generated-file.mjs';
-import {assistantSection, xCoreSection} from './home-v2.mjs';
+import {xCoreSection} from './home-v2.mjs';
 
 export function integrateHome(html, content) {
   const $=load(html);
@@ -62,11 +62,10 @@ export function integrateHome(html, content) {
   if (!homeCss.includes('@scope (#dx-home) to (.cinema-shell) {')) throw new Error('home.css scope se promijenio.');
   const flatCss = '@scope (#dx-home) to (.cinema-shell) {.journey--flat>.stage,.journey--flat #motion{display:none}.journey--flat .act{min-height:auto;scroll-margin-top:0;padding-block:clamp(56px,9svh,112px)}.journey--flat .act-copy{position:static}}';
   const v2BundleParts=[transformSync(`${homeCss}\n${flatCss}`, { loader: 'css', minify: true }).code];
-  // Hero from the X Signal mockup (assets/dx-home/hero-v2.css), X Core and the phone assistant; DX_HOME=0 builds without them.
+  // Hero from the X Signal mockup (assets/dx-home/hero-v2.css), X Core; DX_HOME=0 builds without them.
   if (process.env.DX_HOME !== '0') {
     $('section.hero').first().addClass('hero-v2');
-    // X Core (all sizes) and the digital assistant (phones only) follow the hero.
-    $('section.hero').first().after(assistantSection() + xCoreSection());
+    $('section.hero').first().after(xCoreSection());
     for (const css of ['hero-v2.css', 'home-v2.css']) {
       v2BundleParts.push(transformSync(readFileSync(new URL(`../../assets/dx-home/${css}`, import.meta.url), 'utf8'), { loader: 'css', minify: true }).code);
     }

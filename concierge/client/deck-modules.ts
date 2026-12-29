@@ -138,7 +138,7 @@ export function drawModule(x:Ctx,index:number,t:number,active:boolean,bare=false
 // divider, then its name. 640×200 canvas; the name comes from the page so translations carry through.
 export const PANEL_W=640,PANEL_H=200;
 // Phones: a taller panel, icon on top and the name below in larger type, so it stays readable at ~120 CSS px wide.
-export const PHONE_PANEL_W=400,PHONE_PANEL_H=236;
+export const PHONE_PANEL_W=400,PHONE_PANEL_H=190;
 export function drawPanel(x:Ctx,index:number,name:string,level:number,t:number,font:string,compact=false){
  const PW=compact?PHONE_PANEL_W:PANEL_W,PH=compact?PHONE_PANEL_H:PANEL_H;
  x.globalAlpha=1;x.shadowBlur=0;x.clearRect(0,0,PW,PH);
@@ -147,8 +147,8 @@ export function drawPanel(x:Ctx,index:number,name:string,level:number,t:number,f
  x.lineWidth=(compact?3:2)+2*level;x.strokeStyle=`rgba(232,238,246,${.5+.45*level})`;x.stroke();
  x.save();x.beginPath();x.roundRect(4,4,PW-8,PH-8,compact?24:18);x.clip();
  if(compact){
-  // icon area: 160×100, centred at the top
-  x.save();x.translate((PW-160)/2,12);x.scale(100/H,100/H);
+  // icon area: 134×84, centred at the top
+  x.save();x.translate((PW-134)/2,12);x.scale(84/H,84/H);
   if(level>.05)drawModule(x,index,t,level>.4,true);else drawIcon(x,index,level,true);
   x.restore();
  }else{
@@ -159,16 +159,16 @@ export function drawPanel(x:Ctx,index:number,name:string,level:number,t:number,f
  }
  x.restore();
  x.globalAlpha=1;x.shadowBlur=0;x.strokeStyle='rgba(220,226,235,.35)';x.lineWidth=1.5;x.beginPath();
- if(compact){x.moveTo(70,120);x.lineTo(PW-70,120);}else{x.moveTo(338,38);x.lineTo(338,PANEL_H-38);}x.stroke();
+ if(compact){x.moveTo(70,102);x.lineTo(PW-70,102);}else{x.moveTo(338,38);x.lineTo(338,PANEL_H-38);}x.stroke();
  // name: up to two lines (three on desktop), letter-spaced
  x.fillStyle=`rgba(244,246,249,${.82+.18*level})`;x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=(compact?0:4)+10*level;x.textBaseline='middle';
- const room=compact?PW-30:262;let size=compact?50:30;x.font=`600 ${size}px ${font}`;(x as Ctx&{letterSpacing:string}).letterSpacing=compact?'1px':'3px';
+ const room=compact?PW-30:262;let size=compact?40:30;x.font=`600 ${size}px ${font}`;(x as Ctx&{letterSpacing:string}).letterSpacing=compact?'1px':'3px';
  const words=name.toUpperCase().split(/\s+/),maxLines=compact?2:3;
  const wrap=()=>{const out:string[]=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>room&&line){out.push(line);line=w;}else line=test;}if(line)out.push(line);return out;};
  let lines=wrap();
  while((lines.length>maxLines||lines.some(l=>x.measureText(l).width>room))&&size>16){size-=2;x.font=`600 ${size}px ${font}`;lines=wrap();}
  if(compact){
-  const lh=size*1.12,top=176-(Math.min(lines.length,2)-1)*lh/2;x.textAlign='center';
+  const lh=size*1.12,top=145-(Math.min(lines.length,2)-1)*lh/2;x.textAlign='center';
   lines.slice(0,2).forEach((l,i)=>x.fillText(l,PW/2,top+i*lh));x.textAlign='left';
  }else{const lh=size*1.35,top=PANEL_H/2-(lines.length-1)*lh/2;lines.slice(0,3).forEach((l,i)=>x.fillText(l,362,top+i*lh));}
  // selected: a small arrow says a second click opens the page

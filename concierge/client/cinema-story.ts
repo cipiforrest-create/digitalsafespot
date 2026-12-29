@@ -36,6 +36,17 @@ export function mountCinemaStory(section:HTMLElement,signal:AbortSignal){
  function place(cp:number,pts:NodePlacement[]){
   groups[cp].forEach((n,i)=>{const p=pts[i];if(!p)return;n.style.setProperty('--nx',`${p.x.toFixed(1)}px`);n.style.setProperty('--ny',`${p.y.toFixed(1)}px`);n.style.setProperty('--nd',String(p.depth));if(p.w){n.style.setProperty('--nw',`${p.w}px`);n.style.setProperty('--nh',`${p.h}px`);}n.dataset.side=p.side;});
  }
+ // Phones: the act-3 panel names are page text over the 3D panels, so they stay sharp at any render quality.
+ const labels=[...section.querySelectorAll('[data-world-nodes="2"] strong')].map(name=>{const l=document.createElement('span');l.className='world-label';l.textContent=(name.textContent||'').trim();return l;});
+ const labelLayer=document.createElement('div');labelLayer.className='world-labels';labelLayer.setAttribute('aria-hidden','true');labelLayer.append(...labels);
+ let labelWidth=0;
+ function placeLabels(pts:NodePlacement[]){
+  if(!labelLayer.isConnected)screen!.after(labelLayer);
+  labels.forEach((l,i)=>{const p=pts[i];if(!p?.w||!p.h)return;l.style.width=`${p.w}px`;l.style.height=`${(p.h*.4).toFixed(1)}px`;l.style.transform=`translate(${(p.x-p.w/2).toFixed(1)}px,${(p.y+p.h*.04).toFixed(1)}px)`;});
+  const w=pts[0]?.w||0;if(!w||w===labelWidth)return;labelWidth=w;
+  // One size for all six: the largest that keeps every word inside its panel and every name on two lines.
+  for(let size=13;size>=8;size-=.5){labelLayer.style.fontSize=`${size}px`;if(labels.every(l=>l.scrollWidth<=l.clientWidth&&l.scrollHeight<=l.clientHeight+1))break;}
+ }
  function placeStatic(){
   const s=screen!.getBoundingClientRect(),g=stage!.getBoundingClientRect();
   nodeAnchors.forEach((list,cp)=>place(cp,list.map(([u,v,side])=>({x:s.left-g.left+u*s.width,y:s.top-g.top+v*s.height,depth:0,side}))));
@@ -51,7 +62,10 @@ export function mountCinemaStory(section:HTMLElement,signal:AbortSignal){
   try{
    const {createDeck}=await import('./deck');if(stopped)return;
    canvas!.hidden=false;
-   deck=createDeck({canvas:canvas!,screen:screen!,stage:stage!,small:mobile.matches,place,hover:mark,
+   // Decided once: a phone turned sideways keeps the same scene, so it keeps the text names too.
+   const namesInPage=mobile.matches;
+   deck=createDeck({canvas:canvas!,screen:screen!,stage:stage!,small:mobile.matches,namesInPage,hover:mark,
+    place:(cp,pts)=>{place(cp,pts);if(cp===2&&namesInPage)placeLabels(pts);},
     talk:()=>section.querySelector<HTMLButtonElement>('[data-talk]')?.click(),
     fail:reason=>{section.dataset.worldFail=reason;setDeck('fallback');},
     dragged:cp=>{if(cp>=0&&!dragged[cp]){dragged[cp]=true;schedule();}},

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync, readdirSync} from 'node:fs';
 import test from 'node:test';
 import {load} from 'cheerio';
@@ -37,5 +38,16 @@ test('homepage journey keeps the card count its script expects', () => {
     const $ = load(readFileSync(file, 'utf8'));
     assert.deepEqual($('#world .spatial-links').toArray().map(nav => $(nav).find('.spatial-item').length), [4, 4, 6], file);
     assert.equal($(`#cilj a[href="${href}"]`).length, 1, file);
+  }
+});
+
+// Browsers keep these files for a day: the address must change with the content or returning visitors get old styles.
+test('stylesheets and scripts carry the hash of their current content', () => {
+  for (const file of ['index.html', 'en/index.html', '3d-proizvodi/index.html', 'blog/index.html', 'cjenovnik/index.html', 'kontakt.html']) {
+    const refs = [...readFileSync(`public/${file}`, 'utf8').matchAll(/(?:href|src)="(\/(?:css|znanje\/assets|assets\/dx-home|ai-concierge-preview)\/(?!assets\/)[^"?]+\.(?:css|js))(?:\?v=([0-9a-f]{8}))?"/g)];
+    assert.ok(refs.length, file);
+    for (const [, path, version] of refs) {
+      assert.equal(version, createHash('sha1').update(readFileSync(`public${path}`)).digest('hex').slice(0, 8), `${file}: ${path}`);
+    }
   }
 });
