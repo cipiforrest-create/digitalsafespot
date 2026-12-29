@@ -5,6 +5,7 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {stripAssetVersions} from './version-assets.mjs';
 import {sourcePathForService,isServicePath} from '../lib/service-seo.mjs';
 
 const ORIGIN='https://digital-x-marketing.com';
@@ -28,7 +29,9 @@ function gitDate(file){
 }
 
 function stripInjectedTracking(html){
- return html
+ return stripAssetVersions(html)
+  // Bundle file names change with the site's scripts, not with the page.
+  .replace(/(\/ai-concierge-preview\/assets\/[a-z-]+)-[A-Z0-9]{8}\.js/g,'$1.js')
   .replace(/<!-- dx-tracking-head --><script>[\s\S]*?<\/script><script src="\/js\/dx-tracking\.js" defer><\/script>/g,'')
   .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=[^"]+"[^>]*><\/iframe><\/noscript>/g,'')
   // The site-wide 3D Studio tab is navigation, not a change to the page itself.

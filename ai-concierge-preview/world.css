@@ -158,3 +158,9 @@
 @media(max-width:720px) and (min-width:0px){
  .cinema-story[data-enhanced][data-world=on] .cinema-stage{background:linear-gradient(180deg,#03030300 0,#03030300 calc(var(--band) - 40px),#030303d9 calc(var(--band) + 30px),#030303d9 100%)}
 }
+/* Phones: names of the six act-3 panels, written as text over the 3D scene (concierge/client/cinema-story.ts). */
+.world-labels{display:none}
+.cinema-story[data-enhanced][data-world=on] .world-labels{display:block;position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.cinema-story[data-enhanced][data-world=on][data-checkpoint="2"][data-holding=true] .world-labels{opacity:1}
+.world-label{position:absolute;left:0;top:0;box-sizing:border-box;display:grid;place-items:center;padding:0 5px;color:#f5f7fa;font-weight:650;line-height:1.12;letter-spacing:0;text-align:center;text-wrap:balance}
+@media(max-width:720px){.cinema-story[data-enhanced] .world-hint{max-width:calc(100% - 20px);letter-spacing:.06em}}

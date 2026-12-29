@@ -77,8 +77,8 @@ test('homepage external CSS bundles exist and are referenced', () => {
   assert.ok(existsSync('public/assets/dx-home/home-v2-bundle.css'), 'missing home-v2-bundle.css');
   for (const file of ['public/index.html', 'public/en/index.html', 'public/de/index.html']) {
     const html = readFileSync(file, 'utf8');
-    assert.match(html, /href="\/assets\/dx-home\/home-base\.css"/, `${file} missing home-base.css`);
-    assert.match(html, /href="\/assets\/dx-home\/home-v2-bundle\.css"/, `${file} missing home-v2-bundle.css`);
+    assert.match(html, /href="\/assets\/dx-home\/home-base\.css\?v=[0-9a-f]{8}"/, `${file} missing home-base.css`);
+    assert.match(html, /href="\/assets\/dx-home\/home-v2-bundle\.css\?v=[0-9a-f]{8}"/, `${file} missing home-v2-bundle.css`);
     assert.match(html, /<style data-inline="\/css\/x-stage\.css">/, `${file} must keep x-stage.css inline`);
   }
 });

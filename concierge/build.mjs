@@ -111,5 +111,7 @@ await import('../tools/dx-studio/build.mjs').then(({buildStudio})=>buildStudio('
 }
 // One tracking head (Consent Mode v2 + GTM via /metrics + /js/dx-tracking.js) on every published page.
 await import('./tracking/inject.mjs');
+// Content hash on every stylesheet and script address, so a new release never meets styles cached from the old one.
+await import('./version-assets.mjs').then(({versionAssets})=>versionAssets('public'));
 // Last: sitemap <lastmod> from the final published pages (publish.mjs still rewrites links after writing the sitemap).
 await import('./sitemap-lastmod.mjs');

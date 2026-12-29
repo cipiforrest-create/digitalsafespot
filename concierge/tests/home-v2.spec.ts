@@ -80,36 +80,37 @@ test('idle effects: digits fall behind the X while the scene is on screen, and s
  await expect(page.locator('#x-core-map .core-digits')).toBeHidden();
 });
 
-test('phone: the assistant shows the orb, two starting points and the message button',async({page})=>{
+test('phone: X Core shows four cards with their note, each opens its page with one tap',async({page})=>{
  await page.setViewportSize({width:390,height:844});
- const a=page.locator('#asistent');
- await a.scrollIntoViewIfNeeded();
- await expect(a.getByRole('heading',{name:'Digitalni asistent'})).toBeVisible();
- await expect(a.locator('[data-goal=website]')).toHaveText(/Trebam web stranicu/);
- await expect(a.locator('[data-goal=customers]')).toHaveText(/Želim više klijenata/);
- await expect(a.locator('[data-text]')).toBeVisible();
- for(const b of await a.locator('button').all())expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
- // The four stones become a list under the scene, each an easy tap target.
+ await expect(page.locator('#asistent')).toHaveCount(0);
  await page.locator('#x-core-map').scrollIntoViewIfNeeded();
- for(const p of await page.locator('#x-core-map .core-pin').all()){
-  const box=(await p.boundingBox())!;
-  expect(box.height).toBeGreaterThanOrEqual(44);
-  expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(390);
+ await expect(page.locator('#x-core-map .core-pins')).toBeHidden();
+ const cards=page.locator('#x-core-map .core-detail');
+ await expect(cards).toHaveCount(4);
+ for(const card of await cards.all()){
+  await expect(card.locator('h3')).toBeVisible();await expect(card.locator('p')).toBeVisible();
+  const box=(await card.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(390);
  }
+ const link=cards.nth(1).locator('a');
+ // The link covers the whole card, so a tap on the note text opens the page too.
+ const [area,card]=[(await link.boundingBox())!,(await cards.nth(1).boundingBox())!];
+ expect(area.width).toBeGreaterThanOrEqual(card.width-3);expect(area.height).toBeGreaterThanOrEqual(card.height-3);
+ await link.click({position:{x:40,y:area.height/2}});
+ await expect(page).toHaveURL(/\/usluge\/digitalne-kampanje\/$/);
 });
 
-test('desktop hides the phone assistant; the page keeps one h1 and one high-priority image',async({page})=>{
+test('desktop: the page keeps one h1 and one high-priority image',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
- await expect(page.locator('#asistent')).toBeHidden();
+ await expect(page.locator('#x-core-map .core-detail h3').first()).toBeHidden();
  await expect(page.locator('h1')).toHaveCount(1);
  await expect(page.locator('img[fetchpriority=high]')).toHaveCount(1);
 });
 
 for(const [path,sub,cta] of [['/en/','Four pillars of digital growth. Choose one.','Explore SEO'],['/de/','Vier Säulen für digitales Wachstum. Wählen Sie eine.','SEO entdecken']]){
- test(`${path}: X Core and the assistant are translated`,async({page})=>{
+ test(`${path}: X Core is translated`,async({page})=>{
   await page.goto(path,{waitUntil:'domcontentloaded'});
   await expect(page.locator('#x-core-map .core-head p')).toHaveText(sub);
   await expect(page.locator('#x-core-map [data-core-detail=seo] a')).toHaveText(new RegExp(cta));
-  await expect(page.locator('#asistent [data-goal=website] span')).not.toHaveText('Trebam web stranicu');
  });
 }

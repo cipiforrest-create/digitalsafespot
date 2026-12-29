@@ -51,17 +51,23 @@ test('leaving a page drops the styles only that page uses',async({page})=>{
 });
 
 for(const w of [320,360,393,430]){
- test(`X Core labels stay inside their tiles at ${w}px`,async({page})=>{
+ test(`X Core cards keep their text clear of the arrow at ${w}px`,async({page})=>{
   await page.setViewportSize({width:w,height:780});
   for(const path of ['/','/en/','/de/']){
    await page.goto(path);
-   const gaps=await page.locator('.core-pin').evaluateAll(pins=>pins.map(p=>{
-    const box=p.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(p.querySelector('span')!);
-    const t=r.getBoundingClientRect();return Math.min(t.top-box.top,box.bottom-t.bottom,box.right-t.right);
+   const gaps=await page.locator('.core-detail').evaluateAll(cards=>cards.flatMap(card=>{
+    const arrow=card.querySelector('.core-cta>[aria-hidden]')!.getBoundingClientRect();
+    return [...card.querySelectorAll('h3,p')].map(text=>{const r=document.createRange();r.selectNodeContents(text);return arrow.left-r.getBoundingClientRect().right;});
    }));
-   expect(gaps).toHaveLength(4);
+   expect(gaps).toHaveLength(8);
    for(const gap of gaps)expect(gap).toBeGreaterThanOrEqual(6);
   }
+ });
+ test(`3D Studio shows three products in a row at ${w}px`,async({page})=>{
+  await page.setViewportSize({width:w,height:780});await page.goto('/3d-proizvodi/');
+  const tops=await page.locator('.dx3-tile').evaluateAll(tiles=>tiles.map(tile=>Math.round(tile.getBoundingClientRect().top)));
+  expect(tops).toHaveLength(8);expect(new Set(tops).size).toBe(3);expect(tops[2]).toBe(tops[0]);
+  expect(await width(page)).toBe(w);
  });
 }
 
@@ -78,13 +84,6 @@ for(const path of ['/cinjenice/','/de/shop/product/workflow-starter/','/de/shop/
   expect(cut).toEqual([]);
  });
 }
-
-test('a tapped tile is not left underlined',async({page})=>{
- await page.goto('/');
- const pin=page.locator('.core-pin[data-core-module="ads"]');await pin.tap();
- await expect(pin).toHaveAttribute('aria-pressed','true');
- await expect(pin).toHaveCSS('text-decoration-line','none');
-});
 
 for(const path of ['/','/cjenovnik/','/blog/aeo-vodic.html']){
  test(`the menu button is visible and opens the menu on a tablet at ${path}`,async({page})=>{

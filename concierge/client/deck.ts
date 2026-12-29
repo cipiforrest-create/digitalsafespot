@@ -17,6 +17,8 @@ export type DeckHost={
  canvas:HTMLCanvasElement;screen:HTMLElement;stage:HTMLElement;small:boolean;
  centeredCamera?:boolean;orbAnchorAtBead?:boolean;orbGroundLight?:number;
  panelNames?:string[];
+ /** The page writes the act-3 names as text over the panels (phones), so the texture leaves them out. */
+ namesInPage?:boolean;
  /** Which service icon each act-3 panel shows (panel order L-top, L-mid, L-bottom, R-bottom, R-mid, R-top); defaults to its own index. */
  panelIcons?:number[];
  /** Stage-pixel anchors for the spatial service links of checkpoint `cp`. */
@@ -346,7 +348,7 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
  const plateGeometry=keep(new PlaneGeometry(PLATE_W,PH)),plateEdges=keep(new EdgesGeometry(new BoxGeometry(PLATE_W+.04,PH+.04,.03))),platePick=keep(new BoxGeometry(PLATE_W+.1,PH+.1,.1));
  const arcMats:ShaderMaterial[]=[];
  const panelFont=getComputedStyle(document.body).fontFamily||'system-ui, sans-serif';
- const panelNames=host.panelNames??[...host.stage.querySelectorAll('[data-world-nodes="2"] strong')].map(n=>(n.textContent||'').trim());
+ const panelNames=host.namesInPage?[]:host.panelNames??[...host.stage.querySelectorAll('[data-world-nodes="2"] strong')].map(n=>(n.textContent||'').trim());
  // Arc of light from the heart of the X to the inner edge of its panel.
  function arcGeometry(slot:Vector3,side:number,row:number,scale:number){
   const top=slot.clone().setX(slot.x-side*PLATE_W*.5*scale),from=new Vector3(side*.35,1.05+row*.1,.25),mid=from.clone().lerp(top,.5).setY(Math.max(from.y,top.y)+(small0?.25:.55));
@@ -515,9 +517,9 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   if(!small0)return;
   layoutCam.aspect=width/height;layoutCam.updateProjectionMatrix();
   pose(2,1,0,layoutCam.aspect,layoutCam.position,tmp);layoutCam.lookAt(tmp);layoutCam.updateMatrixWorld();
-  const gap=Math.max(.38*width,120),margin=8,rowGap=8,ratio=PHONE_PANEL_H/PHONE_PANEL_W;
+  const gap=Math.max(.3*width,100),margin=8,rowGap=7,ratio=PHONE_PANEL_H/PHONE_PANEL_W;
   // usable band: under the drag hint and above the dark fade at the bottom of the stage
-  const bandTop=Math.max(height*.1,48),bandBottom=height*.8;
+  const bandTop=Math.max(height*.1,46),bandBottom=height*.86;
   let w=Math.min(150,(width-gap-margin*2)/2);const fit=(bandBottom-bandTop-rowGap*2)/3/ratio;if(w>fit)w=fit;
   const h=w*ratio;
   tmp2.set(0,X_REST,0).project(layoutCam);const xMid=(-tmp2.y*.5+.5)*height;
@@ -545,7 +547,9 @@ export function createDeck(host:DeckHost,signal:AbortSignal):Deck|null{
   if(slow>=12){
    slow=0;economy=true;waterUniforms.uMirror.value=0;
    if(bloom)bloom.enabled=false;
-   if(quality>.76){qualityLimit=Math.max(.75,quality*.8);sizeBuffers();}
+   // Phones often run at 30 fps to save battery; below 1.5 their dense screens show the scene as visible blocks.
+   const floor=small?Math.min(devicePixelRatio||1,1.5):.75;
+   if(quality>floor+.01){qualityLimit=Math.max(floor,quality*.8);sizeBuffers();}
   }
   if(hoverEvent){refreshHover(hoverEvent.target);hoverEvent=null;}
 
