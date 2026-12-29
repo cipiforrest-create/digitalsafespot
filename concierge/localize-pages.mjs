@@ -192,6 +192,9 @@ export function localizePage(source,lang,route,routes){
    if(value['@type']==='WebPage'&&id===`${origin}/#page`){
     return {...value,'@id':`${localizedCanonical}#page`,url:localizedCanonical,name:localizedTitle||schema(value.name),description:localizedDesc||schema(value.description),inLanguage:lang};
    }
+   // FAQ answers and questions show the euro amount on the page, so the schema carries the same text.
+   if(value['@type']==='Answer'&&typeof value.text==='string')return {...value,text:withEuro(schema(value.text),lang)};
+   if(value['@type']==='Question'&&typeof value.name==='string')return {...value,name:withEuro(schema(value.name),lang),acceptedAnswer:schema(value.acceptedAnswer)};
    return Object.fromEntries(Object.entries(value).map(([key,item])=>[
     key,
     key==='inLanguage'?lang:key==='sameAs'||key==='hasMap'||key==='geo'||key==='address'||key==='founder'?item:schema(item),

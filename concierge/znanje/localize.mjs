@@ -212,7 +212,7 @@ function renderLocalizedPage(entry, lang, localizedRoutes) {
   }
 
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [[u.home, `/${lang}/`], ...d.crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: origin + (p.startsWith(`/${lang}/`) ? p : `/${lang}${p}`) })) };
-  const faqNode = d.faq?.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
+  const faqNode = d.faq?.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: withEuro(q, lang), acceptedAnswer: { '@type': 'Answer', text: withEuro(a, lang) } })) }] : [];
   const isoDateTime = d => (/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? `${d}T09:00:00+01:00` : String(d));
   const mainNode = entry.hub
     ? { '@type': 'CollectionPage', '@id': canonical + '#hub', url: canonical, name: d.h1, description: d.desc, inLanguage: lang, dateModified: modDate, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': origin + '/#organization' }, speakable: SPEAKABLE_SPEC }
