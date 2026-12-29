@@ -34,3 +34,9 @@ test('the website check shows the measured score and offers the next step at eve
  assert.match(js,/L\.append\(Ee\(scores\.score\)\)/);
  assert.match(js,/scores\.band === "good" \? copy\.offerGood : copy\.offerFix/);
 });
+
+test('the compact chat answers questions through the same path as the full Concierge',()=>{
+ const source=read('concierge/client/chat.ts');
+ assert.match(source,/if\(!isEnquiry\(value,command\)\)await answerQuestion\(run\.signal,say\);\n\s+else await runChatTurn/);
+ assert.match(source,/post\('\/api\/concierge\/chat',\{context:input,/);
+});
