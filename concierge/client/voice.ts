@@ -10,6 +10,13 @@ type ServerEvent = {
   toolCall?: { functionCalls: { id: string; name: string; args: Record<string, unknown> }[] };
   toolCallCancellation?: { ids: string[] };
 };
+const languages: Record<string, string> = { bs: 'Bosnian', hr: 'Croatian', sr: 'Serbian', en: 'English', de: 'German' };
+export function greetingRequest(context: Context): string {
+  const language = languages[context.locale || 'bs'];
+  return context.messages.length
+    ? `Voice session event (not visitor speech): the visitor has switched this conversation to voice. Speak first: in one short sentence in the language of the conversation say that they can now talk to you, then wait. Do not call tools.`
+    : `Voice session event (not visitor speech): the visitor has just switched on voice. Speak first, in ${language}: one short warm welcome to Digital X, then one short question about how you can help, then wait. Do not call tools.`;
+}
 export class VoiceSession {
   private socket: WebSocket | null = null; private media: MediaStream | null = null; private audio: AudioContext | null = null;
   private worklet: AudioWorkletNode | null = null; private input: MediaStreamAudioSourceNode | null = null; private output: AnalyserNode | null = null;
@@ -17,6 +24,8 @@ export class VoiceSession {
   private generation = 0; private calls = 0; private cancelled = new Set<string>(); private pendingTasks: ReturnType<typeof setTimeout>[] = [];
   private flow = new InputFlow();
   private ready = false;
+  // The assistant speaks first: the microphone is not forwarded until its greeting has been said (or did not come).
+  private greeting: 'off' | 'waiting' | 'said' = 'off'; private greetingTimer: ReturnType<typeof setTimeout> | undefined;
   private gains = new Map<AudioBufferSourceNode, GainNode>();
   // Streamed audio arrives in short chunks with small network gaps. Falling back to 'listening' only after a short
   // quiet period stops the visible state (orb, X stage, status text) flickering between speaking and listening.
@@ -58,7 +67,7 @@ export class VoiceSession {
           this.emitState(this.muted ? 'muted' : this.sources.size ? 'speaking' : 'listening');
           this.events.notice('Veza je obnovljena. Ponovite riječi izgovorene tokom prekida.');
         }
-        if (this.muted) return;
+        if (this.muted || this.greeting !== 'off') return;
         const bytes = new Uint8Array(event.data); let raw = ''; for (const byte of bytes) raw += String.fromCharCode(byte);
         socket.send(JSON.stringify({ realtimeInput: { audio: { data: btoa(raw), mimeType: 'audio/pcm;rate=16000' } } }));
       };
@@ -70,13 +79,16 @@ export class VoiceSession {
           if (data.setupComplete) {
             clearTimeout(connectTimer); ready = true; this.ready = true;
             socket.send(JSON.stringify({ clientContent: { turns: context.messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), turnComplete: true } }));
-            this.emitState('listening');
+            // An unanswered visitor message is answered by that turn itself; otherwise ask for the greeting.
+            if (context.messages.at(-1)?.role !== 'user') socket.send(JSON.stringify({ realtimeInput: { text: greetingRequest(context) } }));
+            this.greeting = 'waiting'; this.emitState('thinking');
+            this.greetingTimer = setTimeout(() => { if (run === this.generation && !this.sources.size) this.listen(); }, 9000);
           }
           if (data.error) { this.failure('Voice encountered a connection problem. Please continue in text.'); return; }
           if (data.goAway) { this.failure('This voice session is ending. Select Use voice to reconnect with your conversation.'); return; }
           for (const id of data.toolCallCancellation?.ids || []) this.cancelled.add(id);
           const content = data.serverContent;
-          if (content?.interrupted) { this.clearPlayback(); this.events.transcript('assistant', '', true); this.emitState(this.muted ? 'muted' : 'listening'); this.events.interrupted?.(); }
+          if (content?.interrupted) { this.greeting = 'off'; this.clearPlayback(); this.events.transcript('assistant', '', true); this.emitState(this.muted ? 'muted' : 'listening'); this.events.interrupted?.(); }
           if (content?.inputTranscription?.text) { this.events.transcript('user', content.inputTranscription.text); if (!this.sources.size) { clearTimeout(this.settle); this.emitState('thinking'); } }
           if (content?.outputTranscription?.text) { this.events.transcript('user', '', true); this.events.transcript('assistant', content.outputTranscription.text); }
           for (const part of content?.modelTurn?.parts || []) if (part.inlineData?.data) this.play(part.inlineData.data, part.inlineData.mimeType);
@@ -91,7 +103,7 @@ export class VoiceSession {
               if (call && ['end_voice_session','start_text_mode'].includes(call.name)) { const task = setTimeout(() => this.stop(), 50); this.pendingTasks.push(task); }
             }
           }
-          if (content?.turnComplete) { this.events.transcript('user', '', true); this.events.transcript('assistant', '', true); if (!this.sources.size) this.emitState(this.muted ? 'muted' : 'listening'); }
+          if (content?.turnComplete) { this.events.transcript('user', '', true); this.events.transcript('assistant', '', true); if (this.greeting === 'waiting') this.greeting = 'said'; if (!this.sources.size) this.listen(); }
         }).catch(() => this.failure('Voice was interrupted. Please reconnect or use text.'));
       };
       socket.onerror = () => { if (run === this.generation) this.failure('Voice could not connect. Please continue in text.'); };
@@ -103,7 +115,8 @@ export class VoiceSession {
       this.failure(denied ? 'Microphone access was not granted. You can type your message below.' : error instanceof Error ? error.message : 'Voice is unavailable. Text mode is ready.');
     }
   }
-  sendText(text: string): boolean { if (!this.connected || !this.socket) return false; this.socket.send(JSON.stringify({ realtimeInput: { text } })); this.emitState('thinking'); return true; }
+  private listen() { this.greeting = 'off'; clearTimeout(this.greetingTimer); this.emitState(this.muted ? 'muted' : 'listening'); }
+  sendText(text: string): boolean { if (!this.connected || !this.socket) return false; this.greeting = 'off'; this.socket.send(JSON.stringify({ realtimeInput: { text } })); this.emitState('thinking'); return true; }
   setMuted(muted: boolean) { this.muted = muted; this.media?.getAudioTracks().forEach(track => track.enabled = !muted); if (muted && this.socket?.readyState === WebSocket.OPEN) this.socket.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } })); this.emitState(muted ? 'muted' : 'listening'); }
   private play(base64: string, mime: string) {
     if (!this.audio || !this.output) return;
@@ -117,12 +130,12 @@ export class VoiceSession {
     if(restarting){gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(1,at+0.005);}
     if (this.nextPlay - this.audio.currentTime > 60) { this.failure('The spoken reply was too long. Please continue in text.'); return; }
     clearTimeout(this.settle); this.sources.add(source); this.emitState('speaking'); source.start(at);
-    source.onended = () => { this.sources.delete(source); this.gains.delete(source); source.disconnect(); gain.disconnect(); if (!this.sources.size && !this.ending) { clearTimeout(this.settle); this.settle = setTimeout(() => { if (!this.sources.size && !this.ending) this.emitState(this.muted ? 'muted' : 'listening'); }, 350); } };
+    source.onended = () => { this.sources.delete(source); this.gains.delete(source); source.disconnect(); gain.disconnect(); if (!this.sources.size && !this.ending) { if (this.greeting === 'said') this.greeting = 'off'; clearTimeout(this.settle); this.settle = setTimeout(() => { if (!this.sources.size && !this.ending) this.emitState(this.muted ? 'muted' : 'listening'); }, 350); } };
   }
   private clearPlayback() { for (const source of this.sources) { const gain=this.gains.get(source);const now=this.audio?.currentTime||0;source.onended=()=>{source.disconnect();gain?.disconnect();};try { if(!this.ending&&gain){gain.gain.cancelScheduledValues(now);gain.gain.setValueAtTime(gain.gain.value,now);gain.gain.linearRampToValueAtTime(0,now+0.008);source.stop(now+0.009);}else{source.stop();source.disconnect();gain?.disconnect();} } catch { source.disconnect();gain?.disconnect(); } } this.gains.clear();this.sources.clear(); this.nextPlay = 0; }
   private failure(message: string) { this.stop(); this.emitState('error'); this.events.error(publicError(message)); }
   stop() {
-    this.ending = true; this.ready = false; this.generation++; clearTimeout(this.timeout); clearTimeout(this.settle); this.pendingTasks.forEach(clearTimeout); this.pendingTasks = [];
+    this.ending = true; this.ready = false; this.generation++; clearTimeout(this.timeout); clearTimeout(this.settle); clearTimeout(this.greetingTimer); this.greeting = 'off'; this.pendingTasks.forEach(clearTimeout); this.pendingTasks = [];
     if (this.socket) { this.socket.onclose = null; this.socket.onerror = null; this.socket.onmessage = null; this.socket.close(); this.socket = null; }
     this.clearPlayback(); this.worklet?.disconnect(); if (this.worklet) this.worklet.port.onmessage = null; this.worklet = null;
     this.input?.disconnect(); this.input = null; this.output?.disconnect(); this.output = null; this.flow = new InputFlow();

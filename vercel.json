@@ -1257,7 +1257,7 @@
       ]
     },
     {
-      "source": "/ai-concierge-preview/((?!media/|assets/[a-z-]+-[A-Z0-9]{8}\\.js|assets/(?:main|deck)\\.js|[^/]+\\.css$|pcm-worklet\\.js$).*)",
+      "source": "/ai-concierge-preview/((?!media/|assets/[a-z-]+-[A-Z0-9]{8}\\.js|assets/(?:main|deck|chat)\\.js|[^/]+\\.css$|pcm-worklet\\.js$).*)",
       "headers": [
         {
           "key": "Permissions-Policy",
@@ -1354,7 +1354,7 @@
       ]
     },
     {
-      "source": "/ai-concierge-preview/assets/((?:main|deck)\\.js)",
+      "source": "/ai-concierge-preview/assets/((?:main|deck|chat)\\.js)",
       "headers": [
         {
           "key": "Cache-Control",
