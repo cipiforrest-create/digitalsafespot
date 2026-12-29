@@ -46,8 +46,8 @@ export const shopTranslations=(()=>{
   T('—','—','—'),
   T('X jezgra Digital X Assemblera','The X core of the Digital X Assembler','Der X-Kern des Digital X Assemblers'),
   // The site-care package's own copy, which no other page renders in this form.
-  T('Tri paketa: 49 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.','Three tiers: 49 KM core technical care, 149 KM with AI assistant care, 249 KM with automation care.','Drei Stufen: 49 KM technische Basiswartung, 149 KM mit Betreuung des KI-Assistenten, 249 KM mit Betreuung der Automatisierungen.'),
-  T('Osnovno tehničko održavanje — 49 KM','Core technical care — 49 KM','Technische Basiswartung — 49 KM'),
+  T('Tri paketa: 100 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.','Three tiers: 100 KM core technical care, 149 KM with AI assistant care, 249 KM with automation care.','Drei Stufen: 100 KM technische Basiswartung, 149 KM mit Betreuung des KI-Assistenten, 249 KM mit Betreuung der Automatisierungen.'),
+  T('Osnovno tehničko održavanje — 100 KM','Core technical care — 100 KM','Technische Basiswartung — 100 KM'),
   T('+ održavanje AI asistenta — 149 KM','+ AI assistant care — 149 KM','+ Betreuung des KI-Assistenten — 149 KM'),
   T('+ održavanje automatizacija — 249 KM','+ automation care — 249 KM','+ Betreuung der Automatisierungen — 249 KM'),
  ];

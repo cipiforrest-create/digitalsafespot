@@ -30,7 +30,9 @@ function gitDate(file){
 function stripInjectedTracking(html){
  return html
   .replace(/<!-- dx-tracking-head --><script>[\s\S]*?<\/script><script src="\/js\/dx-tracking\.js" defer><\/script>/g,'')
-  .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=[^"]+"[^>]*><\/iframe><\/noscript>/g,'');
+  .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=[^"]+"[^>]*><\/iframe><\/noscript>/g,'')
+  // The site-wide 3D Studio tab is navigation, not a change to the page itself.
+  .replace(/\s*<a\b[^>]*href="\/3d-proizvodi\/"[^>]*>3D Studio<\/a>/g,'');
 }
 
 const xml=readFileSync('public/sitemap.xml','utf8');

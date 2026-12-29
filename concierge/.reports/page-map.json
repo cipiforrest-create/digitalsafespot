@@ -129,6 +129,7 @@
     "questions": [
       "Možete li povezati naš CRM?",
       "Da li AI dobija neograničen pristup?",
+      "Gdje naručiti SEO i AI automatizaciju za malu firmu u Bosni?",
       "Koliko košta automatizacija?",
       "Šta se najbrže isplati automatizovati?",
       "Šta je s privatnošću podataka?",
@@ -853,7 +854,7 @@
     "id": "shop",
     "preview": "/shop/",
     "production": "/shop/",
-    "title": "Digital X Shop: 15 paketa i javne cijene od 49 KM | Digital X",
+    "title": "Digital X Shop: 15 paketa i javne cijene od 99 KM | Digital X",
     "description": "Odaberite kategoriju, usporedite proizvode i pronađite prvi korak za svoj posao.",
     "primaryIntent": "Digital X Shop",
     "secondaryKeywords": [
@@ -1361,8 +1362,8 @@
     "id": "product-site-care",
     "preview": "/shop/product/site-care/",
     "production": "/shop/product/site-care/",
-    "title": "Održavanje web stranice: paketi od 49 KM/mj | Digital X",
-    "description": "Tri paketa: 49 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.",
+    "title": "Održavanje web stranice: paketi od 100 KM/mj | Digital X",
+    "description": "Tri paketa: 100 KM osnovno tehničko održavanje, 149 KM uz održavanje AI asistenta, 249 KM uz održavanje automatizacija.",
     "primaryIntent": "Održavanje stranice",
     "secondaryKeywords": [
       "Održavanje stranice",
@@ -1516,11 +1517,11 @@
     "id": "article-odrzavanje-sigurnost-vodic",
     "preview": "/blog/odrzavanje-sigurnost-vodic.html",
     "production": "/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Održavanje web stranice: cijena od 49 KM/mj | Digital X",
+    "title": "Održavanje web stranice: cijena od 100 KM/mj | Digital X",
     "description": "Šta se dešava sa sajtom koji niko ne dira.",
-    "primaryIntent": "Održavanje web stranice: sigurnost i cijena od 49 KM",
+    "primaryIntent": "Održavanje web stranice: sigurnost i cijena od 100 KM",
     "secondaryKeywords": [
-      "Održavanje web stranice: sigurnost i cijena od 49 KM",
+      "Održavanje web stranice: sigurnost i cijena od 100 KM",
       "Digital X vodič"
     ],
     "keywordEvidence": "Editorial intent mapping; search volume and rankings not measured.",

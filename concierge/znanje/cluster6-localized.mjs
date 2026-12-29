@@ -45,7 +45,7 @@ ${table(['', 'Premium Web Presence', 'Smart Website Launch'], [
 <p>One wording difference matters. ${a('/en/shop/product/web-presence/', 'Premium Web Presence')} costs <strong>“from 449 KM”</strong>, so the price rises if we agree on more pages or a special integration. ${a('/en/shop/product/smart-website-launch/', 'Smart Website Launch')} costs <strong>499 KM for up to five pages</strong>, with a fixed upper limit on scope.</p>`],
         ['What happens after three months of the AI assistant', `<p>The price list says: after three months the website stays yours. You can switch the assistant off or keep it with maintenance for 149 KM (≈ €76) per month.</p>
 <ul><li><strong>If you switch it off</strong>, you still have a cinematic website of up to five pages on your domain, with a contact form and no monthly cost for the assistant.</li>
-<li><strong>If you keep it</strong>, you move to ${a('/en/shop/product/site-care/', 'website maintenance')} at 149 KM per month. Maintenance has three tiers: 49 KM (basic technical), 149 KM (including the AI assistant) and 249 KM (including automations).</li></ul>
+<li><strong>If you keep it</strong>, you move to ${a('/en/shop/product/site-care/', 'website maintenance')} at 149 KM per month. Maintenance has three tiers: 100 KM (basic technical), 149 KM (including the AI assistant) and 249 KM (including automations).</li></ul>
 <p>Three months is enough to see how many enquiries the assistant actually receives and how many are useful. How the assistant answers only from approved sources is explained in our ${a('/en/znanje/ai-chatbot-rag-za-web-stranicu/', 'RAG website chatbot guide')}.</p>`],
         ['First-year cost: a worked example', `<p>This is an example, not an offer. It assumes the standard scope without extras. Domain, hosting and any surcharges are confirmed in writing before work starts.</p>
 ${fig('cluster6-first-year-cost-diagram', 'Bar chart of first-year cost: Premium 449 KM, Premium with basic maintenance 1,037 KM, Smart with the assistant switched off after three months 499 KM, Smart with the assistant all year 1,840 KM', 'First year in four scenarios, calculated from public prices (15 Dec 2026).')}
@@ -103,7 +103,7 @@ ${table(['', 'Premium Web Presence', 'Smart Website Launch'], [
 <p>Ein Formulierungsunterschied ist wichtig. ${a('/de/shop/product/web-presence/', 'Premium Web Presence')} kostet <strong>„ab 449 KM“</strong>, der Preis steigt also bei mehr Seiten oder einer besonderen Integration. ${a('/de/shop/product/smart-website-launch/', 'Smart Website Launch')} kostet <strong>499 KM für bis zu fünf Seiten</strong>, mit fester Obergrenze des Umfangs.</p>`],
         ['Was nach drei Monaten KI-Assistent passiert', `<p>In der Preisliste steht: Nach drei Monaten bleibt die Website Ihre. Sie können den Assistenten abschalten oder mit Wartung für 149 KM (≈ 76 €) pro Monat weiterführen.</p>
 <ul><li><strong>Wenn Sie ihn abschalten</strong>, haben Sie weiterhin eine cinematische Website mit bis zu fünf Seiten auf Ihrer Domain, mit Kontaktformular und ohne monatliche Kosten für den Assistenten.</li>
-<li><strong>Wenn Sie weitermachen</strong>, wechseln Sie zur ${a('/de/shop/product/site-care/', 'Website-Wartung')} für 149 KM pro Monat. Die Wartung hat drei Stufen: 49 KM (technische Basis), 149 KM (inklusive KI-Assistent) und 249 KM (inklusive Automatisierungen).</li></ul>
+<li><strong>Wenn Sie weitermachen</strong>, wechseln Sie zur ${a('/de/shop/product/site-care/', 'Website-Wartung')} für 149 KM pro Monat. Die Wartung hat drei Stufen: 100 KM (technische Basis), 149 KM (inklusive KI-Assistent) und 249 KM (inklusive Automatisierungen).</li></ul>
 <p>Drei Monate reichen, um zu sehen, wie viele Anfragen der Assistent tatsächlich erhält und wie viele davon nützlich sind. Wie er nur aus freigegebenen Quellen antwortet, erklärt unser ${a('/de/znanje/ai-chatbot-rag-za-web-stranicu/', 'Ratgeber zum RAG-Chatbot')}.</p>`],
         ['Kosten im ersten Jahr: ein Rechenbeispiel', `<p>Dies ist ein Beispiel, kein Angebot. Angenommen ist der Standardumfang ohne Extras. Domain, Hosting und eventuelle Aufpreise bestätigen wir vor Beginn schriftlich.</p>
 ${fig('cluster6-first-year-cost-diagram', 'Balkendiagramm der Kosten im ersten Jahr: Premium 449 KM, Premium mit Basiswartung 1.037 KM, Smart mit Abschaltung des Assistenten nach drei Monaten 499 KM, Smart mit Assistent das ganze Jahr 1.840 KM', 'Das erste Jahr in vier Szenarien, berechnet aus öffentlichen Preisen (15.12.2026).')}
@@ -288,7 +288,7 @@ ${fig('cluster6-hreflang-map-diagram', 'Map of hreflang links: Bosnian, English 
         ['Prices in KM, with EUR at the fixed rate', `<p>The convertible mark is pegged to the euro: <strong>1 EUR = 1.95583 KM</strong>. So the English and German versions show the price in KM with a euro equivalent, calculated automatically:</p>
 ${table(['In Bosnian', 'In English', 'In German'], [
   ['499 KM', '499 KM (≈ €255)', '499 KM (≈ 255 €)'],
-  ['49/149/249 KM', '≈ €25/€76/€127', '≈ 25/76/127 €'],
+  ['100/149/249 KM', '≈ €51/€76/€127', '≈ 51/76/127 €'],
 ])}
 <p>KM is the price; the euro is for orientation. We never round by hand on individual pages, because then the same price drifts from page to page. Mind the format too: German writes <code>255 €</code>, English <code>€255</code>. See our ${a('/en/cjenovnik/', 'price list')} in all three languages.</p>`],
         ['Translation is a draft; review is mandatory', `<p>Our process has three layers:</p>
@@ -353,7 +353,7 @@ ${fig('cluster6-hreflang-map-diagram', 'Karte der hreflang-Verknüpfungen: bosni
         ['Preise in KM, mit EUR zum festen Kurs', `<p>Die Konvertible Mark ist fest an den Euro gebunden: <strong>1 EUR = 1,95583 KM</strong>. Deshalb zeigen die englische und deutsche Version den Preis in KM mit automatisch berechnetem Euro-Gegenwert:</p>
 ${table(['Auf Bosnisch', 'Auf Englisch', 'Auf Deutsch'], [
   ['499 KM', '499 KM (≈ €255)', '499 KM (≈ 255 €)'],
-  ['49/149/249 KM', '≈ €25/€76/€127', '≈ 25/76/127 €'],
+  ['100/149/249 KM', '≈ €51/€76/€127', '≈ 51/76/127 €'],
 ])}
 <p>KM ist der Preis, der Euro dient der Orientierung. Wir runden nie von Hand auf einzelnen Seiten, sonst weicht derselbe Preis von Seite zu Seite ab. Achten Sie auch auf das Format: Deutsch schreibt <code>255 €</code>, Englisch <code>€255</code>. Ein Beispiel ist unsere ${a('/de/cjenovnik/', 'Preisliste')} in allen drei Sprachen.</p>`],
         ['Übersetzung ist ein Entwurf, Prüfung ist Pflicht', `<p>Unser Ablauf hat drei Ebenen:</p>
