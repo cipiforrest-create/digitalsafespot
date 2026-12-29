@@ -6,7 +6,7 @@ import {resolve,dirname} from 'node:path';
 // For visual iteration after a full build, reuse the real bundle settings without
 // republishing thousands of unrelated media files. HTML still requires a full build.
 async function bundleClient(outdir) {
-  await build({ entryPoints: ['concierge/client/main.ts', 'concierge/client/deck.ts'], outdir, bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
+  await build({ entryPoints: ['concierge/client/main.ts', 'concierge/client/deck.ts', 'concierge/client/chat.ts'], outdir, bundle: true, splitting: true, format: 'esm', target: ['es2022'], minify: true, sourcemap: false, entryNames: '[name]', chunkNames: '[name]-[hash]' });
 }
 if (process.argv.includes('--preview-shop-assets')) {
   if (!existsSync('public/shop/index.html') || !existsSync('public/ai-concierge-preview/assets/main.js')) {
@@ -111,6 +111,8 @@ await import('../tools/dx-studio/build.mjs').then(({buildStudio})=>buildStudio('
 }
 // One tracking head (Consent Mode v2 + GTM via /metrics + /js/dx-tracking.js) on every published page.
 await import('./tracking/inject.mjs');
+// Chat button on pages without the Concierge panel; before the asset versions so the script gets one too.
+await import('./chat-button.mjs').then(({publishChatButton})=>publishChatButton('public'));
 // Content hash on every stylesheet and script address, so a new release never meets styles cached from the old one.
 await import('./version-assets.mjs').then(({versionAssets})=>versionAssets('public'));
 // Last: sitemap <lastmod> from the final published pages (publish.mjs still rewrites links after writing the sitemap).

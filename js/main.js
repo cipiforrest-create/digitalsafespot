@@ -218,7 +218,8 @@ document.querySelectorAll('form.lead-form').forEach(form => {
 
 // Lightweight site-wide Digital X Co-Pilot. Answers from the public company knowledge base.
 (() => {
-  if (document.querySelector(".digitalx-assistant")) return;
+  // The live AI chat (js/dx-chat.js) takes the same corner; the local Co-Pilot stays for pages without it.
+  if (document.querySelector('.digitalx-assistant, script[src*="/js/dx-chat.js"]')) return;
 
   const linkTo = (path) => path.startsWith("/") ? path : `/${path}`;
   const normalize = (value) => value.toLocaleLowerCase("bs").normalize("NFD").replace(/[\u0300-\u036f]/g, "");

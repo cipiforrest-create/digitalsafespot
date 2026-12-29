@@ -10,6 +10,7 @@ import {Waveform} from './waveform';
 import {xStageState,xStageVoice,xStageChunk} from './x-stage';
 import {voiceLabel,type VoiceState} from './voice-state';
 import {navigate} from './navigation';
+import {chatIcon} from './chat-icon';
 import {renderMessage} from './messages';
 import {WebsiteTour} from './tour';
 import {tourStops,type TourStopId} from '../shared/tour';
@@ -45,7 +46,7 @@ function isActionTurn(value:string,command?:ActionCommand):boolean{const state=l
 function context():Context{let copy=messages.slice(-16).map(m=>({...m,content:m.content.slice(0,2000)}));while(copy.reduce((n,m)=>n+m.content.length,0)>12000)copy=copy.slice(1);return{goal,messages:copy,pageId:pageFromPath(location.pathname)||'home',locale:document.documentElement.lang==='de'?'de':document.documentElement.lang==='en'?'en':'bs'};}
 const forms=new Forms(context,()=>recommendation),waveform=new Waveform(document.querySelector('#waveform')),heroWave=new Waveform(document.querySelector('[data-x-wave]'));
 heroWave.onLevel=xStageVoice;
-const tour=new WebsiteTour({minimize:minimizePanel,narrate:narrateTour,canAdvance:()=>!busy&&!voiceStarting&&!['speaking','thinking','connecting','recovering'].includes(lastVoiceState)&&!document.querySelector('dialog[open]')});
+const tour=new WebsiteTour({minimize:minimizePanel,narrate:narrateTour,spoken:()=>Boolean(voice?.connected),canAdvance:()=>!busy&&!voiceStarting&&!['speaking','thinking','connecting','recovering'].includes(lastVoiceState)&&!document.querySelector('dialog[open]')});
 const drafts:Partial<Record<Message['role'],{node:HTMLElement;value:string}>>={};
 function setStatus(value:string){el('#conversation-status').textContent=value;el('#dock-status').textContent=value;}
 function sending(value:boolean){busy=value;el<HTMLButtonElement>('#chat-form [type=submit]').disabled=value;el('#chat-form').setAttribute('aria-busy',String(value));}
@@ -213,6 +214,13 @@ function mountConsentControls(){
  });
 }
 mountConsentControls();
+// The chat button stays in the bottom right corner of every page; it hides only while the conversation is on screen.
+function mountChatLauncher(){
+ const launcher=text('button','','chat-launcher');launcher.type='button';launcher.setAttribute('aria-label',ui('Otvorite chat s AI asistentom','Open the chat with the AI assistant','Chat mit dem KI-Assistenten öffnen'));
+ launcher.innerHTML=chatIcon;launcher.addEventListener('click',()=>{track('concierge_chat_launcher');toText();});
+ (document.querySelector('.concierge-chrome')||document.body).append(launcher);
+}
+mountChatLauncher();
 function viewport(){const view=window.visualViewport;document.documentElement.style.setProperty('--visible-height',`${view?.height||innerHeight}px`);document.documentElement.style.setProperty('--keyboard-offset',`${Math.max(0,innerHeight-(view?.height||innerHeight)-(view?.offsetTop||0))}px`);}
 mountExamplePrompts();
 // No measurement at start-up (it forced a layout during load): the CSS falls back to 100dvh and 0px until the

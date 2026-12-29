@@ -1,4 +1,5 @@
 import { getHomeCopy, getDirections, scoreScope } from "./home-copy.mjs";
+import { guideScript } from "./guide-script.mjs";
 import { auditText, localAudit } from "./audit-copy.mjs";
 const language = document.documentElement.lang.toLowerCase().split("-")[0];
 const locale = ["en", "de"].includes(language) ? language : "bs";
@@ -408,67 +409,71 @@ function mountJourney(talk, openService) {
     if (checkpoint === 2) deck?.select(2, index);
   };
 }
-var R = ["web", "growth", "auto"], Fe = ["cinematic", "visibility", "automate"];
-function He(t) {
-  let o = d("#start-guide"), e = d("#service-guide"), r = d("#guide-title"), n = d("#guide-copy"), l = d(".ways-grid"), c = d("#guide-next"), i = d("#guide-back"), s = R.map((a) => d('.way[data-dir="' + a + '"]')), h = matchMedia("(max-width:740px)"), p = matchMedia("(prefers-reduced-motion: reduce)"), f = -1, v, y = /* @__PURE__ */ new Map();
-  function m() {
-    f < 0 || (h.matches ? s[f] : l).after(e);
-  }
-  function E() {
-    v?.abort(), f = -1, e.hidden = true, o.setAttribute("aria-expanded", "false"), s.forEach((a) => a.classList.remove("guided")), l.after(e);
-  }
-  async function M(a) {
-    const u = R[a];
-    const S = {
-      locale, pageId: "home", goal: u === "web" ? "website" : u === "growth" ? "visibility" : "response",
-      messages: [{ role: "user", content: copy.guidePrompt }], tourStep: Fe[a]
-    };
-    const b = new AbortController();
-    v = b;
-    let w = setTimeout(() => b.abort(), 15e3);
-    try {
-      await I("/api/concierge/session", { mode: "text", context: S }, b.signal);
-      let D = "", C = await I("/api/concierge/chat", { context: S }, b.signal);
-      if (!C.body) return;
-      let P = false;
-      if (await X(C.body, (q, _) => {
-        if (q === "error" || q === "tool") throw new Error("Objašnjenje trenutno nije dostupno.");
-        q === "delta" && typeof _.text == "string" && (D += _.text), q === "done" && (P = true);
-      }), !P) return;
-      let z = D.trim();
-      f === a && !b.signal.aborted && z && (n.textContent = z, y.set(a, z));
-    } catch {
-    } finally {
-      clearTimeout(w);
-    }
-  }
-  function A(a) {
-    v?.abort(), f = a;
-    let u = directions[R[a]];
-    s.forEach((S, b) => S.classList.toggle("guided", b === a)), e.hidden = false, m(), o.setAttribute("aria-expanded", "true"), d("#guide-count").textContent = "AI Concierge · " + (a + 1) + " / " + R.length, r.textContent = u.title, n.textContent = y.get(a) ?? u.detail, i.disabled = a === 0, c.textContent = a === R.length - 1 ? copy.projects : copy.nextService, r.focus({ preventScroll: true }), s[a].scrollIntoView({ block: h.matches ? "start" : "center", behavior: p.matches ? "instant" : "smooth" }), y.has(a) || M(a);
-  }
-  o.onclick = () => A(0), i.onclick = () => {
-    f > 0 && A(f - 1);
-  }, c.onclick = () => {
-    if (f < R.length - 1) {
-      A(f + 1);
-      return;
-    }
-    E();
-    let a = d("#radovi h2");
-    a.tabIndex = -1, a.focus({ preventScroll: true }), d("#radovi").scrollIntoView({ behavior: p.matches ? "instant" : "smooth" });
+var R = ["web", "growth", "auto"];
+// Spoken tour: each service is explained aloud and the next one starts by itself. Without sound (blocked or failed
+// playback) the same words stay on screen and the visitor moves on with the buttons.
+function He(ask) {
+  const start = d("#start-guide"), panel = d("#service-guide"), title = d("#guide-title"), text = d("#guide-copy"), grid = d(".ways-grid"), next = d("#guide-next"), back = d("#guide-back"), sound = d("#guide-sound");
+  const ways = R.map((id) => d('.way[data-dir="' + id + '"]')), phone = matchMedia("(max-width:740px)"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  const audio = new Audio();
+  audio.preload = "auto";
+  let step = -1, timer = 0;
+  const label = () => {
+    sound.textContent = audio.paused ? copy.guidePlay : copy.guidePause;
+    panel.dataset.speaking = String(!audio.paused);
   };
-  function x() {
-    E(), o.focus();
+  const silence = () => {
+    clearTimeout(timer), audio.pause(), label();
+  };
+  const place = () => {
+    step < 0 || (phone.matches ? ways[step] : grid).after(panel);
+  };
+  function stop() {
+    silence(), step = -1, panel.hidden = true, start.setAttribute("aria-expanded", "false"), ways.forEach((way) => way.classList.remove("guided")), grid.after(panel);
   }
-  d("#guide-close").onclick = x, e.addEventListener("keydown", (a) => {
-    a.key === "Escape" && (a.preventDefault(), x());
-  }), d("#guide-ask").onclick = () => {
-    if (f >= 0) {
-      let a = directions[R[f]];
-      t(a.title + " — " + a.detail);
-    }
-  }, s.forEach((a) => a.addEventListener("click", E)), h.addEventListener("change", m), window.addEventListener("pagehide", () => v?.abort());
+  function show(index) {
+    silence(), step = index;
+    const id = R[index];
+    ways.forEach((way, i) => way.classList.toggle("guided", i === index)), panel.hidden = false, place(), start.setAttribute("aria-expanded", "true");
+    d("#guide-count").textContent = "AI Concierge · " + (index + 1) + " / " + R.length, title.textContent = directions[id].title, text.textContent = guideScript[locale][id];
+    back.disabled = index === 0, next.textContent = index === R.length - 1 ? copy.projects : copy.nextService;
+    title.focus({ preventScroll: true }), ways[index].scrollIntoView({ behavior: still.matches ? "instant" : "smooth", block: "start" });
+    audio.src = "/assets/dx-home/guide/" + locale + "-" + id + ".mp3";
+    audio.play().catch(label);
+  }
+  function forward() {
+    if (step < R.length - 1) return show(step + 1);
+    stop();
+    const heading = d("#radovi h2");
+    heading.tabIndex = -1, heading.focus({ preventScroll: true }), d("#radovi").scrollIntoView({ behavior: still.matches ? "instant" : "smooth" });
+  }
+  function close() {
+    stop(), start.focus();
+  }
+  audio.addEventListener("play", label), audio.addEventListener("pause", label);
+  audio.addEventListener("ended", () => {
+    label(), step < 0 || (timer = setTimeout(forward, 900));
+  });
+  start.onclick = () => show(0), back.onclick = () => {
+    step > 0 && show(step - 1);
+  }, next.onclick = forward, d("#guide-close").onclick = close;
+  sound.onclick = () => {
+    clearTimeout(timer), audio.paused ? audio.play().catch(label) : audio.pause();
+  };
+  panel.addEventListener("keydown", (event) => {
+    event.key === "Escape" && (event.preventDefault(), close());
+  });
+  d("#guide-ask").onclick = () => {
+    silence();
+    if (step >= 0) ask(directions[R[step]].title + " — " + directions[R[step]].detail);
+  };
+  ways.forEach((way) => way.addEventListener("click", stop)), phone.addEventListener("change", place);
+  // Never talk over the assistant, a form or a page nobody is looking at.
+  document.addEventListener("click", (event) => {
+    event.target.closest?.("[data-talk],[data-text],[data-audit],[data-strategy],.chat-launcher,#voice-mode") && silence();
+  });
+  document.addEventListener("visibilitychange", () => document.hidden && silence());
+  window.addEventListener("pagehide", silence);
 }
 var U = "web", fe = "", W = null, De = () => ({ goal: U === "auto" ? "response" : U === "growth" ? "visibility" : "website", messages: [], pageId: "home", locale }), qe = d("#help");
 function G(t) {
@@ -580,6 +585,9 @@ function renderAudit(report) {
   }
   fe = copy.signalFor + " " + domain + ": " + (top ? [top.title, top.evidence, top.recommendation].filter(Boolean).join(" ") : copy.noChecks);
   Re();
+  const offer = document.createElement("div"), contact = k("a", copy.offerLink, "text-button");
+  offer.className = "audit-offer", contact.href = (locale === "bs" ? "" : "/" + locale) + "/kontakt.html";
+  offer.append(k("p", scores.band === "good" ? copy.offerGood : copy.offerFix), contact), L.append(offer);
   const details = document.createElement("details");
   details.append(k("summary", copy.scope));
   if (priorities.length > 1) {

@@ -19,7 +19,9 @@ test.beforeEach(async({page})=>{
       static CONNECTING=0;static OPEN=1;readyState:number=0;bufferedAmount=0;onopen:((event:Event)=>void)|null=null;onmessage:((event:MessageEvent)=>void)|null=null;onerror:((event:Event)=>void)|null=null;onclose:((event:Event)=>void)|null=null;
       constructor(){state.sockets.push(this);setTimeout(()=>{this.readyState=1;this.onopen?.(new Event('open'));},5);}
       emit(data:unknown){this.onmessage?.(new MessageEvent('message',{data:JSON.stringify(data)}));}
-      send(value:string){const data=JSON.parse(value);this.sent.push(data);if(data.setup)setTimeout(()=>this.emit({setupComplete:{}}),5);}
+      send(value:string){const data=JSON.parse(value);this.sent.push(data);if(data.setup)setTimeout(()=>this.emit({setupComplete:{}}),5);
+        // The service answers the greeting request like any other turn.
+        if(data.realtimeInput?.text)setTimeout(()=>this.emit({serverContent:{turnComplete:true}}),5);}
       close(){this.readyState=3;}
     }
     window.WebSocket=Socket as unknown as typeof WebSocket;

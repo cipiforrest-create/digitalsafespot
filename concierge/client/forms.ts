@@ -91,6 +91,9 @@ export class Forms {
     followup.onsubmit = e => { e.preventDefault(); if (!followup.reportValidity()) return; el<HTMLDialogElement>('#audit-dialog').close(); this.prepareInquiry({ email: email.value, service: 'Detaljnija analiza web stranice', objective: `Želim detaljan izvještaj i preporuke za ${result.finalUrl} (rezultat ${s.score}/100).` }); };
     if (this.deliveryConfigured) host.append(followup);
     const download = text('button', 'Preuzmi besplatan izvještaj', 'button primary'); download.type = 'button'; download.onclick = () => { this.exportLead(); track('concierge_audit_download'); }; host.append(download);
+    host.append(text('p', s.band === 'good'
+      ? ui('Tehnička osnova je dobra. Ova provjera ne mjeri pozicije na Googleu, preporuke u AI pretrazi ni koliko posjetilaca pošalje upit. To možemo pregledati zajedno s vama.', 'The technical basis is good. This check does not measure Google positions, AI search recommendations or how many visitors send an enquiry. We can review those together with you.', 'Die technische Basis ist gut. Diese Prüfung misst weder Google-Positionen noch Empfehlungen in der KI-Suche oder wie viele Besucher eine Anfrage senden. Das können wir gemeinsam mit Ihnen prüfen.')
+      : ui('Ove stavke možemo popraviti umjesto vas. Javite nam se za prijedlog i cijenu.', 'We can fix these items for you. Contact us for a proposal and price.', 'Wir können diese Punkte für Sie beheben. Fragen Sie uns nach einem Vorschlag und Preis.'), 'audit-offer'));
     const actions = text('div', '', 'dialog-actions'); const next = text('button', 'Razgovarajmo o sljedećem koraku', 'button'); next.onclick = () => { el<HTMLDialogElement>('#audit-dialog').close(); this.openLead(); };
     const another = text('button', 'Provjeri drugu stranicu', 'button'); another.onclick = () => { this.result = null; this.step = 0; this.renderStep(); }; actions.append(next, another); host.append(actions);
   }
