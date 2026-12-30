@@ -57,14 +57,16 @@ export function mountChat(root:ShadowRoot,launcher:HTMLElement){
  const auditLink=()=>{const link=text('a',ui('Otvorite besplatnu provjeru stranice','Open the free website check','Kostenlose Website-Prüfung öffnen'));link.href=`${prefix}/`;link.style.color='inherit';const row=text('div','','message');row.append(link);log.append(row);scroll();};
  // Questions use the same conversation path as the full Concierge; only enquiries go through the confirmation card.
  const isEnquiry=(value:string,command?:ActionCommand)=>Boolean(command)||enquiry==='live'||isLeadRequest(value)||(enquiry==='done'&&detectControl(value)==='status');
- async function answerQuestion(signal:AbortSignal,say:(chunk:string)=>void){
+ async function answerQuestion(signal:AbortSignal,say:(chunk:string)=>void,restart:()=>()=>void){
   const input=context();let continuation:string|undefined,results:ToolResult[]=[];
   for(let round=0;round<4;round++){
+   const clearRound=restart();
    const response=await post('/api/concierge/chat',{context:input,...(continuation?{continuation,results}:{})},signal);
    if(!response.body)throw new Error('empty');results=[];continuation=undefined;
    await readSse(response.body,async(event,data)=>{
     if(signal.aborted)return;
     if(event==='delta')say((data as {text:string}).text);
+    if(event==='reset')clearRound(); // the connection dropped; the answer starts again
     if(event==='tool'){const call=data as ToolCall,audit=call.name==='open_ai_audit';if(audit)auditLink();results.push({id:call.id,status:audit?'applied':'rejected',detail:audit?'A link to the free website check is shown.':'This page has no navigation or tour. Answer in words and name the page the visitor can open.'});}
     if(event==='done')continuation=(data as {continuation?:string}).continuation;
     if(event==='error')throw new Error('interrupted');
@@ -81,7 +83,7 @@ export function mountChat(root:ShadowRoot,launcher:HTMLElement){
   try{
    await post('/api/concierge/session',{mode:'text',context:context()},run.signal);
    const say=(chunk:string)=>{answer+=chunk;node||=add('assistant','');renderMessage(node,answer);scroll();};
-   if(!isEnquiry(value,command))await answerQuestion(run.signal,say);
+   if(!isEnquiry(value,command))await answerQuestion(run.signal,say,()=>{const before=answer;return()=>{answer=before;if(node)renderMessage(node,answer);};});
    else await runChatTurn(context(),{signal:run.signal,onDelta:say,
     onAction:action=>{if(action.type==='recommend')say(`\n${action.reason}`);if(action.type==='open_audit')auditLink();},
     onSolution:solution=>{say(`${answer?'\n\n':''}${solution.diagnosis}\n${solution.nextAction}`);},
