@@ -194,7 +194,7 @@ function mountConsentControls(){
   if(!allowAll){allowAll=text('button','','button primary');allowAll.type='button';allowAll.dataset.consent='all';actions.append(allowAll);}
   allowAll.textContent=ui('Dozvoli sve','Allow all','Alle erlauben');allowAll.hidden=false;
  }
- // The cookie bar only exists in strict-consent mode; by default every visitor is measured (lib/tracking-head.mjs).
+ // Only visitors who must be asked first see the bar (lib/consent-region.mjs); the footer button opens the settings for all.
  if(window.__dxStrictConsent&&!getConsent()&&!location.pathname.startsWith('/ai-concierge-preview')&&!document.getElementById('dx-consent-bar')){
   const bar=text('aside','','dx-consent-bar');bar.id='dx-consent-bar';bar.setAttribute('data-nosnippet','');
   bar.setAttribute('aria-label',ui('Postavke kolačića','Cookie preferences','Cookie-Einstellungen'));

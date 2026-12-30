@@ -60,7 +60,7 @@ function setCookie(name: string, value: string) {
 export function createTracker(config: TrackingConfig) {
   let chosen: string | null = null, vid: string | undefined;
   const store = () => { try { return localStorage; } catch { return null; } };
-  const consent = () => { if (chosen) return chosen; try { return localStorage.getItem('dx-consent'); } catch { return null; } };
+  const consent = () => { if (chosen) return chosen; try { return localStorage.getItem('dx-consent'); } catch { return config.strict ? null : 'unavailable'; } }; // a refusal could not be read: not measured
   const landing = { url: new URL(location.href), referrer: document.referrer };
   const readCampaign = (): Attribution => {
     const choice = consent();

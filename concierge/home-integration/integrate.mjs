@@ -3,6 +3,7 @@ import {transformSync} from 'esbuild';
 import {load} from 'cheerio';
 import {writeGeneratedFile} from '../write-generated-file.mjs';
 import {xCoreSection} from './home-v2.mjs';
+import {flightDialogs, flightEnabled, flightPreload, flightSection} from './flight.mjs';
 
 export function integrateHome(html, content) {
   const $=load(html);
@@ -19,6 +20,16 @@ export function integrateHome(html, content) {
   // as it did before the homepage redesign. It keeps its own styles (see the @scope limits below).
   const story = shell.find('[data-cinema-story]');
   if (story.length !== 1) throw new Error('Nedostaje 3D scroll priča početne stranice.');
+  const flight = flightEnabled();
+  if (flight) {
+    // One continuous 3D flight stands in for the hero, X Core and the scroll story. The example dial and the audit
+    // result move into a side panel with their ids, so assets/dx-home/home.js drives them as before.
+    const board = hero.find('#signal-board'), result = hero.find('#result');
+    if (board.length !== 1 || result.length !== 1) throw new Error('Nedostaje X Signal panel početne stranice.');
+    $('#dx-home').append(flightDialogs($.html(board), $.html(result)));
+    hero.replaceWith(flightSection());
+    shell.remove();
+  } else {
   hero.after($('<div class="cinema-shell" data-story-shell></div>').append(story));
   const voice = shell.find('.xh-core');
   voice.find('canvas').remove();
@@ -26,6 +37,7 @@ export function integrateHome(html, content) {
   hero.find('.hero-copy').append(voice);
   hero.find('.scroll-link').before(shell.find('.xh-goals'), shell.find('.xh-signoff'));
   shell.remove();
+  }
   // The full-screen story above already shows the orb, the X and the connected systems, so the
   // journey keeps its copy and controls but drops its own boxed 3D scene (journey--flat).
   const journey = main.find('#journey');
@@ -34,6 +46,14 @@ export function integrateHome(html, content) {
   // The existing homepage router swaps <main>. These links use full document navigation
   // so the destination gets its own native styles and models. Fragment links stay native.
   $('#dx-home').find('a[href]:not([target])').attr('target','_self');
+  // The flight's first screen is styled inline: it is the largest paint and must not wait for a stylesheet.
+  if (flight) {
+    const inline = $('head style[data-inline="/css/x-stage.css"]');
+    if (inline.length !== 1) throw new Error('Nedostaje stil prvog ekrana.');
+    $('head link[rel=preload][as=image]').first().before(flightPreload);
+    $('head link[rel=preload][as=image][imagesrcset*="/media/x-stage/"]').remove();
+    inline.remove();
+  }
   const baseBundleParts=[];
   let insertedBaseLink=false;
   $('head style').each((_,el)=>{
@@ -57,13 +77,17 @@ export function integrateHome(html, content) {
     }
   });
   $('head').append('<style>body{font-family:Inter,Arial,sans-serif}#mobile-menu:not([hidden]){display:grid;max-height:calc(100dvh - 96px);overflow:auto}</style>');
-  // The redesigned homepage styles stop at the 3D story so they do not restyle it.
-  const homeCss = readFileSync(new URL('../../assets/dx-home/home.css', import.meta.url), 'utf8').replaceAll('@scope (#dx-home) {','@scope (#dx-home) to (.cinema-shell) {');
-  if (!homeCss.includes('@scope (#dx-home) to (.cinema-shell) {')) throw new Error('home.css scope se promijenio.');
+  // The redesigned homepage styles stop at the 3D story (or flight) so they do not restyle it.
+  const limit = flight ? '.dx-flight, .flight-sheet > :not(.flight-sheet-body)' : '.cinema-shell';
+  const homeCss = readFileSync(new URL('../../assets/dx-home/home.css', import.meta.url), 'utf8').replaceAll('@scope (#dx-home) {',`@scope (#dx-home) to (${limit}) {`);
+  if (!homeCss.includes(`@scope (#dx-home) to (${limit}) {`)) throw new Error('home.css scope se promijenio.');
   const flatCss = '@scope (#dx-home) to (.cinema-shell) {.journey--flat>.stage,.journey--flat #motion{display:none}.journey--flat .act{min-height:auto;scroll-margin-top:0;padding-block:clamp(56px,9svh,112px)}.journey--flat .act-copy{position:static}}';
   const v2BundleParts=[transformSync(`${homeCss}\n${flatCss}`, { loader: 'css', minify: true }).code];
   // Hero from the X Signal mockup (assets/dx-home/hero-v2.css), X Core; DX_HOME=0 builds without them.
-  if (process.env.DX_HOME !== '0') {
+  if (flight) {
+    const css = transformSync(readFileSync(new URL('../../assets/dx-home/flight.css', import.meta.url), 'utf8'), { loader: 'css', minify: true }).code;
+    $('head').append(`<style data-inline="/assets/dx-home/flight.css">${css}</style>`);
+  } else if (process.env.DX_HOME !== '0') {
     $('section.hero').first().addClass('hero-v2');
     $('section.hero').first().after(xCoreSection());
     for (const css of ['hero-v2.css', 'home-v2.css']) {

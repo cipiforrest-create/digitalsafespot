@@ -2,11 +2,11 @@ import {test,expect} from '@playwright/test';
 // The old X-hero storm (.xs-storm lightning) was removed on purpose when the #dx-home hero replaced the
 // X stage as the first screen (24c9b4fe); the story, the system links and the feature stages remain.
 test('the story mounts without scrolling and every feature stage shows its three images',async({page})=>{
- await page.goto('/');const story=page.locator('[data-cinema-story]');
+ await page.goto('/');const story=page.locator('[data-flight]');
  await expect(story).toHaveAttribute('data-mounted','',{timeout:20000});
  expect(await page.evaluate(()=>scrollY)).toBe(0);
  await expect(page.locator('#main > .source-link a[href*="eynna-hair.ba"]')).toHaveCount(0);
- await expect(page.locator('.world-system a')).toHaveCount(6);
+ await expect(page.locator('[data-station="4"] .flight-pin')).toHaveCount(6);
  for(const stage of await page.locator('[data-visual]').all()){
   const sources=await stage.locator('[data-feature-image]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')));expect(new Set(sources).size).toBe(3);
   for(let i=0;i<3;i++){await stage.locator(`[data-feature-index="${i}"]`).click();const img=stage.locator(`[data-feature-image="${i}"]`);await expect(img).toBeVisible();await expect.poll(()=>img.evaluate(n=>(n as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);}

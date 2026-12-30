@@ -11,6 +11,8 @@ import { createTracker, hashUser, hashUserForGoogle, linkIntent, metaAllowed, se
 import { META_EVENT } from '../tracking/types';
 // @ts-expect-error Plain ESM module shared with the build/edge middleware; no type declarations.
 import { injectTracking, stripLegacyTracking, trackingConfigFromEnv, trackingHead } from '../../lib/tracking-head.mjs';
+// @ts-expect-error -- plain JS module
+import { consentRegion, withConsentRegion } from '../../lib/consent-region.mjs';
 // @ts-expect-error Plain ESM module shared with the build/edge middleware; no type declarations.
 import { isTagGatewayPath, proxyTagGateway, tagGatewayHeaders, tagGatewayUrl } from '../../lib/tag-gateway.mjs';
 // @ts-expect-error Plain ESM module shared with the build/edge middleware; no type declarations.
@@ -176,7 +178,7 @@ test('link intents and service pages', () => {
 
 test('tracking head: consent defaults before GTM, first-party gateway, idempotent, legacy container removed', () => {
   const cfg = trackingConfigFromEnv({});
-  assert.deepEqual(cfg, { gtmId: 'GTM-MRZ2SZT7', pixelId: '1167934509327239', gatewayPath: '/metrics', strict: true });
+  assert.deepEqual(cfg, { gtmId: 'GTM-MRZ2SZT7', pixelId: '1167934509327239', gatewayPath: '/metrics', strict: false });
   assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '1' }).strict, true);
   assert.throws(() => trackingConfigFromEnv({ NEXT_PUBLIC_GTM_ID: 'bad' }));
   const head = trackingHead(cfg);
@@ -284,14 +286,14 @@ test('GTM container: tags read the same dataLayer keys, Ads uses hashed enhanced
   for (const ref of json.match(/\{\{[^}]+\}\}/g)!) { const n = ref.slice(2, -2); if (!['_event', 'Event'].includes(n)) assert.ok(varNames.has(n), 'undefined variable ' + n); }
 });
 
-function headQueue(strict: boolean, value: string | null, blocked = false) {
+function headQueue(strict: boolean, value: string | null, blocked = false, cookie = 'dx_region=open') {
   const doc = trackingHead({ ...trackingConfigFromEnv({}), strict });
   const src = doc.match(/<script>([\s\S]+?)<\/script>/)![1];
   const log: string[] = [];
   const context: Record<string, unknown> = {
     dataLayer: [], localStorage: { getItem: () => { if (blocked) throw Error('blocked'); return value; } },
     addEventListener() {}, document: {
-      readyState: 'loading', createElement: () => ({}),
+      cookie, readyState: 'loading', createElement: () => ({}),
       getElementsByTagName: () => [{ parentNode: { insertBefore: () => log.push('loader') } }],
     },
   };
@@ -304,13 +306,39 @@ function headQueue(strict: boolean, value: string | null, blocked = false) {
   const commands = rows.filter(row => row[0] === 'consent');
   assert.equal(commands[0][1], 'default');
   const signals = (row: Record<string, unknown>) => ['analytics_storage', 'ad_storage', 'ad_user_data', 'ad_personalization'].map(key => (row[2] as Record<string, string>)[key]);
-  return { initial: signals(commands[0]), final: signals(commands.at(-1)!), count: commands.length };
+  return { asked: context.__dxStrictConsent, strict: (context.__dxTrackingConfig as { strict: boolean }).strict, initial: signals(commands[0]), final: signals(commands.at(-1)!), count: commands.length };
 }
 const deniedSignals = Array(4).fill('denied');
-test('opt-in clean visit starts denied before any loader request', () => {
-  assert.deepEqual(headQueue(true, null).initial, deniedSignals);
-  assert.deepEqual(headQueue(false, null).final, deniedSignals);
-  assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '0' }).strict, true);
+test('EU, EEA, UK, Swiss and unknown visitors are asked first; everyone else is measured', () => {
+  for (const code of ['DE', 'at', 'HR', 'SI', 'FR', 'NO', 'IS', 'LI', 'GB', 'CH', 'RE', '', null, undefined, 'XX', 'zzz']) assert.equal(consentRegion(code), 'ask', String(code));
+  for (const code of ['BA', 'ba', 'RS', 'ME', 'MK', 'US', 'TR', 'CA', 'AU']) assert.equal(consentRegion(code), 'open', code);
+  for (const cookie of ['', 'dx_region=ask', 'a=1; dx_region=ask', 'xdx_region=open', 'dx_region=opened']) {
+    const q = headQueue(false, null, false, cookie);
+    assert.equal(q.asked, true, cookie); assert.equal(q.strict, true); assert.deepEqual(q.final, deniedSignals); assert.equal(q.count, 1);
+  }
+  for (const cookie of ['dx_region=open', '_ga=1; dx_region=open; b=2']) {
+    const q = headQueue(false, null, false, cookie);
+    assert.equal(q.asked, false, cookie); assert.equal(q.strict, false); assert.deepEqual(q.final, Array(4).fill('granted'));
+  }
+  // A saved choice wins in both regions.
+  assert.deepEqual(headQueue(false, 'all', false, 'dx_region=ask').final, Array(4).fill('granted'));
+  assert.deepEqual(headQueue(false, 'denied', false, 'dx_region=open').final, deniedSignals);
+});
+test('the middleware marks pages only, keeps their headers and never sends the country', async () => {
+  const mark = (path: string, country?: string, init: ResponseInit = {}) => withConsentRegion(new Response('x', init), new Request('https://digital-x-marketing.com' + path, { headers: country ? { 'x-vercel-ip-country': country } : {} }));
+  const de = mark('/uslovi.html', 'DE', { headers: { 'x-middleware-next': '1' } });
+  assert.equal(de.headers.get('x-middleware-next'), '1'); assert.equal(de.headers.get('set-cookie'), 'dx_region=ask; Path=/; Secure; SameSite=Lax');
+  assert.match(mark('/', 'BA').headers.get('set-cookie')!, /^dx_region=open;/);
+  assert.match(mark('/usluge/').headers.get('set-cookie')!, /^dx_region=ask;/);
+  assert.equal(await mark('/', 'BA').text(), 'x');
+  assert.equal(mark('/sitemap.xml', 'DE').headers.get('set-cookie'), null);
+  assert.equal(withConsentRegion(new Response(null, { status: 301, headers: { location: '/' } }), new Request('https://digital-x-marketing.com/x')).headers.get('set-cookie'), null);
+});
+test('a visitor without a choice is measured from the start; an opt-in build keeps them denied', () => {
+  assert.deepEqual(headQueue(false, null).final, Array(4).fill('granted'));
+  assert.deepEqual(headQueue(true, null).final, deniedSignals);
+  assert.equal(trackingConfigFromEnv({ DX_STRICT_CONSENT: '1' }).strict, true);
+  assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '0' }).strict, false);
 });
 for (const strict of [false, true]) {
   for (const state of ['all', 'analytics', 'denied']) {

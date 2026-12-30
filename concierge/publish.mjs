@@ -1,4 +1,5 @@
 import {integrateHome} from './home-integration/integrate.mjs';
+import {flightEnabled} from './home-integration/flight.mjs';
 import {readFileSync,mkdirSync,existsSync} from 'node:fs';
 import {transformSync} from 'esbuild';
 import { writeGeneratedFile } from './write-generated-file.mjs';
@@ -56,7 +57,7 @@ function preloadModules(html){
 // near the top of <head> BEFORE inlined stylesheets so Bosnian diacritics never wait behind 95 KB of CSS.
 const latinFontPreload='<link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>';
 const latinExtFontPreload='<link rel="preload" href="/assets/fonts/inter-var-latin-ext-a.woff2" as="font" type="font/woff2" crossorigin>';
-const homeHints=['<link rel="preload" href="/ai-concierge-preview/cinema-story.css" as="style">','<link rel="preload" href="/ai-concierge-preview/world.css" as="style">',
+const homeHints=[...(flightEnabled()?[]:['<link rel="preload" href="/ai-concierge-preview/cinema-story.css" as="style">','<link rel="preload" href="/ai-concierge-preview/world.css" as="style">']),
  `<link rel="modulepreload" href="/${assetDir}main.js">`].join('');
 function hintHome(html){
  if(!html.includes('inter-var-latin-ext-a.woff2')||!html.includes('/ai-concierge-preview/cinema-story.css'))throw new Error('Homepage hints are out of date');
@@ -144,7 +145,7 @@ for(const file of htmlFiles('public')){
   const canonical = origin + prettyPath;
   const page = {
    '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: $('h1').first().text().trim(),
-   inLanguage: fileLang || 'bs', dateModified: '2026-07-28',
+   inLanguage: fileLang || 'bs', dateModified: '2026-12-30',
    isPartOf: {'@id': WEBSITE_ID}, publisher: {'@id': ORGANIZATION_ID},
   };
   $('head').append(`<script type="application/ld+json" data-privacy-schema>${JSON.stringify({'@context':'https://schema.org','@graph':[page]}).replaceAll('<','\\u003c')}</script>`);

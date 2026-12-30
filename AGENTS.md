@@ -18,6 +18,7 @@ This document defines the architecture, build pipeline, SEO/GEO/AEO invariants, 
 3. **Knowledge Hub Generation (`concierge/znanje/build.mjs`):**
    - Generates the Bosnian `/blog/` interactive galaxy hub, `/znanje/*` guides, `/industrije/*` verticals, `/tim/`, `/cinjenice/`, `/pojmovnik/`, and `/uredjivacka-politika/`.
    - Also renders the Bosnian-only `/3d-proizvodi/` gallery. Its eight product viewers are written into `public/3d-proizvodi/` after `publish.mjs` by `tools/dx-studio/build.mjs` (see `tools/dx-studio/README.md`). The gallery is indexable and in the sitemap; the viewers are `noindex,follow`. The `3D Studio` tab sits between examples and shop in every menu (`tests/dx-studio.test.mjs`).
+   - **Homepage intro (`concierge/home-integration/flight.mjs`):** the Obsidian 3D flight replaces everything between the header and `#usluge`. On by default, `DX_FLIGHT=0` builds the previous intro. Its prices are checked against the catalogue at build time and its camera path is pinned by `concierge/tests/flight.test.ts`. Read `docs/obsidian-flight.md` before changing it.
 4. **Client & API Bundles (`esbuild`):**
    - Cleans stale hashed `.js` chunks in `ai-concierge-preview/assets/` and bundles `concierge/client/main.ts` + serverless handlers (`.concierge/*.cjs`).
 5. **Workspace Copy & Exclusion (`concierge/build.mjs`):**
@@ -73,10 +74,12 @@ This document defines the architecture, build pipeline, SEO/GEO/AEO invariants, 
 - **Content-Security-Policy (`vercel.json`):**
   - Preserve `wss://generativelanguage.googleapis.com` and required media origins (`concierge/tests/security.test.ts`), while keeping GTM (`googletagmanager.com`), GA4 (`*.google-analytics.com`, `*.analytics.google.com`), and Google Ads (`pagead2.googlesyndication.com`, `www.googleadservices.com`, `googleads.g.doubleclick.net`) allowed so analytics and ad conversions are never blocked in production.
 - **Consent Mode v2:**
-  - Default consent state initializes to `denied` prior to GTM execution. Supporting states: essential-only (`denied`), analytics-only (`analytics` → grants `analytics_storage`), and full consent (`all` / `granted` → grants `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`).
+  - Visitors from the EU/EEA, the UK and Switzerland, and those whose country is unknown, are asked for cookie consent and start `denied`; everyone else is measured (GA4, Google Ads, Meta) until they switch it off in the footer (owner's decision). `middleware.js` sets the `dx_region` cookie (`ask`/`open`, `lib/consent-region.mjs`) and the tracking head reads it. A saved choice always wins. `DX_STRICT_CONSENT=1` asks everyone. Keep `kolacici.html` and `privatnost.html` (BS/EN/DE) true to this.
+  - The first consent command is `denied`; the visitor's saved choice, or `granted` when there is none and the visitor need not be asked, follows before GTM execution. Supporting states: essential-only (`denied`), analytics-only (`analytics` → grants `analytics_storage`), and full consent (`all` / `granted` → grants `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`).
 - **Heading Hierarchy & CWV:**
   - Maintain **exactly one `<h1>` per page** rendered above the fold before any `<h2>`, with zero skipped levels (`H1 → H2 → H3`).
   - Set `fetchpriority="high"` only on the single above-the-fold eager LCP image (`eager === true` in `concierge/visual-pages.mjs`).
+  - The falling 0/1 background runs on every page: `concierge/client/ambient.ts` on site-bundle pages, `znanje/assets/rain.js` added by `concierge/digit-rain.mjs` on the rest. It rests only behind 3D and film scenes; the `cinematic-*` client demos and the 3D product viewers keep their own look.
   - Gate continuous canvas/animation loops (`concierge/client/ambient.ts`) with `IntersectionObserver` and cache DOM geometry outside `requestAnimationFrame` / `pointermove` handlers.
 
 ---

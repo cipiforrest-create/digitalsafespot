@@ -1,9 +1,9 @@
-// Digital X — cookie consent banner + Google Consent Mode v2 update.
+// Digital X: cookie settings (opened from the footer) + Google Consent Mode v2 update.
 // The tracking head sets defaults and restores saved choices before GTM loads.
-// This file only renders the first-visit choice and updates consent on click.
+// Visitors from the EU/EEA, the UK and Switzerland are asked on arrival and start denied. Everyone else is measured
+// until they switch it off here.
 (function () {
   var settings = document.querySelectorAll('.dx-cookie-settings');
-  if (!window.__dxStrictConsent && !settings.length) return;
   var KEY = "dx-consent";
   var locale = document.documentElement.lang || "bs";
   var copy = locale === "en" ? {
@@ -39,6 +39,7 @@
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   // The head already restored valid choices. Let visitors reopen the controls.
   settings.forEach(function (button) { button.addEventListener('click', show); });
+  // Asked on arrival only where consent comes first (lib/consent-region.mjs). The page view waits for the choice.
   if (window.__dxStrictConsent && !["all", "analytics", "denied"].includes(stored)) show();
 
   function apply(state) {

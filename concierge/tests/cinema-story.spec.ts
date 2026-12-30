@@ -6,6 +6,7 @@ const stats=(story:Locator)=>story.evaluate(n=>(n as HTMLElement&{deck?:{stats()
 const settled=(page:Page)=>page.waitForFunction(()=>{const s=document.querySelector<HTMLElement>('[data-cinema-story]')!,total=Number(s.style.getPropertyValue('--cinema-travel'));const target=Math.min(total,Math.max(0,-s.getBoundingClientRect().top/s.querySelector<HTMLElement>('.cinema-stage')!.offsetHeight));return Math.abs(Number(s.style.getPropertyValue('--cinema-progress'))*total-target)<.01;},null,{timeout:20000});
 const nodePoint=(story:Locator,cp:number,i:number)=>story.locator(`[data-world-nodes="${cp}"] [data-world-node]`).nth(i).evaluate(n=>{const r=n.getBoundingClientRect();return [r.left,r.top] as [number,number];});
 
+test.beforeEach(async({request})=>{const html=await (await request.get('/')).text();test.skip(html.includes('data-flight'),'the previous intro: build with DX_FLIGHT=0 to run these');});
 test('three acts hold, reverse and expose real controls',async({page})=>{
  await page.goto(route);const story=page.locator('[data-cinema-story]');await expect(story).toHaveAttribute('data-mounted','',{timeout:15000});await expect(story).toHaveAttribute('data-enhanced','');
  await expect(page.locator('h1')).toHaveText('Digitalna agencija Sarajevo: Otkrijte šta popraviti. Rastite sigurnije.');await expect(page.locator('#hero-title')).toHaveText('Digitalni Asistent');await expect(page.locator('#hero-title + p')).toHaveText('Uvijek korak ispred.');

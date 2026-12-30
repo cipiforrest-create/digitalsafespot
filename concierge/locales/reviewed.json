@@ -2127,9 +2127,9 @@
     "Cookie settings",
     "Cookie-Einstellungen"
   ],
-  "Nužni kolačići štite sesiju. Opcionalna analitika pomaže nam razumjeti korištenje funkcija. Razgovori, kontakt podaci i audio nisu dio analitičkih događaja asistenta.": [
-    "Essential cookies protect your session. Optional analytics help us understand how features are used. Conversations, contact details and audio are never part of the assistant's analytics events.",
-    "Notwendige Cookies schützen Ihre Sitzung. Optionale Analysen helfen uns zu verstehen, wie Funktionen genutzt werden. Gespräche, Kontaktdaten und Audio sind nie Teil der Analyse-Ereignisse des Assistenten."
+  "Nužni kolačići štite sesiju. Ovdje uključujete ili isključujete analitiku i mjerenje oglasa. Razgovori i audio nisu dio mjerenja.": [
+    "Essential cookies protect your session. Here you switch analytics and ad measurement on or off. Conversations and audio are never part of the measurement.",
+    "Notwendige Cookies schützen Ihre Sitzung. Hier schalten Sie Analyse und Anzeigenmessung ein oder aus. Gespräche und Audio sind nie Teil der Messung."
   ],
   "Samo nužni": [
     "Essential only",

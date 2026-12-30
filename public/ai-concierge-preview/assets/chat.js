@@ -1,4 +1,4 @@
-import{a as J,c as a,e as N,g as R,k as M,l as Q,m as Z,n as ee,o as te,p as ne}from"./chunk-W767MRFJ.js";import{a as A,b as r,c as z}from"./chunk-Y3UN2ZDL.js";import{a as oe}from"./chunk-XKJJSBS5.js";import"./chunk-WOT6VMZA.js";var ce=`
+import{a as oe}from"./chunk-XKJJSBS5.js";import{a as J,c as a,e as N,g as R,k as M,l as Q,m as Z,n as ee,o as te,p as ne}from"./chunk-W767MRFJ.js";import{a as A,b as r,c as z}from"./chunk-Y3UN2ZDL.js";import"./chunk-WOT6VMZA.js";var ce=`
 .panel{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;width:min(400px,calc(100vw - 24px));height:min(620px,calc(100dvh - 40px));box-sizing:border-box;border:1px solid #ffffff38;border-radius:20px;background:#0c0e11;color:#f2f2ee;font-size:15px;line-height:1.5;box-shadow:0 20px 70px #000c;overflow:hidden}
 .panel[hidden],.panel [hidden]{display:none!important}
 header{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 18px;border-bottom:1px solid #ffffff1f}
