@@ -8,7 +8,7 @@ test('published routes, concierge controls and free audit download survive recov
  await page.route('**/api/concierge/audit',r=>r.fulfill({contentType:'text/event-stream',body:'event: result\ndata: '+JSON.stringify({url:'https://example.com/',finalUrl:'https://example.com/',checkedAt:new Date().toISOString(),checks:[{id:'title',title:'Naslov',status:'found',severity:'good',weight:1,category:'Tehnička osnova',evidence:'Naslov postoji.',recommendation:'',url:'https://example.com/'}],limitations:['Provjeren javni HTML.']})+'\n\n'}));
  await page.goto('/');
  await expect(page.locator('.brand').first()).toHaveAttribute('href','/');
- await expect(page.locator('.hero-actions [data-tour-start]')).toBeVisible();
+ await expect(page.locator('#signal [data-tour-start]')).toHaveCount(1);
  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://digital-x-marketing.com/');
  await page.locator('.desktop-nav a[href="/usluge/"]').click();await expect(page).toHaveURL(/\/usluge\/$/);
  await page.locator('.brand').first().click();await expect(page).toHaveURL(/\/$/);await expect(page.locator('body')).toHaveAttribute('data-page','home');

@@ -3,7 +3,7 @@ import {expect,test,type Page} from '@playwright/test';
 
 test.beforeEach(async({page})=>{
  await page.goto('/',{waitUntil:'domcontentloaded'});
- test.skip(await page.locator('#x-core-map').count()===0,'build made with DX_HOME=0');
+ test.skip(await page.locator('#x-core-map [data-core-stage]').count()===0,'the previous intro: build with DX_FLIGHT=0 to run these');
 });
 
 async function toCore(page:Page){

@@ -80,10 +80,10 @@ test('save-data fetches no film frames until the visitor asks',async({page})=>{
 
 // Windows with "Animation effects" off reports reduced motion. The owner wants the effects for every visitor
 // (concierge/client/motion.ts), so the 3D story and the film play; the footer button still pauses them.
-test('reduced motion: the homepage story still plays and the footer can pause it',async({page})=>{
+test('reduced motion: the homepage flight still mounts and the footer can pause it',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/');
- await expect(page.locator('[data-cinema-story]')).toHaveAttribute('data-enhanced','');
+ await expect(page.locator('[data-flight]')).toHaveAttribute('data-mounted','',{timeout:20000});
  const toggle=page.locator('[data-motion-toggle]');
  await toggle.scrollIntoViewIfNeeded();await toggle.click();
  await expect(page.locator('body')).toHaveClass(/motion-paused/);

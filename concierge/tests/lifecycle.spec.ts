@@ -3,7 +3,7 @@ type AudioQA = { tracks:MediaStreamTrack[]; contexts:AudioContext[]; stops:numbe
 declare global { interface Window { qaAudio: AudioQA } }
 
 test('voice interruption pauses the guided tour while retaining the same connection',async({page})=>{
- await page.goto('/');await page.locator('#orb').click();await expect(page.locator('.ai-core')).toHaveAttribute('data-state','listening');
+ await page.goto('/');await page.locator('[data-x-stage] [data-talk]').click();await expect(page.locator('.ai-core')).toHaveAttribute('data-state','listening');
  await page.evaluate(()=>window.qaAudio.sockets[0].emit({toolCall:{functionCalls:[{id:'tour',name:'guide_website',args:{action:'start'}}]}}));await expect(page).toHaveURL(/\/usluge\/$/);await expect(page.locator('#tour-bar')).toBeVisible();
  await page.evaluate(()=>window.qaAudio.sockets[0].emit({serverContent:{interrupted:true}}));await expect(page.locator('#tour-label')).toContainText('pauzirano');expect(await page.evaluate(()=>window.qaAudio.sockets.length)).toBe(1);expect(await page.evaluate(()=>window.qaAudio.tracks[0].readyState)).toBe('live');await page.locator('#dock-end').click();await expect(page.locator('#tour-bar')).toBeHidden();expect(await page.evaluate(()=>window.qaAudio.tracks[0].readyState)).toBe('ended');
 });
@@ -28,7 +28,7 @@ test.beforeEach(async({page})=>{
   });
 });
 test('voice mute, interruption, stop, resume and end release audio resources',async({page})=>{
-  await page.goto('/');await page.locator('#orb').click();await expect(page.locator('.ai-core')).toHaveAttribute('data-state','listening');
+  await page.goto('/');await page.locator('[data-x-stage] [data-talk]').click();await expect(page.locator('.ai-core')).toHaveAttribute('data-state','listening');
   await page.getByRole('button',{name:'Isključi mikrofon',exact:true}).click();expect(await page.evaluate(()=>((window as unknown as {qaAudio:{tracks:MediaStreamTrack[]}}).qaAudio.tracks[0].enabled))).toBe(false);
   await page.getByRole('button',{name:'Uključi mikrofon',exact:true}).click();
   await page.evaluate(()=>{const state=(window as unknown as {qaAudio:{sockets:{emit:(data:unknown)=>void}[]}}).qaAudio;state.sockets[0].emit({serverContent:{modelTurn:{parts:[{inlineData:{mimeType:'audio/pcm;rate=24000',data:btoa('\0'.repeat(240000))}}]}}});});
@@ -58,7 +58,7 @@ test('mobile minimize preserves voice, tool navigation, incoming speech, transcr
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);expect(errors).toEqual([]);
 });
 test('temporary outgoing congestion recovers without reconnecting or sending stale frames',async({page})=>{
-  await page.goto('/');await page.locator('#orb').click();await expect(page.locator('#conversation-status')).toHaveText('Slušam…');await page.locator('#minimize-conversation').click();
+  await page.goto('/');await page.locator('[data-x-stage] [data-talk]').click();await expect(page.locator('#conversation-status')).toHaveText('Slušam…');await page.locator('#minimize-conversation').click();
   await page.evaluate(()=>{window.qaAudio.sockets[0].bufferedAmount=300000;});await expect(page.locator('#dock-status')).toHaveText('Veza se oporavlja…');
   const sent=await page.evaluate(()=>window.qaAudio.sockets[0].sent.length);await page.waitForTimeout(250);expect(await page.evaluate(()=>window.qaAudio.sockets[0].sent.length)).toBe(sent);
   await page.evaluate(()=>{window.qaAudio.sockets[0].bufferedAmount=0;});await expect(page.locator('#dock-status')).toHaveText('Slušam…');await expect.poll(()=>page.evaluate(()=>window.qaAudio.sockets[0].sent.length)).toBeGreaterThan(sent);
@@ -67,11 +67,11 @@ test('temporary outgoing congestion recovers without reconnecting or sending sta
 });
 
 test('voice continues across full service pages with one socket and a preserved transcript',async({page})=>{
- await page.goto('/');await page.locator('#orb').click();await expect(page.locator('#conversation-status')).toHaveText('Slušam…');
+ await page.goto('/');await page.locator('[data-x-stage] [data-talk]').click();await expect(page.locator('#conversation-status')).toHaveText('Slušam…');
  await page.evaluate(()=>window.qaAudio.sockets[0].emit({serverContent:{outputTranscription:{text:'Pogledajmo Google Ads.'},turnComplete:true}}));
  await page.evaluate(()=>window.qaAudio.sockets[0].emit({toolCall:{functionCalls:[{id:'page',name:'navigate_to_page',args:{pageId:'google-ads'}}]}}));
  await expect(page).toHaveURL(/\/usluge\/google-ads\/$/);await expect(page.locator('h1')).toContainText('Google Ads');await expect(page.locator('#conversation')).toBeVisible(); // desktop voice keeps the panel open (71822ef5)
  expect(await page.evaluate(()=>({connections:window.qaAudio.sockets.length,track:window.qaAudio.tracks[0].readyState,context:window.qaAudio.contexts[0].state}))).toEqual({connections:1,track:'live',context:'running'});
  await expect(page.locator('#transcript')).toContainText('Pogledajmo Google Ads.');// Back to the homepage is a full page load by design (navigation.ts, a5d42267), so the call ends there.
- await page.locator('#end-conversation').click();await page.goBack();await expect.poll(()=>new URL(page.url()).pathname).toBe('/');await expect(page.locator('#orb')).toBeVisible();
+ await page.locator('#end-conversation').click();await page.goBack();await expect.poll(()=>new URL(page.url()).pathname).toBe('/');await expect(page.locator('[data-x-stage] [data-talk]')).toBeVisible();
 });

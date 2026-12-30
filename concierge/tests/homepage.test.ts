@@ -26,7 +26,7 @@ test('canonical pages publish at their public routes, with a distinct concierge 
  assert.deepEqual($('link[rel=alternate][hreflang]').toArray().map(n=>$(n).attr('hreflang')),['bs','en','de','x-default']);
  assert.equal($('h1').length,1);
  assert.equal($('#signal h1').text(),'Digitalna agencija Sarajevo: Otkrijte šta popraviti. Rastite sigurnije.');
- assert.equal($('#signal + #x-core-map + .cinema-shell + #usluge + #journey').length,1);assert.equal($('#asistent').length,0);assert.equal($('.cinema-shell > [data-cinema-story] [data-cinema-state]').length,4);
+ assert.equal($('#dx-home > #signal[data-flight] + #usluge + #journey').length,1);assert.equal($('#asistent,.cinema-shell,[data-cinema-story]').length,0);assert.equal($('#signal .flight-chapter').length,5);
  assert.deepEqual($('#journey .act, #journey .case').map((_,node)=>node.attribs.id).get(),['cilj','smjer','sistemi','eynna','dip']);
  assert.equal($('#dx-home + #cinematic[data-sequence] + .visual-home').length,1);
  assert.equal($('#signal [data-goal]').length,4);
@@ -35,7 +35,7 @@ test('canonical pages publish at their public routes, with a distinct concierge 
  { const faq=JSON.parse($('script[data-page-schema]').text())['@graph'].find((n:{'@type':string})=>n['@type']==='FAQPage'); const visible=$('#pitanja details').map((_,d)=>[[$(d).find('summary').text(),$(d).find('p').text()]]).get(); assert.ok(visible.length>=6); assert.deepEqual(faq.mainEntity.map((q:{name:string;acceptedAnswer:{text:string}})=>[q.name,q.acceptedAnswer.text]),visible); }
  for(const route of ['usluge/index.html','cjenovnik/index.html','kontakt.html'])assert.doesNotMatch(load(readFileSync(`public/${route}`,'utf8'))('meta[name=robots]').attr('content')!,/noindex/);
  const landing=load(readFileSync('public/ai-concierge-preview/index.html','utf8'));assert.equal(landing('meta[name=robots]').attr('content'),'noindex,follow');assert.equal(landing('body').attr('data-page'),'concierge');assert.equal(landing('link[rel=canonical]').attr('href'),'https://digital-x-marketing.com/ai-concierge-preview/');
-  assert.equal($('.brand').first().attr('href'),'/');assert.ok($('.xh-actions [data-tour-start]').length===1||$('#start-guide').length===1);assert.ok($('.world-system a').length===6||$('.modules a').length===6);
+  assert.equal($('.brand').first().attr('href'),'/');assert.ok($('.xh-actions [data-tour-start]').length===1||$('#start-guide').length===1);assert.equal($('[data-station="4"] .flight-pin').length,6);
 });
 test('homepage answers search and AI audits: organisation, short descriptions, decorative images, llms.txt',()=>{
  for(const file of ['public/index.html','public/en/index.html','public/de/index.html']){

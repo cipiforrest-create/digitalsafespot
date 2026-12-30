@@ -14,13 +14,13 @@ test('client route map matches the catalogue for every page', () => {
   assert.equal(routes.pageFromPath('/does-not-exist/'), undefined);
 });
 
-test('homepage keeps x-stage inline, externalizes bundled CSS and uses valid ARIA', () => {
+test('homepage keeps its first-screen style inline, externalizes bundled CSS and uses valid ARIA', () => {
   for (const file of ['public/index.html', 'public/en/index.html', 'public/de/index.html']) {
     const html = readFileSync(file, 'utf8');
     const head = html.slice(0, html.indexOf('</head>'));
     assert.match(head, /<link rel="stylesheet" href="\/assets\/dx-home\/home-base\.css\?v=[0-9a-f]{8}">/, file);
     assert.match(head, /<link rel="stylesheet" href="\/assets\/dx-home\/home-v2-bundle\.css\?v=[0-9a-f]{8}">/, file);
-    assert.match(head, /<style data-inline="\/css\/x-stage\.css">/, file);
+    assert.match(head, /<style data-inline="\/assets\/dx-home\/flight\.css">/, file);
     assert.doesNotMatch(html, /role="tab"[^>]*aria-pressed/, file);
     assert.doesNotMatch(html, /<article[^>]*role="tabpanel"/, file);
   }
