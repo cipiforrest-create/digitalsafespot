@@ -3,22 +3,41 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { transformSync } from 'esbuild';
+import { buildSync, transformSync } from 'esbuild';
 import { products, studioPath } from './products.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const read = name => readFileSync(here + name);
 const text = name => read(name).toString('utf8');
-const base64 = name => read(name).toString('base64');
-const MODULES = ['shapes', 'collection', 'light', 'render', 'orbit', 'inside', 'tour', 'sequence', 'app'];
 const PLATES = { PLATE: 'studio', SLATE: 'slate', ROOM: 'interior', WARM: 'warm', WALL: 'wall', AIRPORT: 'airport', LOGO: 'brand' };
+const ENV_KEYS = ['studio', 'slate', 'warm', 'interior', 'wall', 'airport'];
+const PBR_KEYS = [
+  'leather_col', 'leather_nrm', 'leather_rgh',
+  'linen_col', 'linen_nrm', 'linen_rgh',
+  'boucle_col', 'boucle_nrm', 'boucle_rgh',
+  'walnut_col', 'walnut_nrm', 'walnut_rgh',
+  'marble_col', 'marble_nrm', 'marble_rgh',
+  'knit_col', 'knit_nrm', 'knit_rgh',
+  'brushed_nrm', 'brushed_rgh',
+  'radial_nrm', 'radial_rgh',
+  'sunburst_nrm',
+];
 // Which background each product stands in front of, for the preload hint.
 const BACKDROP = ['studio', 'warm', 'airport', 'slate', 'warm', 'interior', 'studio', 'wall'];
 const FONTS = [['inter400', 'Inter', 400, ''], ['inter700', 'Inter', 700, ''], ['ah0', 'Archivo', 700, ''], ['ah1', 'Archivo', 700, 'unicode-range:U+0100-017F;']];
 
-/** One module scope for the engine; `prelude` carries embedded data for the offline copy. */
-export function engine(prelude = '') {
-  const code = `(function(){\n'use strict';\n${prelude}${MODULES.map(m => text(`src/${m}.js`)).join('\n')}\n})();`;
+/** Bundle the Three.js PBR viewer (studio-three.js) into a single minified IIFE. */
+export function engine() {
+  const result = buildSync({
+    entryPoints: [`${here}src/studio-three.js`],
+    bundle: true,
+    format: 'iife',
+    minify: true,
+    target: 'es2022',
+    legalComments: 'none',
+    write: false,
+  });
+  const code = result.outputFiles[0].text;
   if (/<\/script/i.test(code)) throw new Error('3D Studio: the engine must not contain a closing script tag');
   return code;
 }
@@ -29,8 +48,7 @@ export function markup(asset) {
   const thumbs = products.map((p, i) => `<button id="thumb${i + 1}" aria-label="${p.short}" title="${p.short}"></button>`).join('');
   return text('src/page.html')
     .replace(/@(\w+)@/g, (_, name) => `<svg viewBox="0 0 ${name === 'drag' ? 48 : 24} 24" class="${name}" aria-hidden="true" focusable="false">${icons[name]}</svg>`)
-    .replace('%%MODELS%%', models).replace('%%THUMBS%%', thumbs)
-    .replace('%%ATLAS%%', asset('media/surfaces.webp', 'image/webp')).replace('%%DETAIL%%', asset('media/detail.webp', 'image/webp'));
+    .replace('%%MODELS%%', models).replace('%%THUMBS%%', thumbs);
 }
 export function styles(asset) {
   const faces = FONTS.map(([file, family, weight, extra]) => `@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:swap;${extra}src:url(${asset(`fonts/${file}.woff`, 'font/woff')}) format('woff')}`).join('\n');
@@ -51,14 +69,13 @@ ${body}
 <noscript>Za okretanje proizvoda otvorite ovu stranicu s uključenim JavaScriptom u pregledniku.</noscript>
 ${script}</body></html>`;
 }
-/** Everything in one file: used for "Preuzmi svoj 3D demo" and by the interaction checks. */
+/** Lightweight standalone HTML export (keeps compatibility for tooling/tests). */
 export function standalone(index = 3) {
-  const inline = (file, mime) => `data:${mime};base64,${base64(file)}`;
-  const light = `const bakedLight=${JSON.stringify(products.map((_, i) => base64(`light/${i}.bin`)))};\n`;
+  const inline = (file, mime) => `data:${mime};base64,${read(file).toString('base64')}`;
   const legal = `/*\n${text('fonts/OFL.txt').replaceAll('*/', '')}\n*/\n`;
   return documentFor({
     index, setup: { start: index, hosted: false },
-    head: `<style id="skin">${legal}${styles(inline)}</style>`, body: markup(inline), script: `<script id="engine">${engine(light)}</script>`,
+    head: `<style id="skin">${legal}${styles(inline)}</style>`, body: markup(inline), script: `<script id="engine">${engine()}</script>`,
   });
 }
 export function buildStudio(outRoot) {
@@ -78,20 +95,24 @@ export function buildStudio(outRoot) {
   const minify = (code, loader) => transformSync(code, { loader, minify: true, target: loader === 'js' ? 'es2022' : undefined, legalComments: 'none' }).code;
   const body = markup(asset).replace('<div class="modelGrid">', `<a class="textButton toStudio" href="${studioPath}">← 3D Studio</a><div class="modelGrid">`);
   const css = emit('studio.css', minify(styles(asset), 'css'));
-  const js = emit('studio.js', minify(engine(), 'js'));
-  const light = products.map((_, i) => emit(`light-${i}.bin`, read(`light/${i}.bin`)));
-  const demo = emit('demo.txt', standalone());
+  const js = emit('studio.js', engine());
+  const models = products.map(p => emit(`model-${p.slug}.glb`, read(`models/${p.slug}.glb`)));
+  const envs = Object.fromEntries(ENV_KEYS.map(k => [k, asset(`media/env/env-${k}.webp`)]));
+  const backdrops = Object.fromEntries(ENV_KEYS.map(k => [k, asset(`media/${k}.webp`)]));
+  const pbr = Object.fromEntries(PBR_KEYS.map(k => [k, asset(`media/pbr/${k}.webp`)]));
   writeFileSync(`${out}assets/OFL.txt`, read('fonts/OFL.txt'));
   products.forEach((p, index) => {
     mkdirSync(out + p.slug, { recursive: true });
+    const bgKey = BACKDROP[index];
     writeFileSync(`${out}${p.slug}/index.html`, documentFor({
-      index, setup: { start: index, hosted: true, light, demo },
+      index, setup: { start: index, hosted: true, models, envs, backdrops, pbr },
       head: `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://digital-x-marketing.com${studioPath}${p.slug}/">
-<link rel="preload" href="${light[index]}" as="fetch" crossorigin><link rel="preload" href="${asset(`media/${BACKDROP[index]}.webp`)}" as="image" fetchpriority="high">
+<link rel="preload" href="${models[index]}" as="fetch" crossorigin><link rel="preload" href="${backdrops[bgKey]}" as="image" fetchpriority="high">
+<link rel="preload" href="${envs[bgKey]}" as="image" crossorigin>
 <link rel="stylesheet" id="skin" href="${css}">`,
       body, script: `<script id="engine" src="${js}" defer></script>`,
     }));
   });
   for (const p of products) mkdirSync(`${out}modeli`, { recursive: true }), writeFileSync(`${out}modeli/${p.slug}.webp`, read(`media/gallery/${p.slug}.webp`));
-  console.log(`3D Studio: ${products.length} product pages, ${written.size + 11} shared assets.`);
+  console.log(`3D Studio: ${products.length} product pages, ${written.size + models.length + 2} shared assets.`);
 }
