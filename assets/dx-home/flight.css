@@ -113,10 +113,10 @@
 
   & .flight-head { position:absolute; top:max(13.2%,112px); left:3%; width:94%; text-align:center; text-shadow:0 1px 20px #0009; }
   /* Keeps the copy readable where a sun ray crosses it. */
-  & .flight-head::before { content:""; position:absolute; z-index:-1; inset:-24px 22% -14px; background:radial-gradient(ellipse closest-side,#050a10b8,#050a1080 55%,transparent); }
+  & .flight-head::before { content:""; position:absolute; z-index:-1; inset:-30px 14% -44px; background:radial-gradient(ellipse closest-side,#050a10c7,#050a10a6 58%,transparent); }
   & .flight-head h2 { font-size:min(4.2vw,6.4vh); }
   & .flight-chapter[data-station="3"] br { display:none; }
-  & .flight-head > p { margin-top:1.2vh; color:#dfebf5; font-size:clamp(13px,1.08vw,20px); }
+  & .flight-head > p { margin-top:1.2vh; color:#eef5fb; text-shadow:0 0 3px #03070ce6,0 0 10px #03070ccc,0 1px 20px #000c; font-size:clamp(13px,1.08vw,20px); }
   & .flight-head .flight-actions { justify-content:center; margin-top:clamp(8px,1.7vh,18px); gap:8px 12px; font-size:clamp(12px,.86vw,15px); text-shadow:none; }
   & .flight-head .flight-actions > * { min-height:38px; }
   & .flight-voice { position:absolute; left:50%; top:calc(100% + 6px); translate:-50% 0; font-size:12px; color:var(--sub); }
