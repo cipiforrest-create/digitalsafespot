@@ -184,6 +184,7 @@ function toggle(){
   $('watchTime').value=timeText();openDialog('timeDialog');return
  }
  s.on=!s.on;
+ if(index===1&&!reduce.matches)cordTime=.001;
  if(index!==1)closeDetail();
  act();$('status').textContent=prod.action[s.on?0:1];
 }
@@ -211,6 +212,7 @@ function autoplay(on){
 }
 products.forEach((p,i)=>p.angle=cameraPose(i,0).slice(0,3));
 let running=false,pace=16,quality=1,projection=null,level=0,led=true,frameNo=0,pathPose,openParts={},wants={};
+let spinVel=0,gearClock=0,cordTime=0,cordKick=0;
 const parts=['pantry','flap','drawer','door'];
 function clearParts(){
  openParts={};wants={};parts.forEach(i=>$(i).setAttribute('aria-pressed','false'))
@@ -250,7 +252,7 @@ function pick(i){
  app.dataset.page=String(index);$('count').textContent='0'+(index+1);$('product').textContent=prod.name;$('desc').textContent=prod.label;
  links.forEach((a,j)=>{a.setAttribute('href',route(j));if(j===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  autoplay(false);drag.clear();spinning=0;focus=focusTarget=0;selected=-1;$('tip').hidden=true;
- dialValue=clockMinutes;spinValue=0;
+ dialValue=clockMinutes;spinValue=0;spinVel=0;gearClock=0;cordTime=0;cordKick=0;
  angle=prod.angle.slice();target=angle.slice();effect=+s.on;zoom=goal=1;
  mountModel();
 
@@ -303,12 +305,27 @@ function tick(now){
  $('units').hidden=index!==7||progress>0||drive!==0||marked;
 
  const rolling=index===6&&s.on&&!modal;
- if(rolling)spinValue=(spinValue-dt*1.19)%TAU;
+ if(reduce.matches){
+  spinVel=0;if(rolling)spinValue=(spinValue-dt*2.0)%TAU;
+ }else{
+  const targetVel=rolling?-2.35:0;
+  spinVel+=(targetVel-spinVel)*(1-Math.exp(-dt*(rolling?3.8:4.5)));
+  if(!rolling&&Math.abs(spinVel)<.005)spinVel=0;
+  if(spinVel)spinValue=(spinValue+spinVel*dt)%TAU;
+ }
+ const ticking=index===3&&progress>.25&&!modal&&!reduce.matches;
+ if(ticking)gearClock+=dt;else if(progress===0)gearClock=0;
+ cordKick=0;
+ if(cordTime>0&&!reduce.matches&&!modal){
+  cordTime+=dt;
+  if(cordTime>.75)cordTime=0;
+  else cordKick=Math.exp(-cordTime*5.5)*Math.sin(cordTime*18);
+ }else if(reduce.matches)cordTime=0;
  if(rotation&&!modal){
   target[0]+=dt*.64;
  }
  if(fixedView()){spinning=0;target=prod.angle.slice()}
- if(spinning){target[0]+=spinning*dt;spinning*=Math.exp(-dt*6);if(Math.abs(spinning)<.014)spinning=0}
+ if(spinning){target[0]+=spinning*dt;spinning*=Math.exp(-dt*4.8);if(Math.abs(spinning)<.012)spinning=0}
  const t=reduce.matches||drag.size?1:1-Math.exp(-dt*13.6);
  const step=(a,b)=>Math.abs(a-b)<.00075?b:a+(b-a)*t;
  angle=angle.map((a,j)=>step(a,target[j]));
@@ -319,7 +336,7 @@ function tick(now){
  focus=step(focus,focusTarget);
  if(focus===0&&!focusTarget)selected=-1;
  if(Math.abs(angle[0])>TAU*2){const d=Math.sign(angle[0])*TAU;angle[0]-=d;target[0]-=d}
- const moving=changing||rolling||dialValue!==clockMinutes||(rotation&&!modal)||!!spinning||!!drag.size||target.some((a,j)=>a!==angle[j])||zoom!==goal||effect!==+s.on||focus!==focusTarget;
+ const moving=changing||rolling||!!spinVel||ticking||cordTime>0||dialValue!==clockMinutes||(rotation&&!modal)||!!spinning||!!drag.size||target.some((a,j)=>a!==angle[j])||zoom!==goal||effect!==+s.on||focus!==focusTarget;
  const home=angle;
  frameNo=(Math.round((home[0]-prod.angle[0])*144/TAU)%144+144)%144;
  pathPose=cameraPose(index,0);
@@ -328,7 +345,7 @@ function tick(now){
  const blend=sat(progress/.78,0,1),rise=blend*blend*(3-2*blend);
  angle=fixedView()?prod.angle.slice():[home[0]+[-.16,0,.39,-.87,-.23,-.046,-.62,-.106][index]*rise,pathPose[1]+home[1]-prod.angle[1]+[.07,.06,.016,.08,.05,.24,.08,.15][index]*rise,home[2]];
  running=moving;render(moving);angle=home;
- if(moving&&(changing||!drag.size||rotation||rolling||dialValue!==clockMinutes||effect!==+s.on))schedule();
+ if(moving&&(changing||!drag.size||rotation||rolling||!!spinVel||ticking||cordTime>0||dialValue!==clockMinutes||effect!==+s.on))schedule();
 }
 function bounds(sc,ang,ext){
  const v=sc.vertex, [X,Y,Z]=[[1,0,0],[0,1,0],[0,0,1]].map(p=>orbit(p,ang));
@@ -347,9 +364,9 @@ function render(moving){
  const {w,h,left,top,narrow}=dim;
  const ext=index===2?effect:0,glow=index===1?effect:index===7?+led:index===4?sat(4-progress*6,0,1):0;
  const k=index,value=k===3?dialValue:k===6?spinValue:effect*effect*(3-2*effect);
- const stamp=[progress,value,...(k===7?parts.map(i=>openParts[i]):[])].join('/');
+ const stamp=[progress,value,k===3&&progress>.25?gearClock:0,k===1?cordKick:0,...(k===7?parts.map(i=>openParts[i]):[])].join('/');
  if(scene.poseStamp!==stamp){
-  restorePose(scene);pose(scene,k,value);inspectPose(scene,k,progress,k===7&&parts.some(i=>openParts[i])?openParts:null);
+  restorePose(scene);pose(scene,k,value);inspectPose(scene,k,progress,k===7&&parts.some(i=>openParts[i])?openParts:null,gearClock,cordKick);
   scene.poseStamp=stamp
  }
  const B=bounds(scene,angle,ext),W=B.right-B.left,H=B.top-B.base;

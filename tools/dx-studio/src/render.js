@@ -122,8 +122,8 @@ function gpu(canvas){
   gl.uniform4f(uni.viewport,2*u.px/u.w,2*u.px/u.h,2*u.x/u.w-1,1-2*u.y/u.h);
   gl.uniform3fv(uni.body,u.body);gl.uniform3fv(uni.tone,u.tone);
   gl.uniform1f(uni.glow,u.glow);gl.uniform1f(uni.extend,u.ext);gl.enable(gl.BLEND);
-  if(ok&&u.k!==7){
-   gl.uniform1f(uni.pass,2);gl.uniform1f(uni.strength,[.62,.55,.60,.66,.62,.50,.62][u.k]);
+  if(ok){
+   gl.uniform1f(uni.pass,2);gl.uniform1f(uni.strength,[.62,.55,.60,.66,.62,.50,.62,.36][u.k]);
    gl.depthMask(false);attach(plane,plane);gl.drawArrays(gl.TRIANGLES,0,6);
    gl.depthMask(true);attach(vertices,rest);gl.uniform1f(uni.pass,0)
   }

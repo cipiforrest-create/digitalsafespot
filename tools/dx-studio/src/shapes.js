@@ -199,7 +199,7 @@ function makeScene(which,letter="X"){
   part();
   ring([0,-1.512,0],[0,1,0],.772,.006,BRASS,96);
   // Pull cord and bob.
-  part('diffuser');
+  part('cord');
   cyl([.827,.163,.18],[.827,-.57,.18],.01,BRASS,.004,12);
   lathe([[0,-.70],[.04,-.694],[.055,-.666],[.053,-.60],[.039,-.566],[0,-.56]],BRASS,(t,r,h)=>[.827+C(t)*r,h,.18+S(t)*r],32);
   for(let i=0;i<31;i++){

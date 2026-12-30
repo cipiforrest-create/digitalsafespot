@@ -358,3 +358,19 @@ li svg{margin-top:2px;width:25px;height:21px;color:#b9cde8}
 .toStudio{display:inline-flex;margin:0 0 4px;color:#c9d9f3}
 @media(max-width:860px){#app[data-page] #stage:before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(0deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(0deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}}
 @media(min-width:861px){#stage #ambient{clip-path:inset(6% 0)}#stage:after{inset:0 -9% 0 -30%}#app.expanded #stage #ambient{clip-path:none}}
+
+/* UI micro-motion & tactile polish */
+#colors button{transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease}
+#colors button:after{transition:border-color .22s ease,box-shadow .26s ease,transform .24s cubic-bezier(.22,1,.36,1)}
+#reveal{transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,filter .22s ease}
+#transport{transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+#units button{transition:background .22s ease,color .22s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+#flare{transition:opacity .48s cubic-bezier(.22,1,.36,1)}
+#app.lit #flare{background:radial-gradient(ellipse,#f8c27acc,rgba(247,178,96,.24) 38%,transparent 66%)}
+@media(hover:hover){
+ #colors button:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 6px 14px #0006,0 0 0 1px #fff6}
+ #colors button:hover:after{border-color:#d0e0fa66}
+ #reveal:hover{transform:translateY(-1px);box-shadow:0 6px 24px #080b11aa,0 0 18px #b7d2ff40;filter:brightness(1.06)}
+ #units button:hover:not([aria-pressed=true]){background:#1c2533;color:#f3f7ff}
+}
+@media(prefers-reduced-motion:reduce){#colors button,#colors button:after,#reveal,#transport,#units button,#flare{transition:none!important}}

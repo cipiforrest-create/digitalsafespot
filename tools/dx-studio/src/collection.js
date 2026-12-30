@@ -21,6 +21,10 @@ function collection(which,{part,grid,lathe,cyl,box,ring,badge,axis,marks,setGrou
   const normal=cross(sub(q,p),sub(s,p));
   grid(1,1,m,(u,v)=>({p:v?(u?r:s):(u?q:p),normal,ao}));
  }
+ // Quad with explicit corner normals for smooth longitudinal sweeps with crisp cross-section creases.
+ function smoothFacet(p,q,r,s,np,nq,nr,ns,m,ao=1){
+  grid(1,1,m,(u,v)=>({p:v?(u?r:s):(u?q:p),normal:v?(u?nr:ns):(u?nq:np),ao}));
+ }
  function stamp(poly,z,h,m,rot=0,side=m){
   const lo=poly.map(([x,y])=>rz([x,y,z],rot)),hi=lo.map(p=>sum(p,[0,0,h]));
   for(let j=0;j<poly.length;j++){
@@ -108,7 +112,10 @@ function collection(which,{part,grid,lathe,cyl,box,ring,badge,axis,marks,setGrou
   cyl([1.146,0,.632],[1.166,0,.632],.064,DIAL,.012,28);
   part('movement');
   disk(0,0,.704,.722,.78,STEEL,60);
-  for(const [x,y,r] of [[-.24,.18,.32],[.31,.13,.23],[.07,-.314,.278]]){
+  const gears=[[-.24,.18,.32],[.31,.13,.23],[.07,-.314,.278]];
+  for(let gi=0;gi<gears.length;gi++){
+   const [x,y,r]=gears[gi];
+   part('gear',gi);
    disk(x,y,.719,.743,r,BRASS,48);
    disk(x,y,.743,.745,r*.78,GLAZE,44);
    disk(x,y,.745,.75,.05,STEEL,18);
@@ -338,17 +345,20 @@ function collection(which,{part,grid,lathe,cyl,box,ring,badge,axis,marks,setGrou
   // Swept Y spokes, each with a raised central ridge, machined shoulders and dark sides.
   const spoke=(angle,branch)=>{
    const split=branch!==0;
-   const center=(u)=>split?branch*(.073+.302*u+.019*S(u*PI)):.013*u;
-   const height=(u)=>split?.718+.643*u:.31+.457*u;
-   const front=(u)=>split?.414+.098*u-.037*u*u:.297+.117*u;
-   const width=(u)=>split?.096-.025*u+.037*u**5:.161-.009*u+.019*C(u*TAU);
+   const center=(u)=>split?branch*(.070+.305*u+.021*S(u*PI)):.008*u;
+   const height=(u)=>split?.716+.645*u:.31+.457*u;
+   const front=(u)=>split?.413+.096*u-.034*u*u:.297+.117*u-.012*u*(1-u);
+   const width=(u)=>split?.098-.022*u+.034*u**4:.162-.010*u+.014*C(u*PI);
    function section(u,i){
     const W=width(u),x=center(u),y=height(u),z=front(u),profile=[[-1,-.16],[-1,-.032],[-.81,-.008],[-.32,.015],[.63,0],[1,-.032],[1,-.165],[-1,-.16]];
     return rz([x+W*profile[i][0],y,z+profile[i][1]],angle)
    }
-   for(let n=0;n<9;n++)for(let j=0;j<7;j++){
-    const p=section(n/9,j),q=section((n+1)/9,j),r=section((n+1)/9,j+1),s=section(n/9,j+1);
-    facet(p,q,r,s,j===1||j===4?FRAME:j===0||j>4?TRIM:METAL,j===0||j>4?.8:1)
+   const segs=9,pts=Array.from({length:segs+1},(_,n)=>Array.from({length:8},(_,i)=>section(n/segs,i)));
+   for(let j=0;j<7;j++){
+    const mat=j===1||j===4?FRAME:j===0||j>4?TRIM:METAL,ao=j===0||j>4?.8:1;
+    const segN=Array.from({length:segs},(_,n)=>norm(cross(sub(pts[n+1][j],pts[n][j]),sub(pts[n][j+1],pts[n][j]))));
+    const ringN=Array.from({length:segs+1},(_,n)=>n===0?segN[0]:n===segs?segN[segs-1]:norm(sum(segN[n-1],segN[n])));
+    for(let n=0;n<segs;n++)smoothFacet(pts[n][j],pts[n+1][j],pts[n+1][j+1],pts[n][j+1],ringN[n],ringN[n+1],ringN[n+1],ringN[n],mat,ao);
    }
    for(const t of [0,1])for(let j=1;j<=5;j++)facet(section(t,0),section(t,j),section(t,j+1),section(t,j+1),METAL);
   };
@@ -358,7 +368,7 @@ function collection(which,{part,grid,lathe,cyl,box,ring,badge,axis,marks,setGrou
    for(let b of [0,1,-1])spoke(a,b);
    let t=a+TAU/10,x=.333*S(t),y=.333*C(t);
    disk(x,y,.286,.33,.082,SEAM,24);
-   part('bolts');
+   part('bolts',i);
    disk(x,y,.338-.014,.371,.056,STEEL,6,.007);
    disk(x,y,.369,.372,.025,GRIP,6);
   }
@@ -550,7 +560,8 @@ function collection(which,{part,grid,lathe,cyl,box,ring,badge,axis,marks,setGrou
 }
 // Articulate meshes from stable object-space coordinates, shared by both renderers.
 function capTravel(t){
- const lift=sat(t/.29,0,1),x=sat((t-.21)/.46,0,1),down=sat((t-.635)/.365,0,1);
+ const sm=(a,b)=>{const u=sat((t-a)/(b-a),0,1);return u*u*u*(u*(u*6-15)+10)};
+ const lift=sm(0,.34),x=sm(.16,.76),down=sm(.52,1);
  return [x*1.77,lift*.532-down*2.981,0]
 }
 function pose(sc,k,amount){

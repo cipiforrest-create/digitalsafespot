@@ -37,10 +37,11 @@ function seekTour(value,direct=false){
 function advanceTour(dt,modal){
  if(modal)return false;
  if(drive){
-  desired=progress=sat(progress+dt*drive/(drive>0?7.8:5.2),0,1);
+  const env=.55+.9*Math.sin(PI*sat(progress,.04,.96));
+  desired=progress=sat(progress+dt*drive*env/(drive>0?5.4:3.6),0,1);
   if(progress===0||progress===1)drive=0
  }else if(desired!==progress){
-  progress+=sat(desired-progress,-dt*.68,dt*.68);
+  progress+=sat(desired-progress,-dt*.92,dt*.92);
   if(Math.abs(desired-progress)<.00001)progress=desired
  }else return false;
  showTour();return drive!==0||desired!==progress

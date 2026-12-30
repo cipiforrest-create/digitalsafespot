@@ -128,14 +128,15 @@ vec3 surround(vec3 r,float rough,float seen){
  float cam=kind>6.5?1.:-1.;
  float key=panel(r,vec3(.80*cam,.62,.72),vec3(0.,1.,0.),vec2(.30,.72),s);
  float top=panel(r,vec3(.12,1.,.34),vec3(1.,.1,0.),vec2(.34,.95),s);
- float edge=panel(r,vec3(-.96*cam,.30,-.18),vec3(0.,1.,0.),vec2(.17,1.35),s*.8);
- float kick=panel(r,vec3(.98*cam,.10,-.62),vec3(0.,1.,.07),vec2(.10,1.05),s*.7);
- float card=panel(r,vec3(-.52*cam,.02,.93),vec3(.1,.96,0.),vec2(.30,1.25),s);
- float k=mix(1.,.62,room);
- c+=keyTint*(5.2*key*mix(1.,seen,.6)+2.9*top)*k;
- c+=mix(vec3(.74,.88,1.),vec3(1.,.83,.64),room)*(3.1*edge+3.6*kick)*k;
- c*=1.-.62*card*(1.-.5*rough);
- if(facingCard>0.)c+=keyTint*facingCard*(.55+.45*smoothstep(-.35,.45,r.y-r.x*.6))*smoothstep(.72,.97,r.z);
+ float edge=panel(r,vec3(-.96*cam,.32,-.16),vec3(0.,1.,0.),vec2(.19,1.42),s*.78);
+ float kick=panel(r,vec3(.98*cam,.14,-.60),vec3(0.,1.,.07),vec2(.12,1.10),s*.68);
+ float strip=panel(r,vec3(-.42*cam,.78,.56),vec3(0.,1.,0.),vec2(.09,1.25),s*.65);
+ float card=panel(r,vec3(-.52*cam,.02,.93),vec3(.1,.96,0.),vec2(.28,1.22),s);
+ float k=mix(1.,.64,room);
+ c+=keyTint*(5.5*key*mix(1.,seen,.6)+3.1*top+1.35*strip)*k;
+ c+=mix(vec3(.72,.88,1.04),vec3(1.,.84,.66),room)*(3.5*edge+3.9*kick)*k;
+ c*=1.-.60*card*(1.-.5*rough);
+ if(facingCard>0.)c+=keyTint*facingCard*(.58+.42*smoothstep(-.35,.45,r.y-r.x*.6))*smoothstep(.70,.97,r.z);
  return c;
 }
 float height(vec2 st,vec3 pick){return dot(texture2D(detail,st).rgb,pick);}
@@ -186,44 +187,57 @@ void main(){
  float metal=0.,rough=.5,f0=.04,sheen=0.,coat=0.,coatRough=.05,open=ao,comb=0.,wrap=0.;
  vec2 q=position.xy;float rad=length(q);
  if(m<.5){                                         // anodised or painted alloy
-  metal=1.;rough=.40;base=base*.80+.02;
-  if(kind>5.5){base=base*1.25+.05;rough=.36;coat=.6;}
-  else rough+=.05*(height(vec2(tex.x*3.,tex.y*1.4),vec3(0.,0.,1.))-.5);
+  metal=1.;rough=.34;base=base*.82+.02;
+  if(kind>5.5){base=base*1.28+.05;rough=.30;coat=.72;coatRough=.07;}
+  else{
+   rough+=.04*(height(vec2(tex.x*3.4,tex.y*1.6),vec3(0.,0.,1.))-.5);
+   if(kind<.5){
+    vec2 cupD=position.yz-vec2(-.80,0.);
+    float cupR=length(cupD);
+    if(abs(localN.x)>.35&&cupR>.03){
+     comb=.26;cross0=spin(vec3(0.,-cupD.y/cupR,cupD.x/cupR));
+     base*=.90+.10*rand(vec2(floor(cupR*360.),5.));
+    }
+   }
+  }
  }else if(m<1.5||abs(m-4.)<.45){                    // knitted textile and welt
-  base=second*(m>3.5?.42:.92);rough=.95;sheen=.55;wrap=.18;
+  base=second*(m>3.5?.42:.94);rough=.94;sheen=.62;wrap=.2;
   vec2 st=kind>1.5?position.xy*1.9:tex*vec2(3.1,2.7);
   if(kind>1.5)base=base*1.6+.028;
   float h=height(st,vec3(0.,1.,0.));
-  N=bump(N,st,vec3(0.,1.,0.),.0075);base*=.62+.56*h;
+  N=bump(N,st,vec3(0.,1.,0.),.0068);base*=.68+.48*h;
  }else if(m<2.5){                                  // polished steel
-  base=mix(vec3(.80,.79,.77),lin(body),.14);metal=1.;rough=.11;
+  base=mix(vec3(.82,.81,.79),lin(body),.14);metal=1.;rough=kind>1.5&&kind<2.5?.085:.11;
  }else if(m<3.5){base=vec3(.011);rough=.55;}       // shadow gaps and rubber
  else if(m<5.5){                                   // brass and gold plate
-  base=vec3(.95,.64,.31);metal=1.;rough=kind>6.5?.27:.13;
-  if(kind>2.5&&kind<4.5&&position.z>.6)facingCard=.82;
- }else if(m<6.5){rough=.42;coat=1.;coatRough=.035;} // deep gloss enamel
- else if(m<7.5){                                   // opal diffuser
-  base=vec3(.80,.77,.70);rough=.38;wrap=.4;
-  emit=vec3(2.5,1.62,.76)*glow*(.55+.45*max(dot(N,V),0.));
+  base=vec3(.96,.65,.32);metal=1.;rough=kind>6.5?.25:kind>2.5&&kind<3.5?.10:.13;
+  if(kind>2.5&&kind<4.5&&position.z>.6)facingCard=kind<3.5?1.05:.88;
+ }else if(m<6.5){                                  // deep gloss enamel
+  rough=.36;coat=1.;
+  coatRough=kind>.5&&kind<1.5?max(.042,min(.24,length(fwidth(N))*.12)):.035;
+ }else if(m<7.5){                                  // opal diffuser
+  base=vec3(.82,.79,.72);rough=.38;wrap=.42;
+  float core=max(dot(N,V),0.);
+  emit=mix(vec3(2.8,1.55,.58),vec3(2.65,2.05,1.25),core)*glow*(.58+.42*core);
  }else if(m<9.5){                                  // moulded polymer
   base=vec3(.021,.0215,.023);rough=.56;
   if(kind>1.5&&kind<2.5&&abs(position.z)<.46&&abs(position.x)<.99&&abs(position.y)<1.24){base=vec3(.062,.064,.068);rough=.8;sheen=.5;}
   N=bump(N,position.xy*3.4+position.zz*2.7,vec3(1.,0.,0.),.0016);
- }else if(m<10.5){base*=.16;metal=.8;rough=.34;}
+ }else if(m<10.5){base*=kind<.5?.08:.16;metal=kind<.5?.88:.8;rough=kind<.5?.26:.34;}
  else if(m<11.5){base=mix(base,vec3(.12),.35)*.9;metal=1.;rough=.31;}
  else if(m<12.5){                                  // luggage shell: textured polycarbonate
-  rough=.40;metal=.32;coat=.35;coatRough=.20;base=base*1.08;
-  N=bump(N,position.xy*3.1,vec3(1.,0.,0.),.0007);
+  rough=.33;metal=.44;coat=.48;coatRough=.14;base=base*1.12;
+  N=bump(N,position.xy*3.2,vec3(1.,0.,0.),.0006);
  }else if(m<13.5){                                 // sunburst dial
   vec2 c=q;float r=rad;
   bool small=q.y<-.228&&length(q+vec2(0.,.435))<.198;
   if(small){c.y+=.435;r=length(c);}
   vec2 t=c/max(r,.001);
   float a=atan(t.y,t.x),line=rand(vec2(floor(a*(small?150.:620.)),3.));
-  metal=1.;rough=.34;coat=.4;coatRough=.06;
-  base=pow(base,vec3(.93))*(1.55+.5*(line-.5));
-  if(small){float g=.5+.5*cos(r*330.);comb=0.;base*=.62+.34*g;rough=.4;}
-  else{comb=.95;rough=.28;cross0=spin(vec3(-t.y,t.x,0.));}
+  metal=1.;rough=.32;coat=.46;coatRough=.045;
+  base=pow(base,vec3(.92))*(1.58+.52*(line-.5));
+  if(small){float g=.5+.5*cos(r*330.);comb=0.;base*=.62+.34*g;rough=.38;}
+  else{comb=1.12;rough=.25;cross0=spin(vec3(-t.y,t.x,0.));}
   open*=1.-.55*smoothstep(.70,.862,rad);
  }else if(m<14.5){                                 // full-grain leather
   base=second;rough=.47;f0=.045;
@@ -232,15 +246,15 @@ void main(){
    vec2 st=vec2(position.x*1.06,tex.x*8.45);
    float h=height(st*1.2,vec3(1.,0.,0.));
    vec3 hide=swatch(vec2(0.),vec2(position.x*.9+.45,tex.x*7.6+.2));
-   base=mix(second*1.18*(.55+hide.r*9.),vec3(.40,.215,.115)*(.86+hide.r*2.6),inside);
-   base*=.52+.66*h;
-   N=bump(N,st*1.2,vec3(1.,0.,0.),mix(.0135,.0035,inside));
-   rough=mix(.50-.10*h,.72,inside);coat=mix(.16,0.,inside);coatRough=.36;
-   base*=1.-.42*smoothstep(.405,.462,abs(position.x));
+   base=mix(second*1.18*(.58+hide.r*8.5),vec3(.40,.215,.115)*(.86+hide.r*2.6),inside);
+   base*=.64+.50*h;
+   N=bump(N,st*1.2,vec3(1.,0.,0.),mix(.0085,.003,inside));
+   rough=mix(.48-.09*h,.72,inside);coat=mix(.18,0.,inside);coatRough=.34;
+   base*=1.-.34*smoothstep(.41,.465,abs(position.x));
   }
  }else if(m<15.5){                                 // porcelain, enamel, paper
   base=vec3(.80,.745,.645);rough=.30;coat=kind>6.5?.8:0.;coatRough=.12;wrap=.1;
-  if(kind>3.5&&kind<4.5){base=vec3(.83,.765,.655);rough=.58;N=bump(N,position.xy*2.3,vec3(0.,0.,1.),.0009);}
+  if(kind>3.5&&kind<4.5){base=vec3(.86,.80,.70);rough=.56;N=bump(N,position.xy*2.3,vec3(0.,0.,1.),.00055);}
  }else if(m<16.5){                                 // oiled walnut
   vec3 w=position;float id=0.;vec2 st;
   if(kind>6.5){
@@ -250,49 +264,50 @@ void main(){
   }else st=vec2(w.y*1.9+w.z*.7+.4,w.x*.42+w.z*.3+.2);
   vec3 wood=swatch(vec2(0.,1.),st);
   float g=lum(wood);
-  base=mix(vec3(.215,.112,.055),mix(vec3(g),wood,.60)*(kind>6.5?vec3(1.62,1.68,1.72):vec3(1.55,1.62,1.75))*(.92+.10*sin(id*2.7)),mapped);
+  base=mix(vec3(.215,.112,.055),mix(vec3(g),wood,kind>6.5?.48:.60)*(kind>6.5?vec3(1.56,1.60,1.64):vec3(1.55,1.62,1.75))*(.94+.08*sin(id*2.7)),mapped);
   if(kind<6.)base*=1.12;
-  rough=.50-.55*g;f0=.042;coat=.12;coatRough=.32;
+  rough=.48-.52*g;f0=.044;coat=.18;coatRough=.26;
  }else if(m<17.5){                                 // honed marble
   vec2 st=vec2(position.x*.40+.33,position.y*.52+position.z*.45+.31);
   vec3 slab=swatch(vec2(1.),st);
   base=mix(vec3(.72,.70,.66),slab*vec3(1.02,1.,.965),mapped);rough=.24;coat=.35;coatRough=.08;
  }else if(m<18.5){                                 // linen upholstery
-  base*=1.04;rough=.94;sheen=.34;wrap=.22;
+  base*=1.04;rough=.94;sheen=.44;wrap=.24;
   vec3 a=abs(localN);
   vec2 st=(a.x>a.y&&a.x>a.z?position.zy:a.y>a.z?position.xz:position.xy)*2.35;
   float h=height(st,vec3(0.,1.,0.)),slub=height(st*vec2(.12,.5)+.2,vec3(0.,0.,1.));
-  N=bump(N,st,vec3(0.,1.,0.),.0058);
-  base*=(.68+.44*h)*(.90+.20*slub);
+  N=bump(N,st,vec3(0.,1.,0.),.0042);
+  base*=(.76+.34*h)*(.92+.16*slub);
   base=mix(base,base*vec3(1.07,.99,.88),smoothstep(.45,.8,slub));
  }else if(m<19.5){                                 // satin framework
   base=second*.9;metal=1.;rough=.27;
   if(kind>3.5&&kind<4.5){base=vec3(.016,.013,.011);metal=0.;rough=.33;coat=.7;coatRough=.10;}
-  if(kind>5.5){base=mix(base,vec3(.62),.35);rough=.17;}
- }else if(m<20.5){base=vec3(.56,.012,.007);rough=.4;coat=1.;coatRough=.05;}
+  if(kind>5.5){base=mix(base,vec3(.76),.42);rough=.12;}
+ }else if(m<20.5){base=vec3(.62,.015,.009);rough=.28;coat=1.;coatRough=.035;}
  else if(m<22.5){rough=.03;}
  else if(m<23.5){base=vec3(.0095,.010,.0115);rough=.10;coat=.5;coatRough=.04;} // black glass
  else if(m<24.5){                                  // matt lacquer fronts
-  rough=.46;f0=.045;base*=.97;
+  rough=.40;f0=.045;base*=.97;coat=.14;coatRough=.28;
  }else if(m<25.5){                                 // boucle
-  base=second*1.05;rough=.96;sheen=.7;wrap=.25;
+  base=second*1.05;rough=.96;sheen=.88;wrap=.26;
   vec2 st=position.xy*1.25+position.z*.31;
   float h=height(st,vec3(0.,0.,1.));
-  N=bump(N,st,vec3(0.,0.,1.),.022);base*=.42+.92*h;
+  N=bump(N,st,vec3(0.,0.,1.),.010);base*=.68+.44*h;
  }else if(m<26.5){base=vec3(.52,.235,.095);rough=.74;sheen=.4;wrap=.2;}
  else if(m<27.5){                                  // brushed steel
   base=vec3(.60,.605,.615);metal=1.;rough=.27;
   if(kind>2.5&&kind<3.5&&position.z<.6){base=vec3(.90,.60,.30);rough=.24;}
   if(kind<6.5&&abs(localN.z)>.7&&kind>2.5){
-   vec2 t=q/max(rad,.001);comb=.40;cross0=spin(vec3(t,0.));
+   vec2 t=q/max(rad,.001);comb=kind>5.5?.55:.40;cross0=spin(vec3(t,0.));
    base*=.86+.14*rand(vec2(floor(rad*520.),7.));
   }else if(kind>6.5){comb=.22;cross0=vec3(0.,1.,0.);}
  }else{                                            // sapphire crystal
-  float nv=max(dot(N,V),0.),F=.055+.945*pow(1.-nv,5.);
-  vec3 c=surround(reflect(-V,N),.02,1.)*F;
-  float a=clamp(.018+F*.55,0.,.85);
-  c+=vec3(.35,.42,.50)*.018;
-  gl_FragColor=vec4(film(c*1.05)*.94,a);return;
+  float nv=max(dot(N,V),0.),F=.048+.952*pow(1.-nv,4.8);
+  vec3 ar=mix(vec3(1.),vec3(.58,.76,1.08),pow(1.-nv,2.2));
+  vec3 c=surround(reflect(-V,N),.015,1.)*F*ar;
+  float a=clamp(.012+F*.48,0.,.78);
+  c+=vec3(.24,.34,.48)*.012;
+  gl_FragColor=vec4(film(c*1.04)*.96,a);return;
  }
  if(kind>5.5&&kind<6.5){if(m>10.5&&m<11.5){base*=.8;rough=.42;}open=mix(open,1.,.28);}
  if(kind<.5&&m>5.5&&m<19.)rough=max(rough,.2);
@@ -331,14 +346,17 @@ void main(){
   float F=(.04+.96*pow(1.-clamp(dot(G,V),0.,1.),5.))*coat;
   color=color*(1.-F)+surround(reflect(-V,m>13.5&&m<14.5?N:G),coatRough,seen)*F*mix(shut,1.,.2);
  }
+ vec3 rimTint=mix(vec3(.68,.84,1.),vec3(1.,.86,.68),max(room,step(.5,kind)*(1.-step(1.5,kind))+step(3.5,kind)*(1.-step(4.5,kind))));
+ float rimLift=pow(bent,3.2)*(.18+.32*metal)*(1.-.35*room)*hollow;
+ color+=rimTint*rimLift*(.35+.65*max(N.y*.5+.5,0.));
  color+=emit;
  if(kind>.5&&kind<1.5&&m<6.75||kind>.5&&kind<1.5&&m>7.5){
   // Bulb and opal disc light the foot, the stem and the tabletop side of the pull cord.
   vec3 P=position,d=vec3(0.,.12,0.)-P;float r2=dot(d,d);
   vec3 Lo=normalize(spin(d));
-  float under=smoothstep(.24,.10,P.y);
-  float e=under*max(dot(N,Lo)*.72+.28,0.)/(.32+r2);
-  color+=glow*vec3(1.9,1.02,.40)*e*(base*(1.-metal)*1.1+F0*.55*metal+.02*coat)*mix(1.,hollow,.6);
+  float under=smoothstep(.34,-.04,P.y);
+  float e=under*max(dot(N,Lo)*.74+.26,0.)/(.28+r2*1.05);
+  color+=glow*vec3(2.05,1.15,.48)*e*(base*(1.-metal)*1.12+F0*.58*metal+.025*coat)*mix(1.,hollow,.6);
  }
  if(kind>3.5&&kind<4.5&&m>20.5&&m<22.5){
   // Refract into the flacon, cross the liquid and leave through the opposite wall.
@@ -349,7 +367,8 @@ void main(){
   float t=max(min(t3.x,min(t3.y,t3.z)),0.);
   vec3 e=o+d*t,en=t3.x<t3.z?vec3(-s.x,0.,0.):vec3(0.,0.,-s.z);
   if(t3.y<min(t3.x,t3.z))en=vec3(0.,-s.y,0.);
-  float flute=sin(44.*atan(e.z/.638,e.x))*.46;
+  float fluteFade=smoothstep(-1.42,-1.14,e.y)*smoothstep(.54,.36,e.y);
+  float flute=sin(44.*atan(e.z/.638,e.x))*.36*fluteFade;
   en=normalize(en+vec3(en.z*flute,0.,en.x*flute));
   vec3 out0=refract(d,en,1.47);
   vec3 seenBack=dot(out0,out0)<.01?behind(spin(reflect(d,en)))*.62:behind(spin(out0));
@@ -358,7 +377,7 @@ void main(){
   float lo=max(min(a,b),0.),hi=min(max(a,b),t),fill=max(hi-lo,0.);
   vec3 absorb=-log(clamp(lin(body)*vec3(1.35,1.18,1.1),vec3(.004),vec3(.93)));
   vec3 glass=seenBack*exp(-absorb*fill*1.05)*vec3(.97,.985,.975);
-  glass+=lin(body)*fill*(.018+.075*seen);
+  glass+=lin(body)*fill*(.028+.095*seen);
   // Dip tube on the central axis.
   float near=-dot(o.xz,d.xz)/max(dot(d.xz,d.xz),1e-4);
   vec3 c=o+d*clamp(near,0.,t);
@@ -368,9 +387,9 @@ void main(){
   if(e.z>.55&&abs(e.x)<.59&&abs(e.y+.405)<.5)glass=mix(glass,vec3(.24,.19,.13)*exp(-absorb*fill*.8),.86*glow);
   float line=exp(-abs(o.y-.385)*62.);
   float F=.045+.955*pow(1.-nv,5.);
-  float foot=1.-smoothstep(-1.45,-1.30,o.y);
-  glass=mix(glass,glass*.55+vec3(.42,.34,.25)*(.35+.65*pow(abs(n.x),2.)),foot*.55);
-  color=glass*(1.-F)*mix(1.,hollow,.35)+surround(R,.03,seen)*F*1.25+line*vec3(.42,.28,.13);
+  float foot=1.-smoothstep(-1.45,-1.28,o.y);
+  glass=mix(glass,glass*.70+vec3(.65,.54,.38)*(.30+.70*pow(abs(n.x),1.8)),foot*.46);
+  color=glass*(1.-F)*mix(1.,hollow,.35)+surround(R,.03,seen)*F*1.25+line*vec3(.56,.39,.20);
  }
  if(kind>6.5){
   vec3 P=position;
@@ -378,7 +397,7 @@ void main(){
   if(P.y<.325&&P.y>-.42&&P.z<.13){
    vec3 d=vec3(0.,.305-P.y,-.335-P.z);float r=length(d)+.05;
    float along=smoothstep(-1.12,-.98,P.x)*smoothstep(2.28,2.18,P.x);
-   color+=glow*along*vec3(1.30,.80,.40)*max(dot(N,normalize(d))*.86+.14,0.)/(r*3.3+r*r*4.)*(base*(1.-metal)+.35*F0)*mix(1.,hollow,.5);
+   color+=glow*along*vec3(1.52,.94,.46)*max(dot(N,normalize(d))*.86+.14,0.)/(r*2.8+r*r*3.6)*(base*(1.-metal)+.38*F0)*mix(1.,hollow,.5);
   }
   if(P.y>.325&&P.z<-.262&&P.x>-1.07)color+=(.30+.50*glow)*vec3(1.,.70,.42)*base*(1.-metal)*(.45+.55*max(N.z,0.))*smoothstep(.10,.62,open);
   if(P.y<-.39&&P.z<-.02&&P.x>-1.07||P.x<-1.66&&P.z<-.02&&P.y<.63)color+=vec3(.34,.27,.20)*base*(1.-metal)*(.4+.6*max(N.z,0.))*smoothstep(.10,.60,open);
