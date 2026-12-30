@@ -54,7 +54,7 @@ for(const w of [320,360,393,430]){
  test(`X Core cards keep their text clear of the arrow at ${w}px`,async({page})=>{
   await page.setViewportSize({width:w,height:780});
   for(const path of ['/','/en/','/de/']){
-   await page.goto(path);
+   await page.goto(path);test.skip(await page.locator('.core-detail').count()===0,'X Core cards exist only in a DX_FLIGHT=0 build');
    const gaps=await page.locator('.core-detail').evaluateAll(cards=>cards.flatMap(card=>{
     const arrow=card.querySelector('.core-cta>[aria-hidden]')!.getBoundingClientRect();
     return [...card.querySelectorAll('h3,p')].map(text=>{const r=document.createRange();r.selectNodeContents(text);return arrow.left-r.getBoundingClientRect().right;});

@@ -4,6 +4,7 @@ const sse=(event:string,data:unknown)=>`event: ${event}\ndata: ${JSON.stringify(
 // Since 24c9b4fe the first screen is the #dx-home hero (#signal[data-x-stage]): the old full-bleed X stage with the
 // orb on the X crossing (.xs-camera, .xh-actions) was replaced by a heading, the X Signal scan, the actions, the
 // assistant's talk/text controls and the four goals, in that order.
+test.beforeEach(async({request})=>{const html=await (await request.get('/')).text();test.skip(html.includes('data-flight'),'the previous intro: build with DX_FLIGHT=0 to run these');});
 test('the X hero is the first screen, above the 3D story, with one h1 and the assistant under the scan',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  for(const [w,h] of [[1440,900],[1920,1080],[820,1180],[390,844]]){

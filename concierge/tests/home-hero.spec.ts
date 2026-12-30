@@ -27,7 +27,7 @@ const overlaps=(parts:Rect[],b:{x:number;y:number;width:number;height:number})=>
 
 test.beforeEach(async({page})=>{
  await page.goto('/');
- test.skip(await page.locator('#signal.hero-v2').count()===0,'build made with DX_HOME=0');
+ test.skip(await page.locator('#signal.hero-v2').count()===0,'the previous intro: build with DX_FLIGHT=0 to run these');
 });
 
 for(const [w,h] of [[1440,900],[1280,800],[1920,1080],[1200,760],[1024,768],[820,1180]]){

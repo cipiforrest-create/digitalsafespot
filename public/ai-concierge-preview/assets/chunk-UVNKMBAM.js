@@ -1,0 +1,1 @@
+function p(m){let o=4*Math.max(0,Math.min(1,m)),e=Math.min(3,Math.floor(o)),t=o-e,a=e+.21*t+.79*t*t*(3-2*t),h=Math.round(a),s=Math.abs(a-h),n=Math.min(1,Math.max(0,(s-.021)*12.6));return{idx:h,phase:a/4,hold:s<.05,alpha:1-n*n*(3-2*n)}}export{p as a};

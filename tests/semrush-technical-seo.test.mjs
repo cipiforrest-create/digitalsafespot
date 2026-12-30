@@ -79,7 +79,7 @@ test('homepage external CSS bundles exist and are referenced', () => {
     const html = readFileSync(file, 'utf8');
     assert.match(html, /href="\/assets\/dx-home\/home-base\.css\?v=[0-9a-f]{8}"/, `${file} missing home-base.css`);
     assert.match(html, /href="\/assets\/dx-home\/home-v2-bundle\.css\?v=[0-9a-f]{8}"/, `${file} missing home-v2-bundle.css`);
-    assert.match(html, /<style data-inline="\/css\/x-stage\.css">/, `${file} must keep x-stage.css inline`);
+    assert.match(html, /<style data-inline="\/assets\/dx-home\/flight\.css">/, `${file} must keep the first-screen style inline`);
   }
 });
 
