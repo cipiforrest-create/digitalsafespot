@@ -1,6 +1,44 @@
 import { test, expect } from '@playwright/test';
 
-test('every visitor is measured without being asked, and the footer switches it off for good', async ({ page }) => {
+const region = (page: import('@playwright/test').Page, value: 'ask' | 'open') => page.context().addCookies([{ name: 'dx_region', value, url: test.info().project.use.baseURL! }]);
+
+test('a visitor from the EU, or of unknown country, is asked first and measured only after agreeing', async ({ page }) => {
+  await page.route('**/metrics/**', route => route.fulfill({ body: '', contentType: 'text/javascript' }));
+  const capi: string[] = [];
+  await page.route('**/api/capi', route => { capi.push(route.request().postDataJSON().event_name); return route.fulfill({ json: { ok: true } }); });
+  await page.route('**/api/concierge/session', route => route.fulfill({ json: { leadConfigured: true } }));
+  await page.route('**/empty-test-page', route => route.fulfill({ body: '<title>empty</title>', contentType: 'text/html' }));
+  const views = () => page.evaluate(() => (window.dataLayer || []).filter(e => 'event' in e && e.event === 'page_view').length);
+  const granted = () => page.evaluate(() => (window.dataLayer || []).map(entry => entry as IArguments).filter(e => e[0] === 'consent' && e[1] === 'update').at(-1)?.[2]);
+  for (const known of [false, true]) for (const path of ['/kontakt.html', '/uslovi.html', '/']) {
+    // A new visitor: nothing saved from the round before.
+    await page.goto('/empty-test-page');
+    await page.evaluate(() => localStorage.clear());
+    await page.context().clearCookies();
+    if (known) await region(page, 'ask');
+    capi.length = 0;
+    await page.goto(path);
+    const bar = page.locator('.dx-consent, #dx-consent-bar');
+    await expect(bar, path).toHaveCount(1);
+    await page.waitForTimeout(400);
+    expect(await views(), path).toBe(0);
+    expect(await granted(), path).toBeUndefined();
+    expect(capi, path).toEqual([]);
+    expect(await page.evaluate(() => [localStorage.getItem('dx_vid'), localStorage.getItem('dx_attribution'), document.cookie.includes('_fbp')]), path).toEqual([null, null, false]);
+    await bar.locator('[data-consent="all"]').click();
+    await expect(bar).toHaveCount(0);
+    await expect.poll(views).toBe(1);
+    expect(await granted()).toMatchObject({ analytics_storage: 'granted', ad_storage: 'granted' });
+    await expect.poll(() => capi).toEqual(['page_view']);
+  }
+  // Agreed once: not asked again.
+  await page.goto('/uslovi.html');
+  await expect.poll(views).toBe(1);
+  await expect(page.locator('.dx-consent')).toHaveCount(0);
+});
+
+test('a visitor from elsewhere is measured without being asked, and the footer switches it off for good', async ({ page }) => {
+  await region(page, 'open');
   await page.route('**/metrics/**', route => route.fulfill({ body: '', contentType: 'text/javascript' }));
   const capi: string[] = [];
   await page.route('**/api/capi', route => { capi.push(route.request().postDataJSON().event_name); return route.fulfill({ json: { ok: true } }); });
@@ -53,9 +91,7 @@ test('one lead event follows confirmed delivery and contains no submitted contac
     return route.fulfill({ json: { status: result, message: 'QA ' + result } });
   });
   await page.goto('/kontakt.html');
-  await expect(page.locator('#dx-consent-bar')).toHaveCount(0);
-  await page.locator('#cookie-preferences').click();
-  await page.locator('#consent-dialog [data-consent="granted"]').click();
+  await page.locator('#dx-consent-bar [data-consent="analytics"]').click();
   await page.locator('[data-strategy]:visible').first().click();
   const form = page.locator('#lead-form');
   await form.locator('[name=name]').fill('Test Visitor');

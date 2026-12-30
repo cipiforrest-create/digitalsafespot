@@ -17,7 +17,3 @@ test('every published page has the digits, except full-screen scenes and redirec
  });
  assert.deepEqual(missing,[]);
 });
-test('no cookie bar is built any more',()=>{
- assert.doesNotMatch(readFileSync('concierge/client/main.ts','utf8'),/createElement[^;]*dx-consent-bar|'dx-consent-bar'/);
- assert.match(readFileSync('js/consent.js','utf8'),/detail: "not_chosen"/);
-});

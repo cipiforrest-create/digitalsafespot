@@ -32,6 +32,7 @@ import {
 import { enhanceStructuredDataHtml } from "./lib/structured-data-fixes.mjs";
 import { enhancePerformanceHtml } from "./lib/performance-html.mjs";
 import { isTagGatewayPath, proxyTagGateway } from "./lib/tag-gateway.mjs";
+import { withConsentRegion } from "./lib/consent-region.mjs";
 import {
   canonicalHostTarget,
   cleanShopQueryTarget,
@@ -326,6 +327,11 @@ export default async function middleware(request) {
   // Internal source request: continue to the deployment's original static/rewrite handler.
   if (requestUrl.searchParams.get(RAW_QUERY) === "1") return next();
 
+  // Every page tells the tracking head whether this visitor is asked for cookie consent first.
+  return withConsentRegion(await respond(request, requestUrl, pathname), request);
+}
+
+async function respond(request, requestUrl, pathname) {
   // Serve 410 Gone immediately for retired WordPress spam paths so they never bounce through trailing-slash 301s.
   if (isRetiredLegacyPath(pathname)) return retired410();
 

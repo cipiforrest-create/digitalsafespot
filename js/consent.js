@@ -1,7 +1,7 @@
 // Digital X: cookie settings (opened from the footer) + Google Consent Mode v2 update.
 // The tracking head sets defaults and restores saved choices before GTM loads.
-// Nobody is asked on arrival (the owner's choice): measurement is on until a visitor switches it off here.
-// Only an opt-in build (DX_STRICT_CONSENT=1) starts denied.
+// Visitors from the EU/EEA, the UK and Switzerland are asked on arrival and start denied. Everyone else is measured
+// until they switch it off here.
 (function () {
   var settings = document.querySelectorAll('.dx-cookie-settings');
   var KEY = "dx-consent";
@@ -39,10 +39,8 @@
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   // The head already restored valid choices. Let visitors reopen the controls.
   settings.forEach(function (button) { button.addEventListener('click', show); });
-  // Opt-in build, no choice: the tracker sends its page view now, without cookies, ad identifiers or campaign data, as after a refusal.
-  if (window.__dxStrictConsent && !["all", "analytics", "denied"].includes(stored)) {
-    window.dispatchEvent(new CustomEvent("dx:consent", { detail: "not_chosen" }));
-  }
+  // Asked on arrival only where consent comes first (lib/consent-region.mjs). The page view waits for the choice.
+  if (window.__dxStrictConsent && !["all", "analytics", "denied"].includes(stored)) show();
 
   function apply(state) {
     var ads = state === "all" ? "granted" : "denied";
