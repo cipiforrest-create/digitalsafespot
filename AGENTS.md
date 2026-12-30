@@ -74,10 +74,12 @@ This document defines the architecture, build pipeline, SEO/GEO/AEO invariants, 
 - **Content-Security-Policy (`vercel.json`):**
   - Preserve `wss://generativelanguage.googleapis.com` and required media origins (`concierge/tests/security.test.ts`), while keeping GTM (`googletagmanager.com`), GA4 (`*.google-analytics.com`, `*.analytics.google.com`), and Google Ads (`pagead2.googlesyndication.com`, `www.googleadservices.com`, `googleads.g.doubleclick.net`) allowed so analytics and ad conversions are never blocked in production.
 - **Consent Mode v2:**
+  - Nobody is asked for cookie consent on arrival (owner's decision). Without a choice, optional storage stays `denied` and only the consent-denied page view is sent; the footer's cookie settings let a visitor opt in or out.
   - Default consent state initializes to `denied` prior to GTM execution. Supporting states: essential-only (`denied`), analytics-only (`analytics` → grants `analytics_storage`), and full consent (`all` / `granted` → grants `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`).
 - **Heading Hierarchy & CWV:**
   - Maintain **exactly one `<h1>` per page** rendered above the fold before any `<h2>`, with zero skipped levels (`H1 → H2 → H3`).
   - Set `fetchpriority="high"` only on the single above-the-fold eager LCP image (`eager === true` in `concierge/visual-pages.mjs`).
+  - The falling 0/1 background runs on every page: `concierge/client/ambient.ts` on site-bundle pages, `znanje/assets/rain.js` added by `concierge/digit-rain.mjs` on the rest. It rests only behind 3D and film scenes; the `cinematic-*` client demos and the 3D product viewers keep their own look.
   - Gate continuous canvas/animation loops (`concierge/client/ambient.ts`) with `IntersectionObserver` and cache DOM geometry outside `requestAnimationFrame` / `pointermove` handlers.
 
 ---

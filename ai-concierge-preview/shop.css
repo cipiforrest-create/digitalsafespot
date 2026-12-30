@@ -71,7 +71,7 @@
 .sx-group .sx-display.is-picked{border-color:#fff;background:linear-gradient(155deg,#43474e,#101318 75%)}
 .sx-display h4{line-height:1.15}
 .sx-group .sx-display h4{font-size:clamp(24px,2vw,34px);margin:14px 0 18px}
-.sx-exhibition::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,#08090b 0%,rgba(8,9,11,.72) 18%,rgba(8,9,11,.82) 80%,#08090b 100%),url(/ai-concierge-preview/media/shop-silver/lake.webp) center top/100% auto repeat-y;opacity:.9}
+.sx-exhibition::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,#08090b 0%,rgba(8,9,11,.72) 18%,rgba(8,9,11,.82) 80%,#08090b 100%),url(/ai-concierge-preview/media/shop-silver/lake.webp) center top/100% auto repeat-y;opacity:.5}
 .sx-group{margin-top:46px}
 .sx-group h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;margin:0 0 16px}
 .sx-group h3 a{color:#e6e8ec;text-decoration:none}

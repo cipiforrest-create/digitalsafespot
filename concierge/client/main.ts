@@ -194,21 +194,11 @@ function mountConsentControls(){
   if(!allowAll){allowAll=text('button','','button primary');allowAll.type='button';allowAll.dataset.consent='all';actions.append(allowAll);}
   allowAll.textContent=ui('Dozvoli sve','Allow all','Alle erlauben');allowAll.hidden=false;
  }
- // The cookie bar only exists in strict-consent mode; by default every visitor is measured (lib/tracking-head.mjs).
- if(window.__dxStrictConsent&&!getConsent()&&!location.pathname.startsWith('/ai-concierge-preview')&&!document.getElementById('dx-consent-bar')){
-  const bar=text('aside','','dx-consent-bar');bar.id='dx-consent-bar';bar.setAttribute('data-nosnippet','');
-  bar.setAttribute('aria-label',ui('Postavke kolačića','Cookie preferences','Cookie-Einstellungen'));
-  const copy=text('p',ui('Koristimo nužne kolačiće za rad stranice te opcionalnu analitiku i mjerenje kampanja uz vašu saglasnost.','We use essential cookies for site operation and optional analytics and campaign measurement with your consent.','Wir verwenden notwendige Cookies für den Betrieb sowie optionale Analyse- und Kampagnenmessung mit Ihrer Einwilligung.'));
-  const btns=text('div','','dx-consent-bar-actions');
-  const deny=text('button',ui('Samo nužni','Essential only','Nur notwendige'));deny.type='button';deny.dataset.consent='denied';
-  const analytics=text('button',ui('Analitika','Analytics','Analyse'));analytics.type='button';analytics.dataset.consent='analytics';
-  const all=text('button',ui('Dozvoli sve','Allow all','Alle erlauben'),'dx-consent-primary');all.type='button';all.dataset.consent='all';
-  btns.append(deny,analytics,all);bar.append(copy,btns);
-  (document.querySelector('.concierge-chrome')||document.body).append(bar);
- }
+ // Nobody is asked on arrival (the owner's choice); the footer button opens the settings. Without a choice the tracker
+ // sends its page view now, without cookies, ad identifiers or campaign data, exactly as after a refusal.
+ if(window.__dxStrictConsent&&!getConsent())window.dispatchEvent(new CustomEvent('dx:consent',{detail:'not_chosen'}));
  document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b=>b.onclick=()=>{
   const raw=b.dataset.consent;const choice:ConsentChoice=raw==='all'?'all':raw==='granted'||raw==='analytics'?'analytics':'denied';
-  document.getElementById('dx-consent-bar')?.remove();
   const dlg=document.querySelector<HTMLDialogElement>('#consent-dialog');if(dlg?.open)dlg.close();
   applyConsent(choice);
  });

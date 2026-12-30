@@ -1,6 +1,6 @@
-// Digital X — cookie consent banner + Google Consent Mode v2 update.
+// Digital X: cookie settings (opened from the footer) + Google Consent Mode v2 update.
 // The tracking head sets defaults and restores saved choices before GTM loads.
-// This file only renders the first-visit choice and updates consent on click.
+// Nobody is asked on arrival (the owner's choice): optional storage stays denied until a visitor opens the settings.
 (function () {
   var settings = document.querySelectorAll('.dx-cookie-settings');
   if (!window.__dxStrictConsent && !settings.length) return;
@@ -39,7 +39,10 @@
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   // The head already restored valid choices. Let visitors reopen the controls.
   settings.forEach(function (button) { button.addEventListener('click', show); });
-  if (window.__dxStrictConsent && !["all", "analytics", "denied"].includes(stored)) show();
+  // No choice: the tracker sends its page view now, without cookies, ad identifiers or campaign data, as after a refusal.
+  if (window.__dxStrictConsent && !["all", "analytics", "denied"].includes(stored)) {
+    window.dispatchEvent(new CustomEvent("dx:consent", { detail: "not_chosen" }));
+  }
 
   function apply(state) {
     var ads = state === "all" ? "granted" : "denied";
