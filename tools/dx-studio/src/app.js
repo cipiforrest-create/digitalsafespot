@@ -16,15 +16,11 @@ const products=[
  {id:'parfem',name:'Olea 05',label:'Parfemska bočica',angle:[-.356,.107,0],action:['Skini čep','Vrati čep'],config:'Bočica',
   color:[['Jantar','#d88b36','#2e2421','#f5bd67','#9d4e18'],['Ruža','#d18089','#f2d6ce','#f3bdbb','#aa4355'],['Smaragd','#187e6d','#14382d','#56ada2','#094539']],
   detail:[['Rebrasti čep','Skinite čep da pregledate raspršivač. Svaka bočica ima drugačiju kombinaciju boje čepa i stakla.'],['Reljef bočice','Okrenite bočicu da pratite odsjaj duž rebara. Na prednjoj pločici možete prikazati inicijal brenda.']]},
- {id:'sofa',name:'Meko 06',label:'Modularna sofa',angle:[-.32,.132,0],action:['Produži sjedište','Skrati sjedište'],config:'Presvlaka',
-  color:[['Lan','#e6d4bb','#ad693d','#f5e9d4','#b99c76'],['Maslina','#728067','#e4c9a7','#a8b499','#46543d'],['Cigla','#b55d43','#f4d8b7','#e59775','#883f2d']],
-  detail:[['Presvlake i jastuci','Promijenite nijansu presvlake i pogledajte kako se slaže s ukrasnim jastucima.'],['Ležaljka','Produžite lijevo sjedište i pogledajte koliko prostora zauzima ugaona varijanta.']]},
+ {id:'sofa',name:'Meko 06',label:'Modularna sofa',color:[['Lan','#e6d4bb','#ad693d','#f5e9d4','#b99c76']]},
  {id:'felga',name:'Rota 07',label:'Aluminijska felga',angle:[-.278,.114,0],action:['Zavrti felgu','Zaustavi felgu'],config:'Obrada',
   color:[['Grafit','#595e68','#ced1d4','#a7aab4','#373940'],['Bronza','#ab7442','#ecc085','#dbae78','#673919'],['Crna','#292931','#777b83','#53565a','#0a0a0f']],
   detail:[['Dvostruki krakovi','Pogledajte polirane rubove na pet pari krakova. Zatim isprobajte kako se različite obrade vide u pokretu.'],['Kočiona čeljust','Čeljust ostaje na mjestu dok se felga i disk okreću. Pokrenite felgu i pogledajte kroz otvore.']]},
- {id:'kuhinja',name:'Lina 08',label:'Kuhinja po mjeri',angle:[-.21,.095,0],action:['Dodaj otok','Ukloni otok'],config:'Fronte',
-  color:[['Kadulja','#777d60','#e9dfd0','#b1beaa','#576a51'],['Pijesak','#e4c9a5','#635f58','#eedfc9','#b0926b'],['Antracit','#43484a','#faf5ee','#747c7f','#21272a']],
-  detail:[['Visoki elementi','Pogledajte ugradbenu pećnicu i visoki ormar s drvenim frontama.'],['Radna ploča','Boja fronti mijenja se zajedno s radnom pločom. Dodajte otok i uporedite rasporede iz istog ugla.']]}
+ {id:'kuhinja',name:'Lina 08',label:'Kuhinja po mjeri',color:[['Kadulja','#777d60','#e9dfd0','#b1beaa','#576a51']]}
 ];
 const stories=[
  'Brušeni aluminij i mekana tkanina. Okrenite slušalice i istražite završnu obradu.',
@@ -32,9 +28,9 @@ const stories=[
  'Okrenite kofer, izvucite ručku i pogledajte spojeve na metalnom kućištu.',
  'Zlatno kućište i kožni remen. Odaberite boju brojčanika i namjestite kazaljke.',
  'Svjetlo se lomi na rebrastom staklu. Skinite čep i pogledajte raspršivač.',
- 'Istražite teksturu presvlake pa produžite jedno sjedište u ležaljku.',
+ 'Rastavite sofu i pogledajte šta se krije ispod jastuka, naslona i sjedišta.',
  'Zavrtite felgu i pratite odsjaj na pet pari precizno obrađenih krakova.',
- 'Uparite drvo s tri boje fronti i pogledajte kuhinju s otokom i bez njega.'
+ 'Otvorite police, ladice, pećnicu i ostavu pa pogledajte kako je kuhinja organizovana iznutra.'
 ];
 const plates=links.map(a=>a.querySelector('img').src);
 const thumbs=products.map((p,i)=>$('thumb'+(i+1)));
@@ -87,9 +83,9 @@ function mode(isPhoto,force=false){
  setMarks(false);
  $('story').textContent=photo?'Povucite za promjenu ugla ili pokrenite kameru. Za boje i dodatne opcije odaberite prikaz.':stories[index];
  app.dataset.mode=photo?'photo':'model';
- view.setAttribute('aria-label',prod.label+(photo?' — pregled, povucite za promjenu ugla':' — interaktivni 3D model'));
+ view.setAttribute('aria-label',prod.label+(photo?' — pregled, povucite za promjenu ugla':filmed()?' — interaktivni 3D prikaz':' — interaktivni 3D model'));
  $('status').textContent=photo?'Ambijent · početna varijanta':'Interaktivni 3D prikaz';
- if(!photo){
+ if(!photo&&!filmed()){
   if(!engine)startEngine();
   if(!scene)raiseScene();
  }
@@ -124,7 +120,6 @@ function routeIndex(){
  return j>=0?j:Number.isInteger(preset.start)&&products[preset.start]?preset.start:0;
 }
 if(/^[123]$/.test(options.get('boja')||''))prefs[routeIndex()].c=Number(options.get('boja'))-1;
-if(options.get('otok')==='1')prefs[7].on=true;
 const gradient=color=>'radial-gradient(ellipse at 29% 21%,'+color[3]+', '+color[4]+' 104%)';
 function setBrand(){
  app.style.setProperty('--accent',accent);app.classList.toggle('tinted',accent.toLowerCase()!=='#abbee2');
@@ -146,17 +141,16 @@ function fitBrand(){
 }
 function mountModel(){
  scene=cache[index]||null;
- pts.forEach((p,i)=>{p.setAttribute('aria-label',prod.detail[i][0]);p.title=prod.detail[i][0]});
+ if(prod.detail)pts.forEach((p,i)=>{p.setAttribute('aria-label',prod.detail[i][0]);p.title=prod.detail[i][0]});
  document.title=prod.name+' · '+prod.label+' | '+(brand||'Digital X');
- view.setAttribute('aria-label',prod.label+' — interaktivni 3D model');
 }
 function choose(i){
  interactive();s.c=i;syncColor()
 }
 function syncColor(){
- const i=photo?0:s.c;
+ const i=photo||!prod.color[s.c]?0:s.c;
  $('colType').textContent=prod.config||'Boja'; $('colName').textContent=prod.color[i][0];
- chips.forEach((c,j)=>{
+ if(prod.color.length>1)chips.forEach((c,j)=>{
   c.setAttribute('aria-pressed',String(i===j));c.setAttribute('aria-label',prod.color[j][0]);
   c.style.background=gradient(prod.color[j]); c.title=prod.color[j][0];
  });
@@ -199,53 +193,37 @@ $('clockForm').onsubmit=e=>{e.preventDefault();setClock($('watchTime').value)};
 $('morning').onclick=()=>setClock('10:10');
 $('afternoon').onclick=()=>setClock('16:35');
 $('allProducts').onclick=()=>openDialog('catalog');
-const fixedView=()=>index===5||index===7;
 function autoplay(on){
- if(fixedView())on=false;
+ if(filmed())on=false;
  if(on){setMarks(false);autoTime=photo?Math.asin(orbitX):0}
  rotation=on;
  $('play').setAttribute('aria-pressed',String(on));
- $('play').querySelector('span').textContent=index===7?(on?'Zaustavi kameru':'Pokreni kameru'):(on?'Zaustavi rotaciju':'Pokreni rotaciju');
+ $('play').querySelector('span').textContent=on?'Zaustavi rotaciju':'Pokreni rotaciju';
  if(on){spinning=0;closeDetail()}
  schedule();
 }
 products.forEach((p,i)=>p.angle=cameraPose(i,0).slice(0,3));
-let running=false,pace=16,quality=1,projection=null,level=0,led=true,frameNo=0,pathPose,openParts={},wants={};
-const parts=['pantry','flap','drawer','door'];
-function clearParts(){
- openParts={};wants={};parts.forEach(i=>$(i).setAttribute('aria-pressed','false'))
-}
-function lampLabel(){
- $('level').querySelector('span').textContent=led?'LED •':'LED';
- $('level').title='Rasvjeta radne ploče';
- $('level').setAttribute('aria-label',led?'Ugasi rasvjetu':'Upali rasvjetu')
-}
-parts.forEach(i=>$(i).onclick=()=>{
- clearTour();closeDetail();autoplay(false);spinning=0;
- wants[i]=!wants[i];$(i).setAttribute('aria-pressed',String(wants[i]));schedule()
-});
+let running=false,pace=16,quality=1,level=0,frameNo=0,pathPose;
 $('orbitRange').oninput=e=>{
- if(fixedView())return;
+ if(filmed())return;
  autoplay(false);spinning=0;closeDetail();
  target[0]=angle[0]=prod.angle[0]+Number(e.target.value)*TAU/144;schedule()
 };
 function setLevel(j){
- level=j;if(index===7){lampLabel();return}
+ level=j;
  $('level').title='Promijeni visinu kamere';
  $('level').querySelector('span').textContent=(j+1)+'/3';
  $('level').setAttribute('aria-label','Ugao '+(j+1)+' od 3. Promijeni visinu kamere');
 }
 $('level').onclick=()=>{
- if(index===5)return;
- if(index===7){led=!led;lampLabel();schedule();return}
+ if(filmed())return;
  closeDetail();spinning=0;setLevel((level+1)%3);
  target[1]=[prod.angle[1],.35,.65][level];schedule()
 };
 function pick(i){
- setLevel(0);
- index=(i+products.length)%products.length;prod=products[index];s=prefs[index];led=true;clearParts();setLevel(0);
- $('modes').hidden=$('play').hidden=fixedView();$('level').hidden=index===5;
- $('tips').textContent=fixedView()?'Dodirnite ili povucite prema gore za pregled dijelova.':'Povucite vodoravno za okretanje. Dodirnite za rastavljanje.';
+ index=(i+products.length)%products.length;prod=products[index];s=prefs[index];setLevel(0);switchStage();
+ $('modes').hidden=$('play').hidden=$('level').hidden=$('markers').hidden=filmed();document.querySelector('.finishes').hidden=prod.color.length<2;
+ $('tips').textContent=filmed()?'Dodirnite ili povucite prema gore za pregled dijelova.':'Povucite vodoravno za okretanje. Dodirnite za rastavljanje.';
  $('help').querySelector('span').textContent=index===7?'Dodirnite za otvaranje':'Dodirnite za rastavljanje';
  app.dataset.page=String(index);$('count').textContent='0'+(index+1);$('product').textContent=prod.name;$('desc').textContent=prod.label;
  links.forEach((a,j)=>{a.setAttribute('href',route(j));if(j===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -294,27 +272,26 @@ function tick(now){
   }
   paintPhoto();return
  }
- let changing=advanceTour(dt,modal);
- if(index===7)for(const i of parts){
-  const a=openParts[i]||0,b=+!!wants[i];
-  openParts[i]=reduce.matches?b:a+sat(b-a,-dt*1.12,dt*1.12);
-  if(openParts[i]!==b)changing=true
+ const changing=advanceTour(dt,modal);
+ if(filmed()){
+  goal=Math.max(1,goal);zoom=reduce.matches||Math.abs(zoom-goal)<.00075?goal:zoom+(goal-zoom)*(1-Math.exp(-dt*13.6));
+  $('plus').disabled=goal>=2.59;$('minus').disabled=goal<=1;
+  paintFilm();if(changing||zoom!==goal)schedule();
+  return
  }
- $('units').hidden=index!==7||progress>0||drive!==0||marked;
 
  const rolling=index===6&&s.on&&!modal;
  if(rolling)spinValue=(spinValue-dt*1.19)%TAU;
  if(rotation&&!modal){
   target[0]+=dt*.64;
  }
- if(fixedView()){spinning=0;target=prod.angle.slice()}
  if(spinning){target[0]+=spinning*dt;spinning*=Math.exp(-dt*6);if(Math.abs(spinning)<.014)spinning=0}
  const t=reduce.matches||drag.size?1:1-Math.exp(-dt*13.6);
  const step=(a,b)=>Math.abs(a-b)<.00075?b:a+(b-a)*t;
  angle=angle.map((a,j)=>step(a,target[j]));
  zoom=step(zoom,goal);
  dialValue=Math.abs(dialValue-clockMinutes)<.04?clockMinutes:step(dialValue,clockMinutes);
- if(!reduce.matches&&(index===4||index===7||index===5))effect=sat(effect+dt*(s.on?1:-1)*(index===4?1.18:1.91),0,1);
+ if(!reduce.matches&&index===4)effect=sat(effect+dt*(s.on?1:-1)*1.18,0,1);
  else effect=step(effect,+s.on);
  focus=step(focus,focusTarget);
  if(focus===0&&!focusTarget)selected=-1;
@@ -326,7 +303,7 @@ function tick(now){
  $('orbitRange').value=frameNo;
  $('readout').textContent=Math.round(((home[0]-prod.angle[0])*180/PI%360+360)%360)%360+'°';
  const blend=sat(progress/.78,0,1),rise=blend*blend*(3-2*blend);
- angle=fixedView()?prod.angle.slice():[home[0]+[-.16,0,.39,-.87,-.23,-.046,-.62,-.106][index]*rise,pathPose[1]+home[1]-prod.angle[1]+[.07,.06,.016,.08,.05,.24,.08,.15][index]*rise,home[2]];
+ angle=[home[0]+[-.16,0,.39,-.87,-.23,-.046,-.62,-.106][index]*rise,pathPose[1]+home[1]-prod.angle[1]+[.07,.06,.016,.08,.05,.24,.08,.15][index]*rise,home[2]];
  running=moving;render(moving);angle=home;
  if(moving&&(changing||!drag.size||rotation||rolling||dialValue!==clockMinutes||effect!==+s.on))schedule();
 }
@@ -345,28 +322,22 @@ function bounds(sc,ang,ext){
 function render(moving){
  if(!scene||!dim||!engine||dim.w<2||dim.h<2)return;
  const {w,h,left,top,narrow}=dim;
- const ext=index===2?effect:0,glow=index===1?effect:index===7?+led:index===4?sat(4-progress*6,0,1):0;
+ const ext=index===2?effect:0,glow=index===1?effect:index===4?sat(4-progress*6,0,1):0;
  const k=index,value=k===3?dialValue:k===6?spinValue:effect*effect*(3-2*effect);
- const stamp=[progress,value,...(k===7?parts.map(i=>openParts[i]):[])].join('/');
+ const stamp=[progress,value].join('/');
  if(scene.poseStamp!==stamp){
-  restorePose(scene);pose(scene,k,value);inspectPose(scene,k,progress,k===7&&parts.some(i=>openParts[i])?openParts:null);
+  restorePose(scene);pose(scene,k,value);inspectPose(scene,k,progress);
   scene.poseStamp=stamp
  }
  const B=bounds(scene,angle,ext),W=B.right-B.left,H=B.top-B.base;
  const scale=Math.min(h*(narrow?.878:.889)/Math.max(H,[3.61,3.465,3.49+ext*.75,4.18,3.334,2.51,3.044,3.02][k]),w*(narrow?.79:.82)/Math.max(W,[3.42,2.97,2.45,2.76,2.61,4.28,3.09,4.87][k]));
- const clearance=k===7?0:(k===5?.024:Math.min(.2,112/h))*sat(progress*3,0,1);
- const mix=sat(Math.max(k===7?0:k===5?sat(progress*1.85,0,1):progress*3,k===7||k===2||k===4||k===5?effect:0,Math.abs(angle[1]-pathPose[1])*2),0,1);
- const px=zoom*((k===5?Math.min(scale,.144*w):scale)*(1-clearance)*mix+Math.min(w,h)*.5*pathPose[3]*(1-mix)),ox=w*.5,oy=h*(narrow?.508:.505)+h*clearance*.5;
+ const clearance=Math.min(.2,112/h)*sat(progress*3,0,1);
+ const mix=sat(Math.max(progress*3,k===2||k===4?effect:0,Math.abs(angle[1]-pathPose[1])*2),0,1);
+ const px=zoom*(scale*(1-clearance)*mix+Math.min(w,h)*.5*pathPose[3]*(1-mix)),ox=w*.5,oy=h*(narrow?.508:.505)+h*clearance*.5;
  let x=ox-px*(B.right+B.left)/2,y=oy+px*(B.top+B.base)/2;
  if(k===3&&H<4.3){const centered=1-sat(progress*4,0,1);x+=(ox-x)*centered;y+=(oy-y)*centered}
- if((k===5||k===7)&&Math.abs(angle[1])<.21){y+=((B.base-B.top)/2+(k===5?1.07:1.36))*px*sat((.21-Math.abs(angle[1]))/.07,0,1)}
  x=x*mix+(1-mix)*w*.5*(1+pathPose[4]*zoom);
  y=y*mix+(1-mix)*h*.5*(1-pathPose[5]*zoom);
- if(k===5||k===7){x=ox;y=h*.5*(1-pathPose[5]*zoom)+(k===5?mix*h*.079:0)}
- const factor=1;
- stage.style.setProperty('--room',100*factor+'%');
- stage.style.setProperty('--bx',(w*pathPose[4]/2)+'px');
- stage.style.setProperty('--by',((.5-.48)*factor-pathPose[5]/2)*h+'px');
  function projected(mark){
   const local=mountPoint(mark,k,value);const P=orbit([local[0],local[1]+.395*ext*(mark.move||0),local[2]],angle);
   const d=px/(1-P[2]/17);return [P[0]*d,-P[1]*d,P[2]]
@@ -375,7 +346,6 @@ function render(moving){
   const P=projected(scene.marks[selected]);
   x+=(ox-P[0]-x)*focus*.87;y+=(h*(narrow?.356:.47)-P[1]-y)*focus*.87
  }
- projection={x,y,px};
  const ratio=engine.hardware?Math.min(Math.max(window.devicePixelRatio||1,1.6),2.8,Math.sqrt(2600000/(w*h)))*(moving?quality:1):Math.min(moving?1:Math.max(window.devicePixelRatio||1,1.64),moving?1:1.9,Math.sqrt((moving?188000:1320000)/(w*h)));
  const rw=Math.max(2,Math.round(w*ratio)),rh=Math.max(2,Math.round(h*ratio));
  if(engine.canvas.width!==rw||engine.canvas.height!==rh){engine.canvas.width=rw;engine.canvas.height=rh}
@@ -389,17 +359,11 @@ function render(moving){
  const by=y-B.base*px;
  if(!focusTarget&&!focus&&progress===0&&zoom<=1.001)stage.style.setProperty('--floor',(top+by)+'px');
  shadow('ground',ox,by-.015*px,px*(k===1?3.59:W*1.4),px*.386,.76);
- if(k===5){
-  const leg=projected({p:[1.59,-.99,.625]});
-  const other=projected({p:[-1.59,-.99,.625+value*1.03]});
-  shadow('footL',x+other[0],y+other[1],px*.54,px*.10,.85);
-  shadow('footR',x+leg[0],y+leg[1],px*.54,px*.10,.85);
-  shadow('ground',x,by-.24*px,px*4.8,px*.87,.85)
- }else if(k===4||k===7){
-  let p=projected({p:k===4?[0,-1.579,0]:k===5?[0,-.885,.12]:[0,-1.28,-.24]});
-  shadow('footL',x+p[0],y+p[1],px*(k===4?2.64:W*1.25),px*(k===4?.224:.588),.61);
-  p=projected({p:k===4?[1.77,-1.59,0]:k===5?[-.744,-.9,1.466]:[.2,-1.27,1.62]});
-  shadow('footR',x+p[0],y+p[1],px*(k===4?1.18:k===5?2.1:2.97),px*(k===4?.176:.458),value*.62);
+ if(k===4){
+  let p=projected({p:[0,-1.579,0]});
+  shadow('footL',x+p[0],y+p[1],px*2.64,px*.224,.61);
+  p=projected({p:[1.77,-1.59,0]});
+  shadow('footR',x+p[0],y+p[1],px*1.18,px*.176,value*.62);
  }else if(k===1){
   shadow('footL',ox,by-.02*px,1.99*px,.15*px,.9);$('footR').style.opacity='0';
  }else{
@@ -424,11 +388,11 @@ function closeDetail(){
  if(focusTarget){goal=1;focusTarget=0;$('tip').hidden=true;schedule()}
 }
 function reset(){
- clearParts();led=true;
  clearTour();
  setLevel(0);
  if(photo){autoplay(false);orbitX=orbitY=0;photoScale=1;panX=panY=0;schedule();return}
  closeDetail();autoplay(false);spinning=0;goal=1;
+ if(filmed()){schedule();return}
  target=prod.angle.slice();target[0]+=TAU*Math.round((angle[0]-target[0])/TAU);schedule();
 }
 function showDetail(i){
@@ -477,7 +441,7 @@ view.addEventListener('pointermove',e=>{
   if(!p.axis&&p.moved>=4)p.axis=Math.abs(p.y-p.y0)>Math.abs(p.x-p.x0)*1.35&&!e.shiftKey?'scrub':'turn';
   if(!p.axis)return;
   if(p.axis==='scrub'){seekTour(desired-dy/Math.max(130,dim.h*.67),true);return}
-  if(fixedView())return;
+  if(filmed())return;
   const speed=4.4/Math.min(dim.w,dim.h);
   target[0]+=(p.firstTurn?dx:p.x-p.x0)*speed;p.firstTurn=true;
   velocity=velocity*.45+dx*speed/dt*550;lastMotion=e.timeStamp;
@@ -490,17 +454,9 @@ function release(e){
  if(!drag.size){
   view.classList.remove('grabbing');
   if(e.type==='pointerup'&&!p.axis&&p.moved<7){
-   if(index===7&&!progress&&!drive&&!marked&&!focus&&projection){
-    const rect=view.getBoundingClientRect();
-    const x=(p.x-rect.left-projection.x)/projection.px,y=(projection.y-p.y+rect.top)/projection.px;
-    const id=x>-2.25&&x<-1.66&&y<.63&&y>-1.18?'pantry':
-     x>-1.07&&x<1.677&&y>.315&&y<1.32?'flap':
-     x>-1.07&&x<2.25&&y<-.38&&y>-1.22?(x<.035?'drawer':'door'):null;
-    if(id){$(id).click();lastTap=0;return}
-   }
    if(e.timeStamp-lastTap<320&&lastTap){reset();lastTap=0}
    else{lastTap=e.timeStamp;if(!photo)tapJob=setTimeout(()=>{tapJob=0;if(!photo)switchTour()},325)}
-  }else if(!fixedView()&&p.axis==='turn'&&e.type==='pointerup'&&e.timeStamp-lastMotion<65&&!reduce.matches)spinning=sat(velocity,-3.2,3.2);
+  }else if(!filmed()&&p.axis==='turn'&&e.type==='pointerup'&&e.timeStamp-lastMotion<65&&!reduce.matches)spinning=sat(velocity,-3.2,3.2);
   schedule()
  }
 }
@@ -509,11 +465,11 @@ view.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!photo){e.preventDefault();switchTour();return}
  if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','+','=','-','0',' '].includes(e.key))return;
  e.preventDefault();
- if(e.key===' '){fixedView()?switchTour():autoplay(!rotation);return}
+ if(e.key===' '){filmed()?switchTour():autoplay(!rotation);return}
  autoplay(false);spinning=0;
  if(e.key==='0')reset();else if(['+','=','-'].includes(e.key))magnify(e.key==='-'?.8:1.25);
  else if(photo)aim(e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0,e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0);
- else if(fixedView())seekTour(desired+(['ArrowUp','ArrowRight'].includes(e.key)?.1:-.1));
+ else if(filmed())seekTour(desired+(['ArrowUp','ArrowRight'].includes(e.key)?.1:-.1));
  else{interactive();closeDetail();target[0]+=(e.key==='ArrowLeft'?-.23:e.key==='ArrowRight'?.23:0);target[1]=sat(target[1]+(e.key==='ArrowUp'?-.21:e.key==='ArrowDown'?.21:0),-1.54,1.54)}
  schedule();
 });
@@ -562,15 +518,15 @@ $('save').onclick=saveCopy;
 function compose(){
  const title='3D prikaz proizvoda · '+prod.name;
  const intro=brand?'Pozdrav Digital X, zanima me 3D prikaz za brend '+brand+'.':'Pozdrav Digital X, zanima me 3D prikaz proizvoda na mojoj web stranici.';
- const sample='Sviđa mi se primjer '+prod.name+' ('+prod.label.toLowerCase()+', '+prod.color[photo?0:s.c][0].toLowerCase()+').';
- const spec=[null,'upaljeno svjetlo','izvučena ručka',null,'skinuti čep','produženo sjedište','rotacija felge','kuhinjski otok'][index];
+ const sample='Sviđa mi se primjer '+prod.name+' ('+prod.label.toLowerCase()+', '+prod.color[photo||!prod.color[s.c]?0:s.c][0].toLowerCase()+').';
+ const spec=[null,'upaljeno svjetlo','izvučena ručka',null,'skinuti čep',null,'rotacija felge',null][index];
  const msg=[intro,sample,!photo&&s.on&&spec?'Dodatna opcija · '+spec:'',$('idea').value.trim(),'Možete li mi predložiti način izvedbe, rok i cijenu?'].filter(Boolean).join('\n');
  $('whats').href='https://wa.me/387644383566?text='+encodeURIComponent(msg);
  $('email').href='mailto:marketing@digital-x-marketing.com?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(msg);
 }
 $('offer').onclick=()=>{
- $('choice').textContent=prod.name+' · '+prod.color[photo?0:s.c][0];
- document.querySelector('.pick i').style.background=gradient(prod.color[photo?0:s.c]);compose();openDialog('offerDialog');
+ $('choice').textContent=prod.name+' · '+prod.color[photo||!prod.color[s.c]?0:s.c][0];
+ document.querySelector('.pick i').style.background=gradient(prod.color[photo||!prod.color[s.c]?0:s.c]);compose();openDialog('offerDialog');
 };
 $('idea').addEventListener('input',compose);
 let simulatedFull=false;
@@ -607,4 +563,4 @@ wireTour();setBrand();pick(routeIndex());
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(view);
 if(options.get('otvori')==='1'&&!photo)playTour(1);
 if(document.fonts)document.fonts.ready.then(fitBrand);
-if(embedded&&!fixedView())$('play').setAttribute('title','Automatska rotacija');
+if(embedded&&!filmed())$('play').setAttribute('title','Automatska rotacija');

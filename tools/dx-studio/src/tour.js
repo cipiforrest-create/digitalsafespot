@@ -16,7 +16,6 @@ function clearTour(){
  progress=desired=drive=0;showTour()
 }
 function prepareTour(){
- if(index===7)for(const i of parts){wants[i]=false;$(i).setAttribute("aria-pressed","false")}
  autoplay(false);spinning=velocity=0;closeDetail();setMarks(false);goal=1;
 }
 function playTour(dir){
@@ -37,7 +36,7 @@ function seekTour(value,direct=false){
 function advanceTour(dt,modal){
  if(modal)return false;
  if(drive){
-  desired=progress=sat(progress+dt*drive/(drive>0?7.8:5.2),0,1);
+  desired=progress=sat(progress+dt*drive/(FILMS[index]||(drive>0?7.8:5.2)),0,1);
   if(progress===0||progress===1)drive=0
  }else if(desired!==progress){
   progress+=sat(desired-progress,-dt*.68,dt*.68);

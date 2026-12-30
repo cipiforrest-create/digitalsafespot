@@ -11,7 +11,7 @@ from mathutils.bvhtree import BVHTree
 
 work, k = Path(sys.argv[1]), sys.argv[2]
 RAYS, GLASS = 56, 28
-reach = .62 if k in '57' else .42
+reach = .42
 dirs = [(cos(i * 2.4) * sqrt(1 - (i + .5) / RAYS), sin(i * 2.4) * sqrt(1 - (i + .5) / RAYS), sqrt((i + .5) / RAYS)) for i in range(RAYS)]
 index = np.fromfile(work / f'{k}.i', '<u4').reshape(-1, 3).astype('int32')
 baked = b''
