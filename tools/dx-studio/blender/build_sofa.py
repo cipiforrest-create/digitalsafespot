@@ -9,7 +9,7 @@ import bmesh
 from mathutils import Vector, Euler
 from common import (
     reset_scene, make_mat, smooth_obj, box_uv, rounded_box, cylinder,
-    swept_tube, make_group, empty, set_parent_keep, export_glb, from_bmesh
+    swept_tube, make_group, empty, set_parent_keep, bake_product_ao, export_glb, from_bmesh
 )
 
 OUT = Path(__file__).resolve().parent.parent / 'models' / 'sofa.glb'
@@ -124,18 +124,18 @@ def main():
             bm = empty('badge_mount', loc=(1.72, -0.906, 0.61), rot=(math.pi / 2, 0.0, 0.0), scale=(0.048, 0.048, 0.048))
             set_parent_keep(bm, g_arm)
 
-        # Back bolster cushion
+        # Back bolster cushion (softly upholstered loft & generous bevels)
         bol_rot = (0.195, 0.0, 0.0)
-        bol = plush_cushion(f'bolster_{tag}', (bx, 0.31, 1.35), (1.44, 0.40, 1.07), 0.145, 0.065, m_linen, rot=bol_rot, soft=0.010, uv_scale=1.15)
-        bol_w = cushion_welt(f'bolster_welt_{tag}', (bx, 0.31, 1.35), 0.69, 0.51, 0.11, -0.18, m_linen, rot=bol_rot, plane='XZ')
+        bol = plush_cushion(f'bolster_{tag}', (bx, 0.31, 1.35), (1.44, 0.40, 1.07), 0.165, 0.088, m_linen, rot=bol_rot, soft=0.014, uv_scale=1.15)
+        bol_w = cushion_welt(f'bolster_welt_{tag}', (bx, 0.31, 1.35), 0.68, 0.50, 0.125, -0.18, m_linen, rot=bol_rot, plane='XZ', thick=0.012)
         make_group(f'part_bolster_{tag}', [bol, bol_w], loc=(bx, 0.31, 1.35))
 
         # Frame, support & deep plush seat cushion
-        fr_obj = rounded_box(f'frame_{tag}', (bx, 0.0, 0.31), (1.47, 1.68, 0.11), 0.042, m_walnut, segs=3)
-        sp_obj = plush_cushion(f'support_{tag}', (bx, -0.02, 0.51), (1.45, 1.66, 0.33), 0.052, 0.012, m_linen, uv_scale=1.15)
-        st_obj = plush_cushion(f'seat_{tag}', (bx, -0.18, 0.87), (1.44, 1.44, 0.38), 0.082, 0.058, m_linen, soft=0.008, uv_scale=1.15)
-        st_wt = cushion_welt(f'seat_wt_{tag}', (bx, -0.18, 0.87), 0.70, 0.70, 0.062, 0.175, m_linen, plane='XY')
-        st_wb = cushion_welt(f'seat_wb_{tag}', (bx, -0.18, 0.87), 0.70, 0.70, 0.062, -0.175, m_linen, plane='XY')
+        fr_obj = rounded_box(f'frame_{tag}', (bx, 0.0, 0.31), (1.47, 1.68, 0.11), 0.048, m_walnut, segs=4)
+        sp_obj = plush_cushion(f'support_{tag}', (bx, -0.02, 0.51), (1.45, 1.66, 0.33), 0.068, 0.024, m_linen, uv_scale=1.15)
+        st_obj = plush_cushion(f'seat_{tag}', (bx, -0.18, 0.87), (1.44, 1.44, 0.38), 0.110, 0.082, m_linen, soft=0.012, uv_scale=1.15)
+        st_wt = cushion_welt(f'seat_wt_{tag}', (bx, -0.18, 0.87), 0.69, 0.69, 0.085, 0.175, m_linen, plane='XY', thick=0.012)
+        st_wb = cushion_welt(f'seat_wb_{tag}', (bx, -0.18, 0.87), 0.69, 0.69, 0.085, -0.175, m_linen, plane='XY', thick=0.012)
 
         if d < 0:
             # Left module front leg & chaise-extension group!
@@ -152,6 +152,7 @@ def main():
     pil_l = throw_pillow('pillow_L', (-1.04, -0.20, 1.43), (0.82, 0.78, 0.34), m_boucle, rot=(0.31, -0.19, -0.35), uv_scale=1.6)
     make_group('part_scatter_L', [pil_l], loc=(-1.04, -0.20, 1.43))
 
+    bake_product_ao('sofa', ao_distance=0.55, ao_min=0.26, floor_plane=True)
     export_glb(str(OUT))
 
 

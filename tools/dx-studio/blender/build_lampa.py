@@ -7,7 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
 from mathutils import Vector, Matrix, Euler
 from common import (
-    reset_scene, make_mat, lathe, cylinder, torus, make_group, empty, export_glb
+    reset_scene, make_mat, lathe, cylinder, torus, swept_tube, make_group, empty,
+    bake_product_ao, export_glb
 )
 
 OUT = Path(__file__).resolve().parent.parent / 'models' / 'lampa.glb'
@@ -56,7 +57,16 @@ def main():
     ], m_bulb, segs=48)
     make_group('part_bulb', [b_sock, b_glass], loc=(0, 0, 2.55))
 
-    # ---- part_shade (glossy dome + rolled brass lip) ----
+    # ---- Subtle braided fabric power cord exiting rear base edge ----
+    cord_grommet = cylinder('power_grommet', (0.0, 0.725, 0.045), 0.032, 0.055, m_brass, segs=20, rot=(math.pi / 2, 0, 0), bevel_w=0.008)
+    swept_tube('power_cord', [
+        (0.0, 0.72, 0.045),
+        (0.02, 0.96, 0.025),
+        (0.18, 1.32, 0.018),
+        (0.42, 1.72, 0.018),
+    ], 0.016, m_rubber, res_u=14, bevel_res=6)
+
+    # ---- part_shade (glossy dome + inner reflector lip + rolled brass lip) ----
     shade_prof = [(0.001, 1.96), (1.30, 1.96), (1.42, 1.92), (1.445, 1.915), (1.458, 1.94)]
     for i in range(44):
         ang = (i / 43.0) * (math.pi * 0.495)
@@ -64,7 +74,8 @@ def main():
     shade_prof.append((0.001, 3.265))
     sh_dome = lathe('shade_dome', shade_prof, m_enamel, segs=128)
     sh_lip = torus('shade_lip', (0, 0, 1.92), 1.442, 0.022, m_brass, major_segs=128, minor_segs=16)
-    make_group('part_shade', [sh_dome, sh_lip], loc=(0, 0, 2.5))
+    sh_inner_lip = torus('shade_inner_lip', (0, 0, 1.935), 1.39, 0.012, m_brass, major_segs=96, minor_segs=10)
+    make_group('part_shade', [sh_dome, sh_lip, sh_inner_lip], loc=(0, 0, 2.5))
 
     # ---- part_diffuser (frosted opal glass dish) ----
     diff_prof = [
@@ -99,6 +110,7 @@ def main():
     bm_rot = (math.radians(66), 0.0, 0.0)
     empty('badge_mount', loc=bm_pos, rot=bm_rot, scale=(0.13, 0.13, 0.13))
 
+    bake_product_ao('lampa', ao_distance=0.45, ao_min=0.26, floor_plane=True)
     export_glb(str(OUT))
 
 

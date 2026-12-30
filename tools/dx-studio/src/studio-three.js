@@ -1,7 +1,9 @@
-// Digital X 3D Studio — Three.js 0.186 PBR Viewer with Nano Banana environments,
-// seamless photographic PBR textures, real PCF soft shadows & Blender 5.3 GLBs.
+// Digital X 3D Studio — Three.js 0.186 Photoreal PBR Viewer
+// Real 32-bit Radiance .hdr IBL, Cycles-baked AO (TEXCOORD_1), AgX tone mapping,
+// real 3D grounded studio stages, physical glass refraction & Blender 5.3 GLBs.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 
 const TAU = Math.PI * 2;
 const PI = Math.PI;
@@ -32,7 +34,7 @@ const letterOf = name => name.trim().toUpperCase().replaceAll('Đ', 'D').normali
 const PRODUCTS = [
   {
     id: 'slusalice', name: 'Forma 01', label: 'Bežične slušalice', env: 'studio',
-    yaw: -0.58, pitch: 0.14, dist: 6.6, floorShift: 0.02, shadowOp: 0.54,
+    yaw: -0.56, pitch: 0.14, dist: 6.4, mDist: 1.04, floorShift: 0.01, shadowOp: 0.56,
     tours: ['Rastavi slušalice', 'Vanjske školjke', 'Jastučići i prstenovi', 'Zvučničke jedinice'],
     story: 'Brušeni aluminij i mekana tkanina. Okrenite slušalice i istražite završnu obradu.',
     color: [['Srebro', '#e8e5e2', '#e4e0db', '#f2efec', '#999290'], ['Grafit', '#393a3f', '#494a4f', '#716d70', '#19191b'], ['Bakar', '#b8725a', '#c9a698', '#e9b5a3', '#803e2b']],
@@ -41,17 +43,17 @@ const PRODUCTS = [
   },
   {
     id: 'lampa', name: 'Luma 02', label: 'Stolna lampa', env: 'warm',
-    yaw: -0.32, pitch: 0.10, dist: 7.0, floorShift: -0.02, shadowOp: 0.50,
+    yaw: -0.32, pitch: 0.10, dist: 7.2, mDist: 1.08, floorShift: 0.02, shadowOp: 0.54,
     action: ['Upali lampu', 'Ugasi lampu'],
     tours: ['Rastavi lampu', 'Gornji vijak', 'Sjenilo i difuzor', 'Sijalica i postolje'],
     story: 'Ugasite lampu pa je ponovo upalite. Pratite odsjaj na rebrastom postolju.',
-    color: [['Terakota', '#c93c1e', '#fff1df', '#ff764e', '#a82a17'], ['Kadulja', '#6e8d7b', '#ece9da', '#b2cdbc', '#486753'], ['Porculan', '#e8decb', '#f4eacf', '#fffcf3', '#b1a084']],
+    color: [['Terakota', '#a62a10', '#fff1df', '#ff764e', '#88200d'], ['Kadulja', '#5c7a69', '#ece9da', '#a2bdac', '#3d5947'], ['Porculan', '#ddd2be', '#f4eacf', '#fffcf3', '#a39276']],
     detail: [['Zaobljeno sjenilo', 'Ispod sjajne kupole i tankog mesinganog ruba krije se difuzor. Pogledajte ga odozdo.'], ['Prekidač na potez', 'Isprobajte toplo svjetlo i pratite kako se mijenja odsjaj na rebrastom postolju.']],
     marks: [{ p: [-0.65, 2.65, 1.05], obj: 'shade' }, { p: [0.80, 1.08, 0.22], obj: 'pull' }],
   },
   {
     id: 'kofer', name: 'Via 03', label: 'Putni kofer', env: 'airport',
-    yaw: -0.52, pitch: 0.12, dist: 7.6, floorShift: 0.04, shadowOp: 0.56,
+    yaw: -0.50, pitch: 0.12, dist: 7.6, mDist: 1.08, floorShift: 0.03, shadowOp: 0.58,
     action: ['Izvuci ručku', 'Spusti ručku'],
     tours: ['Otvori kofer', 'Otvaranje poklopca', 'Unutrašnje trake', 'Pregrada s patentom'],
     story: 'Okrenite kofer, izvucite ručku i pogledajte spojeve na metalnom kućištu.',
@@ -61,7 +63,7 @@ const PRODUCTS = [
   },
   {
     id: 'sat', name: 'Tempo 04', label: 'Ručni sat', env: 'slate',
-    yaw: -0.14, pitch: 0.08, dist: 8.6, floorShift: -0.02, shadowOp: 0.58,
+    yaw: -0.14, pitch: 0.09, dist: 8.4, mDist: 1.06, floorShift: 0.02, shadowOp: 0.62,
     action: ['Podesi sat', 'Podesi sat'], config: 'Brojčanik',
     tours: ['Otkrij mehanizam', 'Krunica i okvir', 'Kazaljke i brojčanik', 'Mehanizam sata'],
     story: 'Zlatno kućište i kožni remen. Odaberite boju brojčanika i namjestite kazaljke.',
@@ -71,54 +73,54 @@ const PRODUCTS = [
   },
   {
     id: 'parfem', name: 'Olea 05', label: 'Parfemska bočica', env: 'warm',
-    yaw: -0.28, pitch: 0.10, dist: 6.9, floorShift: -0.02, shadowOp: 0.52,
+    yaw: -0.28, pitch: 0.11, dist: 6.9, mDist: 1.14, floorShift: 0.03, shadowOp: 0.56,
     action: ['Skini čep', 'Vrati čep'], config: 'Bočica',
     tours: ['Rastavi bočicu', 'Poklopac', 'Raspršivač i grlo', 'Pločica i staklo'],
     story: 'Svjetlo se lomi na rebrastom staklu. Skinite čep i pogledajte raspršivač.',
-    color: [['Jantar', '#e89020', '#332622', '#f7c572', '#a8561a'], ['Ruža', '#d9848f', '#f0d2c8', '#f5c3c1', '#b0485b'], ['Smaragd', '#1e917d', '#184235', '#5eb8ac', '#0b5244']],
+    color: [['Jantar', '#b55408', '#241a16', '#e69b3a', '#592304'], ['Ruža', '#b04e5e', '#e0c0b5', '#de9fa0', '#691f2d'], ['Smaragd', '#125e50', '#122e25', '#429185', '#052c25']],
     detail: [['Rebrasti čep', 'Skinite čep da pregledate raspršivač. Svaka bočica ima drugačiju kombinaciju boje čepa i stakla.'], ['Reljef bočice', 'Okrenite bočicu da pratite odsjaj duž rebara. Na prednjoj pločici možete prikazati inicijal brenda.']],
-    marks: [{ p: [0.02, 2.86, 0.44], obj: 'cap' }, { p: [-0.74, 0.72, 0.56], obj: 'flacon' }],
+    marks: [{ p: [0.02, 2.72, 0.40], obj: 'cap' }, { p: [-0.70, 0.72, 0.52], obj: 'flacon' }],
   },
   {
     id: 'sofa', name: 'Meko 06', label: 'Modularna sofa', env: 'interior',
-    yaw: -0.20, pitch: 0.11, dist: 7.8, floorShift: 0.02, shadowOp: 0.46, fixed: true,
+    yaw: -0.20, pitch: 0.12, dist: 8.1, mDist: 1.18, floorShift: 0.03, shadowOp: 0.48, fixed: true,
     action: ['Produži sjedište', 'Skrati sjedište'], config: 'Presvlaka',
     tours: ['Rastavi sofu', 'Ukrasni jastuci', 'Nasloni i sjedišta', 'Drveni okvir i oslonci'],
     story: 'Istražite teksturu presvlake pa produžite jedno sjedište u ležaljku.',
-    color: [['Lan', '#e6d8c3', '#b8683a', '#f5e9d4', '#b99c76'], ['Maslina', '#748269', '#e4c9a7', '#a8b499', '#46543d'], ['Cigla', '#b55d43', '#f0d6b8', '#e59775', '#883f2d']],
+    color: [['Lan', '#e0d1ba', '#ab5e33', '#efe2cb', '#a88c68'], ['Maslina', '#68765d', '#dcc29e', '#9ba88c', '#3d4935'], ['Cigla', '#a8533b', '#e6cbb0', '#d88868', '#783525']],
     detail: [['Presvlake i jastuci', 'Promijenite nijansu presvlake i pogledajte kako se slaže s ukrasnim jastucima.'], ['Ležaljka', 'Produžite lijevo sjedište i pogledajte koliko prostora zauzima ugaona varijanta.']],
     marks: [{ p: [0.64, 1.56, 0.24], obj: 'pillow' }, { p: [-0.78, 0.87, 0.94], obj: 'seat' }],
   },
   {
     id: 'felga', name: 'Rota 07', label: 'Aluminijska felga', env: 'studio',
-    yaw: -0.34, pitch: 0.09, dist: 6.7, floorShift: 0.01, shadowOp: 0.56,
+    yaw: -0.34, pitch: 0.09, dist: 6.7, mDist: 1.06, floorShift: 0.02, shadowOp: 0.58,
     action: ['Zavrti felgu', 'Zaustavi felgu'], config: 'Obrada',
     tours: ['Rastavi felgu', 'Vijci i poklopac', 'Krakovi i obruč', 'Kočioni disk i čeljust'],
     story: 'Zavrtite felgu i pratite odsjaj na pet pari precizno obrađenih krakova.',
-    color: [['Grafit', '#6d7480', '#e0e3e8', '#b4b8c2', '#3d4048'], ['Bronza', '#b87f49', '#f2c88f', '#e0b680', '#703f1e'], ['Crna', '#2c2f36', '#949aa6', '#5e6268', '#121318']],
+    color: [['Grafit', '#585e68', '#d4d8de', '#9aa0aa', '#2e3138'], ['Bronza', '#a8723f', '#e5ba82', '#d4a672', '#613417'], ['Crna', '#22252b', '#888e99', '#4f545b', '#0d0f13']],
     detail: [['Dvostruki krakovi', 'Pogledajte polirane rubove na pet pari krakova. Zatim isprobajte kako se različite obrade vide u pokretu.'], ['Kočiona čeljust', 'Čeljust ostaje na mjestu dok se felga i disk okreću. Pokrenite felgu i pogledajte kroz otvore.']],
     marks: [{ p: [-0.61, 2.48, 0.46], obj: 'spoke' }, { p: [0.98, 1.92, 0.12], obj: 'brake' }],
   },
   {
     id: 'kuhinja', name: 'Lina 08', label: 'Kuhinja po mjeri', env: 'wall',
-    yaw: -0.06, pitch: 0.08, dist: 8.8, floorShift: 0.02, shadowOp: 0.40, fixed: true,
+    yaw: -0.06, pitch: 0.08, dist: 9.2, mDist: 1.24, floorShift: 0.03, shadowOp: 0.44, fixed: true,
     action: ['Dodaj otok', 'Ukloni otok'], config: 'Fronte',
     tours: ['Otvori kuhinju', 'Ostava i police', 'Ladice', 'Donji ormarići'],
     story: 'Uparite drvo s tri boje fronti i pogledajte kuhinju s otokom i bez njega.',
-    color: [['Kadulja', '#7e8969', '#e9dfd0', '#b1beaa', '#576a51'], ['Pijesak', '#dfcab0', '#635f58', '#eedfc9', '#b0926b'], ['Antracit', '#4a4f54', '#faf5ee', '#7c8487', '#262c30']],
+    color: [['Kadulja', '#727d5e', '#e2d7c7', '#a2b09b', '#4d5e48'], ['Pijesak', '#d4be9f', '#5a5650', '#e3d3bc', '#a08460'], ['Antracit', '#3c4045', '#efeae2', '#6b7275', '#1d2226']],
     detail: [['Visoki elementi', 'Pogledajte ugradbenu pećnicu i visoki ormar s drvenim frontama.'], ['Radna ploča', 'Boja fronti mijenja se zajedno s radnom pločom. Dodajte otok i uporedite rasporede iz istog ugla.']],
     marks: [{ p: [-1.33, 1.56, 0.14], obj: 'oven' }, { p: [1.11, 1.04, -0.26], obj: 'sink' }],
   },
 ];
 
-// Environment lighting definitions matching each Nano Banana backdrop
+// High-contrast studio lighting calibrated to each real 32-bit .hdr dome (NO flat frontFill!)
 const ENV_LIGHTS = {
-  slate:    { hemiSky: 0xd0e2f8, hemiGnd: 0x1a1a1d, hemiInt: 0.55, keyCol: 0xffe4bc, keyInt: 3.1, keyPos: [-5.5, 6.0, 5.0], rimCol: 0x94c2ff, rimInt: 1.7, rimPos: [6.0, 3.8, -3.5] },
-  studio:   { hemiSky: 0xe6ecf4, hemiGnd: 0x1e2024, hemiInt: 0.65, keyCol: 0xfbf8f2, keyInt: 2.9, keyPos: [-4.5, 7.5, 5.5], rimCol: 0xaad0ff, rimInt: 1.5, rimPos: [5.5, 4.0, -4.0] },
-  warm:     { hemiSky: 0xffe8cc, hemiGnd: 0x3b2416, hemiInt: 0.72, keyCol: 0xffd7a3, keyInt: 3.2, keyPos: [-5.5, 5.8, 4.8], rimCol: 0xffe2be, rimInt: 1.1, rimPos: [5.0, 3.5, -3.0] },
-  interior: { hemiSky: 0xfff5e6, hemiGnd: 0x5c4734, hemiInt: 0.92, keyCol: 0xffe8c6, keyInt: 3.0, keyPos: [-6.5, 5.2, 5.2], rimCol: 0xf5e8d6, rimInt: 0.9, rimPos: [5.5, 4.0, -2.5] },
-  wall:     { hemiSky: 0xf8f3eb, hemiGnd: 0x62574a, hemiInt: 0.96, keyCol: 0xfff0d8, keyInt: 2.9, keyPos: [6.8, 5.4, 5.0],  rimCol: 0xf0ebe2, rimInt: 0.85, rimPos: [-5.0, 3.6, -2.0] },
-  airport:  { hemiSky: 0x9cbbe0, hemiGnd: 0x1b222c, hemiInt: 0.68, keyCol: 0xf2f0eb, keyInt: 2.5, keyPos: [-4.0, 6.5, 6.2], rimCol: 0x76a8e8, rimInt: 1.9, rimPos: [0.0, 3.5, -6.5] },
+  studio:   { bg: 0x0b0d11, fog: 0x0b0d11, fogD: 0.028, hemiSky: 0xdce6f5, hemiGnd: 0x14171d, hemiInt: 0.22, keyCol: 0xfff8f0, keyInt: 2.35, keyPos: [-5.8, 6.6, 4.6], rimCol: 0xb0d4ff, rimInt: 0.95, rimPos: [6.4, 3.6, -4.0], envScale: 1.05 },
+  slate:    { bg: 0x090b10, fog: 0x090b10, fogD: 0.030, hemiSky: 0xcadbf0, hemiGnd: 0x12141a, hemiInt: 0.20, keyCol: 0xffe4be, keyInt: 2.45, keyPos: [-5.6, 6.2, 4.4], rimCol: 0x94c2ff, rimInt: 1.00, rimPos: [6.2, 3.4, -3.8], envScale: 1.10 },
+  warm:     { bg: 0x16110d, fog: 0x16110d, fogD: 0.022, hemiSky: 0xffecd4, hemiGnd: 0x2c1d13, hemiInt: 0.24, keyCol: 0xffd8aa, keyInt: 2.40, keyPos: [-6.0, 5.6, 4.4], rimCol: 0xffe4c2, rimInt: 0.80, rimPos: [6.0, 3.2, -3.5], envScale: 1.08 },
+  airport:  { bg: 0x0b0f17, fog: 0x0b0f17, fogD: 0.022, hemiSky: 0xa2c0e6, hemiGnd: 0x161b24, hemiInt: 0.22, keyCol: 0xf4eee4, keyInt: 2.15, keyPos: [-5.0, 6.6, 5.2], rimCol: 0x7caae8, rimInt: 1.00, rimPos: [2.0, 3.6, -6.5], envScale: 1.05 },
+  interior: { bg: 0x1e1915, fog: 0x1e1915, fogD: 0.014, hemiSky: 0xfff3e0, hemiGnd: 0x423325, hemiInt: 0.30, keyCol: 0xffe8c6, keyInt: 2.20, keyPos: [-6.5, 5.2, 4.8], rimCol: 0xf0e2cf, rimInt: 0.55, rimPos: [6.0, 3.8, -2.5], envScale: 0.96 },
+  wall:     { bg: 0x1c1915, fog: 0x1c1915, fogD: 0.012, hemiSky: 0xf6f0e6, hemiGnd: 0x40372d, hemiInt: 0.32, keyCol: 0xfff0d8, keyInt: 2.15, keyPos: [6.8, 5.4, 4.8],  rimCol: 0xede6dc, rimInt: 0.52, rimPos: [-5.5, 3.4, -2.0], envScale: 0.94 },
 };
 
 const hexToRgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255);
@@ -180,75 +182,341 @@ let prevCaption = '';
 const fixedView = () => !!PRODUCTS[index].fixed;
 
 // Three.js PBR Setup (gracefully disabled in fake DOM / no-WebGL environments)
-let renderer = null, threeScene = null, camera = null, pmrem = null, gltfLoader = null, texLoader = null;
-let floorMesh = null, keyLight = null, rimLight = null, hemiLight = null, lampLight = null, kitchenLed = null;
+let renderer = null, threeScene = null, camera = null, pmrem = null, gltfLoader = null, texLoader = null, hdrLoader = null;
+let stageGroup = null, contactShadowMesh = null, capContactMesh = null;
+let keyLight = null, rimLight = null, hemiLight = null, lampLight = null, kitchenLed = null;
 const envCache = new Map();
 const texCache = new Map();
+const aoCache = new Map();
 const modelCache = new Map();
 let activeEntry = null;
 let badgeMeshGroup = null;
 let pbrTexturesReady = null;
+let activeStageKey = '';
+let perfumeLabelTex = null, perfumeLabelMat = null, perfumeElixirTex = null, perfumeElixirMat = null;
+
+function makeRadialShadowTex(rx = 0.45, ry = 0.45, innerAlpha = 0.72) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  if (ctx) {
+    ctx.clearRect(0, 0, 256, 256);
+    ctx.save();
+    ctx.translate(128, 128);
+    ctx.scale(rx / 0.5, ry / 0.5);
+    const g = ctx.createRadialGradient(0, 0, 8, 0, 0, 128);
+    g.addColorStop(0.0, `rgba(0,0,0,${innerAlpha})`);
+    g.addColorStop(0.38, `rgba(0,0,0,${innerAlpha * 0.55})`);
+    g.addColorStop(0.72, `rgba(0,0,0,${innerAlpha * 0.14})`);
+    g.addColorStop(1.0, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, 128, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeDualEarShadowTex() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  if (ctx) {
+    ctx.clearRect(0, 0, 256, 256);
+    for (const cx of [74, 182]) {
+      ctx.save();
+      ctx.translate(cx, 128);
+      ctx.scale(0.68, 1.0);
+      const g = ctx.createRadialGradient(0, 0, 6, 0, 0, 64);
+      g.addColorStop(0.0, 'rgba(0,0,0,0.82)');
+      g.addColorStop(0.45, 'rgba(0,0,0,0.42)');
+      g.addColorStop(1.0, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, 64, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeGalleryCycloramaTex(topHex, midHex, botHex, warmLeft = false) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  if (ctx) {
+    const vg = ctx.createLinearGradient(0, 0, 0, 512);
+    vg.addColorStop(0.0, topHex);
+    vg.addColorStop(0.48, midHex);
+    vg.addColorStop(1.0, botHex);
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, 512, 512);
+    // Subtle sunlit directional plaster wash (NO fake 2D furniture!)
+    const gx = warmLeft ? 130 : 382;
+    const rg = ctx.createRadialGradient(gx, 195, 18, gx, 195, 290);
+    rg.addColorStop(0.0, warmLeft ? 'rgba(255,220,175,0.22)' : 'rgba(235,230,220,0.18)');
+    rg.addColorStop(0.6, 'rgba(0,0,0,0.03)');
+    rg.addColorStop(1.0, 'rgba(0,0,0,0.32)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, 512, 512);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeAirportWallTex() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  if (ctx) {
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0.0, '#101826');
+    g.addColorStop(0.48, '#26384e');
+    g.addColorStop(0.76, '#1c2432');
+    g.addColorStop(1.0, '#090d14');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 256);
+    // Subtle architectural mullion silhouettes for authentic terminal reflections
+    ctx.fillStyle = 'rgba(6,8,12,0.85)';
+    for (let x = 0; x <= 512; x += 64) ctx.fillRect(x - 3, 0, 6, 256);
+    ctx.fillRect(0, 148, 512, 4);
+    ctx.fillRect(0, 64, 512, 2);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makePerfumePaperRoughTex() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  if (ctx) {
+    const img = ctx.createImageData(256, 256);
+    let seed = 1337;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < img.data.length; i += 4) {
+      const grain = 216 + Math.floor((rnd() - 0.5) * 32); // roughness ~0.80–0.92
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = grain;
+      img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.NoColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2, 2);
+  return t;
+}
+
+function drawPerfumeLabel(brandName) {
+  if (!perfumeLabelTex) {
+    const c = document.createElement('canvas');
+    c.width = 1024;
+    c.height = 856;
+    perfumeLabelTex = new THREE.CanvasTexture(c);
+    perfumeLabelTex.colorSpace = THREE.SRGBColorSpace;
+    perfumeLabelTex.flipY = false; // glTF TEXCOORD_0 has V=0 at top!
+    perfumeLabelTex.anisotropy = 8;
+  }
+  const c = perfumeLabelTex.image;
+  const ctx = c.getContext('2d');
+  if (!ctx) return perfumeLabelTex;
+  const W = c.width, H = c.height;
+
+  // Warm unbleached matte cotton paper ground
+  ctx.fillStyle = '#efe9de';
+  ctx.fillRect(0, 0, W, H);
+  // Subtle laid-paper fiber texture
+  let seed = 4242;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  ctx.fillStyle = 'rgba(130,115,96,0.035)';
+  for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 1);
+  for (let i = 0; i < 6500; i++) {
+    const a = 0.02 + rnd() * 0.04;
+    ctx.fillStyle = rnd() > 0.5 ? `rgba(110,95,78,${a})` : `rgba(255,252,245,${a})`;
+    ctx.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * H), 2, 2);
+  }
+
+  // Crisp debossed double hairline border
+  ctx.strokeStyle = '#755827';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.strokeStyle = 'rgba(20,18,16,0.36)';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(66, 66, W - 132, H - 132);
+
+  // Corner botanical accents
+  ctx.fillStyle = '#755827';
+  for (const [cx, cy] of [[66, 66], [W - 66, 66], [66, H - 66], [W - 66, H - 66]]) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, TAU);
+    ctx.fill();
+  }
+
+  // Top brand name (live personalized!)
+  const house = (brandName || 'DIGITAL X').toUpperCase();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#141210';
+  const houseFs = house.length > 16 ? 28 : house.length > 11 ? 34 : 38;
+  ctx.font = `600 ${houseFs}px Georgia, "Times New Roman", serif`;
+  ctx.fillText(house.split('').join(' '), W / 2, 174);
+
+  // Subtle engraved monogram crest
+  const mono = brandName ? letterOf(brandName) : 'X';
+  ctx.strokeStyle = '#755827';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(W / 2, 286, 48, 0, TAU);
+  ctx.stroke();
+  ctx.fillStyle = '#141210';
+  ctx.font = '500 48px Georgia, "Times New Roman", serif';
+  ctx.fillText(mono, W / 2, 290);
+
+  // Main fragrance title
+  ctx.fillStyle = '#141210';
+  ctx.font = '600 118px Georgia, "Times New Roman", serif';
+  ctx.fillText('OLEA', W / 2, 466);
+  ctx.font = '500 54px Georgia, "Times New Roman", serif';
+  ctx.fillStyle = '#755827';
+  ctx.fillText('N° 05', W / 2, 558);
+
+  // Delicate divider rule
+  ctx.strokeStyle = '#755827';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 148, 622);
+  ctx.lineTo(W / 2 - 18, 622);
+  ctx.moveTo(W / 2 + 18, 622);
+  ctx.lineTo(W / 2 + 148, 622);
+  ctx.stroke();
+  ctx.fillStyle = '#755827';
+  ctx.save();
+  ctx.translate(W / 2, 622);
+  ctx.rotate(PI / 4);
+  ctx.fillRect(-5.5, -5.5, 11, 11);
+  ctx.restore();
+
+  // Concentration & volume
+  ctx.fillStyle = '#141210';
+  ctx.font = '600 34px Georgia, "Times New Roman", serif';
+  ctx.fillText('EAU DE PARFUM', W / 2, 682);
+  ctx.fillStyle = '#4a4236';
+  ctx.font = '500 25px Georgia, "Times New Roman", serif';
+  ctx.fillText('50 ML  ·  1.7 FL. OZ.', W / 2, 740);
+
+  perfumeLabelTex.needsUpdate = true;
+  return perfumeLabelTex;
+}
+
+function drawPerfumeElixir(hexColor) {
+  if (!perfumeElixirTex) {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    perfumeElixirTex = new THREE.CanvasTexture(c);
+    perfumeElixirTex.colorSpace = THREE.SRGBColorSpace;
+    perfumeElixirTex.flipY = false;
+  }
+  const c = perfumeElixirTex.image;
+  const ctx = c.getContext('2d');
+  if (!ctx) return perfumeElixirTex;
+  const base = new THREE.Color(hexColor);
+  const bright = base.clone().lerp(new THREE.Color(0xe69a38), 0.14);
+  const mid = base.clone().multiplyScalar(0.76);
+  const deep = base.clone().multiplyScalar(0.32);
+  const darkEdge = base.clone().multiplyScalar(0.14);
+
+  // Luminous Beer-Lambert optical absorption (NO emissive!): warm golden backlit core,
+  // deepening smoothly into rich cognac at base & vertical glass corners.
+  const vg = ctx.createLinearGradient(0, 0, 0, 512);
+  vg.addColorStop(0.0, '#' + bright.getHexString());
+  vg.addColorStop(0.24, '#' + mid.getHexString());
+  vg.addColorStop(0.76, '#' + deep.getHexString());
+  vg.addColorStop(1.0, '#' + darkEdge.getHexString());
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, 512, 512);
+
+  const hg = ctx.createLinearGradient(0, 0, 512, 0);
+  hg.addColorStop(0.0, 'rgba(0,0,0,0.28)');
+  hg.addColorStop(0.18, 'rgba(0,0,0,0)');
+  hg.addColorStop(0.82, 'rgba(0,0,0,0)');
+  hg.addColorStop(1.0, 'rgba(0,0,0,0.28)');
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, 0, 512, 512);
+
+  perfumeElixirTex.needsUpdate = true;
+  return perfumeElixirTex;
+}
 
 function initThree() {
   if (renderer) return true;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: view, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas: view, antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 0.98;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.setClearColor(0x090b0f, 1);
 
     threeScene = new THREE.Scene();
+    threeScene.background = new THREE.Color(0x090b0f);
+    threeScene.fog = new THREE.FogExp2(0x090b0f, 0.042);
     camera = new THREE.PerspectiveCamera(34, 1, 0.05, 80);
     pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
     gltfLoader = new GLTFLoader();
     texLoader = new THREE.TextureLoader();
+    hdrLoader = new HDRLoader();
 
-    hemiLight = new THREE.HemisphereLight(0xffffff, 0x222222, 0.7);
+    hemiLight = new THREE.HemisphereLight(0xdce6f5, 0x101216, 0.16);
     threeScene.add(hemiLight);
 
-    keyLight = new THREE.DirectionalLight(0xffffff, 3.0);
+    keyLight = new THREE.DirectionalLight(0xfff8f0, 2.35);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.normalBias = 0.025;
-    keyLight.shadow.radius = 3.2;
-    const d = 4.6;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
+    keyLight.shadow.radius = 3.0;
+    const d = 5.0;
     keyLight.shadow.camera.left = -d;
     keyLight.shadow.camera.right = d;
     keyLight.shadow.camera.top = d;
     keyLight.shadow.camera.bottom = -d;
     keyLight.shadow.camera.near = 0.5;
-    keyLight.shadow.camera.far = 22;
+    keyLight.shadow.camera.far = 24;
     threeScene.add(keyLight);
 
-    rimLight = new THREE.DirectionalLight(0xaad0ff, 1.4);
+    rimLight = new THREE.DirectionalLight(0xaad0ff, 0.85);
     threeScene.add(rimLight);
 
-    const frontFill = new THREE.DirectionalLight(0xf6f8fc, 1.15);
-    frontFill.position.set(1.8, 2.2, 6.5);
-    threeScene.add(frontFill);
+    // NO flat frontFill DirectionalLight! High-contrast .hdr IBL handles reflections naturally.
 
     // Real dynamic practical lights
-    lampLight = new THREE.PointLight(0xffaa52, 0, 7.5, 1.5);
+    lampLight = new THREE.PointLight(0xffaa52, 0, 7.5, 1.8);
     lampLight.position.set(0, 1.72, 0);
     threeScene.add(lampLight);
 
-    kitchenLed = new THREE.PointLight(0xffc078, 0, 6.5, 1.4);
-    kitchenLed.position.set(0.6, 1.56, 0.05);
+    // Subtle under-cabinet LED strip glow tucked beneath upper shelf (NO yellow hotspot on fronts!)
+    kitchenLed = new THREE.PointLight(0xffd29a, 0, 2.5, 2.0);
+    kitchenLed.position.set(0.55, 1.48, -0.34);
     threeScene.add(kitchenLed);
 
-    // Grounded 3D shadow catcher plane at Y = 0 (exact resting bottom of every Blender GLB!)
-    const floorGeo = new THREE.PlaneGeometry(24, 24);
-    const floorMat = new THREE.ShadowMaterial({ opacity: 0.48, transparent: true, color: 0x050608 });
-    floorMesh = new THREE.Mesh(floorGeo, floorMat);
-    floorMesh.rotation.x = -PI / 2;
-    floorMesh.position.y = 0.0;
-    floorMesh.receiveShadow = true;
-    threeScene.add(floorMesh);
+    stageGroup = new THREE.Group();
+    stageGroup.name = 'dx_studio_stage';
+    threeScene.add(stageGroup);
 
     view.addEventListener?.('webglcontextlost', e => {
       e.preventDefault();
@@ -258,6 +526,243 @@ function initThree() {
   } catch {
     renderer = null;
     return false;
+  }
+}
+
+function clearStageGroup() {
+  if (!stageGroup) return;
+  while (stageGroup.children.length) {
+    const child = stageGroup.children.pop();
+    stageGroup.remove(child);
+    if (child.geometry) child.geometry.dispose();
+    if (child.material && child.material.dispose) {
+      if (child.material.map && child.material.map.isCanvasTexture) child.material.map.dispose();
+      child.material.dispose();
+    }
+  }
+  contactShadowMesh = null;
+  capContactMesh = null;
+}
+
+function buildStudioStage(envKey, prodIdx) {
+  if (!stageGroup) return;
+  const key = `${envKey}:${prodIdx}`;
+  if (activeStageKey === key) return;
+  activeStageKey = key;
+  clearStageGroup();
+  const pbr = loadPbrSet();
+
+  const spec = ENV_LIGHTS[envKey] || ENV_LIGHTS.studio;
+  threeScene.background = new THREE.Color(spec.bg);
+  threeScene.fog = new THREE.FogExp2(spec.fog, spec.fogD);
+  renderer.setClearColor(spec.bg, 1);
+
+  if (envKey === 'studio') {
+    // Deep honed graphite micro-concrete studio floor disc + soft cyclorama sweep
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(18, 64),
+      new THREE.MeshPhysicalMaterial({ color: 0x22262e, roughness: 0.44, metalness: 0.08, roughnessMap: pbr.brushed?.roughnessMap, envMapIntensity: 0.65 })
+    );
+    floor.rotation.x = -PI / 2;
+    floor.position.y = 0;
+    floor.receiveShadow = true;
+    stageGroup.add(floor);
+
+    const cyc = new THREE.Mesh(
+      new THREE.CylinderGeometry(11, 11, 14, 48, 1, true, PI * 0.5, PI),
+      new THREE.MeshStandardMaterial({ map: makeGalleryCycloramaTex('#0e1117', '#232934', '#181c23', true), roughness: 0.94, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.30 })
+    );
+    cyc.position.set(0, 5.8, 0);
+    stageGroup.add(cyc);
+
+    const pool = new THREE.PointLight(0xeef3fa, 4.5, 11, 1.5);
+    pool.position.set(-1.4, 4.4, -2.2);
+    stageGroup.add(pool);
+
+    const csTex = prodIdx === 0 ? makeDualEarShadowTex() : makeRadialShadowTex(0.46, 0.16, 0.82);
+    contactShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(prodIdx === 0 ? 2.85 : 2.8, prodIdx === 0 ? 1.15 : 1.1),
+      new THREE.MeshBasicMaterial({ map: csTex, transparent: true, opacity: prodIdx === 0 ? 0.85 : 0.72, depthWrite: false })
+    );
+    contactShadowMesh.rotation.x = -PI / 2;
+    contactShadowMesh.position.y = 0.003;
+    stageGroup.add(contactShadowMesh);
+  } else if (envKey === 'warm') {
+    // Rich oiled dark walnut gallery tabletop meeting the curved plaster wall seamlessly (zero gap!)
+    const topGeo = new THREE.BoxGeometry(11.0, 0.28, 7.6);
+    const woodMat = new THREE.MeshPhysicalMaterial({
+      color: 0x9c7b5c, map: pbr.walnut?.map, normalMap: pbr.walnut?.normalMap, normalScale: new THREE.Vector2(0.18, 0.18),
+      roughnessMap: pbr.walnut?.roughnessMap, roughness: 1.0, metalness: 0.0, clearcoat: 0.24, clearcoatRoughness: 0.26, envMapIntensity: 0.88
+    });
+    const table = new THREE.Mesh(topGeo, woodMat);
+    table.position.set(0, -0.14, -1.2);
+    table.receiveShadow = true;
+    stageGroup.add(table);
+
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(10.2, 1.6, 6.8), new THREE.MeshStandardMaterial({ color: 0x261a12, roughness: 0.85 }));
+    apron.position.set(0, -1.08, -1.2);
+    stageGroup.add(apron);
+
+    // Venetian-plaster curved gallery wall sitting solidly behind the tabletop
+    const cyc = new THREE.Mesh(
+      new THREE.CylinderGeometry(5.4, 5.4, 14, 48, 1, true, PI * 0.5, PI),
+      new THREE.MeshStandardMaterial({ map: makeGalleryCycloramaTex('#221b16', '#6b5a4a', '#241d17', true), roughness: 0.94, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.35 })
+    );
+    cyc.position.set(0, 5.5, 0);
+    stageGroup.add(cyc);
+
+    const wallWash = new THREE.PointLight(0xffdfb4, 7.5, 12, 1.5);
+    wallWash.position.set(-1.6, 3.0, -3.0);
+    stageGroup.add(wallWash);
+
+    const csW = prodIdx === 4 ? 2.3 : 2.15;
+    const csD = prodIdx === 4 ? 1.45 : 2.15;
+    contactShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(csW, csD),
+      new THREE.MeshBasicMaterial({ map: makeRadialShadowTex(0.45, 0.45, 0.82), transparent: true, opacity: 0.86, depthWrite: false })
+    );
+    contactShadowMesh.rotation.x = -PI / 2;
+    contactShadowMesh.position.y = 0.003;
+    stageGroup.add(contactShadowMesh);
+
+    if (prodIdx === 4) {
+      capContactMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.14, 1.14),
+        new THREE.MeshBasicMaterial({ map: makeRadialShadowTex(0.44, 0.44, 0.82), transparent: true, opacity: 0, depthWrite: false })
+      );
+      capContactMesh.rotation.x = -PI / 2;
+      capContactMesh.position.set(1.66, 0.003, 0);
+      stageGroup.add(capContactMesh);
+    }
+  } else if (envKey === 'slate') {
+    // Moody horology studio floor + curved slate cyclorama + sculpted 3D dark honed slate plinth
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(16, 48),
+      new THREE.MeshStandardMaterial({ color: 0x12151c, roughness: 0.80, metalness: 0.04, envMapIntensity: 0.40 })
+    );
+    floor.rotation.x = -PI / 2;
+    floor.position.y = -0.38;
+    floor.receiveShadow = true;
+    stageGroup.add(floor);
+
+    const cyc = new THREE.Mesh(
+      new THREE.CylinderGeometry(8.5, 8.5, 14, 48, 1, true, PI * 0.5, PI),
+      new THREE.MeshStandardMaterial({ map: makeGalleryCycloramaTex('#0b0e14', '#1e2430', '#0e1118', true), roughness: 0.94, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.30 })
+    );
+    cyc.position.set(0, 5.5, 0);
+    stageGroup.add(cyc);
+
+    const plinthMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1b1f26, normalMap: pbr.marble?.normalMap, normalScale: new THREE.Vector2(0.22, 0.22),
+      roughness: 0.54, metalness: 0.06, clearcoat: 0.10, clearcoatRoughness: 0.44, envMapIntensity: 0.65
+    });
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.38, 3.4), plinthMat);
+    plinth.position.set(0, -0.19, 0);
+    plinth.receiveShadow = true;
+    plinth.castShadow = true;
+    stageGroup.add(plinth);
+
+    const backGlow = new THREE.PointLight(0xa4c6ee, 6.5, 12, 1.5);
+    backGlow.position.set(-1.8, 3.4, -2.8);
+    stageGroup.add(backGlow);
+
+    contactShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.9, 1.4),
+      new THREE.MeshBasicMaterial({ map: makeRadialShadowTex(0.42, 0.38, 0.86), transparent: true, opacity: 0.90, depthWrite: false })
+    );
+    contactShadowMesh.rotation.x = -PI / 2;
+    contactShadowMesh.position.y = 0.003;
+    stageGroup.add(contactShadowMesh);
+  } else if (envKey === 'airport') {
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(20, 64),
+      new THREE.MeshPhysicalMaterial({ color: 0x2a3340, roughness: 0.34, metalness: 0.10, clearcoat: 0.22, clearcoatRoughness: 0.28, envMapIntensity: 0.82 })
+    );
+    floor.rotation.x = -PI / 2;
+    floor.position.y = 0;
+    floor.receiveShadow = true;
+    stageGroup.add(floor);
+
+    const wall = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 10),
+      new THREE.MeshStandardMaterial({ map: makeAirportWallTex(), roughness: 0.58, metalness: 0.22, envMapIntensity: 0.42 })
+    );
+    wall.position.set(0, 4.8, -7.8);
+    stageGroup.add(wall);
+
+    const skyWash = new THREE.PointLight(0x98beef, 8.5, 14, 1.4);
+    skyWash.position.set(0, 4.2, -5.2);
+    stageGroup.add(skyWash);
+
+    contactShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.0, 2.0),
+      new THREE.MeshBasicMaterial({ map: makeRadialShadowTex(0.44, 0.42, 0.80), transparent: true, opacity: 0.85, depthWrite: false })
+    );
+    contactShadowMesh.rotation.x = -PI / 2;
+    contactShadowMesh.position.y = 0.003;
+    stageGroup.add(contactShadowMesh);
+  } else if (envKey === 'interior') {
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 20),
+      new THREE.MeshPhysicalMaterial({ color: 0xa6896d, map: pbr.walnut?.map, normalMap: pbr.walnut?.normalMap, normalScale: new THREE.Vector2(0.14, 0.14), roughnessMap: pbr.walnut?.roughnessMap, roughness: 1.0, clearcoat: 0.12, clearcoatRoughness: 0.40, envMapIntensity: 0.72 })
+    );
+    floor.rotation.x = -PI / 2;
+    floor.position.set(0, 0, 1.5);
+    floor.receiveShadow = true;
+    stageGroup.add(floor);
+
+    const rug = new THREE.Mesh(
+      new THREE.BoxGeometry(5.6, 0.025, 3.8),
+      new THREE.MeshPhysicalMaterial({ color: 0xc2b29d, map: pbr.linen?.map, normalMap: pbr.linen?.normalMap, normalScale: new THREE.Vector2(0.32, 0.32), roughness: 0.96, metalness: 0.0, sheen: 0.30, envMapIntensity: 0.50 })
+    );
+    rug.position.set(0, 0.005, 0.35);
+    rug.receiveShadow = true;
+    stageGroup.add(rug);
+
+    const wall = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 12),
+      new THREE.MeshStandardMaterial({ map: makeGalleryCycloramaTex('#6b5e51', '#ad9b88', '#756658', true), roughness: 0.94, metalness: 0, envMapIntensity: 0.32 })
+    );
+    wall.position.set(0, 5.8, -1.65);
+    wall.receiveShadow = true;
+    stageGroup.add(wall);
+
+    const baseboard = new THREE.Mesh(new THREE.BoxGeometry(24, 0.22, 0.06), new THREE.MeshStandardMaterial({ color: 0x503f30, roughness: 0.65 }));
+    baseboard.position.set(0, 0.11, -1.62);
+    stageGroup.add(baseboard);
+
+    contactShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.4, 2.3),
+      new THREE.MeshBasicMaterial({ map: makeRadialShadowTex(0.45, 0.42, 0.64), transparent: true, opacity: 0.78, depthWrite: false })
+    );
+    contactShadowMesh.rotation.x = -PI / 2;
+    contactShadowMesh.position.y = 0.020;
+    stageGroup.add(contactShadowMesh);
+  } else if (envKey === 'wall') {
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 22),
+      new THREE.MeshPhysicalMaterial({ color: 0x999085, map: pbr.marble?.map, normalMap: pbr.marble?.normalMap, normalScale: new THREE.Vector2(0.14, 0.14), roughness: 0.54, metalness: 0.0, envMapIntensity: 0.64 })
+    );
+    floor.rotation.x = -PI / 2;
+    floor.position.set(0, 0, 1.5);
+    floor.receiveShadow = true;
+    stageGroup.add(floor);
+
+    const wall = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 12),
+      new THREE.MeshStandardMaterial({ map: makeGalleryCycloramaTex('#7a7268', '#b0a699', '#82796e', false), roughness: 0.92, metalness: 0, envMapIntensity: 0.32 })
+    );
+    wall.position.set(0, 5.8, -0.78);
+    wall.receiveShadow = true;
+    stageGroup.add(wall);
+
+    contactShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.2, 1.8),
+      new THREE.MeshBasicMaterial({ map: makeRadialShadowTex(0.46, 0.35, 0.60), transparent: true, opacity: 0.72, depthWrite: false })
+    );
+    contactShadowMesh.rotation.x = -PI / 2;
+    contactShadowMesh.position.set(0, 0.004, -0.1);
+    stageGroup.add(contactShadowMesh);
   }
 }
 
@@ -272,6 +777,19 @@ function loadTex(url, srgb = false, repeat = 1) {
   t.flipY = false;
   t.anisotropy = Math.min(8, renderer?.capabilities?.getMaxAnisotropy?.() || 4);
   texCache.set(key, t);
+  return t;
+}
+
+function loadAoTex(slug) {
+  const url = preset.ao?.[slug];
+  if (!url || !texLoader) return null;
+  if (aoCache.has(slug)) return aoCache.get(slug);
+  const t = texLoader.load(url, () => schedule());
+  t.colorSpace = THREE.NoColorSpace;
+  t.flipY = false;
+  t.channel = 1; // Maps to TEXCOORD_1 (UVMap_AO baked in Blender Cycles)
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  aoCache.set(slug, t);
   return t;
 }
 
@@ -293,7 +811,7 @@ function loadPbrSet() {
 }
 
 function applyEnvironment(envKey) {
-  if (!threeScene || !pmrem || !texLoader) return;
+  if (!threeScene || !pmrem || !hdrLoader) return;
   const spec = ENV_LIGHTS[envKey] || ENV_LIGHTS.studio;
   hemiLight.color.setHex(spec.hemiSky);
   hemiLight.groundColor.setHex(spec.hemiGnd);
@@ -304,7 +822,7 @@ function applyEnvironment(envKey) {
   rimLight.color.setHex(spec.rimCol);
   rimLight.intensity = spec.rimInt;
   rimLight.position.set(...spec.rimPos);
-  floorMesh.material.opacity = prod.shadowOp;
+  threeScene.environmentIntensity = spec.envScale ?? 1.0;
 
   const url = preset.envs?.[envKey];
   if (!url) return;
@@ -312,9 +830,8 @@ function applyEnvironment(envKey) {
     threeScene.environment = envCache.get(envKey);
     return;
   }
-  texLoader.load(url, tex => {
+  hdrLoader.load(url, tex => {
     tex.mapping = THREE.EquirectangularReflectionMapping;
-    tex.colorSpace = THREE.SRGBColorSpace;
     const rt = pmrem.fromEquirectangular(tex);
     tex.dispose();
     envCache.set(envKey, rt.texture);
@@ -325,70 +842,115 @@ function applyEnvironment(envKey) {
   });
 }
 
-function upgradeMaterial(orig, matsByName) {
+const LIGHT_MATS = new Set(['mat_bulb', 'mat_opal', 'mat_led']);
+const GLASS_MATS = new Set(['mat_crystal', 'mat_sapphire', 'mat_elixir', 'mat_dip_tube']);
+
+function upgradeMaterial(orig, matsByName, aoTex, hasUv1) {
   const name = (orig.name || '').split('.')[0];
-  if (matsByName.has(name)) return matsByName.get(name);
+  const cacheKey = `${name}|${aoTex && hasUv1 && !GLASS_MATS.has(name) && !LIGHT_MATS.has(name) ? 1 : 0}`;
+  if (matsByName.has(cacheKey)) return matsByName.get(cacheKey);
   const pbr = loadPbrSet();
   let m;
   const baseCol = orig.color ? orig.color.clone() : new THREE.Color(0xcccccc);
 
   if (name === 'mat_leather') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: pbr.leather?.map, normalMap: pbr.leather?.normalMap, normalScale: new THREE.Vector2(0.85, 0.85), roughnessMap: pbr.leather?.roughnessMap, roughness: 1.0, metalness: 0.0, clearcoat: 0.16, clearcoatRoughness: 0.36 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: pbr.leather?.map, normalMap: pbr.leather?.normalMap, normalScale: new THREE.Vector2(0.75, 0.75), roughnessMap: pbr.leather?.roughnessMap, roughness: 1.0, metalness: 0.0, clearcoat: 0.14, clearcoatRoughness: 0.40, envMapIntensity: 0.85 });
   } else if (name === 'mat_linen') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xf4ede2, map: pbr.linen?.map, normalMap: pbr.linen?.normalMap, normalScale: new THREE.Vector2(0.85, 0.85), roughnessMap: pbr.linen?.roughnessMap, roughness: 1.0, metalness: 0.0, sheen: 0.55, sheenRoughness: 0.62, sheenColor: new THREE.Color(0xffffff) });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xf0e8dc, map: pbr.linen?.map, normalMap: pbr.linen?.normalMap, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: pbr.linen?.roughnessMap, roughness: 1.0, metalness: 0.0, sheen: 0.42, sheenRoughness: 0.68, sheenColor: new THREE.Color(0xffffff), envMapIntensity: 0.78 });
   } else if (name === 'mat_boucle') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xbf6838, map: pbr.boucle?.map, normalMap: pbr.boucle?.normalMap, normalScale: new THREE.Vector2(1.0, 1.0), roughnessMap: pbr.boucle?.roughnessMap, roughness: 1.0, metalness: 0.0, sheen: 0.85, sheenRoughness: 0.48, sheenColor: new THREE.Color(0xffeedd) });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xbf6838, map: pbr.boucle?.map, normalMap: pbr.boucle?.normalMap, normalScale: new THREE.Vector2(0.72, 0.72), roughnessMap: pbr.boucle?.roughnessMap, roughness: 1.0, metalness: 0.0, sheen: 0.68, sheenRoughness: 0.56, sheenColor: new THREE.Color(0xffeedd), envMapIntensity: 0.78 });
   } else if (name === 'mat_walnut') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xfaf0e2, map: pbr.walnut?.map, normalMap: pbr.walnut?.normalMap, normalScale: new THREE.Vector2(0.16, 0.16), roughnessMap: pbr.walnut?.roughnessMap, roughness: 1.0, metalness: 0.0, clearcoat: 0.24, clearcoatRoughness: 0.26, envMapIntensity: 1.1 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xf2e4d2, map: pbr.walnut?.map, normalMap: pbr.walnut?.normalMap, normalScale: new THREE.Vector2(0.16, 0.16), roughnessMap: pbr.walnut?.roughnessMap, roughness: 1.0, metalness: 0.0, clearcoat: 0.22, clearcoatRoughness: 0.28, envMapIntensity: 0.88 });
   } else if (name === 'mat_marble') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: pbr.marble?.map, normalMap: pbr.marble?.normalMap, normalScale: new THREE.Vector2(0.26, 0.26), roughnessMap: pbr.marble?.roughnessMap, roughness: 1.0, metalness: 0.0, clearcoat: 0.44, clearcoatRoughness: 0.08 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xfaf8f5, map: pbr.marble?.map, normalMap: pbr.marble?.normalMap, normalScale: new THREE.Vector2(0.20, 0.20), roughnessMap: pbr.marble?.roughnessMap, roughness: 1.0, metalness: 0.0, clearcoat: 0.36, clearcoatRoughness: 0.10, envMapIntensity: 0.90 });
   } else if (name === 'mat_knit') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xf0ece6, map: pbr.knit?.map, normalMap: pbr.knit?.normalMap, normalScale: new THREE.Vector2(0.72, 0.72), roughnessMap: pbr.knit?.roughnessMap, roughness: 1.0, metalness: 0.0, sheen: 0.68, sheenRoughness: 0.56, sheenColor: new THREE.Color(0xffffff) });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xe6e1da, map: pbr.knit?.map, normalMap: pbr.knit?.normalMap, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: pbr.knit?.roughnessMap, roughness: 1.0, metalness: 0.0, sheen: 0.48, sheenRoughness: 0.64, sheenColor: new THREE.Color(0xffffff), envMapIntensity: 0.80 });
   } else if (name === 'mat_brushed') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, normalMap: pbr.brushed?.normalMap, normalScale: new THREE.Vector2(0.20, 0.20), roughnessMap: pbr.brushed?.roughnessMap, roughness: 1.0, metalness: 0.94, envMapIntensity: 1.9 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, normalMap: pbr.brushed?.normalMap, normalScale: new THREE.Vector2(0.18, 0.18), roughnessMap: pbr.brushed?.roughnessMap, roughness: 1.0, metalness: 0.95, envMapIntensity: 1.15 });
   } else if (name === 'mat_radial_metal') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, normalMap: pbr.radial?.normalMap, normalScale: new THREE.Vector2(0.22, 0.22), roughnessMap: pbr.radial?.roughnessMap, roughness: 1.0, metalness: 0.94, clearcoat: 0.26, clearcoatRoughness: 0.14, envMapIntensity: 2.0 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, normalMap: pbr.radial?.normalMap, normalScale: new THREE.Vector2(0.18, 0.18), roughnessMap: pbr.radial?.roughnessMap, roughness: 1.0, metalness: 0.95, clearcoat: 0.22, clearcoatRoughness: 0.16, envMapIntensity: 1.18 });
   } else if (name === 'mat_dial') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, normalMap: pbr.sunburst?.normalMap, normalScale: new THREE.Vector2(0.18, 0.18), roughness: 0.28, metalness: 0.76, clearcoat: 0.52, clearcoatRoughness: 0.05, envMapIntensity: 2.2 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, normalMap: pbr.sunburst?.normalMap, normalScale: new THREE.Vector2(0.14, 0.14), roughness: 0.26, metalness: 0.80, clearcoat: 0.48, clearcoatRoughness: 0.06, envMapIntensity: 1.20 });
   } else if (name === 'mat_sapphire') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xe6f2ff, roughness: 0.02, metalness: 0.0, transparent: true, opacity: 0.18, ior: 1.77, reflectivity: 0.95, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 2.4, depthWrite: false });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xf4f9ff, roughness: 0.02, metalness: 0.0, transparent: true, opacity: 0.14, ior: 1.77, reflectivity: 0.95, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.25, depthWrite: false });
   } else if (name === 'mat_crystal') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xf4f9ff, roughness: 0.03, metalness: 0.0, transparent: true, opacity: 0.24, ior: 1.54, reflectivity: 1.0, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 2.6, depthWrite: false, side: THREE.DoubleSide });
+    // True refractive crystal glass with heavy clear optical response (NOT flat milky opacity!)
+    m = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, roughness: 0.018, metalness: 0.0,
+      transmission: 0.98, transparent: false, opacity: 1.0,
+      ior: 1.52, thickness: 0.65,
+      attenuationColor: new THREE.Color(0xf6f9f7), attenuationDistance: 4.5,
+      specularIntensity: 1.0, clearcoat: 1.0, clearcoatRoughness: 0.015,
+      envMapIntensity: 1.25,
+    });
   } else if (name === 'mat_elixir') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.68, ior: 1.36, clearcoat: 0.65, clearcoatRoughness: 0.06, emissive: baseCol.clone().multiplyScalar(0.32), envMapIntensity: 1.8, depthWrite: false });
+    // Opaque to transmission pass so Three.js refracts the Beer-Lambert amber liquid cleanly inside crystal!
+    perfumeElixirMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, map: drawPerfumeElixir(PRODUCTS[4].color[0][1]),
+      roughness: 0.04, metalness: 0.06, transparent: false, opacity: 1.0,
+      ior: 1.36, clearcoat: 0.65, clearcoatRoughness: 0.05,
+      emissive: new THREE.Color(0x000000), emissiveIntensity: 0,
+      envMapIntensity: 0.85,
+    });
+    m = perfumeElixirMat;
+  } else if (name === 'mat_label_paper') {
+    // Matte cotton-paper printed typographic label (zero plastic shine!)
+    const paperRough = makePerfumePaperRoughTex();
+    perfumeLabelMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, map: drawPerfumeLabel(brand),
+      roughnessMap: paperRough, bumpMap: paperRough, bumpScale: 0.004,
+      roughness: 1.0, metalness: 0.0, clearcoat: 0.0,
+      emissive: new THREE.Color(0x000000), emissiveIntensity: 0,
+      envMapIntensity: 0.65,
+    });
+    m = perfumeLabelMat;
   } else if (name === 'mat_dip_tube') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xfbf8f2, roughness: 0.22, transparent: true, opacity: 0.58, depthWrite: false });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xf4f0e8, roughness: 0.25, metalness: 0.0, transparent: false, envMapIntensity: 0.8 });
   } else if (name === 'mat_brass') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xf6c46e, metalness: 0.96, roughness: 0.16, envMapIntensity: 2.1 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xf0be68, metalness: 0.96, roughness: 0.16, envMapIntensity: 1.20 });
   } else if (name === 'mat_chrome' || name === 'mat_diamond_cut') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xf0f2f5, metalness: 0.98, roughness: 0.09, envMapIntensity: 2.2 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xecedef, metalness: 0.98, roughness: 0.10, envMapIntensity: 1.22 });
   } else if (name === 'mat_anodized') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.88, roughness: 0.26, clearcoat: 0.48, clearcoatRoughness: 0.11, envMapIntensity: 2.0 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.90, roughness: 0.26, clearcoat: 0.35, clearcoatRoughness: 0.14, envMapIntensity: 1.15 });
   } else if (name === 'mat_poly') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.36, roughness: 0.28, clearcoat: 0.50, clearcoatRoughness: 0.14, normalMap: pbr.brushed?.normalMap, normalScale: new THREE.Vector2(0.06, 0.06), envMapIntensity: 1.65 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.42, roughness: 0.28, clearcoat: 0.44, clearcoatRoughness: 0.14, normalMap: pbr.brushed?.normalMap, normalScale: new THREE.Vector2(0.06, 0.06), envMapIntensity: 1.08 });
   } else if (name === 'mat_enamel') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.04, roughness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.3 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.04, roughness: 0.20, clearcoat: 0.95, clearcoatRoughness: 0.05, envMapIntensity: 0.78 });
   } else if (name === 'mat_lacquer') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.0, roughness: 0.38, clearcoat: 0.16, clearcoatRoughness: 0.26, envMapIntensity: 1.0 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.0, roughness: 0.42, clearcoat: 0.12, clearcoatRoughness: 0.30, envMapIntensity: 0.82 });
   } else if (name === 'mat_cap_lacquer') {
-    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.18, roughness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.35 });
+    m = new THREE.MeshPhysicalMaterial({ color: baseCol, metalness: 0.18, roughness: 0.18, clearcoat: 0.95, clearcoatRoughness: 0.04, envMapIntensity: 1.12 });
   } else if (name === 'mat_caliper') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xb80e0a, metalness: 0.18, roughness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 1.4 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xa80c08, metalness: 0.16, roughness: 0.20, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.10 });
   } else if (name === 'mat_blackglass') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0x0b0c10, metalness: 0.15, roughness: 0.06, clearcoat: 0.9, clearcoatRoughness: 0.03, envMapIntensity: 1.6 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0x0a0b0f, metalness: 0.15, roughness: 0.06, clearcoat: 0.9, clearcoatRoughness: 0.03, envMapIntensity: 1.18 });
   } else if (name === 'mat_opal') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xf4eee2, roughness: 0.36, metalness: 0.0, emissive: new THREE.Color(0xffb85e), emissiveIntensity: 0.9 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xf4eee2, roughness: 0.36, metalness: 0.0, emissive: new THREE.Color(0xffb85e), emissiveIntensity: 0.85 });
   } else if (name === 'mat_bulb') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xfff0d0, roughness: 0.22, metalness: 0.0, emissive: new THREE.Color(0xffc068), emissiveIntensity: 2.2 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xfff0d0, roughness: 0.22, metalness: 0.0, emissive: new THREE.Color(0xffc068), emissiveIntensity: 2.0 });
   } else if (name === 'mat_led') {
-    m = new THREE.MeshStandardMaterial({ color: 0xffe4b8, emissive: new THREE.Color(0xffbe68), emissiveIntensity: 2.0 });
+    m = new THREE.MeshStandardMaterial({ color: 0xffe4b8, emissive: new THREE.Color(0xffbe68), emissiveIntensity: 1.8 });
   } else if (name === 'mat_ivory') {
-    m = new THREE.MeshPhysicalMaterial({ color: 0xede5d6, roughness: 0.50, clearcoat: 0.25, clearcoatRoughness: 0.18 });
+    m = new THREE.MeshPhysicalMaterial({ color: 0xe6ddd0, roughness: 0.56, clearcoat: 0.16, clearcoatRoughness: 0.24, envMapIntensity: 0.82 });
   } else {
-    m = new THREE.MeshStandardMaterial({ color: baseCol, metalness: orig.metalness ?? 0.0, roughness: orig.roughness ?? 0.55 });
+    m = new THREE.MeshStandardMaterial({ color: baseCol, metalness: orig.metalness ?? 0.0, roughness: orig.roughness ?? 0.55, envMapIntensity: 0.85 });
   }
+
+  // Strict zero-emissive invariant on EVERY non-light material!
+  if (!LIGHT_MATS.has(name) && m.emissive) {
+    m.emissive.setHex(0x000000);
+    m.emissiveIntensity = 0;
+  }
+
+  // Attach Blender Cycles–baked AO map on TEXCOORD_1 (non-glass, non-emissive, non-label)
+  if (aoTex && hasUv1 && !GLASS_MATS.has(name) && !LIGHT_MATS.has(name) && name !== 'mat_label_paper') {
+    m.aoMap = aoTex;
+    m.aoMapIntensity = 0.78;
+  }
+
   m.name = name;
-  matsByName.set(name, m);
+  matsByName.set(cacheKey, m);
+  if (!matsByName.has(name)) matsByName.set(name, m);
   return m;
 }
 
@@ -419,6 +981,15 @@ function buildBadgeGeometry(ch, mat) {
 }
 
 function attachBadge(entry) {
+  // Perfume uses the printed matte cotton-paper typographic label (no 3D stick glyph!)
+  if (index === 4) {
+    if (badgeMeshGroup) {
+      badgeMeshGroup.parent?.remove(badgeMeshGroup);
+      badgeMeshGroup = null;
+    }
+    if (perfumeLabelMat) drawPerfumeLabel(brand);
+    return;
+  }
   if (!entry?.badgeMount) return;
   if (badgeMeshGroup) {
     badgeMeshGroup.parent?.remove(badgeMeshGroup);
@@ -428,7 +999,7 @@ function attachBadge(entry) {
   const isDarkBadge = index === 0 || index === 2;
   const mat = new THREE.MeshPhysicalMaterial({
     color: isDarkBadge ? 0x22252b : (index === 6 ? 0xdfe4ea : 0xefc06e),
-    metalness: 0.96, roughness: 0.16, envMapIntensity: 1.5,
+    metalness: 0.96, roughness: 0.16, envMapIntensity: 1.15,
   });
   badgeMeshGroup = buildBadgeGeometry(ch, mat);
   badgeMeshGroup.rotation.x = -PI / 2;
@@ -456,10 +1027,7 @@ function applyColors() {
     if (mats.has('mat_dial')) mats.get('mat_dial').color.copy(primary);
     if (mats.has('mat_leather')) mats.get('mat_leather').color.copy(secondary);
   } else if (index === 4) {
-    if (mats.has('mat_elixir')) {
-      mats.get('mat_elixir').color.copy(primary);
-      mats.get('mat_elixir').emissive.copy(primary).multiplyScalar(0.22);
-    }
+    if (perfumeElixirMat) drawPerfumeElixir(c[1]);
     if (mats.has('mat_cap_lacquer')) mats.get('mat_cap_lacquer').color.copy(secondary);
   } else if (index === 5) {
     if (mats.has('mat_linen')) mats.get('mat_linen').color.copy(primary);
@@ -478,6 +1046,8 @@ async function loadProductModel(i) {
   if (modelCache.has(i)) return modelCache.get(i);
   const url = preset.models?.[i];
   if (!url) return null;
+  const slug = PRODUCTS[i].id;
+  const aoTex = loadAoTex(slug);
   const gltf = await gltfLoader.loadAsync(url);
   const root = gltf.scene;
   const mats = new Map();
@@ -495,9 +1065,10 @@ async function loadProductModel(i) {
     if (obj.isMesh) {
       obj.castShadow = true;
       obj.receiveShadow = true;
+      const hasUv1 = !!obj.geometry?.attributes?.uv1;
       const upgraded = Array.isArray(obj.material)
-        ? obj.material.map(mt => upgradeMaterial(mt, mats))
-        : upgradeMaterial(obj.material, mats);
+        ? obj.material.map(mt => upgradeMaterial(mt, mats, aoTex, hasUv1))
+        : upgradeMaterial(obj.material, mats, aoTex, hasUv1);
       obj.material = upgraded;
       const mName = (Array.isArray(upgraded) ? upgraded[0]?.name : upgraded?.name) || '';
       if (mName === 'mat_sapphire' || mName === 'mat_crystal') {
@@ -506,6 +1077,16 @@ async function loadProductModel(i) {
       } else if (mName === 'mat_elixir' || mName === 'mat_dip_tube') {
         obj.castShadow = false;
         obj.renderOrder = 1;
+      }
+      // Exclude exterior perfume label & brass frame from glass transmission refraction pass
+      if (i === 4 && (obj.name === 'label_frame' || obj.name === 'label_paper' || obj.parent?.name === 'part_label')) {
+        const lm = (Array.isArray(obj.material) ? obj.material[0] : obj.material).clone();
+        lm.transparent = true;
+        lm.opacity = 1.0;
+        lm.depthWrite = true;
+        obj.material = lm;
+        if (mName === 'mat_label_paper') perfumeLabelMat = lm;
+        obj.renderOrder = 4;
       }
     }
   });
@@ -579,7 +1160,7 @@ function applyPose(entry, k, t, eff, units) {
     if (entry.mats.has('mat_opal')) entry.mats.get('mat_opal').emissiveIntensity = 0.04 + 1.55 * g;
     if (entry.mats.has('mat_bulb')) entry.mats.get('mat_bulb').emissiveIntensity = 0.05 + 3.6 * g;
     if (lampLight) {
-      lampLight.intensity = 10.5 * g;
+      lampLight.intensity = 7.5 * g;
       lampLight.position.set(0, 1.72 + 0.24 * d, 0);
     }
   } else if (k === 2) {
@@ -609,15 +1190,20 @@ function applyPose(entry, k, t, eff, units) {
       addRot(N[`part_gear_${gi}`], 0, 0, ratio * (d * 2.2 + gearClock * 0.9 * smooth5(t, 0.25, 0.65)));
     }
   } else if (k === 4) {
-    // Perfume (Olea 05): smooth quintic cap-off arc + unscrewing exploded stack
+    // Perfume (Olea 05): smooth quintic cap-off arc onto 3D walnut table + unscrewing exploded stack
     const lift = smooth5(eff, 0.0, 0.34);
     const tx = smooth5(eff, 0.16, 0.76);
     const drop = smooth5(eff, 0.52, 1.0);
-    addPos(N.part_cap, 1.72 * tx, 1.05 * a + 0.56 * lift - 2.98 * drop, 0);
+    // part_cap bottom rests at y=2.36; subtract (0.56*lift + 2.36) so removed cap lands flush at y=0!
+    addPos(N.part_cap, 1.66 * tx, 0.58 * a + 0.56 * lift - 2.91 * drop, 0);
     addRot(N.part_cap, 0, 1.9 * a, 0);
     addPos(N.part_pump, 0, 0.62 * b, 0);
     addPos(N.part_collar, 0, 0.26 * c, 0);
     addPos(N.part_label, 0, 0, 0.58 * d);
+    if (capContactMesh) {
+      capContactMesh.position.set(1.66 * tx, 0.003, 0);
+      capContactMesh.material.opacity = 0.85 * drop * (1 - a);
+    }
   } else if (k === 5) {
     // Sofa (Meko 06): chaise extension + sculpted exploded view with tilted throw pillows!
     const extZ = 0.88 * eff;
@@ -667,8 +1253,8 @@ function applyPose(entry, k, t, eff, units) {
       const sc = 0.001 + 0.999 * eff;
       N.part_island.scale.set(sc, sc, sc);
     }
-    if (entry.mats.has('mat_led')) entry.mats.get('mat_led').emissiveIntensity = led ? 2.2 : 0.02;
-    if (kitchenLed) kitchenLed.intensity = led ? 5.2 : 0.0;
+    if (entry.mats.has('mat_led')) entry.mats.get('mat_led').emissiveIntensity = led ? 1.8 : 0.02;
+    if (kitchenLed) kitchenLed.intensity = led ? 1.8 : 0.0;
   }
 }
 
@@ -870,9 +1456,7 @@ async function pick(i) {
   links.forEach((a, j) => { a.setAttribute('href', route(j)); if (j === index) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   thumbs.forEach((b, j) => b.setAttribute('aria-pressed', String(index === j)));
 
-  // Swap backdrop & environment map
-  const bgUrl = preset.backdrops?.[prod.env];
-  if (bgUrl) stage.style.setProperty('--backdrop', `url("${bgUrl}")`);
+  // Ensure WebGL renderer/scene exist BEFORE applying HDR environment & 3D stage!
   if (activeEntry && threeScene) threeScene.remove(activeEntry.root);
   activeEntry = null;
   if (lampLight) lampLight.intensity = 0;
@@ -880,7 +1464,10 @@ async function pick(i) {
 
   syncColor();
   act();
-  applyEnvironment(prod.env);
+  if (initThree()) {
+    applyEnvironment(prod.env);
+    buildStudioStage(prod.env, index);
+  }
 
   const wantedIdx = index;
   const entry = await loadProductModel(wantedIdx).catch(() => null);
@@ -999,8 +1586,13 @@ function tick(now) {
 
   if (activeEntry && renderer && camera) {
     applyPose(activeEntry, index, progress, effect, index === 7 ? openParts : null);
+    if (contactShadowMesh) {
+      contactShadowMesh.material.opacity = (index === 0 ? 0.85 : index === 3 ? 0.90 : 0.78) * (1 - 0.55 * progress);
+    }
+    const aspectScale = camera.aspect < 0.95 ? sat(0.96 / Math.max(0.55, camera.aspect), 1.0, 1.38) : 1.0;
+    const distMult = dim.narrow ? (prod.mDist ?? 1.08) * aspectScale : 1.0;
     const cy = activeEntry.center.y + (progress * 0.25);
-    const baseDist = prod.dist / zoom * (1 + progress * (index === 7 ? 0.14 : 0.24));
+    const baseDist = (prod.dist * distMult) / zoom * (1 + progress * (index === 7 ? 0.14 : index === 4 ? 0.30 : 0.24));
     const camPitch = sat(pitch + (fixedView() ? 0 : progress * 0.08), -0.45, 0.95);
     const camYaw = yaw;
     camera.position.set(
@@ -1008,7 +1600,9 @@ function tick(now) {
       cy + Math.sin(camPitch) * baseDist + 0.15,
       Math.cos(camYaw) * Math.cos(camPitch) * baseDist
     );
-    const lookY = cy + prod.floorShift * baseDist * 0.55;
+    // Lift framing slightly on mobile portrait so product sits cleanly below #reveal pill
+    const mobileLift = dim.narrow ? 0.085 * activeEntry.size.y : 0;
+    const lookY = cy + prod.floorShift * baseDist * 0.55 + mobileLift;
     camera.lookAt(activeEntry.center.x, lookY, 0);
     renderer.render(threeScene, camera);
 

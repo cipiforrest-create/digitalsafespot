@@ -9,7 +9,7 @@ import bmesh
 from mathutils import Vector, Matrix, Euler
 from common import (
     reset_scene, make_mat, lathe, rounded_box, cylinder, cylinder_between,
-    torus, gear_mesh, make_group, empty, set_parent_keep, export_glb, from_bmesh
+    torus, gear_mesh, make_group, empty, set_parent_keep, bake_product_ao, export_glb, from_bmesh
 )
 
 OUT = Path(__file__).resolve().parent.parent / 'models' / 'sat.glb'
@@ -112,12 +112,14 @@ def main():
 
     # Strap & curved lugs
     build_strap(m_leather, m_thread, m_brass, m_seam)
-    # Four sculpted tapered curved lugs connecting case to spring bars
+    # Four sculpted organic tapered curved lugs connecting case to spring bars
     for sx in (-1, 1):
         for sz in (-1, 1):
-            p1 = (sx * 0.49, -0.62, sz * 0.72)
-            p2 = (sx * 0.48, -0.50, sz * 1.03)
-            cylinder_between(f'lug_{sx}_{sz}', p1, p2, 0.072, m_brass, segs=20, bevel_w=0.015)
+            p_root = Vector((sx * 0.50, -0.62, sz * 0.72))
+            p_mid = Vector((sx * 0.49, -0.58, sz * 0.89))
+            p_tip = Vector((sx * 0.47, -0.50, sz * 1.04))
+            cylinder_between(f'lug_a_{sx}_{sz}', p_root, p_mid, 0.082, m_brass, segs=24, bevel_w=0.016)
+            cylinder_between(f'lug_b_{sx}_{sz}', p_mid, p_tip, 0.058, m_brass, segs=24, bevel_w=0.014)
             cylinder(f'springbar_{sx}_{sz}', (sx * 0.44, -0.52, sz * 1.00), 0.044, 0.18, m_chrome, segs=18, rot=(0, math.pi / 2, 0))
 
     # Case rotated so watch face points directly at -Y (Three.js +Z camera!)
@@ -183,12 +185,13 @@ def main():
             rx_p, rz_p = math.sin(ang) * 0.785, math.cos(ang) * 0.785
             dial_objs.append(rounded_box(f'idx_min_{i}', (rx_p, -0.790, rz_p), (0.009, 0.008, 0.045), 0.002, m_brass, segs=1, rot=(0, ang, 0)))
 
-    # Small seconds subdial at 6 o'clock
+    # Small seconds subdial at 6 o'clock with stepped concentric rim bevel
     sub_disc = cylinder('subdial_disc', (0, -0.788, -0.425), 0.185, 0.012, m_dial, segs=48, rot=face_rot)
-    sub_ring = torus('subdial_ring', (0, -0.795, -0.425), 0.185, 0.007, m_brass, major_segs=56, minor_segs=8, rot=face_rot)
+    sub_ring = torus('subdial_ring', (0, -0.795, -0.425), 0.185, 0.009, m_brass, major_segs=56, minor_segs=10, rot=face_rot)
+    sub_ring_in = torus('subdial_ring_in', (0, -0.793, -0.425), 0.168, 0.004, m_seam, major_segs=48, minor_segs=8, rot=face_rot)
     sub_hand = rounded_box('subdial_hand', (0.035, -0.806, -0.46), (0.010, 0.010, 0.14), 0.002, m_brass, segs=1, rot=(0, 2.24, 0))
     sub_pin = cylinder('subdial_pin', (0, -0.806, -0.425), 0.018, 0.018, m_brass, segs=16, rot=face_rot)
-    dial_objs.extend([sub_disc, sub_ring, sub_hand, sub_pin])
+    dial_objs.extend([sub_disc, sub_ring, sub_ring_in, sub_hand, sub_pin])
     g_dial = make_group('part_dial', dial_objs, loc=(0, -0.78, 0))
 
     # Dynamic brand initial mount at 12 o'clock on dial
@@ -213,6 +216,8 @@ def main():
     for o in [obj for obj in bpy.context.scene.objects if obj.parent is None]:
         o.location.z -= min_z
 
+    bpy.context.view_layer.update()
+    bake_product_ao('sat', ao_distance=0.32, ao_min=0.28, floor_plane=True, temp_offsets={'part_bezel': (0, -0.6, 0)})
     export_glb(str(OUT))
 
 

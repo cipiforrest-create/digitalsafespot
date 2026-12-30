@@ -41,11 +41,13 @@ test('the gallery is an indexable page of the site and the eight viewers are not
     const allAssets = [
       ...setup.models,
       ...Object.values(setup.envs),
-      ...Object.values(setup.backdrops),
+      ...Object.values(setup.ao),
       ...Object.values(setup.pbr),
     ];
-    assert.equal(Object.keys(setup.envs).length, 6, `${slug}: 6 env domes`);
-    assert.equal(Object.keys(setup.backdrops).length, 6, `${slug}: 6 backdrops`);
+    assert.equal(Object.keys(setup.envs).length, 6, `${slug}: 6 HDR env domes`);
+    for (const file of Object.values(setup.envs)) assert.match(file, /\.hdr$/, `${slug}: env is .hdr (${file})`);
+    assert.equal(Object.keys(setup.ao).length, 8, `${slug}: 8 AO maps`);
+    for (const file of Object.values(setup.ao)) assert.match(file, /\.webp$/, `${slug}: ao is .webp (${file})`);
     assert.equal(Object.keys(setup.pbr).length, 23, `${slug}: 23 pbr maps`);
     for (const file of allAssets) assert.ok(existsSync('public' + file), `${slug}: missing ${file}`);
   }
@@ -64,6 +66,13 @@ test('all eight Blender GLBs have valid headers, meshes, materials, and required
     assert.ok((gltf.materials || []).length > 0, `${slug}: has materials`);
     const names = new Set((gltf.nodes || []).map(n => n.name));
     for (const req of REQUIRED_NODES[slug]) assert.ok(names.has(req), `${slug}: missing node ${req}`);
+    let hasUv1 = false;
+    for (const m of gltf.meshes || []) {
+      for (const prim of m.primitives || []) {
+        if (prim.attributes?.TEXCOORD_1 !== undefined) hasUv1 = true;
+      }
+    }
+    assert.ok(hasUv1, `${slug}: GLB includes TEXCOORD_1 for Cycles AO`);
   }
 });
 
@@ -93,7 +102,7 @@ test('Three.js viewer loads, plays/scrubs/rejoins, respects fixed cameras, opens
   const MIME = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
     '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff': 'font/woff',
-    '.glb': 'model/gltf-binary', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
+    '.glb': 'model/gltf-binary', '.hdr': 'application/octet-stream', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
   };
   const server = createServer((req, res) => {
     const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);

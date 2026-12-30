@@ -9,49 +9,113 @@ import bmesh
 from mathutils import Vector, Matrix, Euler
 from common import (
     reset_scene, make_mat, rounded_box, cylinder, cylinder_between,
-    make_group, empty, set_parent_keep, export_glb, from_bmesh
+    make_group, empty, set_parent_keep, bake_product_ao, export_glb, from_bmesh
 )
 
 OUT = Path(__file__).resolve().parent.parent / 'models' / 'kofer.glb'
 
 
 def ribbed_shell(name, y_sign, m_poly, m_chrome):
-    """Build one half-shell facing y_sign (-1 front, +1 back) with crisp vertical luggage ribs."""
+    """Build one half-shell facing y_sign (-1 front, +1 back) with crisp 3D Rimowa-style vertical ribs."""
     w, h, d = 1.94, 2.48, 0.56
-    # Outer body built as finely subdivided rounded box, then grooved on outer Y face
-    bm = bmesh.new()
-    nx, nz = 64, 32
     hx, hz = w * 0.5, h * 0.5
-    r_corner = 0.21
-    # Build shell box via high-res grid on front/back + curved sides
-    bmesh.ops.create_cube(bm, size=1.0)
-    bmesh.ops.scale(bm, vec=(w, d, h), verts=bm.verts)
-    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.14, segments=5, profile=0.5, affect='EDGES', clamp_overlap=True)
-    bmesh.ops.subdivide_edges(bm, edges=list(bm.edges), cuts=1, use_grid_fill=True)
-    # Apply subtle vertical ribs on outer face (facing y_sign)
-    for v in bm.verts:
-        if v.co.y * y_sign > d * 0.42:
-            ax = abs(v.co.x)
-            az = abs(v.co.z)
-            fx = max(0.0, min(1.0, (hx - 0.16 - ax) / 0.08))
-            fz = max(0.0, min(1.0, (hz - 0.20 - az) / 0.14))
-            fade = fx * fx * (3 - 2 * fx) * fz * fz * (3 - 2 * fz)
-            rib = (0.5 + 0.5 * math.cos(v.co.x * 2.0 * math.pi / 0.215)) ** 1.9
-            v.co.y += y_sign * 0.032 * rib * fade
-    # Hollow flat mating face at y = 0 (clamp vertices crossing center)
-    for v in bm.verts:
-        v.co.y += y_sign * (d * 0.5 + 0.02)
-    obj = from_bmesh(name, bm, material=m_poly, smooth=True, uv_scale=1.1)
+    nx, nz = 96, 36
+    # Dense parametric grooved outer shell face + rounded bevel return walls
+    bm = bmesh.new()
+    rings = []
+    # Build front/back grid spanning X in [-hx, hx], Z in [-hz, hz] with rounded corner pull-in
+    r_c = 0.21
+    def corner_offset(x, z):
+        ax, az = abs(x), abs(z)
+        ix = max(0.0, ax - (hx - r_c))
+        iz = max(0.0, az - (hz - r_c))
+        dist = math.hypot(ix, iz)
+        if dist > r_c:
+            sc = r_c / dist
+            nx_c = (hx - r_c) + ix * sc
+            nz_c = (hz - r_c) + iz * sc
+            return math.copysign(nx_c, x), math.copysign(nz_c, z), 0.0
+        edge = min(r_c - dist, r_c) / r_c
+        return x, z, math.sqrt(max(0.0, 1.0 - (1.0 - edge) ** 2))
 
-    # Corner aluminum rivets
-    rivets = []
+    # Create dense rounded box via 2D outer face grid extruded back to mating seam y=0
+    grid_front = []
+    grid_mid = []
+    grid_back = []
+    for j in range(nz + 1):
+        vz = -hz + h * (j / nz)
+        rf, rm, rb = [], [], []
+        for i in range(nx + 1):
+            vx = -hx + w * (i / nx)
+            px, pz, dome = corner_offset(vx, vz)
+            # Edge chamfer drop near perimeter
+            fx = max(0.0, min(1.0, (hx - abs(px)) / 0.14))
+            fz = max(0.0, min(1.0, (hz - abs(pz)) / 0.16))
+            edge_k = min(fx, fz)
+            edge_s = edge_k * edge_k * (3.0 - 2.0 * edge_k)
+            # 9 crisp iconic vertical luggage ribs across the shell face
+            rib_zone = max(0.0, min(1.0, (hx - 0.18 - abs(px)) / 0.09)) * max(0.0, min(1.0, (hz - 0.22 - abs(pz)) / 0.14))
+            rib_fade = rib_zone * rib_zone * (3.0 - 2.0 * rib_zone)
+            # Slightly flatter valleys with raised rounded ridges
+            rib_wave = 0.5 + 0.5 * math.cos(px * 2.0 * math.pi / 0.19)
+            rib_h = 0.038 * (rib_wave ** 1.35) * rib_fade
+            y_outer = y_sign * (0.02 + d * (0.82 + 0.18 * edge_s) + rib_h)
+            y_mid = y_sign * (0.02 + d * 0.72)
+            y_base = y_sign * 0.02
+            rf.append(bm.verts.new((px, y_outer, pz)))
+            rm.append(bm.verts.new((px, y_mid, pz)))
+            rb.append(bm.verts.new((px, y_base, pz)))
+        grid_front.append(rf)
+        grid_mid.append(rm)
+        grid_back.append(rb)
+
+    # Outer ribbed face
+    for j in range(nz):
+        for i in range(nx):
+            v00, v10 = grid_front[j][i], grid_front[j][i + 1]
+            v11, v01 = grid_front[j + 1][i + 1], grid_front[j + 1][i]
+            bm.faces.new([v00, v10, v11, v01] if y_sign < 0 else [v00, v01, v11, v10])
+
+    # Perimeter side walls (connecting front rim -> mid -> back mating seam)
+    def wall_loop(g):
+        pts = [g[0][i] for i in range(nx + 1)]
+        pts += [g[j][nx] for j in range(1, nz + 1)]
+        pts += [g[nz][i] for i in range(nx - 1, -1, -1)]
+        pts += [g[j][0] for j in range(nz - 1, 0, -1)]
+        return pts
+
+    wf, wm, wb = wall_loop(grid_front), wall_loop(grid_mid), wall_loop(grid_back)
+    n_w = len(wf)
+    for k in range(n_w):
+        k2 = (k + 1) % n_w
+        bm.faces.new([wf[k], wm[k], wm[k2], wf[k2]])
+        bm.faces.new([wm[k], wb[k], wb[k2], wm[k2]])
+
+    # Inner mating cap at y_base so shell is closed & solid
+    for j in range(nz):
+        for i in range(nx):
+            v00, v10 = grid_back[j][i], grid_back[j][i + 1]
+            v11, v01 = grid_back[j + 1][i + 1], grid_back[j + 1][i]
+            bm.faces.new([v00, v01, v11, v10] if y_sign < 0 else [v00, v10, v11, v01])
+
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    obj = from_bmesh(name, bm, material=m_poly, smooth=True, uv_scale=1.1, recalc_normals=False)
+
+    # Corner aluminum reinforcement guards + micro-rivets
+    extras = []
     for sx in (-1, 1):
         for sz in (-1, 1):
-            for dx, dz in ((0.0, 0.075), (0.075, 0.0)):
-                rx = sx * (hx - 0.11 - dx)
-                rz = sz * (hz - 0.11 - dz)
-                rivets.append(cylinder(f'{name}_riv_{sx}_{sz}_{dx:.2f}', (rx, y_sign * (d + 0.015), rz), 0.020, 0.032, m_chrome, segs=16, rot=(math.pi / 2, 0, 0), bevel_w=0.005))
-    return [obj] + rivets
+            extras.append(rounded_box(
+                f'{name}_guard_{sx}_{sz}',
+                (sx * (hx - 0.14), y_sign * (d * 0.88 + 0.02), sz * (hz - 0.14)),
+                (0.29, 0.16, 0.29), 0.068, m_chrome, segs=3
+            ))
+            for dx, dz in ((0.0, 0.095), (0.095, 0.0)):
+                rx = sx * (hx - 0.095 - dx)
+                rz = sz * (hz - 0.095 - dz)
+                extras.append(cylinder(f'{name}_riv_{sx}_{sz}_{dx:.2f}', (rx, y_sign * (d + 0.03), rz), 0.018, 0.028, m_chrome, segs=16, rot=(math.pi / 2, 0, 0), bevel_w=0.005))
+    return [obj] + extras
 
 
 def spinner_wheel(prefix, x, y, m_rubber, m_chrome, m_trim, m_seam):
@@ -142,6 +206,7 @@ def main():
     div_pull = rounded_box('divider_pull', (0.68, -0.055, body_z + 0.78), (0.048, 0.022, 0.105), 0.008, m_brass, segs=1)
     make_group('part_divider', [div_mesh, div_zip_t, div_zip_b, div_pull], loc=(-0.99, 0.0, body_z))
 
+    bake_product_ao('kofer', ao_distance=0.42, ao_min=0.30, floor_plane=True)
     export_glb(str(OUT))
 
 

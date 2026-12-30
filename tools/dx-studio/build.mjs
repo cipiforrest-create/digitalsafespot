@@ -9,7 +9,7 @@ import { products, studioPath } from './products.mjs';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const read = name => readFileSync(here + name);
 const text = name => read(name).toString('utf8');
-const PLATES = { PLATE: 'studio', SLATE: 'slate', ROOM: 'interior', WARM: 'warm', WALL: 'wall', AIRPORT: 'airport', LOGO: 'brand' };
+const PLATES = { LOGO: 'brand' };
 const ENV_KEYS = ['studio', 'slate', 'warm', 'interior', 'wall', 'airport'];
 const PBR_KEYS = [
   'leather_col', 'leather_nrm', 'leather_rgh',
@@ -22,8 +22,8 @@ const PBR_KEYS = [
   'radial_nrm', 'radial_rgh',
   'sunburst_nrm',
 ];
-// Which background each product stands in front of, for the preload hint.
-const BACKDROP = ['studio', 'warm', 'airport', 'slate', 'warm', 'interior', 'studio', 'wall'];
+// Which HDR environment dome each product uses, for the preload hint.
+const ENV_FOR = ['studio', 'warm', 'airport', 'slate', 'warm', 'interior', 'studio', 'wall'];
 const FONTS = [['inter400', 'Inter', 400, ''], ['inter700', 'Inter', 700, ''], ['ah0', 'Archivo', 700, ''], ['ah1', 'Archivo', 700, 'unicode-range:U+0100-017F;']];
 
 /** Bundle the Three.js PBR viewer (studio-three.js) into a single minified IIFE. */
@@ -97,18 +97,17 @@ export function buildStudio(outRoot) {
   const css = emit('studio.css', minify(styles(asset), 'css'));
   const js = emit('studio.js', engine());
   const models = products.map(p => emit(`model-${p.slug}.glb`, read(`models/${p.slug}.glb`)));
-  const envs = Object.fromEntries(ENV_KEYS.map(k => [k, asset(`media/env/env-${k}.webp`)]));
-  const backdrops = Object.fromEntries(ENV_KEYS.map(k => [k, asset(`media/${k}.webp`)]));
+  const envs = Object.fromEntries(ENV_KEYS.map(k => [k, asset(`media/env/env-${k}.hdr`)]));
+  const ao = Object.fromEntries(products.map(p => [p.slug, asset(`media/ao/${p.slug}.webp`)]));
   const pbr = Object.fromEntries(PBR_KEYS.map(k => [k, asset(`media/pbr/${k}.webp`)]));
   writeFileSync(`${out}assets/OFL.txt`, read('fonts/OFL.txt'));
   products.forEach((p, index) => {
     mkdirSync(out + p.slug, { recursive: true });
-    const bgKey = BACKDROP[index];
+    const envKey = ENV_FOR[index];
     writeFileSync(`${out}${p.slug}/index.html`, documentFor({
-      index, setup: { start: index, hosted: true, models, envs, backdrops, pbr },
+      index, setup: { start: index, hosted: true, models, envs, ao, pbr },
       head: `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://digital-x-marketing.com${studioPath}${p.slug}/">
-<link rel="preload" href="${models[index]}" as="fetch" crossorigin><link rel="preload" href="${backdrops[bgKey]}" as="image" fetchpriority="high">
-<link rel="preload" href="${envs[bgKey]}" as="image" crossorigin>
+<link rel="preload" href="${models[index]}" as="fetch" crossorigin><link rel="preload" href="${envs[envKey]}" as="fetch" crossorigin><link rel="preload" href="${ao[p.slug]}" as="image" crossorigin>
 <link rel="stylesheet" id="skin" href="${css}">`,
       body, script: `<script id="engine" src="${js}" defer></script>`,
     }));

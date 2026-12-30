@@ -9,48 +9,52 @@ import bmesh
 from mathutils import Vector, Matrix, Euler
 from common import (
     reset_scene, make_mat, lathe, rounded_box, cylinder, torus,
-    make_group, empty, set_parent_keep, export_glb, from_bmesh, add_subsurf, box_uv
+    make_group, empty, set_parent_keep, bake_product_ao, export_glb, from_bmesh, add_subsurf, box_uv
 )
 
 OUT = Path(__file__).resolve().parent.parent / 'models' / 'felga.glb'
 
 
 def build_y_spoke(name, angle, m_alloy, m_diamond):
-    """Build one smooth, beveled, concave forged Y-spoke with crisp diamond-cut face."""
+    """Build one seamless CNC-forged Y-spoke with flush blended fork junction & diamond-cut face."""
     objs = []
-    # Main stem + two graceful curved Y branches
+    # Smoothly blended stem (rz 0.30..0.72) + two curved Y branches starting flush inside the stem (rz 0.62..1.38)
     for branch in (0, -1, 1):
         split = (branch != 0)
         bm = bmesh.new()
-        segs = 14
-        # Cross section profile (x, z_depth) with raised diamond-cut face and tapered side pockets
+        segs = 18
         profile = [
-            (-1.0, -0.155),
-            (-1.0, -0.025),
-            (-0.78, 0.000),
-            (-0.26, 0.022),
-            (0.62, 0.008),
-            (1.0, -0.025),
-            (1.0, -0.155),
+            (-1.0, -0.148),
+            (-1.0, -0.022),
+            (-0.76, 0.000),
+            (-0.24, 0.018),
+            (0.60, 0.006),
+            (1.0, -0.022),
+            (1.0, -0.148),
         ]
         rings = []
+        rot_m = Matrix.Rotation(angle, 3, 'Y')
         for i in range(segs + 1):
             u = i / segs
             if split:
-                cx = branch * (0.068 + 0.305 * u + 0.026 * math.sin(u * math.pi))
-                rz = 0.705 + 0.665 * u
-                fy = -0.405 - 0.105 * u + 0.036 * u * u  # concave sweep toward -Y front!
-                hw = 0.092 - 0.018 * u + 0.024 * (u ** 3)
+                # Start flush inside the stem crotch with matching depth fy = -0.395, then sweep smoothly outward
+                s = u * u * (3.0 - 2.0 * u)
+                cx = branch * (0.048 + 0.320 * (u ** 0.92) + 0.022 * math.sin(u * math.pi))
+                rz = 0.62 + 0.76 * u
+                fy = -0.392 - 0.118 * u + 0.030 * u * u
+                # Taper smoothly from buried stem overlap to sleek outer spoke arm
+                hw = 0.098 - 0.022 * s + 0.018 * (u ** 3)
+                d_scale = 0.92 + 0.08 * math.sin(u * math.pi)
             else:
                 cx = 0.0
-                rz = 0.30 + 0.465 * u
-                fy = -0.295 - 0.120 * u + 0.012 * u * (1.0 - u)
-                hw = 0.158 - 0.012 * u + 0.016 * math.sin(u * math.pi)
+                rz = 0.30 + 0.43 * u
+                fy = -0.295 - 0.105 * u + 0.010 * math.sin(u * math.pi)
+                # Slightly flare into the fork crotch so both branches emerge seamlessly with zero flat step!
+                hw = 0.145 + 0.022 * (u ** 2)
+                d_scale = 1.0
             ring = []
             for px, py in profile:
-                v = Vector((cx + hw * px, fy - py, rz))
-                # Rotate around Y axis (wheel faces -Y)
-                rot_m = Matrix.Rotation(angle, 3, 'Y')
+                v = Vector((cx + hw * px, fy - py * d_scale, rz))
                 ring.append(bm.verts.new(rot_m @ v))
             rings.append(ring)
 
@@ -59,9 +63,7 @@ def build_y_spoke(name, angle, m_alloy, m_diamond):
             for j in range(m_len):
                 j2 = (j + 1) % m_len
                 f = bm.faces.new([rings[i][j], rings[i + 1][j], rings[i + 1][j2], rings[i][j2]])
-                # Front diamond-cut faces (j = 2, 3) get bright machined material
                 f.material_index = 1 if j in (2, 3) else 0
-        # Cap ends
         f0 = bm.faces.new(list(reversed(rings[0])))
         f0.material_index = 0
         f1 = bm.faces.new(rings[-1])
@@ -70,10 +72,9 @@ def build_y_spoke(name, angle, m_alloy, m_diamond):
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         obj = from_bmesh(f'{name}_{branch}', bm, material=m_alloy, smooth=True, uv_scale=1.5, recalc_normals=False)
         obj.data.materials.append(m_diamond)
-        # Bevel edges slightly for razor-sharp specular highlights on forged aluminum!
         mod = obj.modifiers.new('Subsurf', 'SUBSURF')
-        mod.levels = 1
-        mod.render_levels = 1
+        mod.levels = 2
+        mod.render_levels = 2
         bpy.ops.object.select_all(action='DESELECT')
         obj.select_set(True)
         bpy.context.view_layer.objects.active = obj
@@ -113,8 +114,12 @@ def main():
     cal_box('caliper_main', (0, 0.08, 1.07), (0.78, 0.36, 0.35), 0.115, m_caliper)
     cal_box('caliper_face', (0.02, -0.09, 1.11), (0.58, 0.065, 0.16), 0.028, m_caliper)
     cal_box('caliper_pad_back', (0, 0.27, 1.06), (0.60, 0.13, 0.20), 0.045, m_grip)
+    # Sculpted 6-piston bridge ribs & brass bleed screws
+    for rx in (-0.18, 0.0, 0.18):
+        cal_box(f'caliper_rib_{rx:.2f}', (rx, -0.065, 1.19), (0.055, 0.11, 0.052), 0.016, m_caliper)
     for px in (-0.23, 0.21):
         cal_box(f'caliper_pin_{px:.2f}', (px, -0.118, 1.105), (0.026, 0.022, 0.14), 0.008, m_brass)
+    cal_box('caliper_bleed', (0.28, -0.02, 1.24), (0.042, 0.042, 0.062), 0.012, m_chrome)
     g_caliper = make_group('part_caliper', cal_parts, loc=(0, 0.08, 0))
 
     # ---- Rotating Assembly (part_spin_group) ----
@@ -196,6 +201,8 @@ def main():
     for o in [obj for obj in bpy.context.scene.objects if obj.parent is None]:
         o.location.z -= min_z
 
+    bpy.context.view_layer.update()
+    bake_product_ao('felga', ao_distance=0.42, ao_min=0.22, floor_plane=True)
     export_glb(str(OUT))
 
 

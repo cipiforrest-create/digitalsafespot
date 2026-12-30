@@ -64,6 +64,23 @@ def make_seamless(arr):
     return arr * m + shifted * (1.0 - m)
 
 
+def blur_periodic(arr, passes=1):
+    """Smooth periodic 3x3 Gaussian blur to remove pixel-static noise before Sobel normals."""
+    out = arr
+    for _ in range(passes):
+        c = out
+        n = np.roll(out, 1, axis=0)
+        s = np.roll(out, -1, axis=0)
+        e = np.roll(out, -1, axis=1)
+        w = np.roll(out, 1, axis=1)
+        ne = np.roll(n, -1, axis=1)
+        nw = np.roll(n, 1, axis=1)
+        se = np.roll(s, -1, axis=1)
+        sw = np.roll(s, 1, axis=1)
+        out = (4.0 * c + 2.0 * (n + s + e + w) + (ne + nw + se + sw)) / 16.0
+    return out
+
+
 def sobel_normal(height, strength=2.5):
     """Periodic Sobel tangent-space normal map from [0,1] heightfield (top-to-bottom)."""
     tl = np.roll(np.roll(height, 1, axis=0), 1, axis=1)
@@ -97,15 +114,15 @@ def process_backdrops():
 
 def process_pbr_textures():
     specs = {
-        # (normal_strength, rough_lo, rough_hi, invert_rough)
-        'leather': (3.0, 0.38, 0.62, True),
-        'linen':   (2.8, 0.84, 0.96, True),
-        'boucle':  (3.6, 0.88, 0.99, True),
-        'walnut':  (0.85, 0.34, 0.56, True),
-        'marble':  (0.65, 0.16, 0.34, False),
-        'knit':    (2.6, 0.80, 0.94, True),
+        # (normal_strength, rough_lo, rough_hi, invert_rough, blur_passes)
+        'leather': (1.5, 0.42, 0.66, True, 2),
+        'linen':   (1.2, 0.86, 0.97, True, 2),
+        'boucle':  (1.6, 0.88, 0.99, True, 2),
+        'walnut':  (0.7, 0.36, 0.58, True, 1),
+        'marble':  (0.5, 0.18, 0.36, False, 1),
+        'knit':    (1.4, 0.82, 0.95, True, 2),
     }
-    for name, (n_str, r_lo, r_hi, inv_r) in specs.items():
+    for name, (n_str, r_lo, r_hi, inv_r, blurs) in specs.items():
         src = RAW / f'tex-{name}.jpg'
         if not src.exists():
             print('MISSING:', src)
@@ -122,8 +139,9 @@ def process_pbr_textures():
         lum = seam[:, :, 0] * 0.2126 + seam[:, :, 1] * 0.7152 + seam[:, :, 2] * 0.0722
         lo, hi = np.percentile(lum, 1.0), np.percentile(lum, 99.0)
         h_norm = np.clip((lum - lo) / max(1e-4, hi - lo), 0.0, 1.0)
-        nrm = sobel_normal(h_norm, strength=n_str)
-        r_src = (1.0 - h_norm) if inv_r else h_norm
+        h_smooth = blur_periodic(h_norm, passes=blurs)
+        nrm = sobel_normal(h_smooth, strength=n_str)
+        r_src = (1.0 - h_smooth) if inv_r else h_smooth
         rgh = np.clip(r_lo + (r_hi - r_lo) * r_src, 0.04, 1.0)
         rgh_rgb = np.stack([rgh, rgh, rgh], axis=-1)
 
@@ -135,45 +153,120 @@ def process_pbr_textures():
     rng = np.random.default_rng(42)
     N = 512
     row_noise = rng.normal(0.5, 0.16, (N, 1)).astype(np.float32)
-    fine = rng.normal(0.0, 0.035, (N, N)).astype(np.float32)
+    fine = rng.normal(0.0, 0.032, (N, N)).astype(np.float32)
     x = np.linspace(0, 2 * math.pi, N, endpoint=False, dtype=np.float32)[None, :]
-    wave = 0.05 * np.sin(x * 3.0 + rng.uniform(0, 6.28, (N, 1)).astype(np.float32))
-    # Smooth slightly along X via roll average
+    wave = 0.045 * np.sin(x * 3.0 + rng.uniform(0, 6.28, (N, 1)).astype(np.float32))
     brushed = row_noise + wave + fine
     for s in (1, 2, 4, 8):
         brushed = 0.5 * brushed + 0.25 * (np.roll(brushed, s, axis=1) + np.roll(brushed, -s, axis=1))
     b_lo, b_hi = np.percentile(brushed, 2), np.percentile(brushed, 98)
     b_h = np.clip((brushed - b_lo) / max(1e-4, b_hi - b_lo), 0.0, 1.0)
-    save_webp(sobel_normal(b_h, strength=0.85), PBR / 'brushed_nrm.webp', quality=88)
-    br = np.clip(0.18 + 0.20 * (1.0 - b_h), 0.04, 1.0)
+    save_webp(sobel_normal(b_h, strength=0.65), PBR / 'brushed_nrm.webp', quality=88)
+    br = np.clip(0.20 + 0.18 * (1.0 - b_h), 0.06, 1.0)
     save_webp(np.stack([br, br, br], axis=-1), PBR / 'brushed_rgh.webp', quality=82)
 
-    # Procedural radial spun aluminum / sunburst dial / rotor grooves (512x512)
+    # Procedural radial spun aluminum & smooth Swiss sunburst watch dial (zero moire!)
     yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / (N - 1) - 0.5
     rr = np.hypot(xx, yy)
     aa = np.arctan2(yy, xx)
-    radial = 0.5 + 0.28 * np.sin(rr * 2.0 * math.pi * 165.0) + 0.14 * np.sin(rr * 2.0 * math.pi * 310.0)
-    sunburst = 0.5 + 0.35 * np.sin(aa * 280.0) * (0.4 + 0.6 * np.clip(rr * 2.0, 0.0, 1.0))
-    rad_mix = np.clip(radial, 0.0, 1.0)
-    sun_mix = np.clip(sunburst, 0.0, 1.0)
-    save_webp(sobel_normal(rad_mix, strength=0.95), PBR / 'radial_nrm.webp', quality=88)
-    rr_rgh = np.clip(0.18 + 0.16 * (1.0 - rad_mix), 0.05, 1.0)
+    radial = 0.5 + 0.24 * np.sin(rr * 2.0 * math.pi * 120.0) + 0.10 * np.sin(rr * 2.0 * math.pi * 220.0)
+    rad_mix = blur_periodic(np.clip(radial, 0.0, 1.0), passes=1)
+    save_webp(sobel_normal(rad_mix, strength=0.65), PBR / 'radial_nrm.webp', quality=88)
+    rr_rgh = np.clip(0.19 + 0.15 * (1.0 - rad_mix), 0.06, 1.0)
     save_webp(np.stack([rr_rgh, rr_rgh, rr_rgh], axis=-1), PBR / 'radial_rgh.webp', quality=82)
-    save_webp(sobel_normal(sun_mix, strength=0.8), PBR / 'sunburst_nrm.webp', quality=88)
+
+    # Smooth Swiss sunburst dial: radially faded low-frequency angular brushing
+    fade = np.clip((rr - 0.04) / 0.16, 0.0, 1.0)
+    sun_raw = (
+        0.5
+        + 0.22 * np.sin(aa * 2.0 + 0.6)
+        + 0.14 * np.sin(aa * 4.0 - 1.1)
+        + 0.08 * np.sin(aa * 8.0 + 0.3)
+        + 0.04 * np.sin(aa * 16.0 + 1.9)
+    )
+    sun_mix = 0.5 + (np.clip(sun_raw, 0.0, 1.0) - 0.5) * fade
+    sun_mix = blur_periodic(sun_mix, passes=2)
+    save_webp(sobel_normal(sun_mix, strength=0.35), PBR / 'sunburst_nrm.webp', quality=88)
 
 
-def render_env_dome(name, bg_color, cards):
-    """Bake a crisp equirectangular studio/natural lighting dome with Blender Cycles."""
+def _make_feathered_card_mat(name, col, strength, feathered=True):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mnt = mat.node_tree
+    mnt.nodes.clear()
+    out = mnt.nodes.new('ShaderNodeOutputMaterial')
+    em = mnt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (*col, 1.0)
+    mnt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+
+    if feathered and strength > 0.1:
+        # Soft-edge silk scrim falloff from card center (0.5, 0.5) -> edges 0.0
+        tc = mnt.nodes.new('ShaderNodeTexCoord')
+        sep = mnt.nodes.new('ShaderNodeSeparateXYZ')
+        mnt.links.new(tc.outputs['UV'], sep.inputs['Vector'])
+
+        sub_x = mnt.nodes.new('ShaderNodeMath')
+        sub_x.operation = 'SUBTRACT'
+        sub_x.inputs[1].default_value = 0.5
+        mnt.links.new(sep.outputs['X'], sub_x.inputs[0])
+
+        abs_x = mnt.nodes.new('ShaderNodeMath')
+        abs_x.operation = 'ABSOLUTE'
+        mnt.links.new(sub_x.outputs['Value'], abs_x.inputs[0])
+
+        sub_y = mnt.nodes.new('ShaderNodeMath')
+        sub_y.operation = 'SUBTRACT'
+        sub_y.inputs[1].default_value = 0.5
+        mnt.links.new(sep.outputs['Y'], sub_y.inputs[0])
+
+        abs_y = mnt.nodes.new('ShaderNodeMath')
+        abs_y.operation = 'ABSOLUTE'
+        mnt.links.new(sub_y.outputs['Value'], abs_y.inputs[0])
+
+        # Soft rectangular softbox falloff: smoothstep on X and Y independently
+        rx = mnt.nodes.new('ShaderNodeMapRange')
+        rx.interpolation_type = 'SMOOTHERSTEP'
+        rx.inputs['From Min'].default_value = 0.24
+        rx.inputs['From Max'].default_value = 0.50
+        rx.inputs['To Min'].default_value = 1.0
+        rx.inputs['To Max'].default_value = 0.0
+        mnt.links.new(abs_x.outputs['Value'], rx.inputs['Value'])
+
+        ry = mnt.nodes.new('ShaderNodeMapRange')
+        ry.interpolation_type = 'SMOOTHERSTEP'
+        ry.inputs['From Min'].default_value = 0.24
+        ry.inputs['From Max'].default_value = 0.50
+        ry.inputs['To Min'].default_value = 1.0
+        ry.inputs['To Max'].default_value = 0.0
+        mnt.links.new(abs_y.outputs['Value'], ry.inputs['Value'])
+
+        mul = mnt.nodes.new('ShaderNodeMath')
+        mul.operation = 'MULTIPLY'
+        mnt.links.new(rx.outputs['Result'], mul.inputs[0])
+        mnt.links.new(ry.outputs['Result'], mul.inputs[1])
+
+        scale = mnt.nodes.new('ShaderNodeMath')
+        scale.operation = 'MULTIPLY'
+        scale.inputs[1].default_value = strength
+        mnt.links.new(mul.outputs['Value'], scale.inputs[0])
+        mnt.links.new(scale.outputs['Value'], em.inputs['Strength'])
+    else:
+        em.inputs['Strength'].default_value = strength
+    return mat
+
+
+def render_env_dome(name, bg_color, cards, res_x=512, res_y=256):
+    """Bake a real 32-bit Radiance .hdr high-contrast studio lighting dome with Blender Cycles."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
     s.cycles.device = 'CPU'
     s.cycles.samples = 16
     s.cycles.use_denoising = False
-    s.render.resolution_x = 512
-    s.render.resolution_y = 256
+    s.render.resolution_x = res_x
+    s.render.resolution_y = res_y
     s.render.resolution_percentage = 100
-    s.view_settings.view_transform = 'Standard'
+    s.view_settings.view_transform = 'Raw'
     s.view_settings.look = 'None'
 
     w = bpy.data.worlds.new('World')
@@ -193,7 +286,9 @@ def render_env_dome(name, bg_color, cards):
         cam.data.cycles.panorama_type = 'EQUIRECTANGULAR'
     s.camera = cam
 
-    for i, (size, loc, rot_deg, col, strength) in enumerate(cards):
+    for i, item in enumerate(cards):
+        size, loc, rot_deg, col, strength = item[:5]
+        feathered = item[5] if len(item) > 5 else (strength > 0.5)
         bpy.ops.mesh.primitive_plane_add(
             size=1.0,
             location=loc,
@@ -202,71 +297,71 @@ def render_env_dome(name, bg_color, cards):
         pl = bpy.context.object
         pl.name = f'card_{i}'
         pl.scale = (size[0], size[1], 1.0)
-        mat = bpy.data.materials.new(f'em_{i}')
-        mat.use_nodes = True
-        mnt = mat.node_tree
-        mnt.nodes.clear()
-        em = mnt.nodes.new('ShaderNodeEmission')
-        em.inputs[0].default_value = (*col, 1.0)
-        em.inputs[1].default_value = strength
-        out = mnt.nodes.new('ShaderNodeOutputMaterial')
-        mnt.links.new(em.outputs[0], out.inputs[0])
-        pl.data.materials.append(mat)
+        pl.data.materials.append(_make_feathered_card_mat(f'em_{i}', col, strength, feathered=feathered))
 
-    out_path = ENV / f'env-{name}.webp'
-    s.render.image_settings.file_format = 'WEBP'
-    s.render.image_settings.quality = 90
+    out_path = ENV / f'env-{name}.hdr'
+    s.render.image_settings.file_format = 'HDR'
     s.render.image_settings.color_mode = 'RGB'
+    s.render.image_settings.color_depth = '32'
     s.render.filepath = str(out_path)
     bpy.ops.render.render(write_still=True)
-    print(f"BAKED {out_path.relative_to(ROOT)}: {os.path.getsize(out_path):,} B")
+    fsize = os.path.getsize(out_path)
+    print(f"BAKED {out_path.relative_to(ROOT)}: {res_x}x{res_y} ({fsize:,} B)")
+    # Auto-downscale to 256x128 if Radiance HDR exceeds 180 KB
+    if fsize > 180_000 and res_x > 256:
+        render_env_dome(name, bg_color, cards, res_x=256, res_y=128)
 
 
 def bake_all_envs():
-    # card tuple: (size_xy, location_xyz, rot_deg_xyz, color_rgb, strength)
+    # card tuple: (size_xy, location_xyz, rot_deg_xyz, color_rgb, strength[, feathered])
+    # Calibrated for AgX + PMREMGenerator: dark ambient negative space (~0.06-0.12)
+    # with wide, bright studio softbox banks (14-28 HDR) + black negative-fill flags (0.015).
+    # NO flat front beauty fill card -> rich 12:1 photographic contrast with luminous metals!
     domes = {
-        'slate': ((0.24, 0.28, 0.34), [
-            ((10.0, 6.5), (-6.0, -4.5, 5.5), (125, 0, -48), (1.0, 0.92, 0.80), 4.2),  # wide warm key upper-left
-            ((6.5, 8.0), (7.5, -3.0, 3.2), (98, 0, 62), (0.76, 0.88, 1.0), 3.6),     # broad cool fill right
-            ((12.0, 7.0), (0.0, -4.5, 8.0), (150, 0, 0), (0.94, 0.96, 1.0), 2.8),    # broad overhead softbox
-            ((9.0, 5.0), (0.0, -8.0, 1.5), (90, 0, 0), (0.90, 0.93, 0.98), 2.0),     # subtle front beauty fill
-            ((18.0, 18.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.14, 0.14, 0.16), 1.0),    # dark stone floor bounce
-            ((5.0, 7.0), (3.0, 7.0, 2.5), (-90, 0, 22), (0.82, 0.90, 1.0), 2.2),     # back rim
+        'studio': ((0.065, 0.072, 0.085), [
+            ((5.5, 10.5), (-6.4, -2.8, 4.2), (108, 0, -58), (1.0, 0.99, 0.97), 24.0, True),     # broad left key bank
+            ((3.6, 9.5), (7.2, -1.8, 3.0), (100, 0, 72), (0.82, 0.91, 1.0), 15.0, True),        # cool right edge bank
+            ((12.0, 4.2), (0.0, -1.2, 7.2), (174, 0, 0), (0.98, 0.99, 1.0), 18.0, True),        # sleek overhead softbox
+            ((9.0, 3.4), (2.2, 6.4, 3.8), (-116, 0, 20), (0.88, 0.93, 1.0), 16.0, True),        # back-top rim strip
+            ((6.0, 8.5), (-7.0, 3.4, 1.8), (94, 0, -118), (0.015, 0.015, 0.018), 0.015, False), # negative-fill gobo left-back
+            ((5.0, 7.5), (6.5, -5.8, 1.6), (92, 0, 38), (0.015, 0.015, 0.018), 0.015, False),   # negative-fill gobo right-front
+            ((22.0, 22.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.11, 0.12, 0.14), 1.0, False),        # subtle concrete floor bounce
         ]),
-        'studio': ((0.30, 0.32, 0.36), [
-            ((12.0, 9.0), (0.0, -1.5, 7.5), (175, 0, 0), (0.98, 0.98, 1.0), 3.4),    # broad skylight
-            ((6.0, 9.0), (-7.5, -3.0, 3.0), (105, 0, -60), (1.0, 0.99, 0.97), 4.0),  # broad left softbox
-            ((6.0, 9.0), (7.8, -2.5, 2.8), (102, 0, 66), (0.82, 0.91, 1.0), 3.5),    # broad right cool softbox
-            ((10.0, 5.5), (0.0, -8.5, 1.5), (90, 0, 0), (0.92, 0.94, 0.98), 2.2),    # front fill card (metals gleam!)
-            ((6.0, 7.0), (4.5, 6.5, 3.5), (-115, 0, 35), (0.90, 0.94, 1.0), 2.4),    # back kicker
-            ((20.0, 20.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.18, 0.19, 0.21), 1.0),    # concrete floor bounce
+        'slate': ((0.055, 0.062, 0.075), [
+            ((5.2, 9.5), (-6.2, -3.4, 4.5), (114, 0, -52), (1.0, 0.92, 0.80), 26.0, True),      # warm key bank upper-left
+            ((3.2, 9.2), (7.0, -2.0, 2.8), (98, 0, 72), (0.76, 0.88, 1.0), 15.0, True),         # cool right kicker
+            ((11.5, 3.8), (0.0, -2.4, 7.5), (164, 0, 0), (0.94, 0.96, 1.0), 16.0, True),        # overhead highlight ribbon
+            ((7.5, 3.0), (2.4, 6.6, 3.2), (-108, 0, 20), (0.82, 0.90, 1.0), 18.0, True),        # back rim strip
+            ((5.5, 8.0), (6.8, -5.2, 1.5), (90, 0, 46), (0.015, 0.015, 0.018), 0.015, False),   # negative-fill right-front
+            ((22.0, 22.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.08, 0.085, 0.10), 1.0, False),       # dark slate bounce
         ]),
-        'warm': ((0.34, 0.28, 0.22), [
-            ((9.5, 7.5), (-7.0, -3.5, 4.5), (118, 0, -52), (1.0, 0.88, 0.70), 4.2),  # golden window left
-            ((10.0, 8.0), (0.0, -2.0, 8.0), (168, 0, 0), (1.0, 0.95, 0.86), 2.6),    # soft ceiling
-            ((6.5, 8.0), (7.5, -1.5, 2.5), (96, 0, 80), (1.0, 0.92, 0.80), 2.4),     # warm right bounce
-            ((9.0, 5.0), (0.0, -8.2, 1.8), (90, 0, 0), (1.0, 0.94, 0.86), 1.9),      # front beauty card
-            ((6.0, 6.0), (1.0, 7.0, 3.0), (-105, 0, 0), (0.95, 0.86, 0.74), 1.6),    # taupe back wall
-            ((20.0, 20.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.24, 0.16, 0.10), 1.0),    # walnut floor bounce
+        'warm': ((0.095, 0.078, 0.064), [
+            ((6.0, 10.5), (-6.4, -2.4, 3.8), (108, 0, -60), (1.0, 0.88, 0.70), 26.0, True),     # golden gallery window left
+            ((3.4, 9.2), (7.2, -1.5, 2.6), (96, 0, 76), (1.0, 0.92, 0.78), 14.0, True),         # warm right bounce bank
+            ((11.0, 4.2), (-0.4, -1.4, 7.4), (170, 0, 0), (1.0, 0.95, 0.86), 17.0, True),       # ceiling silk box
+            ((9.5, 3.6), (1.4, 6.6, 3.4), (-110, 0, 12), (1.0, 0.92, 0.78), 18.0, True),        # warm back rim (lights crystal!)
+            ((5.5, 8.0), (6.0, -6.2, 1.6), (92, 0, 36), (0.02, 0.016, 0.014), 0.015, False),    # negative-fill right-front
+            ((22.0, 22.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.14, 0.10, 0.07), 1.0, False),        # warm walnut bounce
         ]),
-        'interior': ((0.42, 0.37, 0.31), [
-            ((11.0, 8.0), (-7.5, -2.5, 3.2), (104, 0, -68), (1.0, 0.95, 0.86), 4.2), # sunlit window left
-            ((12.0, 10.0), (0.0, -1.0, 8.0), (175, 0, 0), (0.98, 0.94, 0.89), 2.2),  # plaster ceiling
-            ((8.0, 6.5), (7.5, 0.5, 2.5), (95, 0, 88), (0.94, 0.88, 0.80), 1.8),     # warm wall right
-            ((20.0, 20.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.34, 0.27, 0.20), 1.0),    # oak/rug bounce
+        'airport': ((0.065, 0.080, 0.105), [
+            ((14.0, 4.4), (0.0, 6.8, 3.2), (-98, 0, 0), (0.72, 0.85, 1.0), 18.0, True),         # twilight glass ribbon
+            ((5.0, 9.5), (-5.8, -3.4, 4.8), (120, 0, -46), (1.0, 0.94, 0.86), 22.0, True),      # crisp lounge key bank
+            ((3.4, 8.8), (6.6, -2.6, 3.8), (110, 0, 60), (0.82, 0.91, 1.0), 14.0, True),        # cool skylight kicker
+            ((11.0, 3.6), (0.0, -1.8, 7.4), (172, 0, 0), (0.95, 0.97, 1.0), 15.0, True),        # architectural soffit strip
+            ((5.5, 7.8), (6.2, -5.8, 1.6), (92, 0, 40), (0.015, 0.018, 0.022), 0.015, False),   # negative-fill right
+            ((22.0, 22.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.10, 0.115, 0.14), 1.0, False),       # terrazzo bounce
         ]),
-        'wall': ((0.42, 0.38, 0.32), [
-            ((11.0, 8.0), (7.5, -2.5, 3.0), (104, 0, 68), (1.0, 0.96, 0.88), 4.2),   # garden window right
-            ((10.0, 8.0), (-6.5, -1.5, 3.0), (100, 0, -72), (0.94, 0.92, 0.88), 2.0),# soft room fill
-            ((12.0, 10.0), (0.0, 0.0, 8.0), (178, 0, 0), (0.98, 0.96, 0.92), 2.2),   # ceiling bounce
-            ((20.0, 20.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.36, 0.32, 0.26), 1.0),    # limestone floor
+        'interior': ((0.14, 0.125, 0.105), [
+            ((6.5, 9.0), (-6.8, -2.0, 3.4), (104, 0, -68), (1.0, 0.95, 0.86), 22.0, True),      # sunlit tall window left
+            ((12.0, 4.8), (0.0, -1.0, 7.6), (176, 0, 0), (0.98, 0.96, 0.92), 14.0, True),       # daylight ceiling slot
+            ((4.5, 7.8), (7.2, 0.4, 2.6), (96, 0, 86), (0.95, 0.90, 0.82), 11.0, True),         # warm wall bounce right
+            ((22.0, 22.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.16, 0.13, 0.10), 1.0, False),        # oak floor bounce
         ]),
-        'airport': ((0.24, 0.32, 0.44), [
-            ((14.0, 7.0), (0.0, 7.0, 2.8), (-95, 0, 0), (0.68, 0.82, 1.0), 3.4),     # twilight glass wall
-            ((8.0, 6.0), (-4.5, -5.5, 6.0), (135, 0, -35), (1.0, 0.94, 0.86), 3.0),  # lounge key light
-            ((7.0, 6.0), (5.5, -4.5, 5.5), (135, 0, 48), (0.86, 0.93, 1.0), 2.6),    # cool sky fill
-            ((9.0, 5.0), (0.0, -8.5, 1.8), (90, 0, 0), (0.90, 0.94, 1.0), 1.9),      # front beauty fill
-            ((20.0, 20.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.18, 0.21, 0.25), 1.0),    # terrazzo floor
+        'wall': ((0.15, 0.14, 0.12), [
+            ((6.5, 9.0), (7.0, -2.2, 3.2), (104, 0, 68), (1.0, 0.96, 0.88), 22.0, True),        # garden window right
+            ((12.0, 4.8), (0.0, -0.5, 7.6), (176, 0, 0), (0.98, 0.96, 0.92), 14.0, True),       # ceiling skylight slot
+            ((4.2, 7.6), (-6.8, -1.2, 2.8), (100, 0, -78), (0.94, 0.92, 0.88), 11.0, True),     # soft side fill left
+            ((22.0, 22.0), (0.0, 0.0, -4.0), (0, 0, 0), (0.16, 0.14, 0.12), 1.0, False),        # limestone floor bounce
         ]),
     }
     for name, (bg_col, cards) in domes.items():
@@ -274,10 +369,13 @@ def bake_all_envs():
 
 
 def main():
-    process_backdrops()
     process_pbr_textures()
     bake_all_envs()
-    print('ALL ENVS AND PBR MAPS READY.')
+    # Remove stale 8-bit LDR WebP env domes
+    for old_webp in ENV.glob('env-*.webp'):
+        old_webp.unlink()
+        print(f"REMOVED stale {old_webp.relative_to(ROOT)}")
+    print('ALL HDR ENVS AND CALMED PBR MAPS READY.')
 
 
 if __name__ == '__main__':

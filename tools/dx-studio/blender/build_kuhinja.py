@@ -8,7 +8,7 @@ import bpy
 from mathutils import Vector
 from common import (
     reset_scene, make_mat, lathe, rounded_box, cylinder, torus, swept_tube,
-    make_group, empty, export_glb
+    make_group, empty, bake_product_ao, export_glb
 )
 
 OUT = Path(__file__).resolve().parent.parent / 'models' / 'kuhinja.glb'
@@ -31,7 +31,8 @@ def main():
 
     Z0 = 1.284  # Shift old vertical center up so base rests at Z = 0!
     def door_panel(name, x, y, z, w, h, mat=m_lacquer):
-        return rounded_box(name, (x, y, z + Z0), (w - 0.015, 0.058, h - 0.015), 0.006, mat, segs=2, uv_scale=0.6)
+        # Crisp 18mm architectural shadow-gap reveal between cabinet fronts
+        return rounded_box(name, (x, y, z + Z0), (w - 0.018, 0.058, h - 0.018), 0.006, mat, segs=2, uv_scale=0.6)
 
     # ---- Architectural carcass & back wall ----
     rounded_box('back_carcass', (0, 0.66, -0.034 + Z0), (4.54, 0.095, 2.50), 0.009, m_walnut, segs=1, uv_scale=0.45)
@@ -66,6 +67,9 @@ def main():
     door_panel('oven_top', -1.363, -0.023, 0.921, 0.578, 0.569, m_walnut)
     door_panel('oven_bot', -1.363, -0.023, -0.664, 0.578, 1.003, m_walnut)
     rounded_box('oven_body', (-1.363, -0.033, 0.227 + Z0), (0.57, 0.08, 0.776), 0.011, m_glass, segs=2)
+    # Beveled stainless architectural oven trim bars
+    for tz in (0.608, -0.154):
+        rounded_box(f'oven_trim_{tz:.2f}', (-1.363, -0.075, tz + Z0), (0.574, 0.016, 0.016), 0.004, m_steel, segs=2)
     rounded_box('oven_window', (-1.363, -0.077, 0.153 + Z0), (0.463, 0.014, 0.35), 0.007, m_seam, segs=2)
     for ry in (0.094, 0.16, 0.225):
         rounded_box(f'oven_rack_{ry:.2f}', (-1.363, -0.085, ry + Z0), (0.40, 0.008, 0.008), 0.001, m_steel, segs=1)
@@ -213,6 +217,7 @@ def main():
         isl.append(lathe(f'fruit_{ax:.2f}', [(0.001, -0.065), (0.052, -0.045), (0.070, 0.0), (0.050, 0.048), (0.001, 0.062)], m_ivory, segs=18, loc=(ax, ay, -0.232 + Z0)))
     make_group('part_island', isl, loc=(0.21, -1.50, 0.0))
 
+    bake_product_ao('kuhinja', ao_distance=0.40, ao_min=0.34, floor_plane=True)
     export_glb(str(OUT))
 
 

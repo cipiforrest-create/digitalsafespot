@@ -421,6 +421,180 @@ def gear_mesh(name, center, outer_r, inner_r, hole_r, thickness, teeth=28, spoke
     return obj
 
 
+def bake_product_ao(slug, ao_distance=0.45, ao_min=0.28, size=1024, floor_plane=True,
+                    exclude_mats=None, temp_offsets=None, samples=16):
+    """Bake a shared Cycles Ambient Occlusion atlas into 2nd UV channel (UVMap_AO -> TEXCOORD_1)."""
+    from pathlib import Path
+    if exclude_mats is None:
+        exclude_mats = {'mat_crystal', 'mat_sapphire', 'mat_elixir', 'mat_dip_tube', 'mat_bulb', 'mat_opal', 'mat_led'}
+    out_dir = Path(__file__).resolve().parent.parent / 'media' / 'ao'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f'{slug}.webp'
+
+    scene = bpy.context.scene
+    prev_engine = scene.render.engine
+    prev_vt = scene.view_settings.view_transform
+    prev_look = scene.view_settings.look
+
+    # Apply temporary offsets (e.g. lift perfume cap so pump underneath isn't baked black)
+    saved_locs = {}
+    if temp_offsets:
+        for obj_name, (dx, dy, dz) in temp_offsets.items():
+            o = bpy.data.objects.get(obj_name)
+            if o is not None:
+                saved_locs[o] = o.location.copy()
+                o.location = (o.location.x + dx, o.location.y + dy, o.location.z + dz)
+        bpy.context.view_layer.update()
+
+    # Separate target meshes from glass/emissive meshes
+    targets = []
+    hidden = []
+    for obj in scene.objects:
+        if obj.type != 'MESH' or not obj.data.polygons:
+            continue
+        mat_names = {m.name.split('.')[0] for m in obj.data.materials if m is not None}
+        if mat_names and (mat_names & exclude_mats):
+            hidden.append((obj, obj.hide_render))
+            obj.hide_render = True
+        else:
+            targets.append(obj)
+
+    if not targets:
+        print(f"AO SKIP {slug}: no target meshes")
+        return None
+
+    # Ensure UVMap (channel 0) exists, then create/activate UVMap_AO (channel 1 -> TEXCOORD_1)
+    for obj in targets:
+        uvs = obj.data.uv_layers
+        if len(uvs) == 0:
+            uvs.new(name='UVMap')
+        ao_uv = uvs.get('UVMap_AO')
+        if ao_uv is None:
+            ao_uv = uvs.new(name='UVMap_AO')
+        uvs.active = ao_uv
+        ao_uv.active_render = False
+
+    # Smart-project & pack ALL target meshes together into non-overlapping [0, 1] atlas
+    bpy.ops.object.select_all(action='DESELECT')
+    for obj in targets:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = targets[0]
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    try:
+        bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.012, scale_to_bounds=True)
+    except TypeError:
+        bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.012)
+        bpy.ops.uv.pack_islands(margin=0.008)
+    bpy.ops.object.mode_set(mode='OBJECT')
+
+    # Add temporary ground plane for real contact AO at Z = -0.001
+    ground_obj = None
+    ground_mat = None
+    if floor_plane:
+        bpy.ops.mesh.primitive_plane_add(size=20.0, location=(0.0, 0.0, -0.001))
+        ground_obj = bpy.context.active_object
+        ground_obj.name = '_ao_temp_ground'
+        ground_mat = bpy.data.materials.new('_ao_temp_ground_mat')
+        ground_mat.use_nodes = True
+        ground_obj.data.materials.append(ground_mat)
+
+    # Temporary AO bake image (Non-Color) & shader
+    ao_img = bpy.data.images.new(f'_ao_{slug}', width=size, height=size, alpha=False, float_buffer=False)
+    ao_img.colorspace_settings.name = 'Non-Color'
+
+    ao_mat = bpy.data.materials.new(f'_ao_bake_mat_{slug}')
+    ao_mat.use_nodes = True
+    nt = ao_mat.node_tree
+    nt.nodes.clear()
+    n_out = nt.nodes.new('ShaderNodeOutputMaterial')
+    n_em = nt.nodes.new('ShaderNodeEmission')
+    n_ao = nt.nodes.new('ShaderNodeAmbientOcclusion')
+    n_ao.samples = samples
+    n_ao.inputs['Distance'].default_value = ao_distance
+
+    # Curve AO: ao_min + (1 - ao_min) * (ao ** 1.15)
+    n_pow = nt.nodes.new('ShaderNodeMath')
+    n_pow.operation = 'POWER'
+    n_pow.inputs[1].default_value = 1.15
+    n_map = nt.nodes.new('ShaderNodeMapRange')
+    n_map.clamp = True
+    n_map.inputs['From Min'].default_value = 0.0
+    n_map.inputs['From Max'].default_value = 1.0
+    n_map.inputs['To Min'].default_value = ao_min
+    n_map.inputs['To Max'].default_value = 1.0
+
+    n_img = nt.nodes.new('ShaderNodeTexImage')
+    n_img.image = ao_img
+    nt.nodes.active = n_img
+
+    nt.links.new(n_ao.outputs['AO'], n_pow.inputs[0])
+    nt.links.new(n_pow.outputs['Value'], n_map.inputs['Value'])
+    nt.links.new(n_map.outputs['Result'], n_em.inputs['Color'])
+    nt.links.new(n_em.outputs['Emission'], n_out.inputs['Surface'])
+
+    # Save & swap materials on target meshes (using per-slot override so mesh material slots stay intact)
+    saved_mats = {}
+    for obj in targets:
+        saved_mats[obj] = list(obj.data.materials)
+        if len(obj.data.materials) == 0:
+            obj.data.materials.append(ao_mat)
+        else:
+            for idx in range(len(obj.data.materials)):
+                obj.data.materials[idx] = ao_mat
+
+    # Configure Cycles CPU emit bake
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'CPU'
+    scene.cycles.samples = samples
+    scene.cycles.use_denoising = False
+    scene.render.bake.margin = 8
+    scene.render.bake.use_clear = True
+    scene.render.bake.use_selected_to_active = False
+
+    bpy.ops.object.select_all(action='DESELECT')
+    for obj in targets:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = targets[0]
+    bpy.ops.object.bake(type='EMIT')
+
+    # Save baked AO atlas as WebP (Non-Color linear values written directly via Standard view)
+    scene.view_settings.view_transform = 'Standard'
+    scene.view_settings.look = 'None'
+    scene.render.image_settings.file_format = 'WEBP'
+    scene.render.image_settings.quality = 86
+    scene.render.image_settings.color_mode = 'RGB'
+    ao_img.filepath_raw = str(out_path)
+    ao_img.file_format = 'WEBP'
+    ao_img.save_render(str(out_path), scene=scene)
+    print(f"BAKED AO {out_path.name}: {size}x{size} ({os.path.getsize(out_path):,} B, {len(targets)} meshes)")
+
+    # Restore everything cleanly before glTF export
+    for obj, mats in saved_mats.items():
+        obj.data.materials.clear()
+        for m in mats:
+            obj.data.materials.append(m)
+        if len(obj.data.uv_layers) > 0:
+            obj.data.uv_layers.active_index = 0
+            obj.data.uv_layers[0].active_render = True
+    for obj, prev_hide in hidden:
+        obj.hide_render = prev_hide
+    for obj, orig_loc in saved_locs.items():
+        obj.location = orig_loc
+    if ground_obj is not None:
+        bpy.data.objects.remove(ground_obj, do_unlink=True)
+    if ground_mat is not None:
+        bpy.data.materials.remove(ground_mat, do_unlink=True)
+    bpy.data.materials.remove(ao_mat, do_unlink=True)
+    bpy.data.images.remove(ao_img, do_unlink=True)
+
+    scene.render.engine = prev_engine
+    scene.view_settings.view_transform = prev_vt
+    scene.view_settings.look = prev_look
+    bpy.context.view_layer.update()
+    return str(out_path)
+
+
 def export_glb(filepath, normalize=False):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     bpy.ops.object.select_all(action='SELECT')
