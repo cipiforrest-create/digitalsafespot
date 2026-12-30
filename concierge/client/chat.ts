@@ -6,7 +6,9 @@ import {renderActionCard,applyExecutionStatus} from './action-card';
 import {voiceLabel} from './voice-state';
 import {publicError} from '../shared/public-error';
 import type {VoiceSession} from './voice';
-import type {Context,Message} from '../shared/contracts';
+import {readSse} from '../shared/sse';
+import {isLeadRequest,detectControl} from '../shared/lead-intent';
+import type {Context,Message,ToolCall,ToolResult} from '../shared/contracts';
 import type {ActionCard} from '../shared/chat-action';
 import {post} from './dom';
 // Compact conversation for pages without the full Concierge. Same server, same voice session, same confirmation card;
@@ -30,7 +32,7 @@ textarea::placeholder{color:#a4aaa9}.send,.mic{flex:none;width:46px;height:46px;
 @media(max-width:760px){.panel{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:min(640px,calc(100dvh - 24px))}}`;
 const mic='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
 export function mountChat(root:ShadowRoot,launcher:HTMLElement){
- const messages:Message[]=[];let busy=false,voice:VoiceSession|null=null,starting=false,card:HTMLElement|null=null,controller:AbortController|null=null,greeted=false;
+ const messages:Message[]=[];let busy=false,voice:VoiceSession|null=null,starting=false,card:HTMLElement|null=null,controller:AbortController|null=null,greeted=false,enquiry:''|'live'|'done'='';
  const drafts:Partial<Record<Message['role'],{node:HTMLElement;value:string}>>={};
  const prefix=pageLanguage()==='bs'?'':`/${pageLanguage()}`;
  const style=text('style',css),panel=text('section','','panel');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label',ui('Razgovor s AI asistentom','Conversation with the AI assistant','Gespräch mit dem KI-Assistenten'));
@@ -50,7 +52,25 @@ export function mountChat(root:ShadowRoot,launcher:HTMLElement){
  function onCard(next:ActionCard){
   card=renderActionCard(log,next,{onCommand:command=>void turn('',command)},card);scroll();
   if(next.capability==='lead.create'&&next.state==='succeeded'){const field=(key:string)=>next.fields.find(f=>f.key===key)?.value;void window.DXTracking?.trackLead({formSource:'ai_concierge_chat',leadSource:'website',email:field('contactEmail'),phone:field('phone'),name:field('contactName'),eventId:`generate_lead.${next.executionId||crypto.randomUUID()}`}).catch(()=>undefined);}
-  const shown=card;if(next.state==='succeeded'||next.state==='cancelled')card=null;return shown;
+  const shown=card,finished=next.state==='succeeded'||next.state==='cancelled';enquiry=finished?'done':'live';if(finished)card=null;return shown;
+ }
+ const auditLink=()=>{const link=text('a',ui('Otvorite besplatnu provjeru stranice','Open the free website check','Kostenlose Website-Prüfung öffnen'));link.href=`${prefix}/`;link.style.color='inherit';const row=text('div','','message');row.append(link);log.append(row);scroll();};
+ // Questions use the same conversation path as the full Concierge; only enquiries go through the confirmation card.
+ const isEnquiry=(value:string,command?:ActionCommand)=>Boolean(command)||enquiry==='live'||isLeadRequest(value)||(enquiry==='done'&&detectControl(value)==='status');
+ async function answerQuestion(signal:AbortSignal,say:(chunk:string)=>void){
+  const input=context();let continuation:string|undefined,results:ToolResult[]=[];
+  for(let round=0;round<4;round++){
+   const response=await post('/api/concierge/chat',{context:input,...(continuation?{continuation,results}:{})},signal);
+   if(!response.body)throw new Error('empty');results=[];continuation=undefined;
+   await readSse(response.body,async(event,data)=>{
+    if(signal.aborted)return;
+    if(event==='delta')say((data as {text:string}).text);
+    if(event==='tool'){const call=data as ToolCall,audit=call.name==='open_ai_audit';if(audit)auditLink();results.push({id:call.id,status:audit?'applied':'rejected',detail:audit?'A link to the free website check is shown.':'This page has no navigation or tour. Answer in words and name the page the visitor can open.'});}
+    if(event==='done')continuation=(data as {continuation?:string}).continuation;
+    if(event==='error')throw new Error('interrupted');
+   });
+   if(!continuation)return;
+  }
  }
  async function turn(value:string,command?:ActionCommand){
   if(busy||(!value&&!command))return;
@@ -61,8 +81,9 @@ export function mountChat(root:ShadowRoot,launcher:HTMLElement){
   try{
    await post('/api/concierge/session',{mode:'text',context:context()},run.signal);
    const say=(chunk:string)=>{answer+=chunk;node||=add('assistant','');renderMessage(node,answer);scroll();};
-   await runChatTurn(context(),{signal:run.signal,onDelta:say,
-    onAction:action=>{if(action.type==='recommend')say(`\n${action.reason}`);if(action.type==='open_audit'){const link=text('a',ui('Otvorite besplatnu provjeru stranice','Open the free website check','Kostenlose Website-Prüfung öffnen'));link.href=`${prefix}/`;link.style.color='inherit';const row=text('div','','message');row.append(link);log.append(row);scroll();}},
+   if(!isEnquiry(value,command))await answerQuestion(run.signal,say);
+   else await runChatTurn(context(),{signal:run.signal,onDelta:say,
+    onAction:action=>{if(action.type==='recommend')say(`\n${action.reason}`);if(action.type==='open_audit')auditLink();},
     onSolution:solution=>{say(`${answer?'\n\n':''}${solution.diagnosis}\n${solution.nextAction}`);},
     onActionCard:next=>{shown=onCard(next);},onExecutionStatus:next=>applyExecutionStatus(card,next)},command);
    if((shown as HTMLElement|null)?.isConnected){log.append(shown!);scroll();}
