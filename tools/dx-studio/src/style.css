@@ -9,7 +9,7 @@ button:disabled{opacity:.43;cursor:default}
 button:active:not(:disabled),.cta:active,.outline:active{scale:.97}
 svg{width:1.22em;height:1.22em;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
 [hidden],#full .exit,#play .pause,#full[aria-pressed=true] .full,#play[aria-pressed=true] .play,#action svg{display:none!important}
-#play[aria-pressed=true] .pause,#full[aria-pressed=true] .exit,[data-page="1"] #action .power,[data-page="2"] #action .handle,[data-page="3"] #action .watch,[data-page="4"] #action .cap,[data-page="6"] #action .rim{display:block!important}
+#play[aria-pressed=true] .pause,#full[aria-pressed=true] .exit,[data-page="3"] #action .watch,[data-page="4"] #action .cap,[data-page="6"] #action .rim{display:block!important}
 .sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 #app{position:relative;isolation:isolate;display:grid;grid-template-rows:var(--bar) minmax(0,1fr) var(--base);min-height:566px;height:100vh;height:100dvh;overflow:hidden;background:var(--night);--inklight:rgba(169,200,250,.32)}
 header,footer,nav,.paging,.textButton,.action,.cta,.outline,#footTools,#strip,#modes,#modes button,#colors,#assist,.presets{display:flex;align-items:center}
@@ -54,7 +54,7 @@ h1{font-size:clamp(42px,min(6.05vw,10.3vh),120px);line-height:1.03;letter-spacin
 .cta svg{width:1.06em}
 #stage{position:relative;min-height:0;isolation:isolate}
 #stage:before{content:'';position:absolute;inset:0 -5% 0 -13%;background:radial-gradient(ellipse at 53% 48%,var(--inklight),transparent 67%),radial-gradient(ellipse 54% 19% at 53% 83%,#7f858c4a,transparent 85%);pointer-events:none;opacity:1;transition:opacity .4s}
-[data-page="1"],[data-page="4"]{--inklight:#8d5f394a!important}
+[data-page="4"]{--inklight:#8d5f394a!important}
 [data-page="3"]{--inklight:#7c99b846!important}
 #ambient,#window{position:absolute;pointer-events:none;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .32s}
 #ambient{inset:0 0 0 -22%;background:center/cover no-repeat;filter:blur(50px) brightness(.66);mask-image:linear-gradient(90deg,transparent,#000 34%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%)}
@@ -65,12 +65,11 @@ h1{font-size:clamp(42px,min(6.05vw,10.3vh),120px);line-height:1.03;letter-spacin
 #view.grabbing{cursor:grabbing}
 #view:focus-visible{outline-offset:-4px}
 [data-mode=photo] #ambient,[data-mode=photo] #window{opacity:1}
-[data-mode=photo] #view,[data-mode=photo] #paint,[data-mode=photo] .shadow,[data-mode=photo] #flare,[data-mode=photo] #stage:before{opacity:0!important}
+[data-mode=photo] #view,[data-mode=photo] #paint,[data-mode=photo] .shadow,[data-mode=photo] #stage:before{opacity:0!important}
 [data-mode=photo] #view{height:100%;top:0}
-#flare,.shadow{pointer-events:none;position:absolute;transform:translate(-50%,-50%);opacity:0}
+.shadow{pointer-events:none;position:absolute;transform:translate(-50%,-50%);opacity:0}
 .shadow{background:radial-gradient(ellipse,#000e,rgba(0,0,0,0.55) 31%,transparent 70%)}
 .heavy{background:radial-gradient(ellipse,#000 0%,#000b 25%,transparent 71%)}
-#flare{width:120%;height:100%;background:radial-gradient(ellipse,#f7be79ab,transparent 62%)}
 .zoom,#full,#assist,#points,#tip{position:absolute;z-index:3}
 .zoom,#full{right:var(--g)}
 .zoom{top:48%;transform:translateY(-50%);display:grid;gap:11px}
@@ -253,7 +252,7 @@ li svg{margin-top:2px;width:25px;height:21px;color:#b9cde8}
 
 /* Scene plate follows the base of the geometry as its silhouette changes. */
 #stage:before{inset:0 -2% 0 -24%;background:linear-gradient(95deg,var(--night),transparent 39%),linear-gradient(0deg,#08090b,transparent 12%,transparent 94%,#08090b9c),url(%%PLATE%%) center calc(var(--floor,82%) - 83cqh)/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000);mask-image:linear-gradient(90deg,transparent,#000 28%,#000)}
-[data-page="4"] #stage:before,[data-page="1"] #stage:before{filter:sepia(.62) saturate(.82)}
+[data-page="4"] #stage:before{filter:sepia(.62) saturate(.82)}
 #stage:after{content:'';position:absolute;inset:0 -10%;background:radial-gradient(ellipse at 48% 50%,var(--inklight),transparent 73%);opacity:.64;pointer-events:none;z-index:-1}
 [data-mode=photo] #stage:after{opacity:0}
 @media(max-width:860px) and (orientation:portrait), (max-width:620px){
@@ -274,15 +273,16 @@ li svg{margin-top:2px;width:25px;height:21px;color:#b9cde8}
 [data-mode=photo] #colors{display:none}
 [data-mode=photo] .finishes:after{content:"Povucite ↔";display:block;font-size:.9em;color:#c1cfea;margin-top:6px}
 
-#app:is([data-page="1"],[data-page="2"],[data-page="3"],[data-page="4"]) #stage:before{
+#app:is([data-page="3"],[data-page="4"]) #stage:before{
  inset:0 -8%;background:linear-gradient(90deg,#08090b,transparent 19%,transparent 82%,#08090b),linear-gradient(0deg,#08090b,transparent 9%,transparent 91%,#08090b),var(--backdrop) center calc(var(--floor,90%) - var(--level)) / 100% 100% no-repeat;filter:none;opacity:1;z-index:-1
 }
 [data-page="3"]{--backdrop:url(%%SLATE%%);--level:91cqh}
+[data-page="1"]{--backdrop:url(%%LAMP%%);--film:9/16;--side:5%;--foot:4%}
+[data-page="2"]{--backdrop:url(%%SUITCASE%%);--film:5/8}
 [data-page="5"]{--backdrop:url(%%SOFA%%);--film:15/22}
 [data-page="7"]{--backdrop:url(%%KITCHEN%%);--film:5/8}
-[data-page="1"],[data-page="4"]{--backdrop:url(%%WARM%%);--level:85cqh}
-[data-page="2"]{--backdrop:url(%%AIRPORT%%);--level:86cqh}
-@media(max-width:860px){#app:is([data-page="1"],[data-page="2"],[data-page="3"],[data-page="4"]) #stage:before{inset:0;background-size:100% 100%,100% 100%,100% 100%}}
+[data-page="4"]{--backdrop:url(%%WARM%%);--level:85cqh}
+@media(max-width:860px){#app:is([data-page="3"],[data-page="4"]) #stage:before{inset:0;background-size:100% 100%,100% 100%,100% 100%}}
 
 #level{position:absolute;top:clamp(16px,3vh,36px);left:var(--g);z-index:3;border:1px solid #a7b8cb54;border-radius:60px;color:#f4f6fa;background:#080c11b8;display:flex;gap:7px;align-items:center;padding:0 13px;font-size:13px;height:36px}
 [data-mode=photo] #level{display:none}
@@ -310,9 +310,9 @@ li svg{margin-top:2px;width:25px;height:21px;color:#b9cde8}
 #app #stage :is(#view,#paint),#app[data-page] #stage:before{position:absolute;inset:auto;top:50%;left:50%;width:min(100cqh,100cqw);height:min(100cqh,100cqw);transform:translate(-50%,-50%)}
 #app[data-page] #stage:before{background:var(--backdrop,url(%%PLATE%%)) center/100% 100% no-repeat;mask:none;-webkit-mask:none;filter:none;opacity:1;z-index:-1;height:min(100cqh,100cqw)}
 /* Filmed products: the frame brings its own room and dissolves into a blurred continuation of it. */
-#film{position:absolute;top:50%;left:50%;width:min(100cqw,100cqh*var(--film));height:auto;aspect-ratio:var(--film);transform:translate(-50%,-50%);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 93%,transparent);mask-composite:intersect}
+#film{position:absolute;top:50%;left:50%;width:min(100cqw,100cqh*var(--film));height:auto;aspect-ratio:var(--film);transform:translate(-50%,-50%);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--side,9%),#000 calc(100% - var(--side,9%)),transparent),linear-gradient(0deg,transparent,#000 var(--foot,8%),#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 var(--side,9%),#000 calc(100% - var(--side,9%)),transparent),linear-gradient(0deg,transparent,#000 var(--foot,8%),#000 93%,transparent);mask-composite:intersect}
 .filmed #story{margin-bottom:clamp(6px,2.5vh,32px)}
-#app.filmed[data-page] #stage:before,.filmed .shadow,.filmed #flare{display:none}
+#app.filmed[data-page] #stage:before,.filmed .shadow{display:none}
 #app[data-page] #stage:before{width:min(100cqh,100cqw)}
 #stage:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(0deg,#08090b,transparent 9%,transparent 92%,#08090b)}
 #points,#assist,.zoom,#full{z-index:4}
@@ -332,10 +332,11 @@ li svg{margin-top:2px;width:25px;height:21px;color:#b9cde8}
 @media(max-width:860px) and (orientation:portrait),(max-width:620px){
  #app.filmed:not(.expanded) #transport{bottom:-50px;width:min(224px,63vw);padding:4px 7px 1px 13px}
  #app.filmed:not(.expanded) #stage:has(#transport[hidden]) #assist:after{content:"Povucite gore za rastavljanje";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#c6d4e6;white-space:nowrap}
- #app[data-page="7"]:not(.expanded) #stage:has(#transport[hidden]) #assist:after{content:"Povucite gore za otvaranje"}
+ #app:is([data-page="2"],[data-page="7"]):not(.expanded) #stage:has(#transport[hidden]) #assist:after{content:"Povucite gore za otvaranje"}
 }
 #app.expanded #transport{bottom:8px}
 @media(max-height:493px) and (orientation:landscape){#app.filmed #transport{bottom:6px}}
+@media(min-width:861px) and (min-height:494px){#app.filmed:not(.expanded) #transport{bottom:10px}.filmed #stage:has(#transport:not([hidden])) #help{visibility:hidden}}
 
 /* The square scene dissolves into a blurred continuation of the same light. */
 #stage #ambient{display:block;opacity:1;inset:-6% -9% -6% -30%;z-index:-2;background:var(--backdrop,url(%%PLATE%%)) center/100% 100% no-repeat;filter:blur(44px) brightness(.62) saturate(.9);-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}

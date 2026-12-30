@@ -11,9 +11,9 @@ const read = name => readFileSync(here + name);
 const text = name => read(name).toString('utf8');
 const base64 = name => read(name).toString('base64');
 const MODULES = ['shapes', 'collection', 'light', 'render', 'orbit', 'inside', 'film', 'tour', 'sequence', 'app'];
-const PLATES = { PLATE: 'studio', SLATE: 'slate', WARM: 'warm', SOFA: 'thumb/sofa', KITCHEN: 'thumb/kuhinja', AIRPORT: 'airport', LOGO: 'brand' };
+const PLATES = { PLATE: 'studio', SLATE: 'slate', WARM: 'warm', LAMP: 'room-lampa', SUITCASE: 'thumb/kofer', SOFA: 'thumb/sofa', KITCHEN: 'thumb/kuhinja', LOGO: 'brand' };
 // Which background each modelled product stands in front of, for the preload hint.
-const BACKDROP = ['studio', 'warm', 'airport', 'slate', 'warm', null, 'studio', null];
+const BACKDROP = ['studio', null, null, 'slate', 'warm', null, 'studio', null];
 const filmFrames = slug => readdirSync(`${here}media/film/${slug}`).sort().map(name => `media/film/${slug}/${name}`);
 /** @param {(p: object, i: number) => unknown} value keyed by engine index, filmed products only */
 const perFilm = value => Object.fromEntries(products.flatMap((p, i) => p.film ? [[i, value(p, i)]] : []));

@@ -304,7 +304,7 @@ function studioPage() {
   }).join('');
   const steps = [
     ['Rastavite proizvod', 'Dodirnite model ili pomjerite klizač. Dijelovi se odvajaju redom, a prikaz možete zaustaviti u svakom trenutku.'],
-    ['Promijenite boju', 'Šest modela ima po tri varijante. Lampu možete i upaliti, a koferu izvući ručku.'],
+    ['Promijenite boju', 'Četiri modela imaju po tri varijante. Možete i namjestiti kazaljke na satu, skinuti čep s parfema ili zavrtjeti felgu.'],
     ['Dodajte svoj brend', 'Upišite naziv firme i inicijal se pojavi na modelima koje možete okretati. Svoj primjerak možete preuzeti i otvoriti bez interneta.'],
   ];
   const body = `<section class="dx3-gallery"><nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a><span>/</span><span>3D Studio</span></nav><div class="dx3-title"><h1>Istražite proizvode <span>u 3D.</span></h1><p class="lead">Otvorite kuhinjske elemente, rastavite sofu ili okrenite sat. Sve radi u pregledniku, bez aplikacije.</p></div><ul class="dx3-grid">${tiles}</ul></section>

@@ -4,12 +4,8 @@ const products=[
  {id:'slusalice',name:'Forma 01',label:'Bežične slušalice',angle:[-.808,.104,-.315],
   color:[['Srebro','#dfd8d4','#e0d3c6','#ece8e5','#908988'],['Grafit','#373639','#454448','#716d70','#19191b'],['Bakar','#b6725c','#d3aba0','#e9b5a3','#803e2b']],
   detail:[['Aluminijsko kućište','Okrenite slušalice i pogledajte kako svjetlo prelazi preko metalnog ruba i inicijala.'],['Tekstilna traka','Pogledajte uzorak tkanja i šav koji prati luk iznad jastučića.']]},
- {id:'lampa',name:'Luma 02',label:'Stolna lampa',angle:[-.42,.066,0],action:['Upali lampu','Ugasi lampu'],
-  color:[['Terakota','#cf391b','#fff1df','#ff764e','#a82a17'],['Kadulja','#759987','#ece9da','#b2cdbc','#486753'],['Porculan','#ede1c9','#f4eacf','#fffcf3','#b1a084']],
-  detail:[['Zaobljeno sjenilo','Ispod sjajne kupole i tankog mesinganog ruba krije se difuzor. Pogledajte ga odozdo.'],['Prekidač na potez','Isprobajte toplo svjetlo i pratite kako se mijenja odsjaj na rebrastom postolju.']]},
- {id:'kofer',name:'Via 03',label:'Putni kofer',angle:[-.64,.165,0],action:['Izvuci ručku','Spusti ručku'],
-  color:[['Titanij','#7c8d8c','#303236','#b1c2c0','#465653'],['Ponoć','#25374c','#46485b','#516b89','#121b2d'],['Bronza','#986643','#ab875e','#cfa283','#693d24']],
-  detail:[['Teleskopska ručka','Izvucite ručku da vidite oba klizna segmenta. Okrenite kofer za pogled sa stražnje strane.'],['Rebrasta školjka','Pogledajte reljef kućišta, metalnu pločicu i spojeve na bočnim stranama.']]},
+ {id:'lampa',name:'Luma 02',label:'Stolna lampa',color:[['Terakota','#c04a22','#fff1df','#e8794a','#8a2f12']]},
+ {id:'kofer',name:'Via 03',label:'Putni kofer',color:[['Kadulja','#8fa898','#4a4a4c','#bccfc2','#5d7767']]},
  {id:'sat',name:'Tempo 04',label:'Ručni sat',angle:[-.087,.055,0],action:['Podesi sat','Podesi sat'],config:'Brojčanik',
   color:[['Žad','#165349','#3c251e','#5b9282','#0c3027'],['Safir','#17365f','#14243a','#618fc1','#0b1730'],['Oniks','#24242b','#1e1d1f','#62616c','#121217']],
   detail:[['Brojčanik','Namjestite vrijeme i pratite kako se obje kazaljke pomjeraju. Ispod znaka brenda nalazi se manji brojčanik.'],['Krunica','Okrenite sat bočno i pogledajte nazubljenu krunicu s umetkom u boji brojčanika.']]},
@@ -24,8 +20,8 @@ const products=[
 ];
 const stories=[
  'Brušeni aluminij i mekana tkanina. Okrenite slušalice i istražite završnu obradu.',
- 'Ugasite lampu pa je ponovo upalite. Pratite odsjaj na rebrastom postolju.',
- 'Okrenite kofer, izvucite ručku i pogledajte spojeve na metalnom kućištu.',
+ 'Rastavite lampu i pogledajte šta se krije ispod sjenila: reflektor, sijalica i prekidač na potez.',
+ 'Otvorite kofer i pogledajte postavu, pregrade i džepove iza rebraste školjke.',
  'Zlatno kućište i kožni remen. Odaberite boju brojčanika i namjestite kazaljke.',
  'Svjetlo se lomi na rebrastom staklu. Skinite čep i pogledajte raspršivač.',
  'Rastavite sofu i pogledajte šta se krije ispod jastuka, naslona i sjedišta.',
@@ -107,7 +103,7 @@ if(embedded)app.classList.add('block');
 let clockMinutes=Number.isInteger(preset.time)&&preset.time>=0&&preset.time<1440?preset.time:610;
 const timeText=()=>String(Math.floor(clockMinutes/60)).padStart(2,'0')+':'+String(clockMinutes%60).padStart(2,'0');
 let dialValue=clockMinutes,spinValue=0;
-const prefs=products.map((p,i)=>({c:[0,1,2].includes(preset.c?.[i])?preset.c[i]:0,on:!!(i&&i!==3&&i!==6&&(preset.on?.[i]??(i===1)))}));
+const prefs=products.map((p,i)=>({c:[0,1,2].includes(preset.c?.[i])?preset.c[i]:0,on:i===4&&!!preset.on?.[i]}));
 let index=0,prod,scene,s,engine,rotation=false,letter='',angle=[0,0,0],target=[0,0,0],zoom=1,goal=1,effect=0,focus=0,focusTarget=0,selected=-1;
 let cache={},frame=0,old=0,dim,drag=new Map(),spinning=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -158,12 +154,12 @@ function syncColor(){
  schedule();
 }
 function act(){
- const displayOn=photo?index===1:s.on;
+ const displayOn=!photo&&s.on;
  const label=index===3?'Podesi sat · '+(photo?'10:10':timeText()):prod.action?.[displayOn?1:0]||'';
  $('action').hidden=!prod.action;
  if(index===3)$('action').removeAttribute('aria-pressed');else $('action').setAttribute('aria-pressed',String(displayOn));
  $('action').querySelector('span').textContent=label;if(photo)photoAction();$('tipAct').textContent=label;
- app.classList.toggle('lit',index===1&&s.on);schedule();
+ schedule();
 }
 function toggle(){
  if(photo){
@@ -178,7 +174,7 @@ function toggle(){
   $('watchTime').value=timeText();openDialog('timeDialog');return
  }
  s.on=!s.on;
- if(index!==1)closeDetail();
+ closeDetail();
  act();$('status').textContent=prod.action[s.on?0:1];
 }
 function setClock(value){
@@ -224,7 +220,7 @@ function pick(i){
  index=(i+products.length)%products.length;prod=products[index];s=prefs[index];setLevel(0);switchStage();
  $('modes').hidden=$('play').hidden=$('level').hidden=$('markers').hidden=filmed();document.querySelector('.finishes').hidden=prod.color.length<2;
  $('tips').textContent=filmed()?'Dodirnite ili povucite prema gore za pregled dijelova.':'Povucite vodoravno za okretanje. Dodirnite za rastavljanje.';
- $('help').querySelector('span').textContent=index===7?'Dodirnite za otvaranje':'Dodirnite za rastavljanje';
+ $('help').querySelector('span').textContent=opens()?'Dodirnite za otvaranje':'Dodirnite za rastavljanje';
  app.dataset.page=String(index);$('count').textContent='0'+(index+1);$('product').textContent=prod.name;$('desc').textContent=prod.label;
  links.forEach((a,j)=>{a.setAttribute('href',route(j));if(j===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  autoplay(false);drag.clear();spinning=0;focus=focusTarget=0;selected=-1;$('tip').hidden=true;
@@ -307,11 +303,11 @@ function tick(now){
  running=moving;render(moving);angle=home;
  if(moving&&(changing||!drag.size||rotation||rolling||dialValue!==clockMinutes||effect!==+s.on))schedule();
 }
-function bounds(sc,ang,ext){
+function bounds(sc,ang){
  const v=sc.vertex, [X,Y,Z]=[[1,0,0],[0,1,0],[0,0,1]].map(p=>orbit(p,ang));
  let left=10,right=-10,top=-10,base=10,lowA=10,lowB=10,ax=0,bx=0;
  for(let i=0;i<v.length;i+=11*7){
-  const x=v[i],y=v[i+1]+ext*v[i+10]*.395,z=v[i+2],div=1-(x*X[2]+y*Y[2]+z*Z[2])/17;
+  const x=v[i],y=v[i+1],z=v[i+2],div=1-(x*X[2]+y*Y[2]+z*Z[2])/17;
   const tx=(x*X[0]+y*Y[0]+z*Z[0])/div,ty=(x*X[1]+y*Y[1]+z*Z[1])/div;
   if(tx<left)left=tx;if(tx>right)right=tx;if(ty>top)top=ty;if(ty<base)base=ty;
   if(x<0&&ty<lowA){lowA=ty;ax=tx}
@@ -322,24 +318,24 @@ function bounds(sc,ang,ext){
 function render(moving){
  if(!scene||!dim||!engine||dim.w<2||dim.h<2)return;
  const {w,h,left,top,narrow}=dim;
- const ext=index===2?effect:0,glow=index===1?effect:index===4?sat(4-progress*6,0,1):0;
+ const glow=index===4?sat(4-progress*6,0,1):0;
  const k=index,value=k===3?dialValue:k===6?spinValue:effect*effect*(3-2*effect);
  const stamp=[progress,value].join('/');
  if(scene.poseStamp!==stamp){
   restorePose(scene);pose(scene,k,value);inspectPose(scene,k,progress);
   scene.poseStamp=stamp
  }
- const B=bounds(scene,angle,ext),W=B.right-B.left,H=B.top-B.base;
- const scale=Math.min(h*(narrow?.878:.889)/Math.max(H,[3.61,3.465,3.49+ext*.75,4.18,3.334,2.51,3.044,3.02][k]),w*(narrow?.79:.82)/Math.max(W,[3.42,2.97,2.45,2.76,2.61,4.28,3.09,4.87][k]));
+ const B=bounds(scene,angle),W=B.right-B.left,H=B.top-B.base;
+ const scale=Math.min(h*(narrow?.878:.889)/Math.max(H,[3.61,3.465,3.49,4.18,3.334,2.51,3.044,3.02][k]),w*(narrow?.79:.82)/Math.max(W,[3.42,2.97,2.45,2.76,2.61,4.28,3.09,4.87][k]));
  const clearance=Math.min(.2,112/h)*sat(progress*3,0,1);
- const mix=sat(Math.max(progress*3,k===2||k===4?effect:0,Math.abs(angle[1]-pathPose[1])*2),0,1);
+ const mix=sat(Math.max(progress*3,k===4?effect:0,Math.abs(angle[1]-pathPose[1])*2),0,1);
  const px=zoom*(scale*(1-clearance)*mix+Math.min(w,h)*.5*pathPose[3]*(1-mix)),ox=w*.5,oy=h*(narrow?.508:.505)+h*clearance*.5;
  let x=ox-px*(B.right+B.left)/2,y=oy+px*(B.top+B.base)/2;
  if(k===3&&H<4.3){const centered=1-sat(progress*4,0,1);x+=(ox-x)*centered;y+=(oy-y)*centered}
  x=x*mix+(1-mix)*w*.5*(1+pathPose[4]*zoom);
  y=y*mix+(1-mix)*h*.5*(1-pathPose[5]*zoom);
  function projected(mark){
-  const local=mountPoint(mark,k,value);const P=orbit([local[0],local[1]+.395*ext*(mark.move||0),local[2]],angle);
+  const local=mountPoint(mark,k,value);const P=orbit(local,angle);
   const d=px/(1-P[2]/17);return [P[0]*d,-P[1]*d,P[2]]
  }
  if(selected>=0&&focus>0){
@@ -350,7 +346,7 @@ function render(moving){
  const rw=Math.max(2,Math.round(w*ratio)),rh=Math.max(2,Math.round(h*ratio));
  if(engine.canvas.width!==rw||engine.canvas.height!==rh){engine.canvas.width=rw;engine.canvas.height=rh}
  const color=prod.color[s.c];
- engine.draw(scene,{px,x,y,w,h,k,ang:angle,glow,ext,body:hex(color[1]),tone:hex(color[2])});
+ engine.draw(scene,{px,x,y,w,h,k,ang:angle,glow,ext:0,body:hex(color[1]),tone:hex(color[2])});
  const shadow=(id,cx,cy,wid,hei,alpha)=>{
   const node=$(id);node.style.left=(cx+left)+'px';node.style.top=(cy+top)+'px';
   node.style.width=wid+'px';node.style.height=hei+'px';
@@ -358,25 +354,21 @@ function render(moving){
  };
  const by=y-B.base*px;
  if(!focusTarget&&!focus&&progress===0&&zoom<=1.001)stage.style.setProperty('--floor',(top+by)+'px');
- shadow('ground',ox,by-.015*px,px*(k===1?3.59:W*1.4),px*.386,.76);
+ shadow('ground',ox,by-.015*px,px*W*1.4,px*.386,.76);
  if(k===4){
   let p=projected({p:[0,-1.579,0]});
   shadow('footL',x+p[0],y+p[1],px*2.64,px*.224,.61);
   p=projected({p:[1.77,-1.59,0]});
   shadow('footR',x+p[0],y+p[1],px*1.18,px*.176,value*.62);
- }else if(k===1){
-  shadow('footL',ox,by-.02*px,1.99*px,.15*px,.9);$('footR').style.opacity='0';
  }else{
   shadow('footL',x+px*B.ax,y-px*B.lowA-.02*px,px*(k===0?1.82:.68),px*.149,1-(B.lowA-B.base)*1.52);
   shadow('footR',x+px*B.bx,y-px*B.lowB-.02*px,px*(k===0?1.93:.68),px*.15,1-(B.lowB-B.base)*1.52);
  }
- $('flare').style.left=(left+ox)+'px';$('flare').style.top=(top+y+.5*px)+'px';$('flare').style.opacity=String(k===1?glow:0);
  scene.marks.forEach((mark,i)=>{
   const P=projected(mark),a=P[0]+x,b=P[1]+y;
-  const facing={cup:-S(angle[0])>.22,band:true,shade:P[2]>.2,pull:P[2]>-.2,handle:Math.abs(angle[1])<.67,shell:C(angle[0])>.23,
+  const facing={cup:-S(angle[0])>.22,band:true,
    crown:C(angle[0]-.02)>.06&&S(angle[0])<.21,cap:true,flacon:C(angle[0])>.13,
-   brake:C(angle[0])>.44&&S(angle[0])<.25,spoke:C(angle[0])>.12,
-   sink:C(angle[0])>.4,oven:C(angle[0])>.25,pillow:C(angle[0])>.18&&angle[1]>-.25
+   brake:C(angle[0])>.44&&S(angle[0])<.25,spoke:C(angle[0])>.12
   }[mark.obj]??(C(angle[0])>.16);
   const visible=marked&&!focusTarget&&focus<.08&&facing&&a>16&&a<w-(narrow?48:16)&&b>=12&&b<h-10&&(!drag.size||!moving);
   const node=pts[i];node.hidden=!visible;
@@ -519,7 +511,7 @@ function compose(){
  const title='3D prikaz proizvoda · '+prod.name;
  const intro=brand?'Pozdrav Digital X, zanima me 3D prikaz za brend '+brand+'.':'Pozdrav Digital X, zanima me 3D prikaz proizvoda na mojoj web stranici.';
  const sample='Sviđa mi se primjer '+prod.name+' ('+prod.label.toLowerCase()+', '+prod.color[photo||!prod.color[s.c]?0:s.c][0].toLowerCase()+').';
- const spec=[null,'upaljeno svjetlo','izvučena ručka',null,'skinuti čep',null,'rotacija felge',null][index];
+ const spec=[null,null,null,null,'skinuti čep',null,'rotacija felge',null][index];
  const msg=[intro,sample,!photo&&s.on&&spec?'Dodatna opcija · '+spec:'',$('idea').value.trim(),'Možete li mi predložiti način izvedbe, rok i cijenu?'].filter(Boolean).join('\n');
  $('whats').href='https://wa.me/387644383566?text='+encodeURIComponent(msg);
  $('email').href='mailto:marketing@digital-x-marketing.com?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(msg);

@@ -14,21 +14,13 @@ function inspectPose(sc,k,t){
  for(let n=0;n<sc.pieces.length;n++){
   const {start,name,arg:q}=sc.pieces[n],end=sc.pieces[n+1]?.start??v.length;
   if(!name||end===start)continue;
-  let x=0,y=0,z=0,ax=0,az=0,turn=0;
+  let x=0,y=0,z=0;
   switch(name){
    case 'shell':x=.86*q*a;y=-.13*a;break;
    case 'trim':x=.50*q*b;break;
    case 'cup':x=.16*q*c;break;
    case 'driver':x=-.17*q*c;break;
    case 'pad':x=-.50*q*b;y=.07*b;break;
-   case 'finial':y=1.60*a;break;
-   case 'shade':y=1.24*b;break;
-   case 'bulb':y=.24*d;break;
-   case 'diffuser':y=-.50*c;break;
-   case 'lid':case 'divider':
-    ax=-1.045;turn=-2.97*smooth(.08,.78);
-    if(name==='divider'){x=.25*d;z=.81*d;y=.36*d}
-    break;
    case 'crown':x=.46*a;break;
    case 'bezel':z=1.46*a;break;
    case 'hands':z=1.06*b;break;
@@ -45,17 +37,9 @@ function inspectPose(sc,k,t){
    case 'bolts':z=1.02*b+.50*a;break;
    case 'hub':z=1.02*b+.86*a;break;
   }
-  const ct=C(turn),st=S(turn);
   for(let j=start;j<end;j+=11){
    if(!sc.lighting)v[j+8]+=(1-v[j+8])*.5*b;
-   const X=v[j]-ax,Z=v[j+2]-az;
-   v[j]=ax+x+ct*X+st*Z;
-   v[j+1]+=y;
-   v[j+2]=az+z+ct*Z-st*X;
-   if(turn){
-    const u=v[j+3],s=v[j+5];
-    v[j+3]=ct*u+st*s;v[j+5]=ct*s-st*u
-   }
+   v[j]+=x;v[j+1]+=y;v[j+2]+=z
   }
  }
  sc.revision=(sc.revision||0)+1
@@ -65,8 +49,8 @@ function restorePose(sc){
 }
 const tours=[
  ['Rastavi slušalice','Vanjske školjke','Jastučići i prstenovi','Zvučničke jedinice'],
- ['Rastavi lampu','Gornji vijak','Sjenilo i difuzor','Sijalica i postolje'],
- ['Otvori kofer','Otvaranje poklopca','Unutrašnje trake','Pregrada s patentom'],
+ ['Rastavi lampu','Sjenilo','Reflektor i grlo','Sijalica i prekidač'],
+ ['Otvori kofer','Otvaranje školjke','Unutrašnja postava','Pregrade i džepovi'],
  ['Otkrij mehanizam','Krunica i okvir','Kazaljke i brojčanik','Mehanizam sata'],
  ['Rastavi bočicu','Poklopac','Raspršivač i grlo','Pločica i staklo'],
  ['Rastavi sofu','Ukrasni jastuci','Nasloni i sjedišta','Drveni okvir'],

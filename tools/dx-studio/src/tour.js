@@ -2,7 +2,7 @@ let progress=0,desired=0,drive=0,tapJob=0,previousText='';
 function showTour(){
  const a=$('reveal'),slider=$('scrub'),label=$('partTitle');
  const play=drive!==0;
- const caption=play?'Pauziraj':progress>.999?(index===7?'Zatvori':'Sastavi'):progress>.001?'Nastavi':tours[index][0];
+ const caption=play?'Pauziraj':progress>.999?(opens()?'Zatvori':'Sastavi'):progress>.001?'Nastavi':tours[index][0];
  if(caption!==previousText){a.querySelector('span').textContent=caption;previousText=caption}
  a.setAttribute('aria-label',caption+' · '+prod.name);
  a.dataset.state=play?'pause':progress>.999?'close':'play';

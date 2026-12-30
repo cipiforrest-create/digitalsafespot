@@ -1,6 +1,7 @@
-// The kitchen and the sofa are filmed, not modelled: `progress` picks a frame between closed (0) and fully open (1).
-const FILMS={5:4.25,7:5.67}; // seconds from closed to open, as in the source videos
+// The lamp, the suitcase, the sofa and the kitchen are filmed, not modelled: `progress` picks a frame between closed (0) and fully open (1).
+const FILMS={1:4.1,2:3.2,5:4.25,7:5.67}; // seconds from closed to open, close to the source videos
 const filmed=()=>index in FILMS;
+const opens=()=>index===2||index===7; // opened and closed rather than taken apart
 const reels={},filmReady=i=>i.complete&&i.naturalWidth>0;
 let shown='';
 function reel(k){
