@@ -194,8 +194,8 @@ function mountConsentControls(){
   if(!allowAll){allowAll=text('button','','button primary');allowAll.type='button';allowAll.dataset.consent='all';actions.append(allowAll);}
   allowAll.textContent=ui('Dozvoli sve','Allow all','Alle erlauben');allowAll.hidden=false;
  }
- // Nobody is asked on arrival (the owner's choice); the footer button opens the settings. Without a choice the tracker
- // sends its page view now, without cookies, ad identifiers or campaign data, exactly as after a refusal.
+ // Nobody is asked on arrival (the owner's choice); the footer button opens the settings. In an opt-in build
+ // (DX_STRICT_CONSENT=1) the tracker, without a choice, sends its page view now, without cookies, ad identifiers or campaign data, exactly as after a refusal.
  if(window.__dxStrictConsent&&!getConsent())window.dispatchEvent(new CustomEvent('dx:consent',{detail:'not_chosen'}));
  document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b=>b.onclick=()=>{
   const raw=b.dataset.consent;const choice:ConsentChoice=raw==='all'?'all':raw==='granted'||raw==='analytics'?'analytics':'denied';
