@@ -5,6 +5,7 @@ import {ui} from './page-language';
 import {onMotionChange,readMotion,setPaused} from './motion-policy';
 import type {Flight,Pin} from './flight/scene';
 import {sampleFlight} from './flight/pose';
+import {glide as follow} from '../shared/cinema-timeline';
 
 const MEDIA='/ai-concierge-preview/media/flight-v1/';
 // The stills are rendered at this moment of the idle animation, so the first live frame continues from the picture.
@@ -24,9 +25,10 @@ export function mountFlight(root:HTMLElement,signal:AbortSignal){
 
  let engine:Flight|null=null,lost=false,failed=false,restoring=false,layout=true,live=false;
  let raw=0,idx=-1,time=POSTER_TIME,burst=0,last=0,raf=0,hold=true,alpha=-1,moving=false,intro=-1;
- let top=0,span=1,visible=true,touring=false;
+ let top=0,span=1,stageHeight=1,visible=true,touring=false;
  let glide:{from:number;to:number;at:number;ms:number}|null=null;
  let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,override=false,paused=document.body.classList.contains('motion-paused');
+ let settle=0;
  let drag:{id:number;x:number;y:number;dist:number}|null=null,pointer:{x:number;y:number}|null=null,hot:number|null=null;
  const pins:Pin[][]=chapters.map(c=>[...c.querySelectorAll<HTMLElement>('.flight-pin')].map(el=>({el,W:0,H:0})));
  const resting=()=>paused||(reduced&&!override);
@@ -36,7 +38,7 @@ export function mountFlight(root:HTMLElement,signal:AbortSignal){
 
  // ---- Measurements: only on resize, font load and return to the page. The frame loop reads no layout.
  function measure(){
-  const box=track.getBoundingClientRect();top=box.top+scrollY;span=Math.max(1,box.height-stage.offsetHeight);
+  const box=track.getBoundingClientRect();top=box.top+scrollY;stageHeight=stage.offsetHeight;span=Math.max(1,box.height-stageHeight);
   for(const list of pins)for(const pin of list){pin.W=pin.el.offsetWidth;pin.H=pin.el.offsetHeight;}
  }
  const target=()=>clamp((scrollY-top)/span);
@@ -96,7 +98,9 @@ export function mountFlight(root:HTMLElement,signal:AbortSignal){
   }else if(touring){
    jump(raw+dt*.032);if(raw>=1)stopTour();
   }else{
-   const goal=target();raw+=(goal-raw)*(resting()?1:1-Math.exp(-dt*18));
+   // The same eased, speed-capped playhead as the scroll story this flight replaced: a wheel notch glides instead of
+   // stepping, a fast flick still shows the way, and the camera settles exactly on the scroll position.
+   const goal=target(),screens=span/Math.max(1,stageHeight);raw=resting()?goal:clamp(follow(raw*screens,goal*screens,dt,screens)/screens);
    if(Math.abs(raw-goal)<.000015)raw=goal;
   }
   const pose=sampleFlight(raw);
@@ -121,6 +125,8 @@ export function mountFlight(root:HTMLElement,signal:AbortSignal){
   readout?.();
   // At rest with animations paused nothing changes, so nothing is painted until the visitor acts.
   if((engine&&live&&!resting())||touring||glide||drag||burst>0||Math.abs(raw-target())>.0005)wake();
+  // One more picture once the camera has stood still for a moment: that one is drawn at full sharpness.
+  else if(engine&&live&&!engine.sharp()){clearTimeout(settle);settle=window.setTimeout(wake,170);}
  }
  function fail(){failed=true;live=false;delete stage.dataset.live;engine?.dispose();engine=null;layout=true;showStill();}
 
@@ -216,10 +222,10 @@ export function mountFlight(root:HTMLElement,signal:AbortSignal){
  if(params==='stats'){
   const box=document.createElement('pre');box.style.cssText='position:absolute;left:8px;bottom:110px;z-index:9;margin:0;padding:8px 10px;background:#000c;color:#fff;font:12px/1.45 monospace;pointer-events:none';stage.append(box);
   let n=0,since=performance.now(),worst=0,before=since;
-  readout=()=>{const now=performance.now();n++;worst=Math.max(worst,now-before);before=now;if(now-since<1000)return;const s=engine?.stats();box.textContent=`${Math.round(n*1000/(now-since))} fps · worst ${Math.round(worst)} ms\nstation ${idx+1} · ${(raw*100).toFixed(1)} %\n`+(s?`sharpness ${s.scale.toFixed(2)} / ${s.ceiling.toFixed(2)}\n${s.calls} calls · ${s.programs} programs\n${s.textures} textures · ${s.geometries} geometries`:failed?'stills':'loading');n=0;since=now;worst=0;};
+  readout=()=>{const now=performance.now();n++;worst=Math.max(worst,now-before);before=now;if(now-since<1000)return;const s=engine?.stats();box.textContent=`${Math.round(n*1000/(now-since))} fps · worst ${Math.round(worst)} ms\nstation ${idx+1} · ${(raw*100).toFixed(1)} %\n`+(s?`sharpness: travel ${s.scale.toFixed(2)}, rest ${s.rest.toFixed(2)}, screen ${s.display.toFixed(2)} · ${s.smooth?'smooth edges':'plain edges'}\nmeasured ${s.cost.toFixed(1)} ms per frame\n${s.calls} calls · ${s.programs} programs\n${s.textures} textures · ${s.geometries} geometries`:failed?'stills':'loading');n=0;since=now;worst=0;};
  }
 
- signal.addEventListener('abort',()=>{cancelAnimationFrame(raf);raf=0;watch.disconnect();seen.disconnect();resized.disconnect();delete stage.dataset.live;live=false;engine?.dispose();engine=null;},{once:true});
+ signal.addEventListener('abort',()=>{cancelAnimationFrame(raf);raf=0;clearTimeout(settle);watch.disconnect();seen.disconnect();resized.disconnect();delete stage.dataset.live;live=false;engine?.dispose();engine=null;},{once:true});
  root.dataset.mounted='';
  measure();raw=target();sized=`${stage.clientWidth}x${stage.clientHeight}`;station(sampleFlight(raw).idx);controls();flat();wake();
 
@@ -227,11 +233,11 @@ export function mountFlight(root:HTMLElement,signal:AbortSignal){
  // everything else on the stage works the same.
  const probe=document.createElement('div');probe.style.cssText='position:absolute;height:100svh;visibility:hidden';
  const small=()=>{stage.append(probe);const h=probe.offsetHeight;probe.remove();return h;};
- if(params==='stills'||(readMotion().saveData&&params!=='force')||(!('WebGL2RenderingContext' in window))){fail();return;}
+ if(params==='stills'||(readMotion().saveData&&params!=='force'&&params!=='best')||(!('WebGL2RenderingContext' in window))){fail();return;}
  void import('./flight/scene').then(async({createFlight,flightMedia})=>{
   if(signal.aborted)return;
   const compact=Math.min(stage.clientWidth,stage.clientHeight)<=600;
-  const made=await createFlight({canvas,signal,strict:params!=='force'&&params!=='stats',media:flightMedia(MEDIA,compact),ui:{stage,pins:i=>pins[i],changed:wake,safe:()=>small()/Math.max(1,stage.clientHeight),
+  const made=await createFlight({canvas,signal,strict:!['force','stats','best'].includes(params||''),best:params==='best',media:flightMedia(MEDIA,compact),ui:{stage,pins:i=>pins[i],changed:wake,safe:()=>small()/Math.max(1,stage.clientHeight),
    copyBottom:()=>copy.getBoundingClientRect().bottom-stage.getBoundingClientRect().top}});
   if(signal.aborted){made.dispose();return;}
   engine=made;layout=true;last=0;wake();

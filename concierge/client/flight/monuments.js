@@ -11,7 +11,7 @@ const mesh=(p,g,m,...a)=>mount(p,new T.Mesh(g,m),...a);
 const std=(color,metalness,roughness,props={})=>new T.MeshStandardMaterial({color,metalness,roughness,...props});
 const light=(k=1)=>new T.MeshBasicMaterial({color:new T.Color(.82*k,.93*k,k)});
 const thin=light(1.55),beam=light(5.3),silver=std(0xc5cfdf,.94,.15,{envMapIntensity:1.75}),graphite=std(0x263546,.84,.27);
-const ball=new T.SphereGeometry(1,64,44),spark=new T.SphereGeometry(1,10,8),unit=new T.BoxGeometry(1,1,1);
+const ball=new T.SphereGeometry(1,64,44),spark=new T.SphereGeometry(1,10,8),bead=new T.SphereGeometry(1,28,20),unit=new T.BoxGeometry(1,1,1);
 function band(p,r,w,m,a=0,b=0,c=0){
  const obj=mesh(p,new T.TorusGeometry(r,w,w<.02?4:12,100),m);
  obj.rotation.set(a,b,c);return obj
@@ -21,7 +21,12 @@ function points(p,arr,s,o){
  return mount(p,new T.Points(geo,new T.PointsMaterial({size:s,color:new T.Color(1.5,1.8,2),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:o})))
 }
 const line=(p,arr,opacity)=>mount(p,new T.LineSegments(new T.BufferGeometry().setFromPoints(arr),new T.LineBasicMaterial({color:new T.Color(2.,2.36,2.66),transparent:true,opacity,blending:T.AdditiveBlending,depthWrite:false})))
-function pivot(p,x,y,z,r,m){const o=mesh(p,ball,m,x,y,z);o.scale.setScalar(r);return o}
+// What each camera draws. The water is rippled and half hidden by mist, so the reflection uses the light rocks and leaves out
+// what lies flat on the lake or is only a few pixels wide.
+export const DIRECT=1,MIRRORED=2;
+export const direct=o=>{o.traverse(x=>x.layers.set(DIRECT));return o};
+function rock(p,near,far,m,...a){const o=mesh(p,near,m,...a);o.layers.set(DIRECT);mesh(o,far,m).layers.set(MIRRORED);return o}
+function pivot(p,x,y,z,r,m){const o=mesh(p,r>.3?ball:r>.07?bead:spark,m,x,y,z);o.scale.setScalar(r);return o}
 function plasma(p,r,dense,quartz){
  const dome=pivot(p,0,0,0,r,quartz);
  dome.renderOrder=3;
@@ -106,10 +111,13 @@ export async function picture(url){
 export async function loadSculptures(art){
  seed=171;
  const bytes=fetch(art.glb).then(r=>{if(!r.ok)throw Error('Flight model: '+r.status);return r.arrayBuffer()});
+ const lightRocks=fetch(art.far).then(r=>{if(!r.ok)throw Error('Flight rocks: '+r.status);return r.arrayBuffer()});
  const maps=Promise.all([art.basalt,art.calcite,art.signal,art.reef,art.obsidian,art.steel].map(picture));
- const [array,[stone,vein,xface,reef,gem,studio]]=await Promise.all([bytes,maps]);
- const glb=await new GLTFLoader().parseAsync(array,'');
+ const [array,distant,[stone,vein,xface,reef,gem,studio]]=await Promise.all([bytes,lightRocks,maps]);
+ const loader=new GLTFLoader(),glb=await loader.parseAsync(array,''),far=await loader.parseAsync(distant,'');
  const geo={};glb.scene.traverse(o=>{if(o.isMesh)geo[o.name]=o.geometry});
+ // tools/flight/rocks.mjs: joined corners, no normals. Flat facets are rebuilt here.
+ far.scene.traverse(o=>{if(o.isMesh){geo[o.name]=o.geometry.toNonIndexed();geo[o.name].computeVertexNormals()}});
  for(const tex of [stone,vein,xface,reef,gem,studio]){tex.wrapS=tex.wrapT=T.MirroredRepeatWrapping;tex.anisotropy=4}
  // GLB uses top-origin texture coordinates. These local maps were authored bottom-up.
  for(let g of Object.values(geo)){let uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,1-uv.getY(i))}
@@ -199,7 +207,7 @@ export function station(i,parent,assets,origin){
  const root=mount(parent,new T.Group(),...origin);
  const animate=[],pins=[],active=[];
  const hit=(obj,id)=>{obj.userData.service=id;active.push(obj);return obj};
- const main=mesh(root,geo.Reef,basalt);
+ const main=rock(root,geo.Reef,geo.ReefFar,basalt);
  main.scale.set(...(i?[.82,.747,.83]:[1.14,.91,1.095]));
  const center=[2.85,3.14,3.31,3.04,3.59][i];
  const turn=group(root,0,center,0),ripple=group(root);
@@ -218,7 +226,7 @@ export function station(i,parent,assets,origin){
     const debris=group(root);
     for(let j=0;j<14;j++){
       const s=j%2?-1:1,sc=.028+rand()*.078;
-      const item=mesh(debris,geo.Skerry,basalt,(3.18+rand()*1.62)*s,0,rand()*2.2-.45);
+      const item=mesh(debris,geo.SkerryTiny,basalt,(3.18+rand()*1.62)*s,0,rand()*2.2-.45);
       item.scale.set(sc,sc*2.2,sc);item.rotation.y=j*2;
     }
     debris.updateMatrixWorld();const parts=debris.children.map(c=>c.geometry.clone().applyMatrix4(c.matrix));debris.clear();mesh(debris,mergeGeometries(parts),basalt)
@@ -278,13 +286,15 @@ export function station(i,parent,assets,origin){
  }
  if(i){
     for(let n=0;n<3;n++)band(ripple,2.91+.185*n,.006,n?thin:light(2.3),pi/2).position.y=.034;
+    direct(ripple);
     for(let j=0;j<(i===4?6:4);j++){
        const sign=j<(i===4?3:2)?-1:1;
        const tile=group(root);
-       const base=hit(mesh(tile,geo.Skerry,basalt),j);
+       const base=hit(rock(tile,geo.Skerry,geo.SkerryFar,basalt),j);
        base.scale.set(.38,.53,.48);base.rotation.y=.1*sign*j;
        const rings=group(tile,0,.047,0);
        for(let n=0;n<3;n++)band(rings,1.33+n*.145,.009,n===0?thin:light(.63),pi/2);
+       direct(rings);
        const pin=group(tile,0,.57,0);
        const body=group(tile,0,.62,0);
        const node=group(root);
@@ -301,7 +311,7 @@ export function station(i,parent,assets,origin){
           const w=i===4?.734:1.08;
           const glass=hit(mesh(body,unit,tablet,0,h*.5,0),j);
           glass.scale.set(w,h,.125);
-          mount(glass,new T.LineSegments(new T.EdgesGeometry(unit),new T.LineBasicMaterial({color:0xeaf5ff})));
+          mount(glass,new T.LineSegments(new T.EdgesGeometry(unit),new T.LineBasicMaterial({color:0xeaf5ff,transparent:true})));
           const trim=mesh(body,unit,silver,0,.035,0);trim.scale.set(w+.07,.088,.235);
           const rim=mesh(body,unit,thin,0,h,0);rim.scale.set(w,.024,.154);
           pin.position.y=.62+h*.46;
@@ -320,7 +330,7 @@ export function station(i,parent,assets,origin){
     }
  }
  hit(turn,-1)
- const dust=points(root,Array.from({length:120},()=>new V((rand()-.5)*12,rand()*6,rand()*4-2)),.013,.43)
+ const dust=points(root,Array.from({length:120},()=>new V((rand()-.5)*12,rand()*6,rand()*4-2)),.013,.43);direct(dust);
  return {root,turn,main,ripple,pins,active,center,animate(t,burst,yaw,pitch){
    turn.rotation.y=yaw+.049*Math.sin(.55*t+i);
    turn.rotation.x=pitch;

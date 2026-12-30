@@ -4,6 +4,7 @@ import {existsSync,readFileSync,statSync} from 'node:fs';
 import {load} from 'cheerio';
 import {products,pageFromPath} from '../shared/catalogue';
 import {sampleFlight} from '../client/flight/pose';
+import {digitFont,digitLayers} from '../client/digits';
 const pages={bs:'public/index.html',en:'public/en/index.html',de:'public/de/index.html'};
 
 test('flight pose: five stations, continuous both ways, no snapping',()=>{
@@ -43,9 +44,17 @@ for(const [lang,file] of Object.entries(pages))test(`${lang}: flight markup is c
  assert.equal($('#signal iframe').length,0);
  if(lang!=='bs')assert.doesNotMatch($('#signal,#flight-sheet,#flight-panel').text(),/[čćšžđ]|Pogledajte|usluge|stranic/i);
 });
+test('the sky of the flight uses the digits of the page background',()=>{
+ // One definition (client/digits.ts); the standalone script repeats the values because it is not bundled.
+ for(const file of ['concierge/client/ambient.ts','concierge/client/flight/optics.js']){const source=readFileSync(file,'utf8');assert.match(source,/digitFont\(/,file);assert.match(source,/digitLayers\(/,file);assert.doesNotMatch(source,/monospace/,file);}
+ const rain=readFileSync('znanje/assets/rain.js','utf8'),short=(n:number)=>String(n).replace(/^0/,'');
+ assert.ok(rain.includes(digitFont(40).replace('40px','${BASE}px')));
+ const near=digitLayers(false),phone=digitLayers(true);
+ near.forEach((l,i)=>assert.ok(rain.includes(`{ size: mobile ? ${phone[i].size} : ${l.size}, speed: ${l.speed}, light: ${short(l.light)}, share: ${short(l.share)} }`),`layer ${i}`));
+});
 test('flight media is complete and the first still is preloaded once per screen shape',()=>{
  const dir='public/ai-concierge-preview/media/flight-v1/';
- for(const name of ['sanctuary.glb','probe.webp','sanctuary.webp','portrait.webp','LICENSE-Three.txt',...['basalt','calcite','obsidian','steel','reef','signal'].flatMap(n=>[`${n}.webp`,`${n}-m.webp`]),...[0,1,2,3,4].flatMap(i=>[`poster-${i}-wide.avif`,`poster-${i}-tall.avif`])])assert.ok(existsSync(dir+name),name);
+ for(const name of ['sanctuary.glb','rocks-far.glb','probe.webp','sanctuary.webp','sanctuary-hd.webp','portrait.webp','LICENSE-Three.txt',...['basalt','calcite','obsidian','steel','reef','signal'].flatMap(n=>[`${n}.webp`,`${n}-m.webp`]),...[0,1,2,3,4].flatMap(i=>[`poster-${i}-wide.avif`,`poster-${i}-tall.avif`])])assert.ok(existsSync(dir+name),name);
  for(const kind of ['wide','tall'])assert.ok(statSync(`${dir}poster-0-${kind}.avif`).size<120_000);
  for(const file of Object.values(pages)){
   const $=load(readFileSync(file,'utf8'));
