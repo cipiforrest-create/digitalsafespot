@@ -37,6 +37,6 @@ test('the website check shows the measured score and offers the next step at eve
 
 test('the compact chat answers questions through the same path as the full Concierge',()=>{
  const source=read('concierge/client/chat.ts');
- assert.match(source,/if\(!isEnquiry\(value,command\)\)await answerQuestion\(run\.signal,say\);\n\s+else await runChatTurn/);
+ assert.match(source,/if\(!isEnquiry\(value,command\)\)await answerQuestion\(run\.signal,say,.*\);\n\s+else await runChatTurn/);
  assert.match(source,/post\('\/api\/concierge\/chat',\{context:input,/);
 });
