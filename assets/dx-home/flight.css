@@ -276,3 +276,7 @@ dialog.flight-sheet { position:fixed; inset:0 0 0 auto; margin:0; width:min(480p
 .flight-panel[data-result] .flight-goals { display:none; }
 /* A blurred bar over a moving canvas is re-blurred on every frame; over the flight the bar is simply more opaque. */
 body:has(.dx-flight) .dx-navigation.navigation { backdrop-filter:none; -webkit-backdrop-filter:none; background:#080a0def; }
+
+/* ---- After the flight: the falling digits (#matrix-background, client/ambient.ts) show through every section. ---- */
+#dx-home, .dx-flight[data-ready], #dx-home :is(.ways,.journey,.journey>.projects) { background:transparent!important; }
+.dx-flight[data-ready] .flight-end { background:linear-gradient(#04080d,#04080d66 9%,#04080d26 45%,transparent); }

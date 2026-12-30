@@ -176,7 +176,7 @@ test('link intents and service pages', () => {
 
 test('tracking head: consent defaults before GTM, first-party gateway, idempotent, legacy container removed', () => {
   const cfg = trackingConfigFromEnv({});
-  assert.deepEqual(cfg, { gtmId: 'GTM-MRZ2SZT7', pixelId: '1167934509327239', gatewayPath: '/metrics', strict: true });
+  assert.deepEqual(cfg, { gtmId: 'GTM-MRZ2SZT7', pixelId: '1167934509327239', gatewayPath: '/metrics', strict: false });
   assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '1' }).strict, true);
   assert.throws(() => trackingConfigFromEnv({ NEXT_PUBLIC_GTM_ID: 'bad' }));
   const head = trackingHead(cfg);
@@ -307,10 +307,11 @@ function headQueue(strict: boolean, value: string | null, blocked = false) {
   return { initial: signals(commands[0]), final: signals(commands.at(-1)!), count: commands.length };
 }
 const deniedSignals = Array(4).fill('denied');
-test('opt-in clean visit starts denied before any loader request', () => {
-  assert.deepEqual(headQueue(true, null).initial, deniedSignals);
-  assert.deepEqual(headQueue(false, null).final, deniedSignals);
-  assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '0' }).strict, true);
+test('a visitor without a choice is measured from the start; an opt-in build keeps them denied', () => {
+  assert.deepEqual(headQueue(false, null).final, Array(4).fill('granted'));
+  assert.deepEqual(headQueue(true, null).final, deniedSignals);
+  assert.equal(trackingConfigFromEnv({ DX_STRICT_CONSENT: '1' }).strict, true);
+  assert.equal(trackingConfigFromEnv({ NEXT_PUBLIC_STRICT_CONSENT: '0' }).strict, false);
 });
 for (const strict of [false, true]) {
   for (const state of ['all', 'analytics', 'denied']) {

@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {stripAssetVersions} from './version-assets.mjs';
 import {stripChatButton} from './chat-button.mjs';
+import {stripDigitRain} from './digit-rain.mjs';
 import {sourcePathForService,isServicePath} from '../lib/service-seo.mjs';
 
 const ORIGIN='https://digital-x-marketing.com';
@@ -30,12 +31,14 @@ function gitDate(file){
 }
 
 function stripInjectedTracking(html){
- return stripChatButton(stripAssetVersions(html))
+ return stripDigitRain(stripChatButton(stripAssetVersions(html)))
   // Which script chunks are preloaded, and their names, change with the site's scripts, not with the page.
   .replace(/<link rel="modulepreload" href="\/ai-concierge-preview\/assets\/[^"]+">\s*/g,'')
   .replace(/(\/ai-concierge-preview\/assets\/[a-z-]+)-[A-Z0-9]{8}\.js/g,'$1.js')
   .replace(/<!-- dx-tracking-head --><script>[\s\S]*?<\/script><script src="\/js\/dx-tracking\.js" defer><\/script>/g,'')
   .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=[^"]+"[^>]*><\/iframe><\/noscript>/g,'')
+  // The cookie settings dialog is the same on every page.
+  .replace(/<dialog\b[^>]*id="consent-dialog"[^>]*>[\s\S]*?<\/dialog>/g,'')
   // The site-wide 3D Studio tab is navigation, not a change to the page itself.
   .replace(/\s*<a\b[^>]*href="\/3d-proizvodi\/"[^>]*>3D Studio(?:\s*<span aria-hidden="true">↗<\/span>)?\s*<\/a>/g,'');
 }

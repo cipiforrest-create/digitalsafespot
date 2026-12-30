@@ -2,11 +2,12 @@
 // small and dim, near ones large and bright). Columns never move sideways; the digits keep flipping as they fall.
 import {readMotion,onMotionChange} from './motion-policy';
 
-// Quiet zones: the rain never draws over a hero, a 3D/interactive scene or a cinematic animation. While one fills at
+// Quiet zones: the rain never draws over a 3D/interactive scene or a cinematic animation. While one fills at
 // least a quarter of the viewport the loop is stopped and the canvas is invisible, so those sections pay nothing.
 // New heavy sections opt in with data-quiet-zone instead of extending this list.
-export const QUIET_SELECTOR='.offer-hero,#signal,#journey,#world,[data-x-stage],[data-sequence],[data-cinema-story],.cinematic-embed:not([hidden]),[data-quiet-zone]';
-const QUIET_SHARE=.25,LIGHT=.72;
+export const QUIET_SELECTOR='#signal:not([data-flight]),#journey:not(.journey--flat),#world,[data-x-stage],[data-sequence],[data-cinema-story],.cinematic-embed:not([hidden]),[data-quiet-zone]';
+// The Obsidian flight covers the screen until its last view, so the digits start the moment its lower edge comes up.
+const QUIET_SHARE=.25,FLIGHT_SHARE=.985,LIGHT=.72;
 type FieldState='quiet'|'static'|'paused'|'sleeping'|'running';
 
 export function mountAmbient(signal:AbortSignal){
@@ -19,7 +20,7 @@ export function mountAmbient(signal:AbortSignal){
  const colX=new Float32Array(MAX),colY=new Float32Array(MAX),colLen=new Uint8Array(MAX),colLayer=new Uint8Array(MAX),colJitter=new Float32Array(MAX),bits=new Uint8Array(MAX*TRAIL);
  let W=0,H=0,laidW=-1,raf=0,last=0,count=0,drawn=0,frames=0,mid:CanvasGradient|null=null,vig:CanvasGradient|null=null;
  let atlas:HTMLCanvasElement|null=null,state:FieldState|null=null,canvasVisible=true;
- let zones:{top:number;bottom:number}[]=[];
+ let zones:{top:number;bottom:number;share:number}[]=[];
  // Scrolling quickens the fall a little (up to 1.3x), easing back within half a second of the last scroll.
  let boost=1,scrolledAt=-1e9;
  const rand=(a:number,b:number)=>a+Math.random()*(b-a);
@@ -45,11 +46,11 @@ export function mountAmbient(signal:AbortSignal){
  function ready(){if(!atlas){buildAtlas();resize();}}
  // Zone positions are cached in document coordinates on layout changes; scrolling only does arithmetic.
  function measureZones(){
-  zones=[...document.querySelectorAll<HTMLElement>(QUIET_SELECTOR)].map(node=>{const r=node.getBoundingClientRect();return {top:r.top+scrollY,bottom:r.bottom+scrollY};}).filter(z=>z.bottom>z.top);
+  zones=[...document.querySelectorAll<HTMLElement>(QUIET_SELECTOR)].map(node=>{const r=node.getBoundingClientRect();return {top:r.top+scrollY,bottom:r.bottom+scrollY,share:node.hasAttribute('data-flight-track')?FLIGHT_SHARE:QUIET_SHARE};}).filter(z=>z.bottom>z.top);
  }
  function quiet(){
-  const top=scrollY,bottom=top+innerHeight,need=innerHeight*QUIET_SHARE;
-  return zones.some(z=>Math.min(bottom,z.bottom)-Math.max(top,z.top)>=need);
+  const top=scrollY,bottom=top+innerHeight;
+  return zones.some(z=>Math.min(bottom,z.bottom)-Math.max(top,z.top)>=innerHeight*z.share);
  }
  function drawFrame(dt:number){
   // Matrix flicker: a few percent of the digits switch 0 ↔ 1 every frame.

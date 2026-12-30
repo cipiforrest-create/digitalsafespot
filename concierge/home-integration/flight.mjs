@@ -162,10 +162,10 @@ export const flightPreload = [['wide', '(min-aspect-ratio:1101/1000)'], ['tall',
 /** Everything between the site header and #usluge. */
 export function flightSection() {
   const seek = ['Signal: početak', ...stations.slice(0, 2).map(s => plain(s.title)), 'Infrastruktura rasta za AI eru', 'Povezani sistemi'];
-  return `<section class="dx-flight" id="signal" data-flight data-quiet-zone aria-label="Digital X usluge u pet povezanih prizora">
+  return `<section class="dx-flight" id="signal" data-flight aria-label="Digital X usluge u pet povezanih prizora">
 <script>document.currentScript.parentNode.setAttribute('data-ready','')</script>
 <a class="flight-skip" href="#usluge">Preskočite animaciju</a>
-<div class="flight-track" data-flight-track>${stations.map((s, i) => `<span class="flight-anchor" id="${s.id}" style="--at:${i + 1}"></span>`).join('')}
+<div class="flight-track" data-flight-track data-quiet-zone>${stations.map((s, i) => `<span class="flight-anchor" id="${s.id}" style="--at:${i + 1}"></span>`).join('')}
 <div class="flight-stage" data-flight-stage data-station="0"><picture class="flight-poster hero-art"><source type="image/avif" media="(max-aspect-ratio:11/10)" srcset="${image('tall', '.avif')}"><source type="image/webp" media="(max-aspect-ratio:11/10)" srcset="${image('tall', '.webp')}"><source type="image/avif" srcset="${image('wide', '.avif')}"><img src="${image('wide', '.webp')}" width="1920" height="1080" fetchpriority="high" alt="" role="presentation"></picture>
 <div class="flight-still" data-flight-still aria-hidden="true"></div><canvas class="flight-canvas" data-flight-canvas aria-hidden="true"></canvas><div class="flight-veil" aria-hidden="true"></div>
 <div class="flight-chapter flight-hero" data-station="0" data-on><div class="flight-copy"><div data-flight-copy><h1><span class="hero-kicker">Digitalna agencija Sarajevo:</span> <span>Otkrijte šta popraviti.</span> <span class="flight-quiet">Rastite sigurnije.</span></h1>

@@ -113,6 +113,7 @@ await import('../tools/dx-studio/build.mjs').then(({buildStudio})=>buildStudio('
 await import('./tracking/inject.mjs');
 // Chat button on pages without the Concierge panel; before the asset versions so the script gets one too.
 await import('./chat-button.mjs').then(({publishChatButton})=>publishChatButton('public'));
+await import('./digit-rain.mjs').then(({publishDigitRain})=>publishDigitRain('public'));
 // Content hash on every stylesheet and script address, so a new release never meets styles cached from the old one.
 await import('./version-assets.mjs').then(({versionAssets})=>versionAssets('public'));
 // Last: sitemap <lastmod> from the final published pages (publish.mjs still rewrites links after writing the sitemap).

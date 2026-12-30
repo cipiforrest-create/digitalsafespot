@@ -145,7 +145,7 @@ for(const file of htmlFiles('public')){
   const canonical = origin + prettyPath;
   const page = {
    '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: $('h1').first().text().trim(),
-   inLanguage: fileLang || 'bs', dateModified: '2026-07-28',
+   inLanguage: fileLang || 'bs', dateModified: '2026-12-30',
    isPartOf: {'@id': WEBSITE_ID}, publisher: {'@id': ORGANIZATION_ID},
   };
   $('head').append(`<script type="application/ld+json" data-privacy-schema>${JSON.stringify({'@context':'https://schema.org','@graph':[page]}).replaceAll('<','\\u003c')}</script>`);

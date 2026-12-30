@@ -47,7 +47,7 @@ test.describe('Answer Signal',()=>{
   await expect(answer).toHaveClass(/is-signal-target/);
   await expect(answer).toBeFocused();
   await expect(page.locator('[data-signal-ask]')).toHaveAttribute('data-progress','1');
-  await expect(page.locator('#matrix-background')).toHaveAttribute('data-state','quiet');
+  await expect(page.locator('#matrix-background')).toHaveAttribute('data-state','running');
   expect(await answer.textContent()).toBe(before);
   await expect(answer).toContainText('249 KM');
  });

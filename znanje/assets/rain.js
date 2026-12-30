@@ -1,4 +1,4 @@
-// Binary rain for the blog hub: black-and-white 0/1 streams that only fall, top to bottom, in three depth
+// Binary rain for the blog hub and every page without the site bundle (concierge/digit-rain.mjs): black-and-white 0/1 streams that only fall, top to bottom, in three depth
 // layers (far digits small and dim, near ones large and bright). Same look as the main site's rain
 // (concierge/client/ambient.ts), packaged as a standalone script because these pages do not load the site bundle.
 // It plays for every visitor (the owner's choice), draws at 30 fps and stops while the tab is hidden.
@@ -8,6 +8,10 @@
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return;
   document.body.prepend(canvas); document.body.classList.add('has-rain');
+  // Behind everything, whatever the page's own layout: the page colour moves to <html> and the canvas sits right above it.
+  const style = document.createElement('style');
+  style.textContent = 'html{background:#060607!important}body.has-rain{background:transparent!important}#matrix-background{position:fixed;inset:0;width:100%;height:100%;opacity:.58;z-index:-1;pointer-events:none}body.has-rain>footer,body.has-rain :is(.growthos-proof,.growthos-live,.growthos-modules,.growthos-custom,.growthos-industries,.growthos-final,.brain-definition,.brain-live-demo,.landing-cinematics){background:transparent!important}@media print{#matrix-background{display:none}}';
+  document.head.append(style);
   const mobile = innerWidth < 768, LEVELS = 8, BASE = 40, PAD = 14, CELL = BASE + PAD * 2, DIM = .62;
   const atlas = document.createElement('canvas'); atlas.width = CELL * LEVELS; atlas.height = CELL * 2;
   const ax = atlas.getContext('2d');
