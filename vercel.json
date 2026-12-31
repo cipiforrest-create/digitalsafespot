@@ -24,6 +24,11 @@
   },
   "redirects": [
     {
+      "source": "/cinematic-journey",
+      "destination": "/cinematic-journey/",
+      "permanent": false
+    },
+    {
       "source": "/shop/product.html",
       "has": [
         {
