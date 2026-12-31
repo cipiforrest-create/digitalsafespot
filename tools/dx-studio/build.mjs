@@ -1,7 +1,7 @@
 // Builds the eight 3D product pages into public/3d-proizvodi/. The gallery itself is a normal
 // site page (concierge/znanje/build.mjs), so it shares the header, footer, consent and schema.
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { transformSync } from 'esbuild';
 import { products, studioPath } from './products.mjs';
@@ -10,10 +10,13 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const read = name => readFileSync(here + name);
 const text = name => read(name).toString('utf8');
 const base64 = name => read(name).toString('base64');
-const MODULES = ['shapes', 'collection', 'light', 'render', 'orbit', 'inside', 'tour', 'sequence', 'app'];
-const PLATES = { PLATE: 'studio', SLATE: 'slate', ROOM: 'interior', WARM: 'warm', WALL: 'wall', AIRPORT: 'airport', LOGO: 'brand' };
-// Which background each product stands in front of, for the preload hint.
-const BACKDROP = ['studio', 'warm', 'airport', 'slate', 'warm', 'interior', 'studio', 'wall'];
+const MODULES = ['shapes', 'collection', 'light', 'render', 'orbit', 'inside', 'film', 'tour', 'sequence', 'app'];
+const PLATES = { PLATE: 'studio', SLATE: 'slate', WARM: 'warm', LAMP: 'room-lampa', SUITCASE: 'thumb/kofer', SOFA: 'thumb/sofa', KITCHEN: 'thumb/kuhinja', LOGO: 'brand' };
+// Which background each modelled product stands in front of, for the preload hint.
+const BACKDROP = ['studio', null, null, 'slate', 'warm', null, 'studio', null];
+const filmFrames = slug => readdirSync(`${here}media/film/${slug}`).sort().map(name => `media/film/${slug}/${name}`);
+/** @param {(p: object, i: number) => unknown} value keyed by engine index, filmed products only */
+const perFilm = value => Object.fromEntries(products.flatMap((p, i) => p.film ? [[i, value(p, i)]] : []));
 const FONTS = [['inter400', 'Inter', 400, ''], ['inter700', 'Inter', 700, ''], ['ah0', 'Archivo', 700, ''], ['ah1', 'Archivo', 700, 'unicode-range:U+0100-017F;']];
 
 /** One module scope for the engine; `prelude` carries embedded data for the offline copy. */
@@ -43,18 +46,19 @@ function documentFor({ index, setup, head, body, script }) {
   return `<!doctype html>
 <html lang="bs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#08090b"><meta name="description" content="${p.type} ${p.name} u interaktivnom 3D prikazu. Rastavite proizvod, promijenite boju i dodajte naziv svog brenda.">
+<meta name="theme-color" content="#08090b"><meta name="description" content="${p.type} ${p.name} u interaktivnom 3D prikazu. ${p.film ? 'Pogledajte kako se otvara dio po dio' : 'Rastavite proizvod, promijenite boju'} i dodajte naziv svog brenda.">
 <meta name="demo" id="setup" content="${encodeURIComponent(JSON.stringify(setup))}">
 <title>${p.name} · ${p.type} u 3D | Digital X</title>
 ${head}</head><body>
 ${body}
-<noscript>Za okretanje proizvoda otvorite ovu stranicu s uključenim JavaScriptom u pregledniku.</noscript>
+<noscript>Za ${p.film ? 'otvaranje' : 'okretanje'} proizvoda otvorite ovu stranicu s uključenim JavaScriptom u pregledniku.</noscript>
 ${script}</body></html>`;
 }
 /** Everything in one file: used for "Preuzmi svoj 3D demo" and by the interaction checks. */
 export function standalone(index = 3) {
   const inline = (file, mime) => `data:${mime};base64,${base64(file)}`;
-  const light = `const bakedLight=${JSON.stringify(products.map((_, i) => base64(`light/${i}.bin`)))};\n`;
+  // Every second film frame keeps the downloaded copy at a reasonable size.
+  const light = `const bakedLight=${JSON.stringify(products.map((p, i) => p.film ? '' : base64(`light/${i}.bin`)))};\nconst bakedFilms=${JSON.stringify(perFilm(p => filmFrames(p.slug).filter((_, i) => i % 2 === 0).map(f => inline(f, 'image/webp'))))};\n`;
   const legal = `/*\n${text('fonts/OFL.txt').replaceAll('*/', '')}\n*/\n`;
   return documentFor({
     index, setup: { start: index, hosted: false },
@@ -79,15 +83,22 @@ export function buildStudio(outRoot) {
   const body = markup(asset).replace('<div class="modelGrid">', `<a class="textButton toStudio" href="${studioPath}">← 3D Studio</a><div class="modelGrid">`);
   const css = emit('studio.css', minify(styles(asset), 'css'));
   const js = emit('studio.js', minify(engine(), 'js'));
-  const light = products.map((_, i) => emit(`light-${i}.bin`, read(`light/${i}.bin`)));
+  const light = products.map((p, i) => p.film ? null : emit(`light-${i}.bin`, read(`light/${i}.bin`)));
+  const films = perFilm(p => {
+    const frames = filmFrames(p.slug).map(read), hash = frames.reduce((h, data) => h.update(data), createHash('sha256')).digest('hex').slice(0, 10);
+    const dir = `film-${p.slug}.${hash}/`;
+    mkdirSync(`${out}assets/${dir}`, { recursive: true });
+    frames.forEach((data, i) => writeFileSync(`${out}assets/${dir}${String(i).padStart(3, '0')}.webp`, data));
+    return { path: url + dir, count: frames.length };
+  });
   const demo = emit('demo.txt', standalone());
   writeFileSync(`${out}assets/OFL.txt`, read('fonts/OFL.txt'));
   products.forEach((p, index) => {
     mkdirSync(out + p.slug, { recursive: true });
     writeFileSync(`${out}${p.slug}/index.html`, documentFor({
-      index, setup: { start: index, hosted: true, light, demo },
+      index, setup: { start: index, hosted: true, light, films, demo },
       head: `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://digital-x-marketing.com${studioPath}${p.slug}/">
-<link rel="preload" href="${light[index]}" as="fetch" crossorigin><link rel="preload" href="${asset(`media/${BACKDROP[index]}.webp`)}" as="image" fetchpriority="high">
+${p.film ? `<link rel="preload" href="${films[index].path}000.webp" as="image" fetchpriority="high">` : `<link rel="preload" href="${light[index]}" as="fetch" crossorigin><link rel="preload" href="${asset(`media/${BACKDROP[index]}.webp`)}" as="image" fetchpriority="high">`}
 <link rel="stylesheet" id="skin" href="${css}">`,
       body, script: `<script id="engine" src="${js}" defer></script>`,
     }));

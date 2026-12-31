@@ -9,7 +9,7 @@ const only=process.argv[3];
   const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),dir=mkdtempSync(join(tmpdir(),'flight-'));
   await Promise.all([['wide',1920,1080,1],['tall',430,932,2]].filter(v=>!only||v[0]===only).map(async([kind,width,height,deviceScaleFactor])=>{
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor,reducedMotion:'reduce'});
-    await page.goto(origin+'/?flight=force',{waitUntil:'load'});
+    await page.goto(origin+'/?flight=best',{waitUntil:'load'});
     await page.waitForSelector('[data-flight-stage][data-live]',{timeout:120000});
     // Hidden, not removed: the first sculpture is framed below the copy.
     await page.addStyleTag({content:'body>*:not(main),.dx-navigation,.flight-chapter,.flight-veil,.flight-bar,.dx-consent-bar,.chat-launcher{visibility:hidden!important}.flight-canvas{opacity:1!important;transition:none!important}'});
@@ -17,7 +17,7 @@ const only=process.argv[3];
       await page.evaluate(i=>{const t=document.querySelector('[data-flight-track]'),s=document.querySelector('[data-flight-stage]');scrollTo({top:i/4*(t.offsetHeight-s.offsetHeight),behavior:'instant'});},i);
       await page.waitForTimeout(4000);
       const png=join(dir,`${i}-${kind}.png`);await page.screenshot({path:png,timeout:120000});
-      execFileSync('python3',['-c','import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert("RGB")\nim.save(sys.argv[2]+".avif",quality=58,speed=3)\nif sys.argv[3]=="0":im.save(sys.argv[2]+".webp",quality=74,method=6)',png,join(out,`poster-${i}-${kind}`),String(i)]);
+      execFileSync('python3',['-c','import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert("RGB")\nim.save(sys.argv[2]+".avif",quality=62,speed=3)\nif sys.argv[3]=="0":im.save(sys.argv[2]+".webp",quality=74,method=6)',png,join(out,`poster-${i}-${kind}`),String(i)]);
     }
     await page.close();
   }));

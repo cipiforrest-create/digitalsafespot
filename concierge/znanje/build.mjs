@@ -13,7 +13,7 @@ import { galleryOrder, products as studioProducts, studioPath } from '../../tool
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const studioPageInfo = { title: '3D Studio: interaktivni 3D prikazi proizvoda | Digital X', desc: 'Isprobajte osam interaktivnih 3D prikaza proizvoda u pregledniku. Rastavite sat, otvorite kuhinju, promijenite boje i dodajte naziv svog brenda.', updated: '2026-12-25' };
+const studioPageInfo = { title: '3D Studio: interaktivni 3D prikazi proizvoda | Digital X', desc: 'Isprobajte osam interaktivnih 3D prikaza proizvoda u pregledniku. Rastavite sat, otvorite kuhinju, promijenite boje i dodajte naziv svog brenda.', updated: '2026-12-30' };
 const slugify = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const url = g => `/znanje/${g.slug}/`;
 const cluster = id => clusters.find(c => c.id === id);
@@ -300,12 +300,12 @@ const glossaryTerms = [
 function studioPage() {
   const tiles = galleryOrder.map((slug, i) => {
     const p = studioProducts.find(x => x.slug === slug);
-    return `<li><a class="dx3-tile" href="${studioPath}${slug}/"><img src="${studioPath}modeli/${slug}.webp" alt="${esc(`${p.type} ${p.name}, 3D model`)}" width="760" height="760"${i < 2 ? ' fetchpriority="high"' : i < 4 ? '' : ' loading="lazy"'} decoding="async"><span class="dx3-link"><span><strong class="dx3-name">${esc(p.name)}</strong><span class="dx3-info">${esc(p.type)}</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></span></a></li>`;
+    return `<li><a class="dx3-tile" href="${studioPath}${slug}/"><img src="${studioPath}modeli/${slug}.webp" alt="${esc(`${p.type} ${p.name}, 3D ${p.film ? 'prikaz' : 'model'}`)}" width="760" height="760"${i < 2 ? ' fetchpriority="high"' : i < 4 ? '' : ' loading="lazy"'} decoding="async"><span class="dx3-link"><span><strong class="dx3-name">${esc(p.name)}</strong><span class="dx3-info">${esc(p.type)}</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></span></a></li>`;
   }).join('');
   const steps = [
     ['Rastavite proizvod', 'Dodirnite model ili pomjerite klizač. Dijelovi se odvajaju redom, a prikaz možete zaustaviti u svakom trenutku.'],
-    ['Promijenite boju', 'Svaki model ima tri varijante. Kuhinji možete dodati otok, a sofi produžiti sjedište.'],
-    ['Dodajte svoj brend', 'Upišite naziv firme i inicijal se pojavi na modelu. Svoj primjerak možete preuzeti i otvoriti bez interneta.'],
+    ['Promijenite boju', 'Četiri modela imaju po tri varijante. Možete i namjestiti kazaljke na satu, skinuti čep s parfema ili zavrtjeti felgu.'],
+    ['Dodajte svoj brend', 'Upišite naziv firme i inicijal se pojavi na modelima koje možete okretati. Svoj primjerak možete preuzeti i otvoriti bez interneta.'],
   ];
   const body = `<section class="dx3-gallery"><nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a><span>/</span><span>3D Studio</span></nav><div class="dx3-title"><h1>Istražite proizvode <span>u 3D.</span></h1><p class="lead">Otvorite kuhinjske elemente, rastavite sofu ili okrenite sat. Sve radi u pregledniku, bez aplikacije.</p></div><ul class="dx3-grid">${tiles}</ul></section>
 <section class="hub-section dx3-steps"><h2>Šta možete isprobati</h2><div class="paths">${steps.map(([h, p]) => `<article><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div><p class="dx3-note">Modeli su dizajnerski koncepti studija Digital X. Mjere i materijali služe za prikaz mogućnosti i nisu specifikacija stvarnog proizvoda.</p></section>

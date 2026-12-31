@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {direct} from './monuments';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // Fibre optics fixed to the lake, joining real world-space points. The camera can
@@ -39,7 +40,7 @@ export function passage(parent,index,start,end,gaze,assets){
  group.add(new T.Mesh(mergeGeometries(lines),ribbon));
  const banks=assets.basalt.clone();banks.onBeforeCompile=assets.basalt.onBeforeCompile;
  banks.transparent=true;
- const rocks=new T.InstancedMesh(assets.geo.Skerry,banks,18);
+ const rocks=new T.InstancedMesh(assets.geo.SkerryFar,banks,18);
  const tmp=new T.Object3D();
  for(let j=0;j<18;j++){
    const q=.09+.71*((j*7.82)%18)/18;
@@ -52,7 +53,7 @@ export function passage(parent,index,start,end,gaze,assets){
  }
  group.add(rocks);
  const sparks=new T.InstancedMesh(new T.SphereGeometry(1,6,4),new T.MeshBasicMaterial({color:new T.Color(2.7,3.8,4.9),transparent:true,depthWrite:false}),112);
- group.add(sparks);
+ group.add(direct(sparks));
  const step=(i,f,time)=>{
    group.visible=index===i&&f>.024&&f<.976;
    if(!group.visible)return;

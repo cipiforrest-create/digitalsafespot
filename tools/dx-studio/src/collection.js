@@ -1,4 +1,4 @@
-// Five configurable scenes. Axes are right, up and towards the viewer.
+// Three configurable scenes. Axes are right, up and towards the viewer.
 // Group IDs are used only for parts that move relative to their parent object.
 const DIAL=13,LEATHER=14,IVORY=15,WOOD=16,STONE=17,CLOTH=18,FRAME=19,RED=20,
  CRYSTAL=21,ELIXIR=22,GLAZE=23,FRONT=24,VELVET=25,THREAD=26,STEEL=27,GLASS=28;
@@ -192,106 +192,6 @@ function collection(which,{part,grid,lathe,cyl,box,ring,badge,axis,marks,setGrou
   setGroup(0);
   marks.push({p:[.02,1.28,.43],obj:'cap',attached:true},{p:[-.775,-.965,.558],obj:'flacon'})
  }
- function sofa(){
-  // Rounded, softly crowned cushions. Corners are sampled densely, the panels stay calm.
-  function cushion(o,dim,r,loft,m,turn=p=>p,N=10,shade=1,soft=0){
-   const h=dim.map(x=>x*.5),B=5,n=2*B+N;
-   const line=(j,i)=>i<=B?-h[j]+r*i/B:i>=n-B?h[j]-r*(n-i)/B:-h[j]+r+(2*h[j]-2*r)*(i-B)/N;
-   for(let k=0;k<3;k++)for(const s of signs){
-    const a=(k+1)%3,b=(k+2)%3;
-    grid(n,n,m,(_,__,i,j)=>{
-     const p=[];p[k]=s*h[k];p[a]=line(a,i);p[b]=line(b,j);
-     const u=p[a]/h[a],v=p[b]/h[b];
-     const core=p.map((q,i)=>sat(q,-h[i]+r,h[i]-r));
-     let normal=norm(sub(p,core));const q=sum(core,mul(normal,r));
-     const w=loft*(k===2?1:k===1?.72:.30),fu=1-u*u,fv=1-v*v;
-     q[k]+=s*w*fu*fv;
-     const slope=[0,0,0];slope[a]=2*u*fv*w/h[a];slope[b]=2*v*fu*w/h[b];
-     // A few broad, shallow dents, as in a used feather cushion.
-     if(soft){
-      const x=u*2.3+o[0]*3,y=v*2.1+o[1]*5,f=fu*fv*soft;
-      q[k]+=s*f*(S(x*1.7+y)+.7*S(y*2.3-x));
-      slope[a]-=f*(C(x*1.7+y)*1.7-.7*C(y*2.3-x))*2.3/h[a];slope[b]-=f*(C(x*1.7+y)+1.6*C(y*2.3-x))*2.1/h[b]
-     }
-     normal=norm(sum(normal,mul(slope,normal[k]*normal[k])));
-     return {p:sum(o,turn(q)),normal:turn(normal),uv:[p[a],p[b]],ao:shade}
-    })
-   }
-  }
-  // Corded edge that follows the rounded outline of a cushion in one of its planes.
-  function cord(o,hx,hy,r,z,turn=p=>p,plane=0,thick=.0125){
-   const L=[2*(hx-r),PI*r/2,2*(hy-r),PI*r/2],total=2*(L[0]+L[1]+L[2]+L[3]);
-   const path=u=>{
-    let d=((u%1)+1)%1*total,flip=1;if(d>=total/2){d-=total/2;flip=-1}
-    let x,y;
-    if(d<L[0]){x=-hx+r+d;y=hy}
-    else if(d<L[0]+L[1]){const a=(d-L[0])/r;x=hx-r+r*S(a);y=hy-r+r*C(a)}
-    else if(d<L[0]+L[1]+L[2]){x=hx;y=hy-r-(d-L[0]-L[1])}
-    else{const a=(d-L[0]-L[1]-L[2])/r;x=hx-r+r*C(a);y=-hy+r-r*S(a)}
-    x*=flip;y*=flip;
-    return sum(o,turn(plane?[x,z,y]:[x,y,z]))
-   };
-   swept(path,thick,CLOTH,132,6)
-  }
-  // Knife-edged scatter cushion with pulled corners.
-  function pillow(o,dim,m,turn,shade=1){
-   const h=dim.map(x=>x*.5),spot=(a,b,s)=>{
-    const pull=1-.085*(1-b*b)*a*a,rise=1-.085*(1-a*a)*b*b;
-    const t=Math.pow(Math.max(0,1-a*a),.56)*Math.pow(Math.max(0,1-b*b),.56);
-    const crease=.018*S(9*a+2*b)*b**4+.016*S(8*b-3*a)*a**4;
-    return [a*h[0]*pull,b*h[1]*rise,s*(h[2]*t*(1+crease*4)+.004)]
-   };
-   for(const s of signs)grid(30,30,m,(x,y)=>{
-    const a=-C(x*PI),b=-C(y*PI),e=.004,A=sat(a,-.985,.985),B=sat(b,-.985,.985);
-    const n=norm(mul(cross(sub(spot(A+e,B,s),spot(A-e,B,s)),sub(spot(A,B+e,s),spot(A,B-e,s))),s));
-    return {p:sum(o,turn(spot(a,b,s))),normal:turn(n),uv:[a,b],ao:shade}
-   })
-  }
-  const front=p=>rx(p,-.195);
-  cube(0,-.46,-.748,3.20,.36,.292,CLOTH,.05,3,null,null,[10,2,1]);
-  part('backrest');
-  cushion([0,.185,-.700],[3.36,1.10,.36],.105,.012,CLOTH,p=>rx(p,-.066),16);
-  cord([0,.185,-.700],1.68-.031,.55-.031,.09,.18-.031,p=>rx(p,-.066));
-  for(const d of signs){
-   part();
-   for(const z of [-.613,.625]){
-    setGroup(d<0&&z>0?2:0);
-    cyl([d*1.592,-.983,z],[d*1.576,-.674,z],.075,WOOD,.014,28);
-    cyl([d*1.592,-.99,z],[d*1.585,-.955,z],.075,BRASS,.006,22);
-   }
-   setGroup(0);
-   part('arm',d);
-   cube(1.652*d,-.682,.037,.422,.101,1.456,WOOD,.042,2);
-   cushion([1.732*d,-.087,.035],[.43,1.207,1.70],.094,.014,CLOTH,p=>rz(p,-d*.018),14);
-   for(const z of signs)cord([1.732*d,-.087,.035],.215-.0275,.6035-.0275,.066,z*(.85-.0275),p=>rz(p,-d*.018));
-
-   part('bolster',d);
-   const bx=.731*d;
-   cushion([bx,.372,-.318],[1.455,1.09,.40],.150,.085,CLOTH,p=>front(p),18,1,.0075);
-   cord([bx,.372,-.318],.7275-.044,.545-.044,.115,.20-.044,front);
-
-   // An outside seam and the drawer support follow the seat when it is extended.
-   setGroup(d<0?1:0);
-   part('frame',d);
-   cube(bx,-.691,.0,1.479,.112,1.693,WOOD,.046,4);
-   part('support',d);
-   cushion([bx,-.489,.022],[1.462,.336,1.690],.05,.006,CLOTH,p=>p,12);
-   part('seat',d);
-   cushion([bx,-.130,.182],[1.458,.385,1.46],.080,.052,CLOTH,p=>p,20,1,.005);
-   for(const y of signs)cord([bx,-.130,.182],.729-.0235,.73-.0235,.056,y*(.1925-.0235),p=>p,1);
-   setGroup(0);
-  }
-  part('scatter',1);
-  const turn=p=>ry(rx(rz(p,-.18),-.291),-.44);
-  pillow([1.085,.455,.225],[.83,.79,.36],VELVET,turn);
-  part('scatter',-1);
-  const left=p=>ry(rx(rz(p,.19),-.33),.353);
-  pillow([-1.06,.442,.200],[.83,.79,.36],VELVET,left);
-  part('arm',1);
-  cube(1.732,-.389,.888,.120,.080,.022,WOOD,.010,2);
-  badge([1.732,-.389,.900],X,Y,null,BRASS,.045);
-  marks.push({p:[.612,.586,-.114],obj:'pillow'},{p:[-.797,-.124,.93],obj:'seat',attached:true})
- }
  function rim(){
   // The caliper and the axle stay put while the face and the drilled rotor turn.
   disk(0,0,-.488,-.191,.312,GRIP,54);
@@ -372,181 +272,7 @@ function collection(which,{part,grid,lathe,cyl,box,ring,badge,axis,marks,setGrou
   setGroup(0);
   marks.push({p:[-.61,.994,.465],obj:'spoke',attached:true},{p:turn([.01,1.08,.121]),obj:'brake'})
  }
- function kitchen(){
-  const base=-1.284,top=1.239;
-  // The wall run is built from individual cabinets and a recessed toe kick.
-  cube(0,-.034,-.668,4.532,2.501,.096,WOOD,.009,1,null,null,[34,20,1]);
-  cube(0,-1.217,-.346,4.47,.136,.501,GRIP,.008,1);
-  cube(.58,-1.163,-.311,3.32,.056,.598,WOOD,.008,1,null,null,[24,1,5]);
-  for(let i=0;i<=6;i++)cube(-1.062+i*.549,-.777,-.314,.023,.771,.591,WOOD,.004,1,null,null,[1,5,5]);
-  part('roof');
-  cube(0,top-.021,-.307,4.53,.043,.72,WOOD,.008,1);
-  part();
-  for(let s of signs)cube(2.252*s,-.006,-.312,.048,2.43,.691,WOOD,.005,1);
-  function door(x,y,w,h,m=FRONT,z=.023){
-   cube(x,y,z,w-.014,h-.015,.059,m,.006,2,null,null,[4,Math.max(3,Math.round(h*7)),1])
-  }
-  // Pantry, oven and appliance garage.
-  for(const [x,w] of [[-1.943,.559],[-1.363,.578]]){
-   if(x<-1.5){
-    for(const d of signs)cube(x+d*.266,.025,-.319,.025,2.36,.58,WOOD,.004,1,null,null,[1,14,5]);
-    for(let i=0;i<5;i++){
-     const y=-1.126+i*.438;
-     cube(x,y,-.307,.516,.028,.564,WOOD,.004,1,null,null,[5,1,5]);
-     for(let d of signs){
-      const a=x+d*.107;
-      cyl([a,y+.015,-.177],[a,y+.264,-.177],.085,i%2?GLAZE:IVORY,.011,16);
-      cyl([a,y+.262,-.177],[a,y+.294,-.177],.089,BRASS,.005,16)
-     }
-    }
-   }else cube(x,.028,-.319,w-.009,2.365,.609,WOOD,.01,1);
-   door(x,.921,w,.569,WOOD);
-   if(x<-1.5){
-    part('pantry');
-    door(x,-.275,w,1.79,WOOD);
-    cube(x+.174,-.132,.084,.014,.693,.038,BRASS,.005,2)
-   part();
-   }else{
-    door(x,-.664,w,1.003,WOOD);
-    cube(x,.227,.033,.57,.776,.08,GLAZE,.011,2);
-    cube(x,.153,.077,.463,.35,.014,SEAM,.007,2);
-    for(const y of [.094,.16,.225])cube(x,y,.085,.398,.007,.008,STEEL,.001,1);
-    cube(x,.511,.078,.527,.094,.02,GRIP,.004,1);
-    for(const d of [-1,1])disk(x+d*.19,.507,.084,.128,.034,STEEL,21,.008);
-    cube(x,.514,.094,.102,.022,.01,IVORY,.002,1);
-    cube(x,.4,.134,.485,.028,.044,STEEL,.01,2);
-    for(const dx of [-.195,.195])cube(x+dx,.395,.105,.027,.029,.078,STEEL,.006,1);
-    cube(x,-.177,.05,.56,.032,.04,SEAM,.006,1)
-   }
-  }
-  // Suspended cupboards, book-matched stone and a walnut display niche.
-  cube(.58,-.005,-.607,3.302,.82,.037,STONE,.006,1,null,null,[44,14,1]);
-  part('upper');
-  for(let y of [.335,.772,1.194])cube(.58,y,-.445,3.293,.024,.344,WOOD,.004,1,null,null,[30,1,4]);
-  for(let j=0;j<=6;j++)cube(-1.062+j*.549,.77,-.446,.022,.88,.345,WOOD,.004,1,null,null,[1,6,4]);
-  part('upper');
-  cube(.58,.31,-.324,3.297,.017,.09,IVORY,.003,1);
-  for(let j=0;j<6;j++){
-   const x=-.788+.549*j;
-   if(j!==5){
-    part('upper');
-    for(let h of [.35,.788]){
-     const style=(j+(h>.6?2:0))%5;
-     if(style===1||style===4){
-      for(let n=0;n<(style===4?4:6);n++){
-       const y=h+.031*n,r=style===4?.133:.19;
-       lathe([[0,y],[r*.67,y],[r,y+.024],[r,y+.032],[r*.66,y+.014],[0,y+.014]],IVORY,(a,r,v)=>[x+r*C(a),v,-.435+r*S(a)],22)
-      }
-     }else for(let d of signs){
-      const a=x+.118*d,m=style===2?WOOD:style===0?IVORY:GLAZE;
-      const size=style===2?.218+.043*d:.145;
-      cyl([a,h,-.436],[a,h+size,-.436],.083,m,.011,20);
-      if(style===2)cyl([a,h+size,-.436],[a,h+size+.021,-.436],.085,BRASS,.004,18);
-      else{
-       cyl([a,h+size,-.436],[a,h+size+.003,-.436],.069,GRIP,.001,16);
-       ring([a+.082*d,h+.076,-.436],Z,.043,.011,m,16);
-      }
-     }
-    }
-    for(const side of signs)cube(x+.237*side,1.159,-.271,.034,.048,.06,STEEL,.004,1);
-    part('flap',j);door(x,.77,.548,.872,FRONT,-.234);
-   }
-   part();
-   if(j>=2){
-    if(j===3||j===4){
-     cube(x,-.806,-.325,.511,.028,.55,WOOD,.004,1);
-     cyl([x,-.791,-.295],[x,-.567,-.295],.138,TRIM,.013,26);
-     cyl([x,-.58,-.295],[x,-.548,-.295],.149,STEEL,.011,26);
-     cyl([x,-.548,-.295],[x,-.506,-.295],.035,GLAZE,.005,18)
-    }else cube(x,-.794,-.324,.518,.029,.56,WOOD,.003,1);
-    for(let n=0;n<3;n++)cyl([x,-1.134+n*.034,-.243],[x,-1.101+n*.034,-.243],.183,IVORY,.008,20);
-   }
-   for(let row=0;row<(j<2?3:1);row++){
-    let h=j<2?.255:.769;
-    const y=-.777+(j<2?(.255-row*.255):0);
-    if(j<2){
-     part('drawer',j*3+row);
-     for(const side of signs)cube(x+.247*side,y-.056,-.264,.012,.046,.48,STEEL,.003,1);
-     cube(x,y-.091,-.27,.491,.026,.52,WOOD,.004,1);
-     for(const d of signs)cube(x+.233*d,y,-.27,.023,.169,.521,WOOD,.004,1);
-     cube(x,y,-.518,.484,.167,.024,WOOD,.004,1);
-     if(row===0)for(let side of [-1,1])for(let lane of [-1,1]){
-      const px=x+side*.124+lane*.056;
-      cube(px,y-.048,-.192,.022,.017,.21,STEEL,.006,1);
-      cube(px,y-.046,-.341,.056,.022,.104,j?BRASS:STEEL,.01,2)
-     }
-     for(let i=-1;i<=1;i++)cube(x+.128*i,y-.046,-.271,.023,.074,.453,WOOD,.004,1);
-    }else part('door',j);
-    door(x,y,.548,h);
-    cube(x,-.777+(j<2?(.255-row*.255):0)+h*.5-.039,.068,.23,.009,.026,BRASS,.003,1)
-   }
-  }
-  part('upper');
-  cube(1.957,.772,-.482,.535,.863,.058,WOOD,.01,1);
-  door(1.957,1.046,.546,.34,FRONT,-.234);
-  for(const y of [.347,.583,.884])cube(1.957,y,-.347,.535,.022,.309,WOOD,.005,1);
-  for(let j=0;j<4;j++)cyl([1.841,.36+.027*j,-.298],[1.841,.386+.027*j,-.298],.092,IVORY,.009,27,.994-.024*(4-j));
-  function pot(x,y,z,size,m){
-   lathe([[.0,.0],[.53,0],[.68,.1],[.79,.42],[.76,.76],[.58,1.06],[.36,1.23],[.352,1.55],[.284,1.55],[.274,1.23,.37],[0,1.2,.19]],m,(a,r,h)=>[x+size*r*C(a),y+h*size,z+size*r*S(a)],32)
-  }
-  lathe([[0,0],[.067,0],[.149,.069],[.152,.091],[.139,.091],[.092,.048],[0,.028]],IVORY,(a,r,h)=>[1.95+r*C(a),.597+h,-.29+r*S(a)],40);
-  for(const x of [2.083])cyl([x,.36,-.295],[x,.497,-.295],.063,IVORY,.017,22);
-  // Counter and inset sink. Separate panels form the opening around the basin.
-  part('counter');
-  const slab=(a,b,c,d)=>cube((a+b)/2,-.354,(c+d)/2,b-a,.069,d-c,STONE,.005,2,null,null,[Math.ceil((b-a)*12),1,Math.ceil((d-c)*9)]);
-  slab(-1.057,.73,-.609,.124);slab(1.468,2.235,-.609,.124);
-  slab(.73,1.468,-.609,-.433);slab(.73,1.468,.005,.124);
-  cube(1.102,-.354,-.214,.749,.022,.464,TRIM,.007,1);
-  cyl([1.12,-.341,-.302],[1.12,-.335,-.302],.044,SEAM,.002,18);
-  for(const x of [.733,1.467])cube(x,-.335,-.214,.024,.039,.452,STEEL,.005,1);
-  for(const z of [-.432,.004])cube(1.102,-.332,z,.752,.046,.023,STEEL,.006,1);
-  const spout=(a,y,z,b,h,d,r=.016)=>cyl([a,y,z],[b,h,d],r,STEEL,.004,16);
-  spout(1.107,-.341,-.508,1.107,.02,-.508,.019);
-  spout(1.107,-.34,-.508,1.107,-.247,-.508,.038);
-  spout(1.109,-.275,-.506,1.23,-.267,-.50,.009);
-  swept(t=>[1.107,.018+.138*S(t*PI),-.374-.134*C(t*PI)],.018,STEEL,26,9);
-  spout(1.107,.019,-.24,1.107,-.07,-.24,.023);
-  cube(-.453,-.304,-.233,.96,.026,.486,GLAZE,.011,2);
-  for(const d of signs)for(const z of [-.345,-.129])ring([-.446+.221*d,-.288,z],Y,d===1?.093:.083,.004,STEEL,32);
-  pot(1.943,-.321,-.411,.123,GLAZE);
-  cyl([1.943,-.14,-.411],[1.943,-.082,-.411],.019,BRASS,.004,16);
-  cube(1.92,-.08,-.411,.093,.013,.027,GLAZE,.004,1);
-  disk(.504,-.145,-.56,-.532,.182,WOOD,52);
-  for(let i=0;i<4;i++)cyl([.293,-.32+i*.021,-.192],[.293,-.301+i*.021,-.192],.162,IVORY,.005,32);
-  pot(-.906,-.321,-.321,.158,GLAZE);
-  for(let i=0;i<8;i++){
-   let a=i*2.4,b=.129+.188*S(i*32);
-   let x=-.906+.165*C(a),z=-.321+.142*S(a);
-   cyl([-.906,-.13,-.321],[x,b*.59,z],.004,WOOD,.001,7);
-   for(let j=0;j<4;j++){
-    const t=.47+.17*j;
-    cube(-.906+(x+.906)*t,-.13+(.13+b*.59)*t,-.321+(z+.321)*t,.062,.019,.03,FRONT,.009,1,p=>ry(rz(p,.54*(j%2?1:-1)),a));
-   }
-  }
-  part();
-  badge([-1.929,.934,.057],X,Y,null,BRASS,.133);
-  part('island');
-  // Removable island with waterfall counter, bar stools and a serving bowl.
-  setGroup(1);
-  cube(.21,-.861,1.37,2.182,.82,.649,WOOD,.012,2);
-  cube(.21,-1.234,1.37,2.026,.098,.592,GRIP,.009,2);
-  cube(.21,-.381,1.507,2.328,.085,1.006,STONE,.012,2);
-  for(const d of signs)cube(.21+d*1.124,-.846,1.494,.076,.878,.974,STONE,.009,1);
-  for(let j=0;j<37;j++)cube(-.854+j*.059,-.82,1.694,.042,.775,.045,WOOD,.008,1);
-  for(const x of [-.259,.678]){
-   cyl([x,-.687,2.136],[x,-.619,2.136],.238,WOOD,.013,34);
-   cyl([x,-.625,2.136],[x,-.563,2.136],.229,CLOTH,.031,38);
-   for(const i of signs)for(const j of signs)cyl([x+i*.177,base,2.136+j*.177],[x+i*.117,-.676,2.136+j*.117],.017,GLAZE,.005,10);
-   ring([x,-1.055,2.136],Y,.223,.012,BRASS,36)
-  }
-  lathe([[0,0],[.102,.001],[.191,.04],[.258,.13],[.248,.136],[.19,.08],[.106,.019],[0,.018]],WOOD,(a,r,h)=>[.777+C(a)*r,h-.338,1.529+S(a)*r],44);
-  for(const [x,z] of [[.68,1.503],[.796,1.605],[.858,1.469]]){
-   lathe([[0,-.068],[.047,-.05],[.07,0],[.052,.046],[0,.061]],IVORY,(a,r,h)=>[x+C(a)*r,h-.229,z+r*S(a)],18)
-  }
-  setGroup(0);
-  marks.push({p:[-1.334,.298,.12],obj:'oven'},{p:[1.114,-.243,-.261],obj:'sink'})
- }
- [watch,perfume,sofa,rim,kitchen][which-3]();
+ ({3:watch,4:perfume,6:rim})[which]();
 }
 // Articulate meshes from stable object-space coordinates, shared by both renderers.
 function capTravel(t){
@@ -569,11 +295,6 @@ function pose(sc,k,amount){
    v[i]=a*x-b*y;v[i+1]=b*x+a*y;v[i+3]=a*src[i+3]-b*src[i+4];v[i+4]=b*src[i+3]+a*src[i+4];
   }else if(k===4){
    v[i]=x+travel[0];v[i+1]=y+travel[1];
-  }else if(k===5){
-   v[i+2]=z+amount*(group===1?.664*(z+.75):1.031);
-   if(group===1){const nz=src[i+5]/(1+.664*amount),d=Math.hypot(src[i+3],src[i+4],nz)||1;v[i+3]=src[i+3]/d;v[i+4]=src[i+4]/d;v[i+5]=nz/d}
-  }else if(k===7){
-   v[i]=x*amount;v[i+1]=-1.284+(y+1.284)*amount;v[i+2]=(z-.46)*amount+.46;
   }
  }
 }
@@ -581,7 +302,6 @@ function mountPoint(mark,k,value){
  const p=mark.p;
  if(!mark.attached)return p;
  if(k===4)return sum(p,capTravel(value));
- if(k===5)return sum(p,[0,0,.664*(p[2]+.75)*value]);
  if(k===6)return rz(p,value);
  return p;
 }

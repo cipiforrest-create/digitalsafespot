@@ -1,6 +1,7 @@
 // Binary rain for the blog hub and every page without the site bundle (concierge/digit-rain.mjs): black-and-white 0/1 streams that only fall, top to bottom, in three depth
 // layers (far digits small and dim, near ones large and bright). Same look as the main site's rain
 // (concierge/client/ambient.ts), packaged as a standalone script because these pages do not load the site bundle.
+// Font, sizes, speeds and shares must match concierge/client/digits.ts (concierge/tests/flight.test.ts checks them).
 // It plays for every visitor (the owner's choice), draws at 30 fps and stops while the tab is hidden.
 (() => {
   const canvas = document.createElement('canvas');

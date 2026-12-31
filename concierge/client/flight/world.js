@@ -1,7 +1,7 @@
 import {passage} from './passage';
 import * as T from 'three';
 import {optics,skyProbe} from './optics';
-import {loadSculptures,picture,station} from './monuments';
+import {DIRECT,MIRRORED,loadSculptures,picture,station} from './monuments';
 const V=T.Vector3,clamp=T.MathUtils.clamp,mix=T.MathUtils.lerp;
 // The flight itself: camera position and target. These control points are the approved camera path; do not edit them.
 const spline=points=>new T.CatmullRomCurve3(points.map(a=>new V(...a)));
@@ -11,12 +11,18 @@ const islands=[[0,0,0],[26,0,-34],[-22,0,-72],[24,0,-112],[0,0,-154]];
 const smooth=x=>T.MathUtils.smoothstep(x,0,1);
 const read=(el,key,f)=>el.style.setProperty(key,f);
 const sample=new V();
+// Pixels drawn for the sculptures per frame. The start is the budget of the scroll story this scene replaced; computers that
+// draw it with time to spare get more, slow ones less. That budget holds while the camera moves. Once it stands still the
+// sculptures are drawn at up to the full sharpness of the screen, because then a slower frame cannot be seen as a stutter.
+// The photo, the water and the digits have their own budget (SCREEN), so they stay crisp on every device.
+const PIXELS={rich:2000000,start:1100000,least:620000},SCREEN={rich:3700000,start:2300000,least:1500000};
+const fit=(pixels,w,h)=>Math.sqrt(pixels/(w*h));
 // Portrait backdrop below this width/height ratio (the picture is 941 x 1672).
 const TALL=.77;
 const pause=()=>new Promise(r=>setTimeout(r,0));
 // Browsers without a usable graphics chip still offer WebGL and draw it on the processor, at a few frames per second.
 const SOFTWARE=/swiftshader|llvmpipe|softpipe|software|basic render/i;
-export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
+export async function createWorld(canvas,art,ui,{signal,strict=true,best=false}={}){
  const gone=()=>{if(signal?.aborted)throw new DOMException('Flight closed','AbortError')};
  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance',stencil:false,failIfMajorPerformanceCaveat:strict});
  if(strict){
@@ -28,7 +34,7 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
  let broken=null;
  renderer.debug.onShaderError=(gl,program,vs,fs)=>{broken=Error('Flight shader: '+(gl.getProgramInfoLog(program)||'')+(gl.getShaderInfoLog(vs)||'')+(gl.getShaderInfoLog(fs)||''))};
  renderer.setClearColor(0x000000,0);renderer.autoClear=true;
- const camera=new T.PerspectiveCamera(45,1,.11,120);
+ const camera=new T.PerspectiveCamera(45,1,.11,120);camera.layers.enable(DIRECT);
  const scene=new T.Scene();
  const root=new T.Group();scene.add(root);
  // Only the backdrop for this screen shape is downloaded; the other one follows if the device is turned.
@@ -73,8 +79,17 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
  const passages=[];
  for(let i=0;i<4;i++){passages.push(passage(root,i,islands[i],islands[i+1],gaze,assets));await pause()}
  gone();
- const cast=new T.Raycaster(),ptr=new T.Vector2();
- let w,h,mobile,low,poses=[],dpr,ceiling,cap=9,aa=true,restSince=0,last=0,fps=[],lastScale=0,average=0,safe=1,mirrored=-1,spent=0,slow=0;
+ // Lines are always one pixel wide and points are sized for the canvas, so both look heavier in the lighter picture. Their
+ // strength follows its sharpness; otherwise the globe would dim every time the flight arrives.
+ const fine=[];root.traverse(o=>{const m=o.material;if((o.isPoints||o.isLine)&&!fine.some(f=>f.m===m))fine.push({m,opacity:m.opacity,size:m.size})});
+ let fineness=0;
+ function hairlines(k){
+   if(Math.abs(k-fineness)<.004)return;fineness=k;
+   for(const {m,opacity,size} of fine){m.opacity=opacity*(size?1:k);if(size)m.size=size*k}
+ }
+ const cast=new T.Raycaster();cast.layers.enable(DIRECT);
+ const ptr=new T.Vector2();
+ let w,h,mobile,low,poses=[],dpr,ceiling,floor,aa=true,tier='start',budget=PIXELS.start,cost=0,display=1,rest=1,restCap=9,still=false,stillSince=0,last=0,fps=[],lastScale=0,average=0,safe=1,mirrored=-1,spent=0,slow=0;
  const el=ui.stage,turns=stations.map(()=>[0,0,0,0]);
  function aim(cam,t){
    const cp=path.getPoint(t),to=gaze.getPoint(t);
@@ -139,8 +154,13 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
    }
    return lens
  }
+ // Exactly the screen's own pixels wherever the budget allows it: any other size is resampled by the browser and looks soft.
+ const native=pixels=>Math.min(2,window.devicePixelRatio||1,fit(pixels,w,h));
  function resolution(d){
-   dpr=d;post.resize(w,h,d,ceiling,aa);fps=[];spent=0;lastScale=performance.now()
+   dpr=d;budget=d*d*w*h;display=native(SCREEN[tier]);
+   // A picture at rest may take about 20 ms: estimated from the measured cost, corrected by what really happens.
+   rest=Math.max(d,Math.min(display,restCap,cost?fit(PIXELS.start*20/cost,w,h):display));
+   post.resize(w,h,d,display,aa,rest);fps=[];spent=0;lastScale=performance.now()
  }
  function turn(){
    const tall=w/h<TALL,want=tall?1:0;
@@ -151,12 +171,13 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
    if(canvas.clientWidth<1||canvas.clientHeight<1)return;
    const oldWidth=w,oldHeight=h;
    w=canvas.clientWidth;h=canvas.clientHeight;mobile=w/h<=1.1;low=h<=550||w<=800;safe=ui.safe?.()??1;
-   if(oldWidth!==w||oldHeight!==h){cap=9;aa=w*h<3200000}
+   if(oldWidth!==w||oldHeight!==h)restCap=9;
    turn();
    camera.aspect=w/h;camera.fov=90;
-   ceiling=Math.min(2,Math.max(1.25,window.devicePixelRatio),Math.sqrt(2420000/(w*h)));
-   // Phones start a little softer and sharpen once the visitor stops, instead of starting too heavy and dropping.
-   resolution(oldWidth===w&&dpr?Math.min(ceiling,dpr):mobile?Math.min(ceiling,1.6):ceiling);poses=stations.map((_,i)=>layout(i));
+   // The number of pixels stays what this device can hold when the window changes; the sharpness follows from it.
+   ceiling=native(PIXELS[tier==='rich'?'rich':'start']);
+   floor=Math.min(ceiling,mobile?1.13:Math.min(.84,fit(PIXELS.least,w,h)));
+   resolution(T.MathUtils.clamp(fit(budget,w,h),floor,ceiling));poses=stations.map((_,i)=>layout(i));
    u.portrait.value=mobile?1:0;
    read(el,'--cx',mobile?'50%':'70.6%');read(el,'--cy',mobile?'87.8%':'84.3%')
  }
@@ -224,21 +245,27 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
        }
     }
     // At rest the reflection is redrawn on every second frame; after any camera move it always belongs to this frame.
-    post.paint(scene,root,camera,mix(mix(.895,mobile?.537:.52,sig),1,travel),value('base'),!stationary||phase!==mirrored||dt>=1);
+    const now=performance.now();
+    if(phase!==mirrored)stillSince=now;
+    const calm=now-stillSince>140;if(calm!==still){still=calm;fps=[];spent=0}
+    hairlines((still&&rest>dpr*1.04?rest:dpr)/display);
+    post.paint(scene,root,camera,mix(mix(.895,mobile?.537:.52,sig),1,travel),value('base'),!stationary||phase!==mirrored||dt>=1,still);
     mirrored=phase;
     if(idx&&Math.abs(u0-idx)<.12)project(idx);
-    const now=performance.now();
     if(last&&now-last<1000&&now-last>5&&now-lastScale>1350){fps.push(now-last);spent+=now-last}
-    // Internal sharpness follows the measured frame time, but only while the visitor rests at a station. During travel it
-    // changes only when the flight would otherwise run below 30 frames per second. A level that proved too heavy is not
-    // tried again until the window changes, so the picture never alternates between two sharpness levels.
-    if(!stationary)restSince=0;else restSince||=now;
-    if(fps.length>=45||spent>2600&&fps.length>7){
+    // The two pictures are corrected separately, each by its own frame times: during travel fewer pixels first and plain
+    // edges only after that; at rest the sharpness, which also grows again while the device keeps up.
+    if(!best&&(fps.length>=(still?45:24)||spent>1600&&fps.length>7)){
       spent=0;
-      const ms=average=fps.reduce((a,b)=>a+b)/fps.length,floor=mobile?1.13:.84,rest=restSince&&now-restSince>420;
-      if(ms>21&&aa&&(rest||ms>34)&&(!mobile||dpr<1.4)){aa=false;resolution(dpr)}
-      else if(ms>21&&dpr>floor+.005&&(rest||ms>34)){cap=dpr*.97;resolution(Math.max(floor,dpr*(ms>34?.72:.846)))}
-      else if(ms<17.4&&rest&&dpr*1.08<=Math.min(ceiling,cap))resolution(Math.min(ceiling,dpr*1.08));
+      const ms=average=fps.reduce((a,b)=>a+b)/fps.length;
+      if(still){
+        if(ms>23&&rest>dpr*1.05){restCap=Math.max(dpr,rest*.85);resolution(dpr)}
+        else if(ms>40&&dpr>floor+.005)resolution(Math.max(floor,dpr*.8));
+        else if(ms>40&&aa){aa=false;resolution(dpr)}
+        else if(ms<17.4&&restCap===9&&rest*1.05<display){cost*=.8;resolution(dpr)}
+      }
+      else if(ms>21&&dpr>floor+.005)resolution(Math.max(floor,dpr*(ms>34?.72:.846)));
+      else if(ms>27&&aa){aa=false;resolution(dpr)}
       // Below about 11 frames per second even at the lightest setting, the still pictures are the better experience.
       if(strict&&ms>90&&!aa&&dpr<=floor+.01&&++slow>1)throw Error('too slow for live 3D ('+Math.round(ms)+' ms per frame)');
       fps=[];
@@ -263,7 +290,7 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
  // The first island carries two point lights, so every lit material has two programs: with and without it.
  async function prepare(){
    resize();
-   const culled=[];
+   const culled=[];camera.layers.enable(MIRRORED);
    root.traverse(o=>{if(o.isMesh||o.isPoints||o.isLine){culled.push([o,o.frustumCulled]);o.frustumCulled=false}});
    const all=on=>{for(const s of stations)s.root.visible=on;for(const p of passages)p.group.visible=on};
    for(const flow of passages)flow.warm();
@@ -271,17 +298,36 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
      all(true);stations[0].root.visible=lit;
      renderer.setRenderTarget(post.world);const wait=renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);await wait;gone();
    }
-   const wait=renderer.compileAsync(post.post,post.cam);await wait;gone();
+   await post.compile();gone();
    for(const tex of [...assets.textures,u.land.value,u.noiseMap.value,u.chars.value]){renderer.initTexture(tex);await pause();gone()}
    for(let i=0;i<5;i++){
      all(false);stations[i].root.visible=true;if(i<4)passages[i].group.visible=true;
      aim(camera,i/4);renderer.setRenderTarget(post.mir);renderer.render(scene,camera);renderer.setRenderTarget(null);await pause();gone()
    }
    for(const [o,on] of culled)o.frustumCulled=on;
+   camera.layers.disable(MIRRORED);
    all(false);
    if(broken)throw broken
  }
- try{await prepare()}catch(error){dispose();throw error}
+// Draws the heaviest part of the flight a few times before anything is shown and waits for the graphics chip each time, so
+ // the first visible frame already has the quality this device can hold. Waiting for dropped frames would show them first.
+ async function calibrate(){
+   const gl=renderer.getContext(),px=new Uint8Array(4),times=[];
+   for(let n=0;n<5;n++){
+     const from=performance.now();
+     draw({phase:.36+n*.002,idx:1,time:1.4,dt:.016,burst:0,stationary:false});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+     if(n>1)times.push(performance.now()-from);
+     await pause();gone()
+   }
+   // The still pictures are rendered without a graphics chip, at the best level whatever it takes.
+   cost=best?1:times.sort((a,b)=>a-b)[1];
+   // Aim for about 12 ms: the rest of a 60 Hz frame belongs to the page. Fewer pixels first, plain edges only after that.
+   tier=cost<6?'rich':cost<20?'start':'least';
+   budget=cost<6?PIXELS.rich:cost<12?PIXELS.start:Math.max(PIXELS.least,PIXELS.start*12/cost);
+   aa=cost<26;
+   last=0;mirrored=-1;resize()
+ }
+ try{await prepare();gone();await calibrate()}catch(error){dispose();throw error}
  function dispose(){
    const geometry=new Set(),mats=new Set();
    root.traverse(o=>{
@@ -296,5 +342,5 @@ export async function createWorld(canvas,art,ui,{signal,strict=true}={}){
    probe.dispose();scene.environment?.dispose();
    post.dispose();root.clear();renderer.dispose();renderer.forceContextLoss();
  }
- return {resize,restore,draw,stats:()=>({scale:dpr,smooth:aa,ceiling,ms:average,calls:renderer.info.render.calls,programs:renderer.info.programs.length,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}),hit,dispose,point(x,y){mTarget.set(x,y)},rotate(i,dx,dy){const r=turns[i];r[2]+=dx*.011;r[3]=clamp(r[3]+dy*.004,-.165,.165)}}
+ return {resize,restore,draw,sharp:()=>still,stats:()=>({cost,scale:dpr,rest,display,smooth:aa,ceiling,ms:average,calls:renderer.info.render.calls,programs:renderer.info.programs.length,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}),hit,dispose,point(x,y){mTarget.set(x,y)},rotate(i,dx,dy){const r=turns[i];r[2]+=dx*.011;r[3]=clamp(r[3]+dy*.004,-.165,.165)}}
 }

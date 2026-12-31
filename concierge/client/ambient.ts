@@ -1,6 +1,7 @@
 // Binary rain: black-and-white 0/1 streams that only fall, top to bottom, in three depth layers (far digits read
 // small and dim, near ones large and bright). Columns never move sideways; the digits keep flipping as they fall.
 import {readMotion,onMotionChange} from './motion-policy';
+import {DIGIT_CELL as CELL,DIGIT_SIZE as BASE,digitFont,digitLayers,digitSpacing} from './digits';
 
 // Quiet zones: the rain never draws over a 3D/interactive scene or a cinematic animation. While one fills at
 // least a quarter of the viewport the loop is stopped and the canvas is invisible, so those sections pay nothing.
@@ -13,9 +14,7 @@ type FieldState='quiet'|'static'|'paused'|'sleeping'|'running';
 export function mountAmbient(signal:AbortSignal){
  const canvas=document.querySelector<HTMLCanvasElement>('#matrix-background'),ctx=canvas?.getContext('2d',{alpha:false});
  if(!canvas||!ctx)return;
- const mobile=innerWidth<768,LEVELS=8,BASE=40,PAD=14,CELL=BASE+PAD*2,DIM=.62;
- // Depth layers: glyph size (px), fall speed (px/s), brightness ceiling, share of columns.
- const layers=[{size:mobile?11:10,speed:38,light:.45,share:.5},{size:mobile?16:15,speed:62,light:.7,share:.33},{size:mobile?24:23,speed:96,light:1,share:.17}];
+ const mobile=innerWidth<768,LEVELS=8,DIM=.62,layers=digitLayers(mobile);
  const MAX=160,TRAIL=24;
  const colX=new Float32Array(MAX),colY=new Float32Array(MAX),colLen=new Uint8Array(MAX),colLayer=new Uint8Array(MAX),colJitter=new Float32Array(MAX),bits=new Uint8Array(MAX*TRAIL);
  let W=0,H=0,laidW=-1,raf=0,last=0,count=0,drawn=0,frames=0,mid:CanvasGradient|null=null,vig:CanvasGradient|null=null;
@@ -27,7 +26,7 @@ export function mountAmbient(signal:AbortSignal){
  // Sprite atlas: '0' and '1' at eight brightness levels. Built only when the rain is first needed.
  function buildAtlas(){
   atlas=document.createElement('canvas');atlas.width=CELL*LEVELS;atlas.height=CELL*2;const ax=atlas.getContext('2d')!;
-  ax.textAlign='center';ax.textBaseline='middle';ax.font=`500 ${BASE}px Consolas,"SF Mono",ui-monospace,monospace`;
+  ax.textAlign='center';ax.textBaseline='middle';ax.font=digitFont(BASE);
   for(let ch=0;ch<2;ch++)for(let l=0;l<LEVELS;l++){const t=(l+1)/LEVELS;ax.save();ax.shadowColor=`rgba(255,255,255,${.5*t*DIM})`;ax.shadowBlur=4+8*t;ax.fillStyle=t<.75?`rgba(208,208,210,${(.12+.58*t)*DIM})`:`rgba(250,250,250,${.85*t*DIM})`;ax.fillText(String(ch),l*CELL+CELL/2,ch*CELL+CELL/2);ax.restore();}
  }
  function spawn(i:number,anywhere:boolean){
@@ -41,7 +40,7 @@ export function mountAmbient(signal:AbortSignal){
   // Columns sit on fixed x positions (a loose grid per layer), so nothing ever drifts sideways. A height-only change
   // (a phone's browser bar) keeps the streams where they are.
   if(W===laidW)return;laidW=W;count=0;
-  layers.forEach((l,li)=>{const n=Math.min(MAX-count,Math.round(W/(mobile?22:24)*l.share*1.6));for(let k=0;k<n;k++){const i=count++;colLayer[i]=li;colX[i]=(k+rand(.2,.8))*W/n;spawn(i,true);for(let j=0;j<TRAIL;j++)bits[i*TRAIL+j]=Math.random()<.5?0:1;}});
+  layers.forEach((l,li)=>{const n=Math.min(MAX-count,Math.round(W/digitSpacing(mobile,l.share)));for(let k=0;k<n;k++){const i=count++;colLayer[i]=li;colX[i]=(k+rand(.2,.8))*W/n;spawn(i,true);for(let j=0;j<TRAIL;j++)bits[i*TRAIL+j]=Math.random()<.5?0:1;}});
  }
  function ready(){if(!atlas){buildAtlas();resize();}}
  // Zone positions are cached in document coordinates on layout changes; scrolling only does arithmetic.

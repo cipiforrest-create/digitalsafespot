@@ -4,7 +4,7 @@ const src=path.join(__dirname,'../src'),read=f=>fs.readFileSync(path.join(src,f+
 const out=path.resolve(process.argv[2]);fs.mkdirSync(out,{recursive:true});
 const ids=process.argv.slice(3).map(Number);
 new Function('fs','out','ids',['shapes','collection','inside'].map(read).join('\n')+`
-for(const k of ids.length?ids:[0,1,2,3,4,5,6,7]){
+for(const k of ids.length?ids:[0,3,4,6]){
  const s=makeScene(k);pose(s,k,k===3?610:0);
  fs.writeFileSync(out+'/'+k+'.i',Buffer.from(new Uint32Array(s.index).buffer));
  for(let j=0;j<4;j++){
