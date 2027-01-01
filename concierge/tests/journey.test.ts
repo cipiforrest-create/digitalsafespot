@@ -1,15 +1,21 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync,statSync} from 'node:fs';import {gunzipSync} from 'node:zlib';
-import {follow,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Clips,Kind} from '../journey/reel';import {TALL,fit,grown,spots,toTall} from '../journey/places';
+import {LENGTH,STOPS,camera,follow,placeOf,route,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Clips,Kind} from '../journey/reel';import {TALL,fit,grown,spots,toTall} from '../journey/places';
 const langs:Lang[]=['bs','en','de'],media='cinematic-journey/media/',reels=media+'film/';
 const clips:Clips=JSON.parse(readFileSync(reels+'clips.json','utf8'));
-test('the camera rests on every scene, never runs backwards and never stops',()=>{
- const last=chapters.length-1;for(let i=0;i<=last;i++){const s=station(i/last,last);assert.ok(Math.abs(s.at-i)<1e-9);assert.equal(s.alpha,1);}
- let before=-1;for(let p=0;p<=1;p+=.0005){const {at}=station(p,last);assert.ok(at>before);before=at;}
- assert.equal(station(.5/last,last).alpha,0);
+test('the camera holds at five stops, flies past the other scenes and never runs backwards',()=>{
+ assert.deepEqual(STOPS,[0,2,3,6,7]);const last=chapters.length-1;assert.equal(camera(0),0);assert.equal(camera(1),last);
+ for(let i=0;i<=last;i++){const s=station(placeOf(i));assert.ok(Math.abs(s.at-i)<1e-6);assert.equal(s.near,i);assert.equal(s.alpha,1);}
+ for(const r of route)for(const k of[0,.5,1])assert.equal(camera((r.from+(r.to-r.from)*k)/LENGTH),r.scene);
+ let before=0;for(let p=0;p<=1;p+=.0005){const at=camera(p);assert.ok(at>=before);assert.ok(at-before<.01,'no jumps');before=at;}
+ // Between two stops every bit of scroll moves the camera, also where it only passes
+ for(let k=1;k<route.length;k++)for(let s=route[k-1].to+.03;s<route[k].from-.03;s+=.01)assert.ok(camera((s+.01)/LENGTH)>camera(s/LENGTH));
 });
-test('scroll follow reaches its target without overshoot and limits the speed',()=>{
- let at=0;for(let i=0;i<400;i++){const n=follow(at,3,1/60,12);assert.ok(n>=at&&n<=3);assert.ok(n-at<=Math.max(2.5,3/1.2)/60+1e-9);at=n;}
- assert.equal(at,3);assert.equal(follow(0,11,1/60,12),11,'far jumps are immediate');
+test('scroll follow reaches its target without overshoot and stays there',()=>{
+ let at=0;for(let i=0;i<120;i++){const n=follow(at,2,1/60);assert.ok(n>=at&&n<=2);at=n;}
+ assert.equal(at,2);assert.equal(follow(0,11,1/60),11,'far jumps are immediate');
+});
+test('the picture is never read at a size the graphics chip guesses, which scatters black specks',()=>{
+ const src=readFileSync('concierge/journey/film.ts','utf8'),frag=src.slice(src.indexOf('const FRAG'),src.indexOf('type Path'));assert.ok(frag.includes('textureLod('));assert.ok(!/\b(texture|dFdx|dFdy|fwidth)\(/.test(frag));
 });
 test('a filmed flight joins every stop to the next one',()=>{
  assert.deepEqual(Object.keys(clips),chapters.slice(1).map((_,i)=>String(i+1)));let end:number|null=null;
@@ -25,18 +31,19 @@ test('a filmed flight joins every stop to the next one',()=>{
 test('every stop has complete copy and its pictures',()=>{
  assert.equal(chapters.length,8);
  chapters.forEach((c,i)=>{
-  for(const l of langs){for(const v of [c.title,c.text,c.alt,...c.pins.map(p=>p.name)])assert.ok(v[l]);for(const p of c.pins)if(p.items)assert.equal(p.items[l].length,3);}
-  for(const p of c.pins)assert.ok(p.href||p.go!==undefined);assert.ok(existsSync(`${media}${i+1}-still.webp`));
+  for(const l of langs){for(const v of [c.title,c.text,c.alt,...c.pins.map(p=>p.name)])if(v)assert.ok(v[l]);if(STOPS.includes(i))assert.ok(c.title);for(const p of c.pins)if(p.items)assert.equal(p.items[l].length,3);}
+  for(const p of c.pins)assert.ok(p.href);assert.ok(existsSync(`${media}${i+1}-still.webp`));
  });
- for(let i=1;i<=chapters.length;i++)for(const f of ['','-s','-map','-z','-t','-t-map','-t-z'])assert.ok(existsSync(`${reels}${i}${f}.webp`),i+f);
+ for(let i=1;i<=chapters.length;i++)for(const f of ['','-s','-map','-z','-t','-t-map','-t-z','-sky','-t-sky'])assert.ok(existsSync(`${reels}${i}${f}.webp`),i+f);
 });
 test('pages keep one h1, work without script and link to the right language',()=>{
  for(const l of langs){const html=renderPage(l,'x');assert.equal(html.match(/<h1/g)?.length,1);assert.equal(html.match(/data-chapter=/g)?.length,chapters.length);assert.ok(!/<script(?![^>]*src=)/.test(html),'no inline script, the site CSP blocks it');assert.ok(!html.includes('undefined'));assert.ok(html.includes(ui.title[l].split('|')[1].trim()));}
  assert.equal(link('/usluge/x-signal/','de'),'https://digital-x-marketing.com/de/usluge/x-signal/');assert.equal(link('/cinematic-watch/','de'),'https://digital-x-marketing.com/cinematic-watch/');
 });
-test('every stop offers links in every language, and every tab has a place in the picture',()=>{
+test('every scene has its tabs, in every language and with a place in the picture',()=>{
+ assert.deepEqual(chapters.map(c=>c.pins.length),[0,0,4,4,4,2,4,6]);
  chapters.forEach((c,i)=>{
-  assert.equal(c.pins.length,spots[i].length,`stop ${i+1}`);assert.ok(c.pins.length>=4||(i===0&&(c.foot?.length??0)>=3),`stop ${i+1} has too few links`);
+  assert.equal(c.pins.length,spots[i].length,`stop ${i+1}`);
   for(const a of[...c.top??[],...c.foot??[]]){for(const l of langs)assert.ok(a.label[l]);assert.ok(a.href||a.go!==undefined||a.tour);}
   const[a,b,t,e]=TALL[i];assert.ok(a<b&&t<e&&(b-a)<=1);
   for(const s of spots[i]){for(const p of[s.at,...s.face??[]]){assert.ok(p.every(v=>v>0&&v<1));const q=toTall(i,p);assert.ok(q.every(v=>v>=-.02&&v<=1.02),`a tab at stop ${i+1} leaves the phone view`);}if(s.face)assert.equal(s.face.length,4);}

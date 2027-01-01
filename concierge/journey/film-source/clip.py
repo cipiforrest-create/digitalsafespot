@@ -1,7 +1,8 @@
 """One flight between two stops: turns pictures into files the page can scroll through, picture by picture, in both directions.
 
-  python clip.py <clip.mp4 or folder of pictures 0001.jpg ...> <folder of tall pictures from tallclip.py> <number 1-7> <media folder> <clips.json>
+  python clip.py <clip.mp4 or folder of pictures 0001.jpg ...> <folder of tall pictures from tallclip.py> <number 1-7> <media folder> <clips.json> [p]
 
+With p at the end only the film for upright phones is made again.
 Writes clip-N.mp4 (computers), clip-N-p.mp4 (upright phones, the tall pictures), clip-N-s.mp4 (tablets and phones on their side),
 clip-N-v.mp4 (VP9, for browsers without H.264), clip-N-flow.bin and clip-N-pflow.bin (how every picture moves into the next one,
 so slow scrolling never shows single pictures), and adds the clip to clips.json.
@@ -9,7 +10,7 @@ so slow scrolling never shows single pictures), and adds the clip to clips.json.
 import base64,gzip,json,os,struct,subprocess,sys,tempfile
 import cv2,numpy as np
 from scipy.interpolate import PchipInterpolator
-src,tall,num,out,listing=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4],sys.argv[5]
+src,tall,num,out,listing=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4],sys.argv[5];only=sys.argv[6] if len(sys.argv)>6 else None
 GOP=10
 # Where a window that is narrower than the video looks during each flight: picture number in the clip, place from left (0) to right (1)
 LOOK={1:[(0,.508),(40,.52),(70,.56),(95,.63),(120,.658)],2:[(0,.658),(30,.63),(62,.45),(80,.35),(102,.299)],3:[(0,.299),(26,.31),(40,.46),(52,.5),(66,.43),(86,.4),(134,.383)],
@@ -48,6 +49,7 @@ x=['-c:v','libx264','-preset','veryslow','-g',str(GOP),'-keyint_min',str(GOP),'-
 files={'':(f'clip-{num}.mp4',x+['-crf','22' if full<=1280 else '25','-level','4.0' if full<=1280 else '4.2'],full,round(full*9/32)*2),'p':(f'clip-{num}-p.mp4',x+['-crf','26','-level','4.0'],tw,th),
  's':(f'clip-{num}-s.mp4',x+['-crf','26','-level','3.1'],1280,720),'v':(f'clip-{num}-v.mp4',['-c:v','libvpx-vp9','-crf','37','-b:v','0','-g',str(GOP),'-keyint_min',str(GOP),'-auto-alt-ref','0','-lag-in-frames','0','-row-mt','1','-cpu-used','2'],1280,720)}
 rec=dict(n=n,gop=GOP,files={},look=look)
+if only:rec=json.load(open(listing))[str(num)];files={only:files[only]}
 for k,(f,opt,ww,hh) in files.items():
     run('ffmpeg','-y','-loglevel','error','-framerate','24','-i',f'{tall}/%04d{slim[0][4:]}' if k=='p' else f'{tmp}/%04d{end}','-an','-vf',f'scale={ww}:{hh}:flags=lanczos:out_color_matrix=bt709:out_range=tv',*opt,*tags,f'{out}/{f}');rec['files'][k]=dict(name=f,w=ww,h=hh,**table(f'{out}/{f}'))
 # Movement from each picture to the next, on a small grid, in 1/1024 of the picture width
@@ -57,8 +59,13 @@ def motion(files,w,h,gw,gh,name):
     for i in range(n-1):
         f=dis.calc(G[i],G[i+1],None);speed.append(float(np.percentile(np.linalg.norm(f,axis=2),60))/w);f=cv2.medianBlur(f,5);f=cv2.resize(cv2.GaussianBlur(f,(0,0),3),(gw,gh),interpolation=cv2.INTER_AREA);V.append(np.clip(np.round(f/w*1024),-127,127).astype(np.int8))
     V=np.stack(V+[np.zeros_like(V[0])]);d=np.diff(V.astype(np.int16),axis=0,prepend=0).astype(np.int8);open(f'{out}/{name}','wb').write(gzip.compress(d.transpose(3,0,1,2).tobytes(),9,mtime=0));return speed
-speed=motion([f'{tmp}/{x}' for x in names],640,360,64,36,f'clip-{num}-flow.bin');motion([f'{tall}/{x}' for x in slim],360,800,36,80,f'clip-{num}-pflow.bin');rec['flow']=[64,36,1024];rec['pflow']=[36,80,1024]
+if not only:speed=motion([f'{tmp}/{x}' for x in names],640,360,64,36,f'clip-{num}-flow.bin')
+motion([f'{tall}/{x}' for x in slim],360,800,36,80,f'clip-{num}-pflow.bin');rec['flow']=[64,36,1024];rec['pflow']=[36,80,1024]
 # Even out the speed a little: where the camera rushes, the scroll takes more room
-s=np.cumsum([0]+[max(v,.0012)**.6 for v in speed]);s/=s[-1];rec['time']=[round(float(v),2) for v in np.interp(np.linspace(0,1,41),s,np.arange(n))]
+if only:speed=[1]*(n-1)
+s=np.cumsum([0]+[max(v,.0012)**.6 for v in speed]);s/=s[-1];rec['time']=rec['time'] if only else [round(float(v),2) for v in np.interp(np.linspace(0,1,41),s,np.arange(n))]
+# What the tall film needs at both ends to match the sharp pictures (red, green, blue), so passing a scene shows no change of colour
+mean=lambda f:cv2.resize(cv2.imread(f),(72,160),interpolation=cv2.INTER_AREA).reshape(-1,3).mean(0)[::-1]
+if os.path.exists(f'{out}/{num+1}-t.webp'):rec['tint']=[[round(float(v),3) for v in mean(f'{out}/{s}-t.webp')/mean(f'{tall}/{f}')] for s,f in((num,slim[0]),(num+1,slim[-1]))]
 L=json.load(open(listing)) if os.path.exists(listing) else {};L[str(num)]=rec;json.dump(dict(sorted(L.items())),open(listing,'w'),separators=(',',':'))
-print({k:round(os.path.getsize(f'{out}/{v[0]}')/1e6,2) for k,v in files.items()},'flow',os.path.getsize(f'{out}/clip-{num}-flow.bin'),n,rec['time'][::8],rec['files']['']['codec'],rec['files']['v']['codec'])
+print({k:round(os.path.getsize(f'{out}/{v[0]}')/1e6,2) for k,v in files.items()},n,rec['time'][::8])
