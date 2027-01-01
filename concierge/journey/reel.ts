@@ -1,14 +1,16 @@
 /** Reads one flight picture by picture, forwards and backwards, and keeps the pictures around the camera on the graphics card. */
 import {clamp} from './flight';
 export type Track={name:string;w:number;h:number;codec:string;head?:string;at:number;sizes:number[]};
-export type Clip={n:number;gop:number;files:Record<'s'|''|'v',Track>;flow:[number,number,number];time:number[]};
+/** Computers, upright phones, other small screens, and VP9 for browsers without H.264. */
+export type Kind=''|'p'|'s'|'v';
+export type Clip={n:number;gop:number;files:Record<Kind,Track>;flow:[number,number,number];time:number[];look:number[]};
 export type Clips=Record<string,Clip>;
 type Slot={tex:WebGLTexture;frame:number};
 const decoderFor=(t:Track):VideoDecoderConfig=>({codec:t.codec,codedWidth:t.w,codedHeight:t.h,optimizeForLatency:true,...(t.head?{description:Uint8Array.from(atob(t.head),c=>c.charCodeAt(0))}:{})});
 /** H.264 where the browser has it, VP9 otherwise; null means: step through a video element instead. */
-export async function pick(clip:Clip,small:boolean){
- if('VideoDecoder' in globalThis)for(const t of[clip.files[small?'s':''],clip.files.v])try{if((await VideoDecoder.isConfigSupported(decoderFor(t))).supported)return{track:t,key:t===clip.files.v?'v' as const:small?'s' as const:'' as const,direct:true};}catch{/* Try the next kind. */}
- return{track:clip.files[small?'s':''],key:small?'s' as const:'' as const,direct:false};
+export async function pick(clip:Clip,kind:Kind):Promise<{track:Track;key:Kind;direct:boolean}>{
+ if('VideoDecoder' in globalThis)for(const key of[kind,'v'] as Kind[])try{if((await VideoDecoder.isConfigSupported(decoderFor(clip.files[key]))).supported)return{track:clip.files[key],key,direct:true};}catch{/* Try the next kind. */}
+ const key:Kind=document.createElement('video').canPlayType(`video/mp4; codecs="${clip.files[kind].codec}"`)?kind:'v';return{track:clip.files[key],key,direct:false};
 }
 export async function load(url:string,progress?:(part:number)=>void){
  const r=await fetch(url);if(!r.ok||!r.body)throw Error(`${url}: ${r.status}`);const total=Number(r.headers.get('content-length'))||3e6,parts:Uint8Array[]=[];let got=0;

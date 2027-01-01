@@ -1,40 +1,43 @@
 # Cinematic journey
 
-One continuous WebGL flight through one connected 3D world, published at `/cinematic-journey/` (Bosnian), `/cinematic-journey/en/` and `/cinematic-journey/de/`.
+One continuous camera flight, filmed and driven by the scroll, published at `/cinematic-journey/` (Bosnian), `/cinematic-journey/en/` and `/cinematic-journey/de/`.
 
-There are no cuts and no cross-fades. One line of light leaves the stone X in the fjord, runs along the walkway, past the tablet, through the glass corridor and the gallery, up the lift shaft, through the clouds and into the space station. The camera follows it, and the next stop is always in sight from the one before.
+The flight leaves the stone X in the fjord, follows the line of light along the walkway, past the tablet, through the glass corridor and the gallery, up in the lift, through the clouds and into the space station. There are no cuts. Scrolling moves through the footage picture by picture, in both directions. At each of the eight stops the footage lands exactly on a sharp picture with depth, moving water, drifting sky and light running along its lines.
 
 | File | What it holds |
 | --- | --- |
 | `copy.ts` | All text, labels and links, in three languages |
-| `path.ts` | The camera flight: where it is, where it looks and the lens at every moment, with phone framing |
 | `flight.ts` | Scroll smoothing and the slow-down near each stop |
-| `world.ts` | Loads the world file and gives every part its material: stone, glass, light, screens, mist, station |
-| `draw.ts` | The line drawings on the glass panels |
-| `shaders.ts` | Materials, sky, clouds, reflections, bloom and tone |
-| `engine.ts` | Renderer: mirrored floor and water, quality control, picking |
+| `film.ts` | The WebGL 2 picture: footage, in-between pictures, living stops, label positions |
+| `reel.ts` | Decodes one flight picture by picture (WebCodecs, or a video element where that is missing) |
 | `main.ts` | Scroll, tour, keyboard, touch, labels and the still-picture fallback |
 | `page.ts`, `journey.css` | Page template and styles |
+| `film-source/` | The tools that turn a video and the pictures into the media files |
 
-Run `npm run build:journey` after a change. It writes `cinematic-journey/`, which works on its own: copy that folder to any host that serves `.webp`, `.webm`, `.mp4`, `.bin`, `.js` and `.css`.
+Run `npm run build:journey` after a change, then copy `cinematic-journey/` to `public/cinematic-journey/`. The folder works on its own: copy it to any host that serves `.webp`, `.mp4`, `.bin`, `.json`, `.js` and `.css`.
 
-## Changing the flight
+## Media in `cinematic-journey/media/`
 
-Every stop is a whole number in `path.ts`; the keys between two stops shape the way there. Headings are used instead of aim points, so the view never whips round when the camera passes something close. `concierge/tests/journey.test.ts` fails if the flight stands still, jumps or turns too fast.
+- `N-still.webp`: shown while loading, without WebGL 2, or with data saving on.
+- `film/N.webp`, `film/N-s.webp`: the sharp picture of a stop. `-map` marks water (red), sky and mist (green) and lines of light (blue), `-z` is the distance.
+- `film/clip-N.mp4`: the flight from stop N to the next one. `-p` is a tall window that follows the subject, for upright phones. `-s` is for tablets and phones on their side, `-v` is VP9 for browsers without H.264.
+- `film/clip-N-flow.bin`: how each picture moves into the next, so slow scrolling stays smooth.
+- `film/clips.json`: where every picture sits in its file, the pace of each flight and where phones look.
 
-## Media
+A visitor only downloads one version of each flight. The first one loads before the page comes alive, the others follow in the background, the next one needed always first.
 
-- `world.bin`, `world-s.bin`: all geometry with baked light, for computers and phones. Gzip: a length, a JSON list of parts, then packed numbers.
-- `lm-a`, `lm-h`: baked light for the buildings and the station hall, stored as a logarithm.
-- `sky`, `space`, `cloud`, `env-*`: storm sky (stored as a square root to keep the dark steps), Earth, cloud noise and the surroundings used in reflections.
-- `stone`, `cliff`, `slate`, `granite`, `moss`, `water-n`: surfaces. `-n` holds the normal and roughness, `-s` is the phone size.
-- `asst`, `asst-z`: the digital assistant and her depth.
-- `watch`, `villa`, `moda`, `parfem`: loops from our own cinematic pages, shown in the gallery.
-- `n-still`: pictures taken from this world, shown while loading, without WebGL 2, or with data saving on.
+## Replacing the footage
 
-The light was traced with Blender Cycles and cleaned with Intel Open Image Denoise. `world-source/` holds the scripts and lists every source.
+1. Split the video into pictures: `ffmpeg -i flight.mp4 pictures/%04d.png`.
+2. `python film-source/sharpen.py` raises them from 720p to 1080p (optional).
+3. `python film-source/cut.py` cuts the flight at the stops and makes it land on the sharp pictures. Set the picture number of each stop in `STOPS`.
+4. `python film-source/clip.py` writes the files of one flight. `LOOK` says where upright phones look.
+5. `python film-source/stop.py` writes the files of one stop.
+
+The tools need Python with OpenCV, NumPy and SciPy, plus PyTorch for `sharpen.py`, and ffmpeg.
 
 ## Checking it
 
+- `npx tsx --test concierge/tests/journey.test.ts`
 - `?journey=stills` shows the version without WebGL.
 - `?journey=force` runs WebGL on software renderers, which are refused otherwise.

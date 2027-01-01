@@ -45,7 +45,7 @@ export const chapters:Chapter[]=[
 ];
 export const ui={
  title:t('Digital X | Cinematic putovanje','Digital X | Cinematic journey','Digital X | Cinematic-Reise'),
- description:t('Prođite kroz Digital X svijet: web stranice, SEO, AI automatizacija i cinematic iskustva u jednom neprekinutom 3D kadru.','Travel through the Digital X world: websites, SEO, AI automation and cinematic experiences in one unbroken 3D shot.','Reisen Sie durch die Welt von Digital X: Websites, SEO, KI-Automatisierung und Cinematic-Erlebnisse in einer einzigen 3D-Fahrt.'),
+ description:t('Prođite kroz Digital X svijet: web stranice, SEO, AI automatizacija i cinematic iskustva u jednom neprekinutom kadru.','Travel through the Digital X world: websites, SEO, AI automation and cinematic experiences in one unbroken shot.','Reisen Sie durch die Welt von Digital X: Websites, SEO, KI-Automatisierung und Cinematic-Erlebnisse in einer einzigen Kamerafahrt.'),
  skip:t('Preskočite animaciju','Skip the animation','Animation überspringen'),audit:t('Besplatna analiza sajta','Free website check','Kostenlose Website-Analyse'),begin:t('Krenite na put','Start the journey','Reise starten'),
  next:t('Skrolajte za nastavak','Scroll to explore','Weiter scrollen'),restart:t('Na početak','Back to start','Zum Anfang'),scenes:t('Prizori','Scenes','Szenen'),services:t('Usluge u ovom prizoru','Services in this scene','Leistungen in dieser Szene'),
  tour:t('Pokreni turu','Play tour','Tour starten'),tourStop:t('Zaustavi turu','Stop tour','Tour beenden'),pause:t('Pauziraj animacije','Pause animations','Animationen pausieren'),play:t('Pokreni animacije','Resume animations','Animationen fortsetzen'),

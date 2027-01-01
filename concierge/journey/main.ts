@@ -1,11 +1,11 @@
-import {createJourney} from './engine';import {createFilm} from './film';import type {Film} from './film';import type {Journey} from './engine';import {chapters} from './copy';import {clamp,follow,smooth,station} from './flight';
+import {createFilm} from './film';import type {Film} from './film';import {chapters} from './copy';import {clamp,follow,smooth,station} from './flight';
 function mount(root:HTMLElement){
  const COUNT=root.querySelectorAll('[data-chapter]').length,LAST=COUNT-1;
  const q=<T extends HTMLElement>(s:string)=>root.querySelector<T>(s)!,track=q('[data-track]'),stage=q('[data-stage]'),rail=q('[data-rail]'),next=q<HTMLButtonElement>('[data-next-button]'),tour=q<HTMLButtonElement>('[data-tour-button]'),motion=q<HTMLButtonElement>('[data-motion-button]'),say=q('[data-say]'),load=q('[data-load]');
  const canvas=q<HTMLCanvasElement>('[data-canvas]'),sheet=document.querySelector<HTMLDialogElement>('[data-sheet]')!,parts=[...root.querySelectorAll<HTMLElement>('[data-chapter]')],stills=[...root.querySelectorAll<HTMLImageElement>('[data-still]')],steps=[...rail.querySelectorAll('a')],bars=[...rail.querySelectorAll<HTMLElement>('i')];
  const pins=parts.map(p=>[...p.querySelectorAll<HTMLElement>('.pin')]),words=root.dataset as Record<string,string>,query=new URLSearchParams(location.search).get('journey');
  document.documentElement.classList.add('js');
- let engine:Journey|Film|null=null,live=false,progress=0,top=0,length=1,screen=1,raf=0,last=0,time=2,visible=true,touring=false,fly:{from:number;to:number;at:number;ms:number}|null=null,station0=-1,speed=0,seen=0,alpha=-1,narrow=false,dirty=true;
+ let engine:Film|null=null,live=false,progress=0,top=0,length=1,screen=1,raf=0,last=0,time=2,visible=true,touring=false,fly:{from:number;to:number;at:number;ms:number}|null=null,station0=-1,speed=0,seen=0,alpha=-1,narrow=false,dirty=true;
  const calm=matchMedia('(prefers-reduced-motion: reduce)');let still=calm.matches;
  const wake=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick);};
  const measure=()=>{const r=track.getBoundingClientRect();top=r.top+scrollY;screen=stage.clientHeight;length=Math.max(1,r.height-screen);narrow=stage.clientWidth/screen<1.1;stage.toggleAttribute('data-narrow',narrow);};
@@ -21,7 +21,7 @@ function mount(root:HTMLElement){
   list.forEach((el,k)=>{const s=engine!.locate(i,k),w=el.firstElementChild as HTMLElement,x=clamp(s.x-w.offsetWidth/2,14,W-w.offsetWidth-14),y=clamp(s.y-w.offsetHeight/2,76,H-w.offsetHeight-82);el.style.visibility=s.behind?'hidden':'';el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;});
  }
  function tick(now:number){
-  raf=0;if(!visible||document.hidden)return;const dt=last?Math.min(.12,(now-last)/1000):.016;last=now;if(dirty){dirty=false;measure();engine?.resize();}
+  raf=0;if(!visible||document.hidden)return;const dt=last?Math.min(.12,(now-last)/1000):.016;last=now;if(dirty){dirty=false;const was=screen;measure();if(was>1&&Math.abs(screen/was-1)>.2&&progress>0&&progress<1)jump(progress);engine?.resize();}   // a turned phone keeps its place
   const before=station(progress,LAST).at;
   if(fly){const k=fly.ms?clamp((now-fly.at)/fly.ms):1;jump(fly.from+(fly.to-fly.from)*smooth(k));if(k>=1)fly=null;}
   else if(touring){jump(progress+dt*.0182);if(progress>=1)stopTour();}
@@ -35,6 +35,7 @@ function mount(root:HTMLElement){
     if(engine.draw({at:s.at,time,dt:still?1:dt,speed:still?0:speed})){if(alpha>.01)placePins(s.near);if(!live){live=true;stage.dataset.live='';load.remove();}}
    }catch(e){console.warn('Journey runs on stills:',e);fall();}
   }
+  stage.toggleAttribute('data-wait',!!engine?.waiting());
   // Paused: draw only while something changes, or while a scene is still loading.
   if(fly||touring||(engine&&!still)||engine?.moving()||Math.abs(progress-wanted())>5e-5||now-seen<900)wake();else last=0;
  }
@@ -63,7 +64,7 @@ function mount(root:HTMLElement){
  const save=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
  if(query==='stills'||(save&&query!=='force')||!('WebGL2RenderingContext' in window)){load.remove();return;}
  const small=Math.min(stage.clientWidth,stage.clientHeight)<=600||matchMedia('(pointer:coarse)').matches&&Math.min(screen,innerWidth)<900;
- const setup={canvas,base:root.dataset.base!,version:root.dataset.version!,small,force:query==='force',progress:(v:number)=>load.style.setProperty('--p',String(v))};
- (root.dataset.film===undefined?createJourney(setup):createFilm({...setup,stops:COUNT})).then((e:Journey|Film)=>{engine=e;dirty=true;(window as Window&{__journey?:unknown}).__journey={stats:e.stats,jump:(at:number)=>{fly=null;jump(at);seen=performance.now();wake();}};wake();}).catch(e=>{console.warn('Journey runs on stills:',e?.message||e);load.remove();});
+ const setup={canvas,base:root.dataset.base!,version:root.dataset.version!,small,force:query==='force',stops:COUNT,progress:(v:number)=>load.style.setProperty('--p',String(v))};
+ createFilm(setup).then(e=>{engine=e;dirty=true;(window as Window&{__journey?:unknown}).__journey={stats:e.stats,jump:(at:number)=>{fly=null;jump(at);seen=performance.now();wake();}};wake();}).catch(e=>{console.warn('Journey runs on stills:',e?.message||e);load.remove();});
 }
 const root=document.querySelector<HTMLElement>('[data-journey]');if(root)mount(root);
