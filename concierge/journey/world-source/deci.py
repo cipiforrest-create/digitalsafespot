@@ -1,0 +1,10 @@
+import bpy,sys,numpy as np,re,time
+D='./'
+def ply(p):
+    b=open(p,'rb').read();h=b.index(b'end_header\n')+11;t=b[:h].decode();nv=int(t.split('element vertex ')[1].split()[0]);nf=int(t.split('element face ')[1].split()[0]);pr=re.findall(r'property (\w+) (\w+)',t.split('element vertex')[1].split('element face')[0]);dt=np.dtype([(b_,{'float':'<f4','double':'<f8','uchar':'u1'}[a]) for a,b_ in pr]);V=np.frombuffer(b,dt,nv,h);F=np.frombuffer(b,np.dtype([('n','u1'),('i','<i4',3)]),nf,h+nv*dt.itemsize);return np.stack([V['x'],V['y'],V['z']],1).astype(np.float32),F['i']
+def save(p,V,F):
+    open(p,'wb').write(f'ply\nformat binary_little_endian 1.0\nelement vertex {len(V)}\nproperty float x\nproperty float y\nproperty float z\nelement face {len(F)}\nproperty list uchar int vertex_indices\nend_header\n'.encode()+V.astype('<f4').tobytes()+np.rec.fromarrays([np.full(len(F),3,'u1'),F.astype('<i4')],dtype=[('n','u1'),('i','<i4',3)]).tobytes())
+for a in sys.argv[1:]:
+    src,dst,n,dy=a.split(':');V,F=ply(D+f'src/{src}.ply');bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('m');me.vertices.add(len(V));me.vertices.foreach_set('co',V.ravel());me.loops.add(len(F)*3);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(len(F));me.polygons.foreach_set('loop_start',np.arange(0,len(F)*3,3,dtype=np.int32));me.polygons.foreach_set('loop_total',np.full(len(F),3,np.int32));me.update(calc_edges=True);me.validate()
+    o=bpy.data.objects.new('m',me);bpy.context.scene.collection.objects.link(o);sm=o.modifiers.new('s','SMOOTH');sm.factor=.35;sm.iterations=1;d=o.modifiers.new('d','DECIMATE');d.ratio=int(n)/len(F);d.use_collapse_triangulate=True
+    e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh();e.calc_loop_triangles();nv=len(e.vertices);co=np.empty(nv*3,np.float32);e.vertices.foreach_get('co',co);ti=np.empty(len(e.loop_triangles)*3,np.int32);e.loop_triangles.foreach_get('vertices',ti);co=co.reshape(-1,3);co[:,1]+=float(dy);save(D+f'src/{dst}.ply',co,ti.reshape(-1,3));print('DECI',dst,len(F),'->',len(ti)//3,flush=True)

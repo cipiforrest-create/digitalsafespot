@@ -33,7 +33,7 @@ export function renderPage(lang:Lang,version:string){
 <a class="solid small" href="https://audit.digital-x-marketing.com/">${esc(ui.audit[lang])}</a>
 </header>
 <main>
-<section class="journey" data-journey data-base="${root}media/" data-next="${esc(ui.next[lang])}" data-restart="${esc(ui.restart[lang])}" data-tour="${esc(ui.tour[lang])}" data-tour-stop="${esc(ui.tourStop[lang])}" data-pause="${esc(ui.pause[lang])}" data-play="${esc(ui.play[lang])}" aria-label="Digital X">
+<section class="journey" data-journey data-base="${root}media/" data-version="${version}" data-next="${esc(ui.next[lang])}" data-restart="${esc(ui.restart[lang])}" data-tour="${esc(ui.tour[lang])}" data-tour-stop="${esc(ui.tourStop[lang])}" data-pause="${esc(ui.pause[lang])}" data-play="${esc(ui.play[lang])}" aria-label="Digital X">
 <div class="track" data-track><div class="stage" data-stage data-station="0">
 <div class="stills" aria-hidden="true">${chapters.map((_,i)=>`<img data-still="${i}" ${i?`data-src`:'src'}="${root}media/${i+1}-still.webp" width="1672" height="941" alt="" style="object-position:${chapters[i].focus}"${i?'':' data-on fetchpriority="high"'}>`).join('')}</div>
 <canvas data-canvas aria-hidden="true"></canvas>

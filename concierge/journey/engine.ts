@@ -1,183 +1,67 @@
-import {BufferAttribute,BufferGeometry,ClampToEdgeWrapping,Color,DataTexture,HalfFloatType,LinearFilter,LinearMipmapLinearFilter,Mesh,NearestFilter,NoBlending,NormalBlending,AdditiveBlending,NoColorSpace,OrthographicCamera,PerspectiveCamera,PlaneGeometry,Points,RedFormat,RepeatWrapping,Scene,ShaderMaterial,Texture,Uint32BufferAttribute,UnsignedByteType,Vector2,Vector3,Vector4,WebGLRenderer,WebGLRenderTarget} from 'three';
+/** Renders the journey: one camera, one world, one mirror pass, bloom and a film finish. */
+import {BufferAttribute,BufferGeometry,ClampToEdgeWrapping,HalfFloatType,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,NoBlending,NoColorSpace,NoToneMapping,OrthographicCamera,PerspectiveCamera,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,Texture,TextureLoader,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget} from 'three';
 import type {IUniform} from 'three';
-import {brightFragment,dustFragment,dustVertex,finalFragment,fogFragment,fogVertex,layerFragment,layerVertex,screenVertex} from './shaders';
-import {shots} from './scenes';
-import type {V2} from './scenes';
-
-type LayerInfo={id:'bg'|'a'|'b';rect:[number,number,number,number];grid:[number,number];row:number};
-export type SceneInfo={fov:number;near:number;far:number;layers:LayerInfo[];pick:string};
-export type Manifest=Record<string,SceneInfo>;
-export type Frame={at:number;blend:number;time:number;dt:number;speed:number};
-const HALF_W=836,HALF_H=470.5,CELL=4,PICK_W=84,PICK_H=48,PICK_CELL=20;
-const clamp=(v:number,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a:number,b:number,t:number)=>a+(b-a)*t,smooth=(v:number)=>{const t=clamp(v);return t*t*(3-2*t);};
-const software=/swiftshader|llvmpipe|softpipe|software|basic render/i;
-type Uniforms=Record<string,IUniform>;
-type Layer={mesh:Mesh<BufferGeometry,ShaderMaterial>;info:LayerInfo;uni:Uniforms;pivot:Vector3};
-
-/** Smooth, tileable noise used by water, sky, mist and dissolves. */
-function noiseTexture(){
- const size=256,out=new Float32Array(size*size);let seed=20261;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
- for(let o=0,cells=8,amp=1;o<5;o++,cells*=2,amp*=.52){
-  const grid=Float32Array.from({length:cells*cells},rnd),step=size/cells;
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-   const gx=x/step,gy=y/step,x0=Math.floor(gx),y0=Math.floor(gy),fx=smooth(gx-x0),fy=smooth(gy-y0),x1=(x0+1)%cells,y1=(y0+1)%cells;
-   out[y*size+x]+=amp*mix(mix(grid[y0*cells+x0],grid[y0*cells+x1],fx),mix(grid[y1*cells+x0],grid[y1*cells+x1],fx),fy);
-  }
+import {downF,lastF,quadV,upF} from './shaders';import {CLOUD,SPACE,route} from './path';import {buildWorld,fetchWorld} from './world';import {clamp,smooth} from './flight';
+const software=/swiftshader|llvmpipe|softpipe|software|basic render/i,REPEAT=/^(stone|cliff|moss|slate|granite|water|cloud)/,CORE=['sky','space','cloud','env-corr','env-gal','env-hall'];
+export type Spot={x:number;y:number;behind:boolean};
+export async function createJourney(o:{canvas:HTMLCanvasElement;base:string;version:string;small:boolean;force:boolean;progress:(v:number)=>void}){
+ const{canvas,small}=o,gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!o.force});if(!gl)throw Error('no WebGL2');
+ const dbg=gl.getExtension('WEBGL_debug_renderer_info'),name=String(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'');if(!o.force&&software.test(name))throw Error('software rendering');
+ const R=new WebGLRenderer({canvas,context:gl,alpha:false,antialias:false,depth:false,stencil:false});R.autoClear=false;R.toneMapping=NoToneMapping;R.info.autoReset=false;
+ const q='?v='+o.version,share=[0,0];const report=()=>o.progress(share[0]*.72+share[1]*.28);
+ // Pictures: full size for desktop, half for phones
+ const files:[string,string][]=[...CORE,'stone','stone-n','cliff','cliff-n','moss','slate','slate-n','granite','granite-n','water-n','lm-a','lm-h','asst','asst-z','loops'].map(n=>[n,n+(small&&!/^(env|cloud|water|asst|loops)/.test(n)?'-s':'')]),loader=new TextureLoader(),maps=new Map<string,Texture>();let done=0;
+ const pictures=Promise.all(files.map(([n,f])=>loader.loadAsync(`${o.base}${f}.webp${q}`).then(t=>{t.colorSpace=NoColorSpace;t.wrapS=REPEAT.test(n)||/^(sky|space|env)/.test(n)?RepeatWrapping:ClampToEdgeWrapping;t.wrapT=REPEAT.test(n)?RepeatWrapping:ClampToEdgeWrapping;t.minFilter=LinearMipmapLinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=true;t.anisotropy=/^(slate|granite|cliff|stone|water)/.test(n)?(small?4:8):1;maps.set(n,t);share[1]=++done/files.length;report();})));
+ const[{info,data}]=await Promise.all([fetchWorld(`${o.base}world${small?'-s':''}.bin${q}`,v=>{share[0]=v;report();}),pictures]);
+ const u=(value:unknown):IUniform=>({value}),cam=new Vector3(),S0=new Vector3(...info.s0 as [number,number,number]),U=new Vector3(...info.u as [number,number,number]),W=new Vector3(...info.w as [number,number,number]);
+ const shared={uCam:u(cam),uTime:u(0),uClip:u(0),uMirror:u(0),uCloud:u(0),uHigh:u(0),uPulse:u(0),tSky:u(maps.get('sky')),tSpace:u(maps.get('space')),tCloud:u(maps.get('cloud')),tIn:u(maps.get('env-corr')),tGal:u(maps.get('env-gal')),tHall:u(maps.get('env-hall')),uS0:u(S0),uU:u(U),uW:u(W)};
+ const rt=(mip=false,samples=0,depth=true)=>new WebGLRenderTarget(4,4,{type:HalfFloatType,format:RGBAFormat,depthBuffer:depth,stencilBuffer:false,samples,generateMipmaps:mip,minFilter:mip?LinearMipmapLinearFilter:LinearFilter,magFilter:LinearFilter});
+ const main=rt(false,small?2:4),mirror=rt(true),chain=Array.from({length:6},()=>rt(false,0,false)),ups=Array.from({length:5},()=>rt(false,0,false)),map=u(mirror.texture),matrix=u(new Matrix4()),px=u(.001);
+ const w=buildWorld({info,data,tex:n=>maps.get(n)!,shared,small,mirror:{map,matrix},px,base:o.base});
+ const scene=new Scene(),camera=new PerspectiveCamera(50,1,.1,9000),twin=new PerspectiveCamera(50,1,.1,9000);scene.matrixWorldAutoUpdate=true;scene.add(w.dome,w.below,w.above,w.dust);
+ const tri=new BufferGeometry();tri.setAttribute('position',new BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));const flat=new OrthographicCamera(-1,1,1,-1,0,1),post=new Scene(),pm=(f:string,uniforms:Record<string,IUniform>)=>new ShaderMaterial({vertexShader:quadV,fragmentShader:f,uniforms,depthTest:false,depthWrite:false,blending:NoBlending}),down=pm(downF,{t:u(null),px:u(new Vector2()),first:u(0)}),up=pm(upF,{t:u(null),b:u(null),px:u(new Vector2()),mixK:u(1)}),last=pm(lastF,{t:u(main.texture),b:u(null),uTime:shared.uTime,uExpo:u(1.5),uFade:u(0),uAsp:u(1),uWarm:u(0)}),quad=new Mesh(tri,down);quad.frustumCulled=false;post.add(quad);
+ const pass=(m:ShaderMaterial,t:WebGLRenderTarget|null)=>{quad.material=m;R.setRenderTarget(t);R.render(post,flat);};
+ const path=route(info);let cssW=1,cssH=1,scale=1,narrow=false,slow=0,fast=0,still=0;const cap=small?1.5:1.75;let ratio=Math.min(devicePixelRatio||1,cap);
+ function size(){const W0=Math.max(2,Math.round(cssW*ratio*scale)),H0=Math.max(2,Math.round(cssH*ratio*scale));R.setPixelRatio(1);R.setSize(Math.round(cssW*ratio),Math.round(cssH*ratio),false);main.setSize(W0,H0);const k=small?.42:.5;mirror.setSize(Math.round(W0*k),Math.round(H0*k));let a=W0,b=H0;chain.forEach((c,i)=>{a=Math.max(2,a>>1);b=Math.max(2,b>>1);c.setSize(a,b);ups[i]?.setSize(a,b);});}
+ function resize(){cssW=canvas.clientWidth||1;cssH=canvas.clientHeight||1;narrow=cssW/cssH<1.1;ratio=Math.min(devicePixelRatio||1,cap,Math.sqrt((small?1.5e6:3.4e6)/(cssW*cssH)));size();}
+ // What every stop is about: the camera circles it when dragged, labels hang on it
+ const P=(x:number,y:number,z:number)=>new Vector3(x,y,z),L=(a:number,b:number,y:number)=>w.C(58+a,b,y),st=(x:number,y:number,z:number)=>P(info.st[0]+x,SPACE+y,info.st[2]+z),tb=info.tablet;
+ const subject=[P(0,6,0),P(2,2,-60),P(tb[0],tb[1]+1.6,tb[2]),w.v3(4,.6,1.9),L(20,0,2),P(0,4,-60),st(0,0,0),st(w.core.x,w.core.y,w.core.z)],swing=[.55,.10,.38,.10,.10,.16,.5,.20];
+ const onMesh=(m:Mesh,x:number,y:number)=>{m.updateWorldMatrix(true,false);return P(x,y,0).applyMatrix4(m.matrixWorld);};
+ w.groups.forEach(g=>g.updateMatrixWorld(true));
+ const anchors:Vector3[][]=[[],[],[[-1.3,1.02],[1.3,1.02],[-1.3,-1.02],[1.3,-1.02]].map(([x,y])=>onMesh(w.hot[2][0],x,y)),w.hot[3].map((m,i)=>onMesh(m,[-.1,.1,-.1,0][i],[-.38,.53,-.51,-.58][i])),w.hot[4].map((m,i)=>onMesh(m,0,i<2?-1.52:1.78)),[P(0,19,0),P(6,2,-50),L(22,0,12)],[],w.hot[7].map(m=>onMesh(m,0,-1.2))];
+ const state={at:0,yaw:0,pitch:0,yawTo:0,pitchTo:0,px:0,py:0,pxTo:0,pyTo:0,hold:false,pulse:0,fade:0,frame:0,ms:16,draws:0,tris:0},eye=new Vector3(),look=new Vector3(),dir=new Vector3(),side=new Vector3(),off=new Vector3(),UP=new Vector3(0,1,0),v=new Vector3(),bias=new Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,1,0,0,0,0,1);
+ function aim(at:number,time:number,speed:number){
+  const k=path.at(at,narrow),near=Math.round(clamp(at,0,7)),hold=smooth(1-Math.abs(at-near)*3.2);eye.copy(k.eye);look.copy(k.look);
+  if(hold>0&&(state.yaw||state.pitch)){const c=subject[near],y=state.yaw*swing[near]*hold,p=state.pitch*swing[near]*.5*hold;for(const q of[eye,look]){off.copy(q).sub(c).applyAxisAngle(UP,y);if(q===eye)off.y+=off.length()*p;q.copy(c).add(off);}}
+  dir.copy(look).sub(eye).normalize();side.crossVectors(dir,UP).normalize();const room=at>2.4&&at<4.7?.13:at>6.7?.5:at>5.2?2.4:at>1.7?.22:.55;
+  eye.addScaledVector(side,(state.px*.9+Math.sin(time*.21)*.16)*room).addScaledVector(UP,(state.py*.5+Math.sin(time*.27+1)*.12)*room);
+  let fov=k.fov+Math.min(3,Math.abs(speed)*1.6);const asp=cssW/cssH;if(asp<1.5){const h=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.min(1.5,Math.max(asp,.95)));fov=clamp(2*Math.atan(Math.tan(h/2)*(asp<1?.74:1)/asp)*180/Math.PI,fov,74);}
+  camera.fov=fov;camera.aspect=asp;camera.near=at>2.3&&at<5.25?.07:.3;camera.position.copy(eye);camera.up.copy(UP);camera.lookAt(look);camera.updateProjectionMatrix();camera.updateMatrixWorld();px.value=Math.tan(fov*Math.PI/360)/Math.max(300,main.height)*.75;
  }
- let lo=Infinity,hi=-Infinity;for(const v of out){lo=Math.min(lo,v);hi=Math.max(hi,v);}
- const t=new DataTexture(Uint8Array.from(out,v=>255*(v-lo)/(hi-lo)),size,size,RedFormat,UnsignedByteType);
- t.wrapS=t.wrapT=RepeatWrapping;t.minFilter=LinearMipmapLinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
+ const plane=(at:number)=>at>5.6?SPACE+info.hf:at<1.45?0:at<1.95?4*smooth((at-1.45)/.5):at<4.68?4:4*(1-smooth((at-4.68)/.3));
+ function draw(f:{at:number;time:number;dt:number;speed:number}){
+  const{at,time,dt}=f,t0=performance.now(),e=1-Math.exp(-dt*4);state.at=at;state.px+=(state.pxTo-state.px)*e;state.py+=(state.pyTo-state.py)*e;state.yaw+=(state.yawTo-state.yaw)*(1-Math.exp(-dt*(state.hold?12:3)));state.pitch+=(state.pitchTo-state.pitch)*(1-Math.exp(-dt*(state.hold?12:3)));state.pulse*=Math.exp(-dt*2.2);
+  aim(at,time,f.speed);shared.uTime.value=time;shared.uPulse.value=Math.sin(time*1.3)*.5+.5*Math.sin(time*2.9)+state.pulse*3;
+  const y=eye.y;shared.uCloud.value=smooth((y-CLOUD[0])/70)*(1-smooth((y-CLOUD[1]+30)/120));shared.uHigh.value=y<400?0:clamp((y-400)/470,.001,1);
+  const hi=y>410;w.below.visible=!hi;w.above.visible=y>430;w.mistHigh.visible=y>190;w.mistLow.visible=at<5.35;w.dust.visible=at<5.1;(w.dust.material as ShaderMaterial).uniforms.uPx.value=main.height/70;(w.dust.material as ShaderMaterial).uniforms.uGain.value=at>2.5&&at<4.7?.35:.55;
+  w.cabin.visible=at>3.2&&at<5.4;w.cabin.position.y=at<4.5?4:clamp(y-2.02,4,info.top);w.dome.position.copy(eye);w.asst.visible=at>1.6&&at<4;const near=Math.round(at);
+  w.crystal.rotation.y=Math.sin(time*.12)*.35;w.hot.forEach((l,i)=>l.forEach((m,k)=>{if(i===3||i===7){const un=(m.material as ShaderMaterial).uniforms,d=clamp((at-(i-.62))*2.6-k*.09);un.uDraw.value=-.05+1.3*smooth(d);}(m.material as ShaderMaterial).uniforms.uHot.value*=Math.exp(-dt*3);}));void near;
+  w.play(at>3.35&&at<4.62);w.fadeShows(dt);
+  const wantMirror=at<5.25||at>6.3;R.info.reset();
+  if(wantMirror){const h=plane(at);cam.set(eye.x,2*h-eye.y,eye.z);twin.position.copy(cam);look.copy(eye).add(dir);twin.up.set(0,1,0);twin.lookAt(look.x,2*h-look.y,look.z);twin.fov=Math.min(96,camera.fov*1.12);twin.aspect=camera.aspect;twin.near=camera.near;twin.updateProjectionMatrix();twin.updateMatrixWorld();(matrix.value as Matrix4).copy(bias).multiply(twin.projectionMatrix).multiply(twin.matrixWorldInverse.copy(twin.matrixWorld).invert());
+   shared.uMirror.value=1;shared.uClip.value=h+.015;const hid=[...w.floors,...w.quiet,w.dust];const was=hid.map(m=>m.visible);hid.forEach(m=>{m.visible=false;});w.dome.position.copy(cam);R.setRenderTarget(mirror);R.clear(true,true,false);R.render(scene,twin);hid.forEach((m,i)=>{m.visible=was[i];});shared.uMirror.value=0;w.dome.position.copy(eye);}
+  cam.copy(eye);R.setRenderTarget(main);R.clear(true,true,false);R.render(scene,camera);state.draws=R.info.render.calls;state.tris=R.info.render.triangles;
+  let src:Texture=main.texture,sw=main.width,sh=main.height;chain.forEach((c,i)=>{down.uniforms.t.value=src;down.uniforms.px.value.set(.5/sw*1.6,.5/sh*1.6);down.uniforms.first.value=i?0:1;pass(down,c);src=c.texture;sw=c.width;sh=c.height;});
+  for(let i=chain.length-2;i>=0;i--){up.uniforms.t.value=i===chain.length-2?chain[i+1].texture:ups[i+1].texture;up.uniforms.b.value=chain[i].texture;const s=i===chain.length-2?chain[i+1]:ups[i+1];up.uniforms.px.value.set(1/s.width,1/s.height);up.uniforms.mixK.value=.9;pass(up,ups[i]);}
+  state.fade=Math.min(1,state.fade+dt*1.4);last.uniforms.b.value=ups[0].texture;last.uniforms.uExpo.value=at>5.3?2.05-.65*smooth((at-5.3)*2):2.05-.5*smooth((at-2.3)*3)*(1-smooth((at-4.45)*4));last.uniforms.uFade.value=smooth(state.fade);last.uniforms.uAsp.value=camera.aspect;R.setRenderTarget(null);R.setViewport(0,0,canvas.width,canvas.height);pass(last,null);
+  const ms=Math.max(performance.now()-t0,dt*1000);state.ms+=(ms-state.ms)*.06;state.frame++;if(!o.force&&state.frame>50&&performance.now()-still>1500){if(state.ms>23&&scale>.5){slow++;if(slow>24){scale=Math.max(.5,scale*.84);size();slow=0;still=performance.now();}}else slow=0;if(state.ms<13&&scale<1){fast++;if(fast>240){scale=Math.min(1,scale*1.1);size();fast=0;still=performance.now();}}else fast=0;}
+  return true;
+ }
+ resize();aim(0,0,0);R.compile(scene,camera);
+ return{resize,draw,point(x:number,y:number){state.pxTo=x;state.pyTo=y;},turn(x:number,y:number){state.hold=true;state.yawTo=clamp(state.yawTo-x*2.4,-1,1);state.pitchTo=clamp(state.pitchTo+y*2.4,-.5,1);},release(){state.hold=false;state.yawTo=state.pitchTo=0;},pulse(k=-1){state.pulse=1;const l=w.hot[Math.round(state.at)];(k>=0?[l[k]]:l).forEach(m=>{if(m)(m.material as ShaderMaterial).uniforms.uHot.value=1;});},
+  locate(i:number,k:number):Spot{const a=anchors[i]?.[k];if(!a)return{x:cssW/2,y:cssH/2,behind:true};v.copy(a).project(camera);return{x:(v.x*.5+.5)*cssW,y:(.5-v.y*.5)*cssH,behind:v.z>1};},
+  moving:()=>state.fade<1||Math.abs(state.yaw-state.yawTo)>.002||Math.abs(state.px-state.pxTo)>.003,stats:()=>({at:state.at,ms:state.ms,scale,draws:state.draws,triangles:state.tris,width:main.width,height:main.height,eye:eye.toArray(),renderer:name}),
+  dispose(){w.videos.forEach(x=>{x?.pause();x?.removeAttribute('src');});maps.forEach(t=>t.dispose());[main,mirror,...chain,...ups].forEach(t=>t.dispose());R.dispose();}};
 }
-/** Grid of cells for one layer. The background gets one extra ring that runs past the picture, so its edge can never be seen. */
-function gridGeometry(w:number,h:number,ring:boolean,step:number){
- const r=ring?1:0,xs:number[]=[],ys:number[]=[];if(ring){xs.push(-1);ys.push(-1);}
- for(let x=0;x<w-1;x+=step)xs.push(x);xs.push(w-1);for(let y=0;y<h-1;y+=step)ys.push(y);ys.push(h-1);if(ring){xs.push(w);ys.push(h);}
- const pos=new Float32Array(xs.length*ys.length*3);let n=0;for(const y of ys)for(const x of xs){pos[n++]=x;pos[n++]=y;n++;}
- const cols=xs.length,idx=new Uint32Array((cols-1)*(ys.length-1)*6);n=0;
- for(let y=0;y<ys.length-1;y++)for(let x=0;x<cols-1;x++){const a=y*cols+x,b=a+1,c=a+cols,d=c+1;idx[n++]=a;idx[n++]=c;idx[n++]=b;idx[n++]=b;idx[n++]=c;idx[n++]=d;}
- const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(pos,3));g.setIndex(new Uint32BufferAttribute(idx,1));g.userData.ring=r;return g;
-}
-
-class Place{
- scene=new Scene();layers:Layer[]=[];state:'idle'|'loading'|'ready'='idle';shared:Uniforms;focal:number;private pick:Uint8Array;private blobs=new Map<string,Promise<Blob>>();private textures:Texture[]=[];private built=false;
- constructor(readonly index:number,readonly info:SceneInfo,private readonly env:{base:string;small:boolean;noise:Texture;renderer:WebGLRenderer;step:number}){
-  this.focal=HALF_H/Math.tan(info.fov*Math.PI/360);this.pick=Uint8Array.from(atob(info.pick),c=>c.charCodeAt(0));
-  const s=shots[index];
-  this.shared={geo:{value:null},mask:{value:null},noise:{value:env.noise},range:{value:new Vector2(info.near,info.far)},focal:{value:this.focal},cell:{value:CELL},time:{value:0},shown:{value:1},radial:{value:s.radial},aspect:{value:1.7},water:{value:s.water},flow:{value:s.flow},drift:{value:new Vector2(...s.drift)},pulse:{value:s.pulse},flash:{value:0},aim:{value:new Vector2(.5,.5)},res:{value:new Vector2(1,1)},unit:{value:1},glide:{value:new Vector3()},texel:{value:new Vector2()},mist:{value:new Vector3(...s.mist)}};
- }
- /** Depth of the picture at a pixel, in scene units. */
- depth([x,y]:V2){const c=clamp(Math.floor(x/PICK_CELL),0,PICK_W-1),r=clamp(Math.floor(y/PICK_CELL),0,PICK_H-1);return this.info.near*Math.exp(this.pick[r*PICK_W+c]/255*Math.log(this.info.far/this.info.near));}
- point(p:V2,out=new Vector3(),z=this.depth(p)){return out.set((p[0]-HALF_W)/this.focal*z,-(p[1]-HALF_H)/this.focal*z,-z);}
- private file(name:string){let b=this.blobs.get(name);if(!b){b=fetch(this.env.base+name).then(r=>{if(!r.ok)throw Error(`Journey ${name}: ${r.status}`);return r.blob();});b.catch(()=>this.blobs.delete(name));this.blobs.set(name,b);}return b;}
- private names(){const m=this.env.small?'-m':'',n=this.index+1;return{geo:`${n}-geo.webp`,mask:`${n}-mask.webp`,layers:this.info.layers.map(l=>`${n}-${l.id}${m}.webp`)};}
- /** Download only. Decoding and upload happen when the camera comes near. */
- async fetch(){const n=this.names();await Promise.all([n.geo,n.mask,...n.layers].map(f=>this.file(f)));}
- private async texture(name:string,kind:'geo'|'mask'|'colour'){
-  const bitmap=await createImageBitmap(await this.file(name),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=new Texture(bitmap);
-  t.colorSpace=NoColorSpace;t.flipY=false;t.premultiplyAlpha=false;t.wrapS=t.wrapT=ClampToEdgeWrapping;
-  if(kind==='geo'){t.magFilter=t.minFilter=NearestFilter;t.generateMipmaps=false;}else{t.magFilter=LinearFilter;t.minFilter=kind==='colour'?LinearMipmapLinearFilter:LinearFilter;t.generateMipmaps=kind==='colour';if(kind==='colour')t.anisotropy=4;}
-  t.needsUpdate=true;t.onUpdate=()=>{bitmap.close();t.onUpdate=null;};return t;
- }
- async load(){
-  if(this.state!=='idle')return;this.state='loading';
-  try{
-   const n=this.names(),[geo,mask,...maps]=await Promise.all([this.texture(n.geo,'geo'),this.texture(n.mask,'mask'),...n.layers.map(f=>this.texture(f,'colour'))]);
-   if(this.gone()){[geo,mask,...maps].forEach(t=>t.dispose());return;}
-   this.textures=[geo,mask,...maps];
-   if(!this.built)this.build();
-   this.shared.geo.value=geo;this.shared.mask.value=mask;this.layers.forEach((l,i)=>{l.uni.map.value=maps[i];});
-   for(const t of this.textures){this.env.renderer.initTexture(t);await new Promise(r=>requestAnimationFrame(r));if(this.gone())return;}
-   this.state='ready';
-  }catch(e){if(!this.gone())this.state='idle';throw e;}
- }
- private gone(){return this.state==='idle';}
- release(){if(this.state!=='ready')return;this.state='idle';this.textures.forEach(t=>t.dispose());this.textures=[];}
- private build(){
-  this.built=true;const s=shots[this.index],u=this.shared;
-  for(const [order,info] of this.info.layers.entries()){
-   const back=info.id==='bg',[x0,y0,x1,y1]=info.rect,pivot=this.point(info.id==='b'?[HALF_W,HALF_H]:s.focus);if(info.id==='b')pivot.set(0,0,-12);
-   const uni:Uniforms={...u,map:{value:null},rect:{value:new Vector4(x0,y0,x1-x0,y1-y0)},grid:{value:[info.grid[0],info.grid[1],info.row]},skirt:{value:back?900:0},lock:{value:info.id==='a'?s.a?.lock??0:0},bob:{value:0},spin:{value:new Vector2()},pivot:{value:pivot},back:{value:back?1:0}};
-   const mat=new ShaderMaterial({uniforms:uni,vertexShader:layerVertex,fragmentShader:layerFragment,transparent:true,depthWrite:true,depthTest:true,blending:NormalBlending,side:2});
-   const mesh=new Mesh(gridGeometry(info.grid[0],info.grid[1],back,back?this.env.step:this.env.step>1?2:1),mat);
-   // Layers are painted back to front; mist sits between them.
-   mesh.frustumCulled=false;mesh.renderOrder=order*10;this.scene.add(mesh);this.layers.push({mesh,info,uni,pivot});
-  }
-  s.fog.forEach((f,i)=>{const p=this.point(f.at,new Vector3(),f.z),m=new Mesh(new PlaneGeometry(f.size[0]*2,f.size[1]*2),new ShaderMaterial({uniforms:{noise:u.noise,time:u.time,seed:{value:i*.37+this.index*.21},power:{value:0},tint:{value:new Color(.72,.8,.9)}},vertexShader:fogVertex,fragmentShader:fogFragment,transparent:true,depthWrite:false}));
-   m.position.copy(p);m.renderOrder=f.z<10?25:5;m.frustumCulled=false;m.userData.power=f.power;this.scene.add(m);});
-  const n=Math.round(s.dust.count*(this.env.small?.5:1)),pos=new Float32Array(n*3),seed=new Float32Array(n);let r=this.index*977+31;const rnd=()=>(r=r*16807%2147483647)/2147483647;
-  for(let i=0;i<n;i++){const z=1.2+rnd()*rnd()*22;pos[i*3]=(rnd()-.5)*z*1.7;pos[i*3+1]=(rnd()-.45)*z;pos[i*3+2]=-z;seed[i]=rnd();}
-  const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(pos,3));g.setAttribute('seed',new BufferAttribute(seed,1));
-  const dust=new Points(g,new ShaderMaterial({uniforms:{time:u.time,size:{value:14},power:{value:s.dust.power},tint:{value:new Color(s.dust.tint).convertLinearToSRGB()}},vertexShader:dustVertex,fragmentShader:dustFragment,transparent:true,depthWrite:false,blending:AdditiveBlending}));
-  dust.frustumCulled=false;dust.renderOrder=40;dust.userData.power=s.dust.power;this.scene.add(dust);
- }
- /** Per-frame state shared by all of this place's materials. */
- update(time:number,shown:number,yaw:number,pitch:number,burst:number,size:Vector2,ratio:number){
-  const s=shots[this.index],u=this.shared;u.time.value=time;u.shown.value=shown;u.flash.value=burst;(u.res.value as Vector2).copy(size);u.aspect.value=size.x/Math.max(1,size.y);
-  for(const l of this.layers){const m=l.info.id==='bg'?null:s[l.info.id];if(!m)continue;const o=l.info.id==='b'?1.7:0;l.uni.bob.value=this.bob(l.info.id,time);
-   (l.uni.spin.value as Vector2).set(m.turn*(yaw+(m.bob?.22*Math.sin(time*.31+o):0)),m.turn*(pitch*.6+(m.bob?.1*Math.sin(time*.43+o):0)));}
-  for(const c of this.scene.children){const p=c.userData.power as number|undefined;if(p===undefined)continue;const m=(c as Mesh<BufferGeometry,ShaderMaterial>).material;m.uniforms.power.value=p*shown*shown;c.visible=shown>.02;if(m.uniforms.size)m.uniforms.size.value=15*ratio;}
- }
- bob(id:string,time:number){const m=id==='bg'?null:shots[this.index][id as 'a'|'b'];return m?m.bob*Math.sin(time*.7+(id==='b'?1.7:0)):0;}
- dispose(){this.state='idle';this.textures.forEach(t=>t.dispose());for(const c of this.scene.children){const m=c as Mesh<BufferGeometry,ShaderMaterial>;m.geometry.dispose();m.material.dispose();}}
-}
-
 export type Journey=Awaited<ReturnType<typeof createJourney>>;
-export async function createJourney({canvas,base,manifest,small,force=false,progress}:{canvas:HTMLCanvasElement;base:string;manifest:Manifest;small:boolean;force?:boolean;progress?:(v:number)=>void}){
- const renderer=new WebGLRenderer({canvas,antialias:false,alpha:false,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!force});
- const gl=renderer.getContext(),dbg=gl.getExtension('WEBGL_debug_renderer_info'),name=String(gl.getParameter(dbg?dbg.UNMASKED_RENDERER_WEBGL:gl.RENDERER));
- if(!force&&software.test(name)){renderer.dispose();renderer.forceContextLoss();throw Error('software rendering');}
- renderer.setClearColor(0x04070b,1);renderer.autoClear=false;
- let broken:Error|null=null;renderer.debug.onShaderError=(g,p,v,f)=>{broken=Error('Journey shader: '+(g.getProgramInfoLog(p)||'')+(g.getShaderInfoLog(v)||'')+(g.getShaderInfoLog(f)||''));};
- const float=renderer.extensions.has('EXT_color_buffer_float')||renderer.extensions.has('EXT_color_buffer_half_float'),type=float?HalfFloatType:UnsignedByteType;
- const frame=new WebGLRenderTarget(4,4,{type,minFilter:LinearFilter,magFilter:LinearFilter}),glow=new WebGLRenderTarget(4,4,{type,depthBuffer:false,generateMipmaps:true,minFilter:LinearMipmapLinearFilter,magFilter:LinearFilter});
- const noise=noiseTexture(),env={base,small,noise,renderer,step:small?2:1};
- const places=shots.map((_,i)=>new Place(i,manifest[String(i+1)],env));
- const cam=new PerspectiveCamera(50,1,.08,140),flat=new OrthographicCamera(-1,1,1,-1,0,2),screen=new Scene(),quad=new Mesh(new PlaneGeometry(2,2));quad.frustumCulled=false;screen.add(quad);
- const pass=(uniforms:Uniforms,fragmentShader:string)=>new ShaderMaterial({uniforms,vertexShader:screenVertex,fragmentShader,depthTest:false,depthWrite:false,blending:NoBlending});
- const bright=pass({map:{value:frame.texture},texel:{value:new Vector2()}},brightFragment);
- const last=pass({map:{value:frame.texture},glow:{value:glow.texture},noise:{value:noise},time:{value:0},speed:{value:0},veil:{value:0},aspect:{value:1},dim:{value:1},aim:{value:new Vector2(.5,.5)},mist:{value:new Vector3()}},finalFragment);
- let width=1,height=1,ratio=1,scale=0,budget=small?1.15e6:2.2e6,slow=0,fast=0,meter=16,alive=true,lastAt=0;
- const size=new Vector2(),pointer=new Vector2(),pointerTo=new Vector2(),turn=new Vector2(),turnTo=new Vector2(),aim=new Vector2(.5,.5),forward=new Vector3(),target=new Vector3(),tmp=new Vector3();let burst=0;const glide=new Vector3();
- function apply(){const w=Math.max(1,Math.round(width*ratio)),h=Math.max(1,Math.round(height*ratio));renderer.setSize(w,h,false);frame.setSize(w,h);glow.setSize(Math.max(1,w>>2),Math.max(1,h>>2));size.set(w,h);(bright.uniforms.texel.value as Vector2).set(1/w,1/h);last.uniforms.aspect.value=w/h;}
- function resize(){width=Math.max(1,canvas.clientWidth);height=Math.max(1,canvas.clientHeight);const dpr=Math.min(window.devicePixelRatio||1,2);ratio=Math.max(.5,Math.min(dpr,Math.sqrt(budget/(width*height))));scale=Math.max(width/(1672*.955),height/(941*.955));apply();}
- /** Places the camera for one picture. `u` runs from -0.66 (arriving) through 0 (at rest) to 0.66 (leaving). */
- function pose(i:number,u:number,rest:boolean){
-  const p=places[i],s=shots[i],arriving=u<0,q=arriving?Math.pow(clamp(-u/.66),1.3):Math.pow(clamp(u/.66),1.65);
-  cam.position.set(0,0,arriving?0:-u*.7);forward.set(0,0,-1);let away=0;
-  glide.set(0,0,0);if(arriving){glide.set(...s.enter.off).multiplyScalar(q*1.6);p.point(s.enter.look,target);away=q*.35;}
-  else{p.point(s.leave.to,tmp);cam.position.addScaledVector(tmp,s.leave.reach*q);cam.position.x+=s.leave.off[0]*q;cam.position.y+=s.leave.off[1]*q;p.point(s.leave.look,target);away=smooth(q*1.25);}
-  tmp.copy(target).sub(cam.position).normalize();forward.lerp(tmp,away).normalize();
-  // Pointer and drag move the camera around the subject, not the picture under it.
-  const calm=1-away,yaw=turn.x*.11*calm,z=10;cam.position.x+=(pointer.x*.36+Math.sin(yaw)*z)*calm;cam.position.y+=(pointer.y*.17-turn.y*.5)*calm;
-  forward.x-=(pointer.x*.036+Math.sin(yaw))*calm;forward.y-=(pointer.y*.017-turn.y*.05)*calm;
-  cam.up.set(0,1,0);cam.lookAt(tmp.copy(cam.position).add(forward));
-  cam.aspect=width/height;cam.fov=2*Math.atan(height/(2*scale*p.focal))*180/Math.PI;cam.zoom=1+(arriving?q*.16:0);cam.near=.08;cam.updateProjectionMatrix();
-  const room=Math.max(0,(1672*.985-width/scale)/2),fx=clamp((arriving?mix(s.pan[1],s.pan[0],smooth((-u-.06)/.5)):mix(s.pan[1],s.pan[2],smooth((u-.06)/.5)))-HALF_W,-room,room),narrow=room>60?1:0;
-  cam.projectionMatrix.elements[8]=narrow*fx*scale*2/width*(1-away)*cam.zoom;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld();
-  if(!rest){p.point(s.leave.to,tmp).project(cam);aim.set(clamp(tmp.x*.5+.5,-.2,1.2),clamp(tmp.y*.5+.5,-.2,1.2));}
- }
- const toScreen=(v:Vector3)=>{v.project(cam);return{x:(v.x*.5+.5)*width,y:(-v.y*.5+.5)*height};};
- function paint(i:number,u:number,shown:number,f:Frame,rest:boolean){pose(i,u,rest);const p=places[i];p.update(f.time,shown,turn.x,turn.y,burst,size,ratio);(p.shared.aim.value as Vector2).copy(aim);(p.shared.glide.value as Vector3).copy(glide);p.shared.unit.value=1/(scale*ratio*cam.zoom);renderer.clearDepth();renderer.render(p.scene,cam);}
- function nearest(i:number){for(let d=0;d<places.length;d++)for(const k of[i-d,i+d])if(places[k]?.state==='ready')return k;return -1;}
- function adapt(dt:number,moving:boolean){
-  if(force||dt<=0||dt>.5)return;meter=mix(meter,dt*1000,.08);if(performance.now()-lastAt<1400)return;
-  if(meter>27){slow++;fast=0;}else if(meter<15&&!moving){fast++;slow=0;}else{slow=Math.max(0,slow-1);}
-  if(slow>22&&budget>3.4e5){budget*=.72;slow=0;lastAt=performance.now();resize();}else if(fast>240&&budget<(small?1.6e6:3.2e6)){budget*=1.18;fast=0;lastAt=performance.now();resize();}
- }
- /** Keeps the current picture and its neighbours on the GPU, and frees the rest. */
- function stream(at:number,failed:(e:unknown)=>void){for(const p of places){const d=Math.abs(p.index-at);if(d<1.18&&p.state==='idle')p.load().catch(failed);else if(d>(small?1.5:2.2))p.release();}}
- // First picture, then shader warm-up. The page stays usable on its poster meanwhile.
- let got=0;const first=places[0];progress?.(.05);
- await Promise.all([first.fetch()].map(p=>p.then(()=>{got++;progress?.(.05+got*.6);})));await first.load();progress?.(.85);resize();
- await renderer.compileAsync(first.scene,cam);for(const m of[bright,last]){quad.material=m;await renderer.compileAsync(screen,flat);}progress?.(1);
- void(async()=>{for(const p of places.slice(1)){if(!alive)return;try{await p.fetch();}catch{/* Retried when the camera comes near. */}}})();
- return{
-  resize,stream,places,
-  ready:(i:number)=>places[i]?.state==='ready',
-  point(x:number,y:number){pointerTo.set(x,y);},
-  turn(dx:number,dy:number){turnTo.x=clamp(turnTo.x+dx,-1,1);turnTo.y=clamp(turnTo.y+dy,-1,1);},
-  release(){turnTo.set(0,0);},
-  pulse(){burst=1;},
-  /** Screen position of a picture's pixel, following the layer it belongs to. */
-  locate(i:number,at:V2,layer:'bg'|'a'|'b',time:number,u:number){pose(i,u,true);const v=places[i].point(at);const z=-v.z;v.y+=places[i].bob(layer,time);v.addScaledVector(glide,-z/(z+7));return toScreen(v);},
-  draw(f:Frame){
-   if(broken)throw broken;if(renderer.getContext().isContextLost())return false;
-   const k=1-Math.exp(-f.dt*4);pointer.lerp(pointerTo,k);turn.lerp(turnTo,1-Math.exp(-f.dt*5));burst=Math.max(0,burst-f.dt*.8);
-   const i=clamp(Math.floor(f.at),0,places.length-1),o=f.at-i,next=Math.min(i+1,places.length-1);let t=next===i?0:smooth((o-.33)/.34);
-   const a=places[i].state==='ready',b=places[next].state==='ready';renderer.setRenderTarget(frame);renderer.clear();aim.set(.5,.5);
-   let veil=next===i?0:Math.pow(Math.sin(Math.PI*clamp((o-.2)/.6)),1.6)*shots[i].veil;
-   if(a||b){
-    if(!b)t=Math.min(t,.0);if(!a)t=1;
-    if(!b&&o>.4)veil=Math.max(veil,smooth((o-.4)/.2)*.95);if(!a&&o<.6)veil=Math.max(veil,smooth((.6-o)/.2)*.95);
-    if(t>.0005&&next!==i){pose(i,Math.min(o,.66),false);const keep=aim.clone();paint(next,o-1,1,f,true);aim.copy(keep);}
-    if(t<.9995)paint(i,Math.min(o,.66),1-t,f,false);
-   }else{const n=nearest(i);veil=1;if(n>=0)paint(n,0,1,f,true);}
-   quad.material=bright;renderer.setRenderTarget(glow);renderer.render(screen,flat);
-   const u=last.uniforms;u.time.value=f.time;u.speed.value=clamp(Math.abs(f.speed)*.055,0,.075)*(next===i?0:smooth(o*4)*smooth((1-o)*4));u.veil.value=veil;(u.aim.value as Vector2).copy(t<.98&&o>.02?aim:aim.set(.5,.5));(u.mist.value as Vector3).set(...shots[i].mist);
-   quad.material=last;renderer.setRenderTarget(null);renderer.render(screen,flat);adapt(f.dt,Math.abs(f.speed)>.02);return true;
-  },
-  moving:()=>burst>0||pointer.distanceTo(pointerTo)>.002||turn.distanceTo(turnTo)>.002,
-  stats:()=>({ratio:+ratio.toFixed(2),ms:+meter.toFixed(1),gpu:name,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,states:places.map(p=>p.state)}),
-  dispose(){alive=false;for(const p of places)p.dispose();frame.dispose();glow.dispose();noise.dispose();bright.dispose();last.dispose();quad.geometry.dispose();renderer.dispose();renderer.forceContextLoss();},
- };
-}
