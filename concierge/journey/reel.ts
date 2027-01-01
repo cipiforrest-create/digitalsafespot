@@ -1,0 +1,61 @@
+/** Reads one flight picture by picture, forwards and backwards, and keeps the pictures around the camera on the graphics card. */
+import {clamp} from './flight';
+export type Track={name:string;w:number;h:number;codec:string;head?:string;at:number;sizes:number[]};
+export type Clip={n:number;gop:number;files:Record<'s'|''|'v',Track>;flow:[number,number,number];time:number[]};
+export type Clips=Record<string,Clip>;
+type Slot={tex:WebGLTexture;frame:number};
+const decoderFor=(t:Track):VideoDecoderConfig=>({codec:t.codec,codedWidth:t.w,codedHeight:t.h,optimizeForLatency:true,...(t.head?{description:Uint8Array.from(atob(t.head),c=>c.charCodeAt(0))}:{})});
+/** H.264 where the browser has it, VP9 otherwise; null means: step through a video element instead. */
+export async function pick(clip:Clip,small:boolean){
+ if('VideoDecoder' in globalThis)for(const t of[clip.files[small?'s':''],clip.files.v])try{if((await VideoDecoder.isConfigSupported(decoderFor(t))).supported)return{track:t,key:t===clip.files.v?'v' as const:small?'s' as const:'' as const,direct:true};}catch{/* Try the next kind. */}
+ return{track:clip.files[small?'s':''],key:small?'s' as const:'' as const,direct:false};
+}
+export async function load(url:string,progress?:(part:number)=>void){
+ const r=await fetch(url);if(!r.ok||!r.body)throw Error(`${url}: ${r.status}`);const total=Number(r.headers.get('content-length'))||3e6,parts:Uint8Array[]=[];let got=0;
+ for(const reader=r.body.getReader();;){const{done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;progress?.(Math.min(1,got/total));}
+ const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length;}return all;
+}
+export class Reel{
+ private slots:Slot[]=[];private dec:VideoDecoder|null=null;private next=-1;private aim=0;private way=1;private ahead:number;private offs:number[];private movie:HTMLVideoElement|null=null;private seeking=-1;private url='';dead=false;
+ constructor(private gl:WebGL2RenderingContext,readonly clip:Clip,private track:Track,private data:Uint8Array,private direct:boolean,readonly flow:Int8Array,room:number){
+  this.ahead=Math.max(3,Math.floor(room/3));this.offs=[];let o=track.at;for(const s of track.sizes){this.offs.push(o);o+=s;}
+  for(let i=0;i<room;i++){const tex=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,track.w,track.h);for(const[k,v] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);this.slots.push({tex,frame:-1});}
+ }
+ private has(f:number){return this.slots.some(s=>s.frame===f);}
+ private keep(f:number,source:TexImageSource){
+  if(this.dead||this.has(f))return;let far=this.slots[0];const cost=(s:Slot)=>s.frame<0?1e9:Math.abs(s.frame-this.aim)*((s.frame-this.aim)*this.way<-1?1.6:1);for(const s of this.slots)if(cost(s)>cost(far))far=s;
+  if(far.frame>=0&&Math.abs(f-this.aim)>Math.abs(far.frame-this.aim)+1)return;
+  const gl=this.gl;gl.bindTexture(gl.TEXTURE_2D,far.tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,this.track.w,this.track.h,gl.RGBA,gl.UNSIGNED_BYTE,source);far.frame=f;
+ }
+ private open(){
+  const d=new VideoDecoder({output:v=>{this.keep(Math.round(v.timestamp/1e4),v);v.close();},error:()=>{if(this.dec===d)this.dec=null;this.next=-1;if(++this.faults>3)this.direct=false;}});d.configure(decoderFor(this.track));this.dec=d;this.next=-1;return d;
+ }
+ private faults=0;
+ private feed(d:VideoDecoder,f:number){d.decode(new EncodedVideoChunk({type:f%this.clip.gop?'delta':'key',timestamp:f*1e4,data:this.data.subarray(this.offs[f],this.offs[f]+this.track.sizes[f])}));this.next=f+1;}
+ /** Asks for the pictures at a moment of the flight; call it every time something is drawn. */
+ want(at:number,way:number){
+  const n=this.clip.n,f0=Math.min(n-1,Math.floor(at));this.aim=at;if(way)this.way=Math.sign(way);
+  const list=[f0,Math.min(n-1,f0+1)];for(let k=1;k<=this.ahead;k++){const f=this.way>0?f0+1+k:f0-k;if(f>=0&&f<n)list.push(f);}
+  const miss=list.find(f=>!this.has(f)&&f!==this.seeking);if(miss===undefined)return;
+  if(!this.direct){this.seek(list.find(f=>!this.has(f))!);return;}
+  const d=this.dec&&this.dec.state==='configured'?this.dec:this.open();if(d.decodeQueueSize>this.clip.gop)return;
+  // Pictures build on the one before, so start at the last full picture unless the reader is already on its way there.
+  const key=miss-miss%this.clip.gop,from=this.next>key&&this.next<=miss?this.next:key;
+  if(this.sent.get(miss)!==undefined&&performance.now()-this.sent.get(miss)!<220)return;
+  for(let f=from;f<=miss;f++){this.feed(d,f);this.sent.set(f,performance.now());}
+ }
+ private sent=new Map<number,number>();
+ private seek(f:number){
+  if(!this.movie){const v=this.movie=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';this.url=v.src=URL.createObjectURL(new Blob([this.data as Uint8Array<ArrayBuffer>],{type:'video/mp4'}));v.addEventListener('seeked',()=>{if(this.seeking>=0)this.keep(this.seeking,v);this.seeking=-1;});v.load();}
+  if(this.seeking>=0||this.movie.readyState<1)return;this.seeking=f;this.movie.currentTime=(f+.5)/24;
+ }
+ /** The two pictures on either side of a moment and how far it is between them. Falls back to the closest picture there is. */
+ around(at:number):{a:WebGLTexture;b:WebGLTexture;k:number;i:number}|null{
+  const f=clamp(Math.floor(at),0,this.clip.n-1),a=this.slots.find(s=>s.frame===f),b=this.slots.find(s=>s.frame===Math.min(f+1,this.clip.n-1));if(a&&b)return{a:a.tex,b:b.tex,k:at-f,i:f};
+  let best:Slot|null=null;for(const s of this.slots)if(s.frame>=0&&(!best||Math.abs(s.frame-at)<Math.abs(best.frame-at)))best=s;return best?{a:best.tex,b:best.tex,k:0,i:best.frame}:null;
+ }
+ /** Settled: nothing left to fetch for this moment. */
+ calm(at:number){const f=Math.floor(at);return this.has(f)&&this.has(Math.min(f+1,this.clip.n-1));}
+ state(){return{have:this.slots.filter(s=>s.frame>=0).map(s=>s.frame).sort((a,b)=>a-b),direct:this.direct,faults:this.faults};}
+ close(){if(this.dead)return;this.dead=true;try{this.dec?.close();}catch{/* Already closed. */}this.dec=null;this.slots.forEach(s=>this.gl.deleteTexture(s.tex));this.slots=[];if(this.url)URL.revokeObjectURL(this.url);this.movie?.removeAttribute('src');this.movie=null;}
+}

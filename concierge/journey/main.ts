@@ -1,11 +1,11 @@
-import {createJourney} from './engine';import type {Journey} from './engine';import {chapters} from './copy';import {clamp,follow,smooth,station} from './flight';
-const COUNT=chapters.length,LAST=COUNT-1;
+import {createJourney} from './engine';import {createFilm} from './film';import type {Film} from './film';import type {Journey} from './engine';import {chapters} from './copy';import {clamp,follow,smooth,station} from './flight';
 function mount(root:HTMLElement){
+ const COUNT=root.querySelectorAll('[data-chapter]').length,LAST=COUNT-1;
  const q=<T extends HTMLElement>(s:string)=>root.querySelector<T>(s)!,track=q('[data-track]'),stage=q('[data-stage]'),rail=q('[data-rail]'),next=q<HTMLButtonElement>('[data-next-button]'),tour=q<HTMLButtonElement>('[data-tour-button]'),motion=q<HTMLButtonElement>('[data-motion-button]'),say=q('[data-say]'),load=q('[data-load]');
  const canvas=q<HTMLCanvasElement>('[data-canvas]'),sheet=document.querySelector<HTMLDialogElement>('[data-sheet]')!,parts=[...root.querySelectorAll<HTMLElement>('[data-chapter]')],stills=[...root.querySelectorAll<HTMLImageElement>('[data-still]')],steps=[...rail.querySelectorAll('a')],bars=[...rail.querySelectorAll<HTMLElement>('i')];
  const pins=parts.map(p=>[...p.querySelectorAll<HTMLElement>('.pin')]),words=root.dataset as Record<string,string>,query=new URLSearchParams(location.search).get('journey');
  document.documentElement.classList.add('js');
- let engine:Journey|null=null,live=false,progress=0,top=0,length=1,screen=1,raf=0,last=0,time=2,visible=true,touring=false,fly:{from:number;to:number;at:number;ms:number}|null=null,station0=-1,speed=0,seen=0,alpha=-1,narrow=false,dirty=true;
+ let engine:Journey|Film|null=null,live=false,progress=0,top=0,length=1,screen=1,raf=0,last=0,time=2,visible=true,touring=false,fly:{from:number;to:number;at:number;ms:number}|null=null,station0=-1,speed=0,seen=0,alpha=-1,narrow=false,dirty=true;
  const calm=matchMedia('(prefers-reduced-motion: reduce)');let still=calm.matches;
  const wake=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick);};
  const measure=()=>{const r=track.getBoundingClientRect();top=r.top+scrollY;screen=stage.clientHeight;length=Math.max(1,r.height-screen);narrow=stage.clientWidth/screen<1.1;stage.toggleAttribute('data-narrow',narrow);};
@@ -63,7 +63,7 @@ function mount(root:HTMLElement){
  const save=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
  if(query==='stills'||(save&&query!=='force')||!('WebGL2RenderingContext' in window)){load.remove();return;}
  const small=Math.min(stage.clientWidth,stage.clientHeight)<=600||matchMedia('(pointer:coarse)').matches&&Math.min(screen,innerWidth)<900;
- createJourney({canvas,base:root.dataset.base!,version:root.dataset.version!,small,force:query==='force',progress:v=>load.style.setProperty('--p',String(v))})
-  .then(e=>{engine=e;dirty=true;(window as Window&{__journey?:unknown}).__journey={stats:e.stats,jump:(at:number)=>{fly=null;jump(at);seen=performance.now();wake();}};wake();}).catch(e=>{console.warn('Journey runs on stills:',e?.message||e);load.remove();});
+ const setup={canvas,base:root.dataset.base!,version:root.dataset.version!,small,force:query==='force',progress:(v:number)=>load.style.setProperty('--p',String(v))};
+ (root.dataset.film===undefined?createJourney(setup):createFilm({...setup,stops:COUNT})).then((e:Journey|Film)=>{engine=e;dirty=true;(window as Window&{__journey?:unknown}).__journey={stats:e.stats,jump:(at:number)=>{fly=null;jump(at);seen=performance.now();wake();}};wake();}).catch(e=>{console.warn('Journey runs on stills:',e?.message||e);load.remove();});
 }
 const root=document.querySelector<HTMLElement>('[data-journey]');if(root)mount(root);
