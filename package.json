@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node concierge/dev.mjs",
     "build": "node concierge/build.mjs",
+    "build:journey": "node concierge/journey/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint concierge --max-warnings=0",
     "test": "tsx --test concierge/tests/*.test.ts",
