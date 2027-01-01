@@ -2,7 +2,7 @@
 
   python clip.py <clip.mp4> <number 1-7> <media folder> <clips.json>
 
-Writes clip-N.mp4 (computers), clip-N-s.mp4 (phones), clip-N-v.mp4 (VP9, for browsers without H.264) and clip-N.flow
+Writes clip-N.mp4 (computers), clip-N-s.mp4 (phones), clip-N-v.mp4 (VP9, for browsers without H.264) and clip-N-flow.bin
 (how every picture moves into the next one, so slow scrolling never shows single pictures), and adds the clip to clips.json.
 """
 import base64,gzip,json,os,struct,subprocess,sys,tempfile
@@ -47,8 +47,8 @@ dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);G=[cv2.cvtColor
 for i in range(n-1):
     f=dis.calc(G[i],G[i+1],None);speed.append(float(np.percentile(np.linalg.norm(f,axis=2),60))/640);f=cv2.medianBlur(f,5);f=cv2.resize(cv2.GaussianBlur(f,(0,0),3),(FW,FH),interpolation=cv2.INTER_AREA);V.append(np.clip(np.round(f/640*1024),-127,127).astype(np.int8))
 V=np.stack(V+[np.zeros_like(V[0])]);d=np.diff(V.astype(np.int16),axis=0,prepend=0).astype(np.int8)
-open(f'{out}/clip-{num}.flow','wb').write(gzip.compress(d.transpose(3,0,1,2).tobytes(),9,mtime=0));rec['flow']=[FW,FH,1024]
+open(f'{out}/clip-{num}-flow.bin','wb').write(gzip.compress(d.transpose(3,0,1,2).tobytes(),9,mtime=0));rec['flow']=[FW,FH,1024]
 # Even out the speed a little: where the camera rushes, the scroll takes more room
 s=np.cumsum([0]+[max(v,.0012)**.6 for v in speed]);s/=s[-1];rec['time']=[round(float(v),2) for v in np.interp(np.linspace(0,1,41),s,np.arange(n))]
 L=json.load(open(listing)) if os.path.exists(listing) else {};L[str(num)]=rec;json.dump(dict(sorted(L.items())),open(listing,'w'),separators=(',',':'))
-print({k:round(os.path.getsize(f'{out}/{v[0]}')/1e6,2) for k,v in files.items()},'flow',os.path.getsize(f'{out}/clip-{num}.flow'),n,rec['time'][::8],rec['files']['']['codec'],rec['files']['v']['codec'])
+print({k:round(os.path.getsize(f'{out}/{v[0]}')/1e6,2) for k,v in files.items()},'flow',os.path.getsize(f'{out}/clip-{num}-flow.bin'),n,rec['time'][::8],rec['files']['']['codec'],rec['files']['v']['codec'])
