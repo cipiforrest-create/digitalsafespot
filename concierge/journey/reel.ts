@@ -1,9 +1,9 @@
 /** Reads one flight picture by picture, forwards and backwards, and keeps the pictures around the camera on the graphics card. */
 import {clamp} from './flight';
 export type Track={name:string;w:number;h:number;codec:string;head?:string;at:number;sizes:number[]};
-/** Computers, upright phones, other small screens, and VP9 for browsers without H.264. */
+/** Computers, upright phones (their own tall film), other small screens, and VP9 for browsers without H.264. */
 export type Kind=''|'p'|'s'|'v';
-export type Clip={n:number;gop:number;files:Record<Kind,Track>;flow:[number,number,number];time:number[];look:number[]};
+export type Clip={n:number;gop:number;files:Record<Kind,Track>;flow:[number,number,number];pflow:[number,number,number];time:number[];look:number[]};
 export type Clips=Record<string,Clip>;
 type Slot={tex:WebGLTexture;frame:number};
 const decoderFor=(t:Track):VideoDecoderConfig=>({codec:t.codec,codedWidth:t.w,codedHeight:t.h,optimizeForLatency:true,...(t.head?{description:Uint8Array.from(atob(t.head),c=>c.charCodeAt(0))}:{})});

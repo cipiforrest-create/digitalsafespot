@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync,statSync} from 'node:fs';import {gunzipSync} from 'node:zlib';
-import {follow,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Clips,Kind} from '../journey/reel';
+import {follow,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Clips,Kind} from '../journey/reel';import {TALL,fit,grown,spots,toTall} from '../journey/places';
 const langs:Lang[]=['bs','en','de'],media='cinematic-journey/media/',reels=media+'film/';
 const clips:Clips=JSON.parse(readFileSync(reels+'clips.json','utf8'));
 test('the camera rests on every scene, never runs backwards and never stops',()=>{
@@ -16,10 +16,10 @@ test('a filmed flight joins every stop to the next one',()=>{
  for(const[id,c] of Object.entries(clips)){
   assert.equal(c.time.length,41);assert.equal(c.look.length,41);assert.equal(c.time[0],0);assert.equal(c.time[40],c.n-1);
   c.time.forEach((t,i)=>assert.ok(!i||t>c.time[i-1],`flight ${id} stands still or runs backwards`));assert.ok(c.look.every(v=>v>.12&&v<.88));
-  c.look.forEach((v,i)=>assert.ok(!i||Math.abs(v-c.look[i-1])<.06,`phones jump sideways in flight ${id}`));
-  if(end!==null)assert.ok(Math.abs(end-c.look[0])<.002,`phones jump at stop ${id}`);end=c.look[40];
+  c.look.forEach((v,i)=>assert.ok(!i||Math.abs(v-c.look[i-1])<.06,`narrow windows jump sideways in flight ${id}`));
+  if(end!==null)assert.ok(Math.abs(end-c.look[0])<.002,`narrow windows jump at stop ${id}`);end=c.look[40];
   for(const k of ['','p','s','v'] as Kind[]){const f=c.files[k],size=statSync(reels+f.name).size;assert.equal(f.sizes.length,c.n);assert.ok(f.at+f.sizes.reduce((a,b)=>a+b,0)<=size,f.name);}
-  const[w,h]=c.flow;assert.equal(gunzipSync(readFileSync(`${reels}clip-${id}-flow.bin`)).length,w*h*c.n*2);
+  assert.equal((c.files.p.w/c.files.p.h).toFixed(3),'0.450','the phone film is tall');for(const[grid,f] of[[c.flow,'flow'],[c.pflow,'pflow']] as const)assert.equal(gunzipSync(readFileSync(`${reels}clip-${id}-${f}.bin`)).length,grid[0]*grid[1]*c.n*2);
  }
 });
 test('every stop has complete copy and its pictures',()=>{
@@ -28,9 +28,23 @@ test('every stop has complete copy and its pictures',()=>{
   for(const l of langs){for(const v of [c.title,c.text,c.alt,...c.pins.map(p=>p.name)])assert.ok(v[l]);for(const p of c.pins)if(p.items)assert.equal(p.items[l].length,3);}
   for(const p of c.pins)assert.ok(p.href||p.go!==undefined);assert.ok(existsSync(`${media}${i+1}-still.webp`));
  });
- for(let i=1;i<=chapters.length;i++)for(const f of ['','-s','-map','-z'])assert.ok(existsSync(`${reels}${i}${f}.webp`),i+f);
+ for(let i=1;i<=chapters.length;i++)for(const f of ['','-s','-map','-z','-t','-t-map','-t-z'])assert.ok(existsSync(`${reels}${i}${f}.webp`),i+f);
 });
 test('pages keep one h1, work without script and link to the right language',()=>{
  for(const l of langs){const html=renderPage(l,'x');assert.equal(html.match(/<h1/g)?.length,1);assert.equal(html.match(/data-chapter=/g)?.length,chapters.length);assert.ok(!/<script(?![^>]*src=)/.test(html),'no inline script, the site CSP blocks it');assert.ok(!html.includes('undefined'));assert.ok(html.includes(ui.title[l].split('|')[1].trim()));}
  assert.equal(link('/usluge/x-signal/','de'),'https://digital-x-marketing.com/de/usluge/x-signal/');assert.equal(link('/cinematic-watch/','de'),'https://digital-x-marketing.com/cinematic-watch/');
+});
+test('every stop offers links in every language, and every tab has a place in the picture',()=>{
+ chapters.forEach((c,i)=>{
+  assert.equal(c.pins.length,spots[i].length,`stop ${i+1}`);assert.ok(c.pins.length>=4||(i===0&&(c.foot?.length??0)>=3),`stop ${i+1} has too few links`);
+  for(const a of[...c.top??[],...c.foot??[]]){for(const l of langs)assert.ok(a.label[l]);assert.ok(a.href||a.go!==undefined||a.tour);}
+  const[a,b,t,e]=TALL[i];assert.ok(a<b&&t<e&&(b-a)<=1);
+  for(const s of spots[i]){for(const p of[s.at,...s.face??[]]){assert.ok(p.every(v=>v>0&&v<1));const q=toTall(i,p);assert.ok(q.every(v=>v>=-.02&&v<=1.02),`a tab at stop ${i+1} leaves the phone view`);}if(s.face)assert.equal(s.face.length,4);}
+ });
+ for(const l of langs){const html=renderPage(l,'x');assert.equal(html.match(/class="pin"/g)?.length,chapters.reduce((n,c)=>n+c.pins.length,0));assert.ok(!/href="(undefined)?"/.test(html));}
+});
+test('a name lies exactly on its glass',()=>{
+ const face:[number,number][]=[[10,20],[210,40],[190,170],[20,150]],m=fit(100,60,face).slice(9,-1).split(',').map(Number),put=(x:number,y:number)=>{const w=m[3]*x+m[7]*y+m[15];return[(m[0]*x+m[4]*y+m[12])/w,(m[1]*x+m[5]*y+m[13])/w];};
+ ([[0,0],[100,0],[100,60],[0,60]] as const).forEach(([x,y],i)=>put(x,y).forEach((v,k)=>assert.ok(Math.abs(v-face[i][k])<.1)));
+ assert.deepEqual(grown([[0,0],[10,0],[10,10],[0,10]],[0,0,0,0]),[[0,0],[10,0],[10,10],[0,10]]);
 });
