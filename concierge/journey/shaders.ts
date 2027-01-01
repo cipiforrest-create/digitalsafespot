@@ -39,9 +39,9 @@ vec3 air(vec3 c,vec3 p){
  return mix(c,storm(normalize(vec3(d.x,max(d.y,.09),d.z)),4.5),smoothstep(250.,430.,y1+18.*sin(p.x*.011)+14.*sin(p.z*.013)));
 #endif
 }
-vec3 mist(vec3 c,vec3 d){if(uCloud<=0.)return c;vec2 q=d.xz/(1.+abs(d.y));float n=0.,s=uCam.y*.011;
+vec3 mist(vec3 c,vec3 d){if(uCloud<=0.)return c;vec2 q=d.xz/(1.+abs(d.y));float n=0.,s=uCam.y*.0021;
  for(int i=0;i<3;i++){float o=float(i)/3.,h=fract(s+o),w=(1.-abs(2.*h-1.))*.667,z=mix(1.25,.34,h);vec2 v=q*z+vec2(o*1.7,o*.9)+uTime*vec2(.0022,-.0013);n+=w*(textureLod(tCloud,v*.55,3.4).b*.56+textureLod(tCloud,v*1.3+.31,3.).g*.29+textureLod(tCloud,v*3.1,2.4).r*.15);}
- float up=smoothstep(-.7,1.,d.y),k=smoothstep(.22,.86,n);vec3 f=mix(vec3(.010,.016,.025),mix(vec3(.050,.064,.084),vec3(.115,.137,.165),up),k);return mix(c,f,clamp(uCloud*(.80+k*.45),0.,1.));}
+ float up=smoothstep(-.7,1.,d.y),k=smoothstep(.22,.86,n);vec3 f=mix(vec3(.010,.016,.025),mix(vec3(.050,.064,.084),vec3(.115,.137,.165),up),k);return mix(c,f*mix(1.,.3,smoothstep(400.,720.,uCam.y)),clamp(uCloud*(.80+k*.45),0.,1.));}
 #define CLIP if(uMirror>.5&&vP.y<uClip)discard;
 #define DONE(c) gl_FragColor=vec4(mist(c,normalize(vP-uCam)),1.);
 `;
@@ -174,7 +174,7 @@ void main(){CLIP if(vS>uShow)discard;
 #else
  float e=1.-smoothstep(.35,1.,abs(vK));
 #endif
- float p=fract(vS*.011-uTime*.16*uFlow);float q=exp(-p*26.)*3.2+exp(-fract(vS*.037-uTime*.31*uFlow+.4)*40.)*1.1;vec3 c=uCol*(uGain*(1.+.10*sin(vS*.7+uTime*2.1))+q*uFlow)*mix(vT,1.,.16);
+ float p=fract(vS*.011-uTime*.16*uFlow);float q=exp(-p*26.)*3.2+exp(-fract(vS*.037-uTime*.31*uFlow+.4)*40.)*.5;vec3 c=uCol*(uGain*(1.+.10*sin(vS*.7+uTime*2.1))+q*uFlow)*mix(vT,1.,.22);
 #ifndef SPACE
  c=air(c,mix(uCam,vP,.5));
 #endif

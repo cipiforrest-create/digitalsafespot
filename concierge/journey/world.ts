@@ -57,8 +57,8 @@ export function buildWorld(o:{info:World;data:ArrayBuffer;tex:(n:string,repeat?:
  const lake=addTo(below,new PlaneGeometry(9000,9000).rotateX(-Math.PI/2) as BufferGeometry,mat('lake',S.vert,S.lake,{tR:mirror.map,uRM:mirror.matrix,tW:u(tex('water-n',true))}),-5);floors.push(lake);
  // The line of light: one length counter from the foot of the stone to the crystal in space
  const len=(p:number[][])=>p.reduce((d,q,i)=>i?d+Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1],q[2]-p[i-1][2]):0,0);
- const ground=[...info.line,...[80,150,240,340,470].map(y=>[info.lift[0],y,info.lift[2]])],hf=info.hf+.07,lineU=(w:number,gain:number,flow:number)=>({uWidth:u(w),uPx:px,uCol:u(three(.90,.96,1)),uGain:u(gain),uFlow:u(flow),uShow:u(1e6)});
- const rise=[[0,-560,0],[0,-300,0],[0,-120,0],[0,-40,0],[0,-9,0],[0,-6.6,0],[0,hf+.3,-.6],[0,hf,-1.6],[0,hf,-6],[0,hf,-12.6],[0,hf+.5,-14.6],[0,hf+.6,-17],[0,hf+.9,-18],[0,-2.4,-18]];
+ const ground=[...info.line,...[80,110,145,185,225,265,305,345,385,425,470].map(y=>[info.lift[0],y,info.lift[2]])],hf=info.hf+.07,lineU=(w:number,gain:number,flow:number)=>({uWidth:u(w),uPx:px,uCol:u(three(.90,.96,1)),uGain:u(gain),uFlow:u(flow),uShow:u(1e6)});
+ const rise=[...[-560,-510,-460,-410,-360,-310,-260,-210,-165,-120,-85,-60,-40,-22].map(y=>[0,y,0]),[0,-9,0],[0,-6.6,0],[0,hf+.3,-.6],[0,hf,-1.6],[0,hf,-6],[0,hf,-12.6],[0,hf+.5,-14.6],[0,hf+.6,-17],[0,hf+.9,-18],[0,-2.4,-18]];
  const light=mat('line',S.lineV,S.lineF,lineU(.055,4.2,1),{},{...soft,side:DoubleSide}),light2=mat('line2',S.lineV,S.lineF,lineU(.07,3.4,1),{SPACE:1},{...soft,side:DoubleSide});
  addTo(below,strip([{w:1,p:ground}]),light,12);addTo(above,strip([{w:1,p:rise,from:len(ground)}]),light2,12);
  const veins=mat('veins',S.lineV,S.lineF,lineU(.085,7.5,.0),{},{...soft,side:DoubleSide}),halo=mat('halo',S.lineV,S.lineF,lineU(.62,.34,.0),{HALO:1},{...soft,side:DoubleSide,blending:AdditiveBlending});const vg=strip(info.veins.map(v=>({w:v.w,p:v.p})));addTo(below,vg,halo,11);addTo(below,vg,veins,12);

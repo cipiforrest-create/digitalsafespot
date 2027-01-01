@@ -37,13 +37,13 @@ export async function createJourney(o:{canvas:HTMLCanvasElement;base:string;vers
   dir.copy(look).sub(eye).normalize();side.crossVectors(dir,UP).normalize();const room=at>2.4&&at<4.7?.13:at>6.7?.5:at>5.2?2.4:at>1.7?.22:.55;
   eye.addScaledVector(side,(state.px*.9+Math.sin(time*.21)*.16)*room).addScaledVector(UP,(state.py*.5+Math.sin(time*.27+1)*.12)*room);
   let fov=k.fov+Math.min(3,Math.abs(speed)*1.6);const asp=cssW/cssH;if(asp<1.5){const h=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.min(1.5,Math.max(asp,.95)));fov=clamp(2*Math.atan(Math.tan(h/2)*(asp<1?.74:1)/asp)*180/Math.PI,fov,74);}
-  camera.fov=fov;camera.aspect=asp;camera.near=at>2.3&&at<5.25?.07:.3;camera.position.copy(eye);camera.up.copy(UP);camera.lookAt(look);camera.updateProjectionMatrix();camera.updateMatrixWorld();px.value=Math.tan(fov*Math.PI/360)/Math.max(300,main.height)*.75;
+  camera.fov=fov;camera.aspect=asp;camera.near=at>2.3&&at<5.25?.07:.3;camera.position.copy(eye);camera.up.copy(UP);camera.lookAt(look);camera.updateProjectionMatrix();camera.updateMatrixWorld();px.value=Math.tan(fov*Math.PI/360)/Math.max(300,main.height)*2.1;
  }
  const plane=(at:number)=>at>5.6?SPACE+info.hf:at<1.45?0:at<1.95?4*smooth((at-1.45)/.5):at<4.68?4:4*(1-smooth((at-4.68)/.3));
  function draw(f:{at:number;time:number;dt:number;speed:number}){
   const{at,time,dt}=f,t0=performance.now(),e=1-Math.exp(-dt*4);state.at=at;state.px+=(state.pxTo-state.px)*e;state.py+=(state.pyTo-state.py)*e;state.yaw+=(state.yawTo-state.yaw)*(1-Math.exp(-dt*(state.hold?12:3)));state.pitch+=(state.pitchTo-state.pitch)*(1-Math.exp(-dt*(state.hold?12:3)));state.pulse*=Math.exp(-dt*2.2);
   aim(at,time,f.speed);shared.uTime.value=time;shared.uPulse.value=Math.sin(time*1.3)*.5+.5*Math.sin(time*2.9)+state.pulse*3;
-  const y=eye.y;shared.uCloud.value=smooth((y-CLOUD[0])/70)*(1-smooth((y-CLOUD[1]+30)/120));shared.uHigh.value=y<400?0:clamp((y-400)/470,.001,1);
+  const y=eye.y;shared.uCloud.value=smooth((y-CLOUD[0])/70)*(1-smooth((y-CLOUD[1]+50)/290));shared.uHigh.value=y<400?0:clamp((y-400)/470,.001,1);
   const hi=y>410;w.below.visible=!hi;w.above.visible=y>430;w.mistHigh.visible=y>190;w.mistLow.visible=at<5.35;w.dust.visible=at<5.1;(w.dust.material as ShaderMaterial).uniforms.uPx.value=main.height/70;(w.dust.material as ShaderMaterial).uniforms.uGain.value=at>2.5&&at<4.7?.35:.55;
   w.cabin.visible=at>3.2&&at<5.4;w.cabin.position.y=at<4.5?4:clamp(y-2.02,4,info.top);w.dome.position.copy(eye);w.asst.visible=at>1.6&&at<4;const near=Math.round(at);
   w.crystal.rotation.y=Math.sin(time*.12)*.35;w.hot.forEach((l,i)=>l.forEach((m,k)=>{if(i===3||i===7){const un=(m.material as ShaderMaterial).uniforms,d=clamp((at-(i-.62))*2.6-k*.09);un.uDraw.value=-.05+1.3*smooth(d);}(m.material as ShaderMaterial).uniforms.uHot.value*=Math.exp(-dt*3);}));void near;
