@@ -58,7 +58,7 @@ function mount(root:HTMLElement){
   if(!still)time+=dt;
   if(engine){
    try{
-    if(engine.draw({at:s.at,time,dt:still?1:dt,speed:still?0:speed})){if(alpha>.01)placeTabs(s.near);else engine.avoid([],0);if(alpha>.9&&!still&&STOPS.includes(s.near)){since+=dt;const n=pins[station0].length;if(held>=0)shine(held);else if(n)shine(since<.7?-1:Math.floor((since-.7)/2.3)%n);}else if(held<0)shine(-1);if(!live){live=true;stage.dataset.live='';load.remove();}}
+    if(engine.draw({at:s.at,time,dt:still?1:dt,speed:still?0:speed})){if(alpha>.01)placeTabs(s.near);else engine.avoid([],0);if(alpha>.9&&!still&&STOPS.includes(s.near)){since+=dt;const n=pins[station0].length;engine.aim(station0,held>=0?held:null);const self=engine.acting(station0);if(held>=0)shine(held);else if(self!==null)shine(self);else if(n)shine(since<.7?-1:Math.floor((since-.7)/2.3)%n);}else if(held<0)shine(-1);if(!live){live=true;stage.dataset.live='';load.remove();}}
    }catch(e){console.warn('Journey runs on stills:',e);fall();}
   }
   stage.toggleAttribute('data-wait',!!engine?.waiting());

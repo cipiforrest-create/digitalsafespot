@@ -4,7 +4,7 @@ One continuous camera flight, filmed and driven by the scroll, published at `/ci
 
 The flight leaves the stone X in the fjord, follows the line of light along the walkway, past the tablet, through the glass corridor and the gallery, up in the lift, through the clouds and into the space station. There are no cuts. Scrolling moves through the footage picture by picture, in both directions. Every percentage of the page belongs to one place of the flight, and nothing moves the camera but the visitor's own scroll, a tap on a number or button, or the tour.
 
-The flight passes eight scenes. At five of them (`STOPS` in `flight.ts`) the camera holds, as on the homepage: the stone X, X Core, the digital assistant, the space station and the crystal hall. It flies past the walkway, the gallery and the view over the fjord, where the names travel along with their objects. At each scene the footage lands exactly on a sharp picture with depth, moving water, drifting sky and light running along its lines. There the names of services, works and modules stand on the objects themselves as tabs. They light up in turn and lead to the pages of the website. Faint white digits fall far behind everything, in the open sky only, and keep clear of titles, tabs and buttons.
+The flight passes eight scenes. At five of them (`STOPS` in `flight.ts`) the camera holds, as on the homepage: the stone X, X Core, the digital assistant, the space station and the crystal hall. In the gallery it rests for a moment, without a number. It flies past the walkway and the view over the fjord, where the names travel along with their objects. At each scene the footage lands exactly on a sharp picture with depth, moving water, drifting sky and light running along its lines. There the names of services, works and modules stand on the objects themselves as tabs. They light up in turn and lead to the pages of the website. Faint white digits fall far behind everything, in the open sky only, and keep clear of titles, tabs and buttons.
 
 Upright windows get their own tall version of the flight, in which every scene shows all of its tabs.
 
@@ -29,6 +29,8 @@ Run `npm run build:journey` after a change, then copy `cinematic-journey/` to `p
 - `film/clip-N-flow.bin`, `film/clip-N-pflow.bin`: how each picture moves into the next, so slow scrolling stays smooth.
 - `film/clips.json`: where every picture sits in its file, the pace of each flight and where narrower wide windows look.
 
+- `film/act-N.mp4`, `-s`, `-v` and `film/acts.json`: a scene's own film, played while the camera rests there. The assistant touches the panel of each tab in turn, or the one under the mouse; the gallery, the station and the crystal hall have a loop. `segs` names the pictures of each movement: begin, first and last picture with the hand on the panel, end.
+
 A visitor only downloads one version of each flight. The first one loads before the page comes alive, the others follow in the background, the next one needed always first.
 
 ## Replacing the footage
@@ -41,6 +43,7 @@ A visitor only downloads one version of each flight. The first one loads before 
 6. `python film-source/stop.py` writes the files of one stop.
 7. `python film-source/digits.py` marks the open sky for the falling digits.
 8. Set the places of the tabs in `places.ts`.
+9. Films for the rests: `gallery.py`, `station.py` and `sparks.py` draw the loops from the sharp pictures, `act.py` turns a folder of pictures into the files of one scene.
 
 The tools need Python with OpenCV, NumPy and SciPy, plus PyTorch for `sharpen.py`, and ffmpeg.
 

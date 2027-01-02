@@ -6,12 +6,15 @@ export type Kind=''|'p'|'s'|'v';
 /** tint: how much red, green and blue the phone film needs at its start and end to match the sharp pictures. */
 export type Clip={n:number;gop:number;files:Record<Kind,Track>;flow:[number,number,number];pflow:[number,number,number];time:number[];look:number[];tint?:[number[],number[]]};
 export type Clips=Record<string,Clip>;
+/** A scene's own film while the camera rests: the part of the wide picture it covers (left, top, right, bottom) and, per tab, where its movement starts, where the hand touches (from, to) and where it ends. Without tabs it is one loop. */
+export type Act={n:number;gop:number;files:Record<'s'|'v'|'',Track>;rect:[number,number,number,number];segs?:[number,number,number,number][]};
+export type Acts=Record<string,Act>;
 type Slot={tex:WebGLTexture;frame:number};
 const decoderFor=(t:Track):VideoDecoderConfig=>({codec:t.codec,codedWidth:t.w,codedHeight:t.h,optimizeForLatency:true,...(t.head?{description:Uint8Array.from(atob(t.head),c=>c.charCodeAt(0))}:{})});
 /** H.264 where the browser has it, VP9 otherwise; null means: step through a video element instead. */
-export async function pick(clip:Clip,kind:Kind):Promise<{track:Track;key:Kind;direct:boolean}>{
- if('VideoDecoder' in globalThis)for(const key of[kind,'v'] as Kind[])try{if((await VideoDecoder.isConfigSupported(decoderFor(clip.files[key]))).supported)return{track:clip.files[key],key,direct:true};}catch{/* Try the next kind. */}
- const key:Kind=document.createElement('video').canPlayType(`video/mp4; codecs="${clip.files[kind].codec}"`)?kind:'v';return{track:clip.files[key],key,direct:false};
+export async function pick(clip:{files:Partial<Record<Kind,Track>>},kind:Kind):Promise<{track:Track;key:Kind;direct:boolean}>{
+ if('VideoDecoder' in globalThis)for(const key of[kind,'v'] as Kind[])try{if((await VideoDecoder.isConfigSupported(decoderFor(clip.files[key]!))).supported)return{track:clip.files[key]!,key,direct:true};}catch{/* Try the next kind. */}
+ const key:Kind=document.createElement('video').canPlayType(`video/mp4; codecs="${clip.files[kind]!.codec}"`)?kind:'v';return{track:clip.files[key]!,key,direct:false};
 }
 export async function load(url:string,progress?:(part:number)=>void){
  const r=await fetch(url);if(!r.ok||!r.body)throw Error(`${url}: ${r.status}`);const total=Number(r.headers.get('content-length'))||3e6,parts:Uint8Array[]=[];let got=0;
@@ -20,7 +23,7 @@ export async function load(url:string,progress?:(part:number)=>void){
 }
 export class Reel{
  private slots:Slot[]=[];private dec:VideoDecoder|null=null;private next=-1;private aim=0;private way=1;private ahead:number;private offs:number[];private movie:HTMLVideoElement|null=null;private seeking=-1;private url='';dead=false;
- constructor(private gl:WebGL2RenderingContext,readonly clip:Clip,private track:Track,private data:Uint8Array,private direct:boolean,readonly flow:Int8Array,room:number){
+ constructor(private gl:WebGL2RenderingContext,readonly clip:Clip|Act,private track:Track,private data:Uint8Array,private direct:boolean,readonly flow:Int8Array,room:number){
   this.ahead=Math.max(3,Math.floor(room/3));this.offs=[];let o=track.at;for(const s of track.sizes){this.offs.push(o);o+=s;}
   for(let i=0;i<room;i++){const tex=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,track.w,track.h);for(const[k,v] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);this.slots.push({tex,frame:-1});}
  }
@@ -31,7 +34,7 @@ export class Reel{
   const gl=this.gl;gl.bindTexture(gl.TEXTURE_2D,far.tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,this.track.w,this.track.h,gl.RGBA,gl.UNSIGNED_BYTE,source);far.frame=f;
  }
  private open(){
-  const d=new VideoDecoder({output:v=>{this.keep(Math.round(v.timestamp/1e4),v);v.close();},error:()=>{if(this.dec===d)this.dec=null;this.next=-1;if(++this.faults>3)this.direct=false;}});d.configure(decoderFor(this.track));this.dec=d;this.next=-1;return d;
+  const d=new VideoDecoder({output:v=>{const f=Math.round(v.timestamp/1e4);this.sent.delete(f);this.keep(f,v);v.close();},error:()=>{if(this.dec===d)this.dec=null;this.next=-1;if(++this.faults>3)this.direct=false;}});d.configure(decoderFor(this.track));this.dec=d;this.next=-1;this.sent.clear();return d;
  }
  private faults=0;
  private feed(d:VideoDecoder,f:number){d.decode(new EncodedVideoChunk({type:f%this.clip.gop?'delta':'key',timestamp:f*1e4,data:this.data.subarray(this.offs[f],this.offs[f]+this.track.sizes[f])}));this.next=f+1;}
@@ -39,13 +42,15 @@ export class Reel{
  want(at:number,way:number){
   const n=this.clip.n,f0=Math.min(n-1,Math.floor(at));this.aim=at;if(way)this.way=Math.sign(way);
   const list=[f0,Math.min(n-1,f0+1)];for(let k=1;k<=this.ahead;k++){const f=this.way>0?f0+1+k:f0-k;if(f>=0&&f<n)list.push(f);}
-  const miss=list.find(f=>!this.has(f)&&f!==this.seeking);if(miss===undefined)return;
-  if(!this.direct){this.seek(list.find(f=>!this.has(f))!);return;}
-  const d=this.dec&&this.dec.state==='configured'?this.dec:this.open();if(d.decodeQueueSize>this.clip.gop)return;
-  // Pictures build on the one before, so start at the last full picture unless the reader is already on its way there.
-  const key=miss-miss%this.clip.gop,from=this.next>key&&this.next<=miss?this.next:key;
-  if(this.sent.get(miss)!==undefined&&performance.now()-this.sent.get(miss)!<220)return;
-  for(let f=from;f<=miss;f++){this.feed(d,f);this.sent.set(f,performance.now());}
+  const now=performance.now();
+  for(let round=0;round<2;round++){
+   const miss=list.find(f=>!this.has(f)&&f!==this.seeking&&!(this.direct&&now-(this.sent.get(f)??-1e9)<700));   // on its way already: ask for the next one
+   if(miss===undefined){const f=this.next;if(this.direct&&this.dec&&!this.calm(at)&&f>f0&&f<Math.min(n,f0+14)&&this.dec.decodeQueueSize<4){this.feed(this.dec,f);this.sent.set(f,now);}return;}   // decoders hold back their last pictures until more arrive
+   if(!this.direct){this.seek(list.find(f=>!this.has(f))!);return;}
+   const d=this.dec&&this.dec.state==='configured'?this.dec:this.open();if(d.decodeQueueSize>this.clip.gop)return;
+   // Pictures build on the one before, so start at the last full picture unless the reader is already on its way there.
+   const key=miss-miss%this.clip.gop,from=this.next>key&&this.next<=miss?this.next:key;for(let f=from;f<=miss;f++){this.feed(d,f);this.sent.set(f,now);}
+  }
  }
  private sent=new Map<number,number>();
  private seek(f:number){

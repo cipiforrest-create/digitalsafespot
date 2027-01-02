@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync,statSync} from 'node:fs';import {gunzipSync} from 'node:zlib';
-import {LENGTH,STOPS,camera,follow,placeOf,route,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Clips,Kind} from '../journey/reel';import {TALL,fit,grown,spots,toTall} from '../journey/places';
+import {LENGTH,STOPS,camera,follow,placeOf,route,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Acts,Clips,Kind} from '../journey/reel';import {TALL,fit,grown,spots,toTall} from '../journey/places';
 const langs:Lang[]=['bs','en','de'],media='cinematic-journey/media/',reels=media+'film/';
-const clips:Clips=JSON.parse(readFileSync(reels+'clips.json','utf8'));
-test('the camera holds at five stops, flies past the other scenes and never runs backwards',()=>{
- assert.deepEqual(STOPS,[0,2,3,6,7]);const last=chapters.length-1;assert.equal(camera(0),0);assert.equal(camera(1),last);
+const clips:Clips=JSON.parse(readFileSync(reels+'clips.json','utf8')),acts:Acts=JSON.parse(readFileSync(reels+'acts.json','utf8'));
+test('the camera holds at five stops, rests briefly in the gallery, flies past the other scenes and never runs backwards',()=>{
+ assert.deepEqual(STOPS,[0,2,3,6,7]);assert.deepEqual(route.map(r=>r.scene),[0,2,3,4,6,7]);assert.ok(route[3].to-route[3].from<.6);const last=chapters.length-1;assert.equal(camera(0),0);assert.equal(camera(1),last);
  for(let i=0;i<=last;i++){const s=station(placeOf(i));assert.ok(Math.abs(s.at-i)<1e-6);assert.equal(s.near,i);assert.equal(s.alpha,1);}
  for(const r of route)for(const k of[0,.5,1])assert.equal(camera((r.from+(r.to-r.from)*k)/LENGTH),r.scene);
  let before=0;for(let p=0;p<=1;p+=.0005){const at=camera(p);assert.ok(at>=before);assert.ok(at-before<.01,'no jumps');before=at;}
@@ -27,6 +27,15 @@ test('a filmed flight joins every stop to the next one',()=>{
   for(const k of ['','p','s','v'] as Kind[]){const f=c.files[k],size=statSync(reels+f.name).size;assert.equal(f.sizes.length,c.n);assert.ok(f.at+f.sizes.reduce((a,b)=>a+b,0)<=size,f.name);}
   assert.equal((c.files.p.w/c.files.p.h).toFixed(3),'0.450','the phone film is tall');for(const[grid,f] of[[c.flow,'flow'],[c.pflow,'pflow']] as const)assert.equal(gunzipSync(readFileSync(`${reels}clip-${id}-${f}.bin`)).length,grid[0]*grid[1]*c.n*2);
  }
+});
+test('the scenes move while the camera rests, and she touches the panel of every tab',()=>{
+ assert.deepEqual(Object.keys(acts),['3','4','6','7']);
+ for(const[i,a] of Object.entries(acts)){
+  assert.equal(a.gop,10);const[l,t,r,b]=a.rect;assert.ok(l>=0&&t>=0&&r<=1&&b<=1&&l<r&&t<b);
+  for(const k of['','s','v'] as const){const f=a.files[k]!;assert.equal(f.sizes.length,a.n);assert.ok(f.at+f.sizes.reduce((x,y)=>x+y,0)<=statSync(reels+f.name).size,f.name);}
+  if(!a.segs)continue;assert.equal(a.segs.length,chapters[+i].pins.length);let end=-1;for(const[s,h0,h1,e] of a.segs){assert.equal(s,end+1);assert.ok(s<h0&&h0<h1&&h1<e);end=e;}assert.equal(end,a.n-1);
+ }
+ assert.ok(acts['3'].segs);
 });
 test('every stop has complete copy and its pictures',()=>{
  assert.equal(chapters.length,8);

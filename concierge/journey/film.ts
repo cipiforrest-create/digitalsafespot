@@ -1,19 +1,17 @@
 /** The journey as one filmed flight: sharp living pictures at the stops, real footage in between, both driven by the scroll. */
-import {clamp,smooth} from './flight';import {Reel,load,pick} from './reel';import type {Clips,Track} from './reel';import {TALL} from './places';import type {Point} from './places';
+import {clamp,smooth} from './flight';import {Reel,load,pick} from './reel';import type {Acts,Clips,Track} from './reel';import {toTall} from './places';import type {Point} from './places';
 const software=/swiftshader|llvmpipe|softpipe|software|basic render/i,RATIO=1672/941,ZOOM=1.05;
 /** Around a scene the sharp picture travels along with the footage for up to SHARP pictures of the film, until it has moved by this part of the width (phone film, wide film). The names on the objects are followed a little longer. */
 const NEAR=32,SHARP=18,MOVED=[[.02,.1],[.002,.011]];
 /** Upright phones get their own, taller film: its shape, a little room for the camera, and the height the camera looks at per stop. */
 const SLIM=864/1920,ROOM=1.035,RISE=[.446,.49,.492,.5,.485,.487,.458,.487];
-/** Stops where the footage keeps playing in one soft spot while the visitor looks: the place (middle, size) and how many pictures it swings. */
-const ALIVE:Record<number,{spot:[number,number,number,number];swing:number;beat:number}>={3:{spot:[.535,.27,.15,.3],swing:10,beat:4.6}};
 /** How much the water, the sky and the lines of light move at each stop. */
 const LIFE=[[1,1,1.5],[.9,1,1.6],[.8,1,1.4],[.25,.35,1.5],[.16,.45,1.7],[.42,1,.9],[0,.4,.4],[.12,.35,1.6]],DRIFT=[[.013,.002],[.012,.0015],[.011,.0015],[.009,.001],[.009,.001],[.013,-.003],[-.009,-.0015],[-.009,-.001]],FOCUS=[.62,.3,.6,.6,.35,.2,.6,.5];
 const VERT=`#version 300 es
 out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
 const FRAG=`#version 300 es
 precision highp float;precision highp sampler2D;in vec2 v;out vec4 o;
-uniform sampler2D A,B,F,P0,M0,Z0,P1,M1,Z1,N,C,W0,W1,S0,S1;uniform vec4 view,grain,spot,hot,keep[20];uniform vec2 eye,drift0,drift1,size,css,reach,unit;uniform vec3 life0,life1,tint;uniform int keeps;uniform float live,k,w0,w1,hasF,hasP1,time,flash,fade,focus0,focus1,asp,fine,glow,slim,clear;float back;
+uniform sampler2D A,B,F,P0,M0,Z0,P1,M1,Z1,N,C,W0,W1,S0,S1;uniform vec4 view,grain,spot,hot,keep[20];uniform vec2 edge;uniform vec2 eye,drift0,drift1,size,css,reach,unit;uniform vec3 life0,life1,tint;uniform int keeps;uniform float live,step_,k,w0,w1,hasF,hasP1,time,flash,fade,focus0,focus1,asp,fine,glow,slim,clear;float back;
 float n(vec2 p){return textureLod(N,p,0.).r;}
 /** The footage, sharpened a little. No point may leave the range of its neighbours, so bright edges never get dark lines. */
 vec3 clip(sampler2D T,vec2 u){vec2 p=1.1/size;vec3 c=textureLod(T,u,0.).rgb,l=textureLod(T,u-vec2(p.x,0.),0.).rgb,r=textureLod(T,u+vec2(p.x,0.),0.).rgb,t=textureLod(T,u-vec2(0.,p.y),0.).rgb,b=textureLod(T,u+vec2(0.,p.y),0.).rgb;return clamp(c+(c-(l+r+t+b)*.25)*.6,min(c,min(min(l,r),min(t,b))),max(c,max(max(l,r),max(t,b))));}
@@ -29,23 +27,23 @@ vec2 stream(vec2 p,float size,float space,float speed,float light,float seed){
 vec2 digits(vec2 p){return min(slim>.5?stream(p,11.,27.5,38.,.45,3.)+stream(p,16.,41.667,62.,.7,44.)+stream(p,20.,80.882,80.,.8,85.):stream(p,10.,30.,38.,.45,3.)+stream(p,15.,45.455,62.,.7,44.)+stream(p,20.,88.235,80.,.8,85.),vec2(1.));}
 /** A still picture with distance, moving water, drifting sky and light running along its lines. It follows the footage around its scene (W).
  The picture is always read at a stated size (level): left to the graphics chip, phones pick the tiny, dark version along every edge of a mask and scatter black specks. */
-vec3 stop(sampler2D P,sampler2D M,sampler2D Z,sampler2D W,sampler2D S,vec2 u,vec3 life,vec2 drift,float focus,float w){
- vec2 px=vec2(textureSize(P,0))*unit;float level=max(0.,log2(max(px.x,px.y))-.2);vec2 v0=u;u+=textureLod(W,u,0.).rg;
+vec3 stop(sampler2D P,sampler2D M,sampler2D Z,sampler2D W,sampler2D S,sampler2D X,sampler2D Y,vec2 u,vec3 life,vec2 drift,float focus,float w){
+ vec2 px=vec2(textureSize(P,0))*unit;float level=max(0.,log2(max(px.x,px.y))-.45);u+=textureLod(W,u,0.).rg;
  vec2 e=eye*w,q=u;for(int i=0;i<5;i++)q=u+e*(textureLod(Z,q,0.).r-focus);
  vec3 m=textureLod(M,q,0.).rgb;float z=textureLod(Z,q,0.).r,d=1./(.12+z*1.4);
  back=textureLod(S,q,0.).r;
  vec2 s=q*grain.xy*clamp(d*.55,.5,2.4);float a=n(s*.21*vec2(1.,.62)+vec2(time*.012,-time*.03)),b=n(s*.47-vec2(time*.02,time*.055)),rip=a+b-1.;
  vec2 t=q+vec2(rip*.5,(b-.5)*.8)*m.r*life.x*grain.zw*w;vec3 c;
  if(m.g>.01&&life.y>0.){float p0=fract(time*.032),p1=fract(time*.032+.5);vec2 g=drift*life.y*m.g*w*(.65+.7*n(q*1.7));c=mix(textureLod(P,t-g*(p0-.5),level).rgb,textureLod(P,t-g*(p1-.5),level).rgb,abs(p0*2.-1.));}else c=textureLod(P,t,level).rgb;
- if(live>.001){float g=live*(1.-smoothstep(.55,1.,length((q-spot.xy)/spot.zw)));if(g>.001)c=mix(c,film(v0+q-u),g);}
+ if(live>.001){vec2 a=(q-spot.xy)/(spot.zw-spot.xy),d=min(a,1.-a)+edge;float g=live*smoothstep(0.,.06,d.x)*smoothstep(0.,.08,d.y);if(g>.001)c=mix(c,mix(clip(X,a),clip(Y,a),step_),g);}
  c*=1.+m.r*life.x*rip*.7*w;c+=c*m.g*life.y*(n(vec2(q.x*.9+q.y*.55+time*.006,time*.011))-.5)*.55*w;
  float wave=pow(.5+.5*sin(q.x*9.+q.y*13.+n(q*.6)*5.-time*1.9),4.);return c+c*m.b*(life.z*.42*(wave-.12)+flash)*w;
 }
 void main(){
  vec2 u=vec2(v.x-.5,.5-v.y)*view.xy+view.zw,p=vec2(v.x,1.-v.y);vec3 c=vec3(0.);float open=0.,still=min(1.,w0+w1);
  if(hasF>.5&&w0+w1<.999){c=film(u);open=.3*(1.-smoothstep(.05,.2,dot(c,vec3(.3,.5,.2))))*(1.-smoothstep(.16,.34,p.y));}
- if(w0>.001){c=mix(c,stop(P0,M0,Z0,W0,S0,u,life0,drift0,focus0,w0),w0);open=mix(open,back,w0);}
- if(w1>.001&&hasP1>.5){c=mix(c,stop(P1,M1,Z1,W1,S1,u,life1,drift1,focus1,w1),w1);open=mix(open,back,w1);}
+ if(w0>.001){c=mix(c,stop(P0,M0,Z0,W0,S0,P1,M1,u,life0,drift0,focus0,w0),w0);open=mix(open,back,w0);}
+ if(w1>.001&&hasP1>.5){c=mix(c,stop(P1,M1,Z1,W1,S1,P0,M0,u,life1,drift1,focus1,w1),w1);open=mix(open,back,w1);}
  if(glow>.001){vec2 h=(u-hot.xy)/hot.zw;float g=glow*still*exp(-dot(h,h)*1.5);c+=c*g*.5+vec3(.42,.52,.62)*g*.06;}
  open*=.5*smoothstep(.03,.15,p.y);
  // Far behind everything: the digits make room for titles, tabs and buttons
@@ -68,7 +66,7 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
  // The digits, as on the homepage: 0 and 1 in red, their halo in green
  const chars=texture(true);{const c=document.createElement('canvas');c.width=136;c.height=68;const x=c.getContext('2d')!;x.fillStyle='#000';x.fillRect(0,0,136,68);x.font='500 40px Consolas,"SF Mono",ui-monospace,monospace';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#0f0';x.shadowBlur=12;x.fillStyle='#f00';for(const n of[0,1])x.fillText(String(n),68*(n+.5),34);gl.bindTexture(gl.TEXTURE_2D,chars);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);}
  const warp=[0,1].map(()=>texture(false)),flat=texture(false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,1,1,0,gl.RG,gl.FLOAT,new Float32Array(2));const flow=texture(false),blank=texture(false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));let flowFor='';
- const clips:Clips=await(await fetch(url('clips.json'))).json(),flights=stops-1;let alive=true;
+ const[clips,acts]:[Clips,Acts]=await Promise.all([fetch(url('clips.json')).then(r=>r.json()),fetch(url('acts.json')).then(r=>r.ok?r.json():{}).catch(()=>({}))]),flights=stops-1;let alive=true;
  // Upright windows show the tall film; browsers that cannot read it keep the wide one
  plain=!!clips[1]&&(await pick(clips[1],'p')).key!=='p';tall=isTall();
  // Stops: three pictures each, only the ones near the camera stay on the card
@@ -94,14 +92,26 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   return[1,-1].map(way=>{const out=[new Float32Array(g*2)];for(let k=1;k<=Math.min(NEAR,n-1);k++){const last=out[k-1],D=new Float32Array(g*2),f=way>0?k-1:n-1-k;for(let p=0;p<g;p++){const dx=-way*move(f,p,0),dy=-way*move(f,p,1),x=(p%w+.5)/w+dx,y=(Math.floor(p/w)+.5)/h+dy;D[p*2]=dx+read(last,x,y,0);D[p*2+1]=dy+read(last,x,y,1);}out.push(D);}return{exact:out,soft:out.slice(0,SHARP+2).map(soft)};});
  };
  const flight=(i:number,p?:(v:number)=>void):Promise<void>=>{let f=fetching.get(i);if(!f){f=(async()=>{const c=clips[i+1];if(!c)throw Error('no clip '+(i+1));const mine=tall,k=await pick(c,mine?'p':small?'s':'');const grid=mine?c.pflow:c.flow,[data,flow]=await Promise.all([load(url(k.track.name),p),load(url(`clip-${i+1}-${mine?'p':''}flow.bin`)).then(d=>unpack(d,i+1,grid)).catch(()=>new Int8Array(c.n*grid[0]*grid[1]*2))]);if(mine===tall)packs.set(i,{track:k.track,grid,data,direct:k.direct,flow,paths:follow(flow,i+1,grid)});})();const me=f;f.catch(()=>{if(fetching.get(i)===me)fetching.delete(i);});fetching.set(i,f);}return f;};
+ // Scenes that go on living while the camera rests: a short film of their own, either one loop or one movement per tab
+ type Act={reel:Reel;at:number;seg:number;aim:number;auto:boolean;wait:number;way:number;sway?:number};const playing=new Map<number,Act>(),calling=new Set<number>();
+ async function act(i:number){const c=acts[i];if(!c||playing.has(i)||calling.has(i))return;calling.add(i);try{const k=await pick(c,tall||small?'s':''),data=await load(url(k.track.name));if(alive&&Math.abs(i-state.at)<1.3)playing.set(i,{reel:new Reel(gl,c,k.track,data,k.direct,new Int8Array(0),small?9:12),at:c.segs?.[0]?.[0]??0,seg:0,aim:-1,auto:true,wait:.5,way:1});}catch{/* The sharp picture stays. */}finally{calling.delete(i);}}
+ /** Moves a scene's own film on. With tabs: out to the tab, a little sway while it is meant, back to rest, then the next. */
+ function perform(i:number,a:Act,dt:number){const c=acts[i],n=c.n;if(!c.segs){a.at=(a.at+dt*24)%n;return;}const[s,h0,h1,e]=c.segs[a.seg],want=a.auto?a.seg:a.aim,fast=a.auto?1.15:want===a.seg?1.9:3.2;
+  if(a.wait>0&&a.auto){a.wait-=dt;return;}
+  if(a.at<=s&&want!==a.seg){if(want<0)return;a.seg=want;a.at=c.segs[want][0];return;}
+  if(!a.auto&&want===a.seg&&a.at>=h0&&a.at<=h1+1){a.sway=(a.sway??0)+dt;a.at=h0+(h1-h0)*(.5-.5*Math.cos(a.sway*2.2));return;}a.sway=0;
+  if(want!==a.seg&&a.at<h0){a.at=Math.max(s,a.at-dt*24*fast);return;}
+  if(!a.auto&&want===a.seg&&a.at>h1+1){a.at=Math.max(h1,a.at-dt*24*fast);return;}
+  a.at+=dt*24*fast;if(a.at>=e){if(a.auto){a.seg=(a.seg+1)%c.segs.length;a.wait=.7;}a.at=c.segs[a.seg][0];}
+ }
  const part=[0,0],say=()=>o.progress(.08+part[0]*.32+part[1]*.6);await Promise.all([still(0,v=>{part[0]=v;say();}),flights>0?flight(0,v=>{part[1]=v;say();}):0]);void still(1);
  // The rest arrives in the background, the flight that is needed next always first
  let round=0;const rest=async()=>{const me=++round;for(let tries=0;alive&&me===round&&tries<flights*3;tries++){const need=[...Array(flights).keys()].filter(i=>!packs.has(i)).sort((a,b)=>(a+1>state.at?a-state.at:8+state.at-a)-(b+1>state.at?b-state.at:8+state.at-b))[0];if(need===undefined)return;await flight(need).catch(()=>new Promise(r=>setTimeout(r,1500)));}};
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Journey shader: '+gl.getProgramInfoLog(prog));
  const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.useProgram(prog);['A','B','F','P0','M0','Z0','P1','M1','Z1','N','C','W0','W1','S0','S1'].forEach((n,i)=>gl.uniform1i(at(n),i));
- const warped:Float32Array[]=[],path:({list:Float32Array[];j:number;t:number}|null)[]=[null,null],nowAt=[0,1,0],seen=[0,0];let keeps=new Float32Array(0),clear=0;let cssW=1,cssH=1,scale=1,slow=0,fast=0,last=0;const cap=small?2:1.75,view=[1,1,.5,.5],state={at:0,px:0,py:0,pxTo:0,pyTo:0,hx:0,hy:0,hold:false,flash:0,fade:0,ms:16,frame:0,way:1,wait:false,late:false,live:0,rest:0,glow:0,glowTo:0};const hot=[.5,.5,.1,.1];void rest();
+ const warped:Float32Array[]=[],path:({list:Float32Array[];j:number;t:number}|null)[]=[null,null],nowAt=[0,1,0],seen=[0,0];let keeps=new Float32Array(0),clear=0;let cssW=1,cssH=1,scale=1,slow=0,fast=0,last=0;const cap=small?2:1.75,view=[1,1,.5,.5],state={at:0,px:0,py:0,pxTo:0,pyTo:0,hx:0,hy:0,hold:false,flash:0,fade:0,ms:16,frame:0,way:1,wait:false,late:false,live:0,glow:0,glowTo:0};const hot=[.5,.5,.1,.1];void rest();
  const drop=(s:Stop)=>[s.p,s.m,s.z,s.s].forEach(t=>gl.deleteTexture(t));
- function resize(){const t=isTall();if(t!==tall){tall=t;packs.clear();fetching.clear();reel?.close();reel=null;reelFor=-1;flowFor='';held.forEach(drop);held.clear();coming.clear();void rest();}
+ function resize(){const t=isTall();if(t!==tall){tall=t;packs.clear();fetching.clear();reel?.close();reel=null;reelFor=-1;flowFor='';held.forEach(drop);held.clear();coming.clear();playing.forEach(a=>a.reel.close());playing.clear();void rest();}
   cssW=canvas.clientWidth||1;cssH=canvas.clientHeight||1;const r=Math.min(devicePixelRatio||1,cap,Math.sqrt((small?2.2e6:4.2e6)/(cssW*cssH)))*scale;canvas.width=Math.max(2,Math.round(cssW*r));canvas.height=Math.max(2,Math.round(cssH*r));}
  const bind=(unit:number,t:WebGLTexture|null|undefined)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t??blank);};
  const curve=(t:number[],x:number)=>{const p=clamp(x)*(t.length-1),i=Math.min(t.length-2,Math.floor(p));return t[i]+(t[i+1]-t[i])*(p-i);};
@@ -116,30 +126,39 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   if(to<state.at)for(let i=Math.ceil(state.at)-1;i>=0&&i+1>to;i--)if(!packs.has(i)){to=Math.max(to,i+1);break;}
   state.wait=Math.abs(to-f.at)>.01;const gap=to-state.at,before=state.at;if(state.wait)state.late=true;else if(Math.abs(gap)<.03)state.late=false;state.at=state.late?state.at+Math.sign(gap)*Math.min(Math.abs(gap),Math.max(.01,f.dt*3)):to;if(state.at!==before)state.way=Math.sign(state.at-before);
   const i=clamp(Math.floor(state.at),0,Math.max(0,flights-1)),x=state.at-i,u=x;let w0=x<.002?1:0,w1=x>.998?1:0;path[0]=path[1]=null;
-  for(let k=0;k<stops;k++){if(Math.abs(k-state.at)<1.3)void still(k).catch(()=>{});else if(Math.abs(k-state.at)>(small?1.6:2.2)&&held.has(k)){const s=held.get(k)!;held.delete(k);drop(s);}}
+  for(let k=0;k<stops;k++){if(acts[k]){if(Math.abs(k-state.at)<(small?.55:.9))void act(k);else if(Math.abs(k-state.at)>1.2&&playing.has(k)){playing.get(k)!.reel.close();playing.delete(k);}}if(Math.abs(k-state.at)<1.3)void still(k).catch(()=>{});else if(Math.abs(k-state.at)>(small?1.6:2.2)&&held.has(k)){const s=held.get(k)!;held.delete(k);drop(s);}}
   const pack=packs.get(i);if(reelFor!==i&&pack){reel?.close();reel=decode(i,pack);reelFor=i;}
   let a:WebGLTexture|null=null,b:WebGLTexture|null=null,k=0,has=0,lively=0;
-  if(reel&&reelFor===i){const on=ALIVE[i+Math.round(x)],near=Math.min(x,1-x)<.002;state.rest=on&&near&&gap===0?state.rest+f.dt:0;state.live=clamp(state.live+(state.rest>.5?f.dt*1.1:-f.dt*3.5));
-   const swing=on&&state.live>0?smooth(state.live)*on.swing*(.5-.5*Math.cos((state.rest-.5)/on.beat*Math.PI*2)):0,moment=clamp(curve(reel.clip.time,u)+(x<.5?swing:-swing),0,reel.clip.n-1);if(on){const[x,y,w,h]=on.spot,[l,r,t,b]=TALL[i+Math.round(x)];gl.uniform4f(at('spot'),...(tall?[(x-l)/(r-l),t+y*(b-t),w/(r-l),h*(b-t)]:on.spot) as [number,number,number,number]);lively=smooth(state.live);}
+  if(reel&&reelFor===i){const moment=clamp(curve(clips[i+1].time,u),0,reel.clip.n-1);
    reel.want(moment,f.speed||state.way);
    // The sharp picture of a close scene, moved to where the film is
-   const base=curve(reel.clip.time,u);seen[0]=base;seen[1]=reel.clip.n-1-base;[base,reel.clip.n-1-base].forEach((k,s)=>{if(k>NEAR-1||s&&base<NEAR-1)return;const g=pack!.paths[s],j=Math.floor(k),t=k-j;path[s]={list:g.exact,j,t};if(j>SHARP){if(s)w1=0;else w0=0;return;}const a=g.soft[j],b=g.soft[j+1];let D=warped[s];if(!D||D.length!==a.length)D=warped[s]=new Float32Array(a.length);let sum=0;const tallness=tall?1/SLIM:9/16,[full,gone]=MOVED[tall?0:1];for(let p=0;p<D.length;p+=2){D[p]=a[p]+(b[p]-a[p])*t;D[p+1]=a[p+1]+(b[p+1]-a[p+1])*t;sum+=Math.hypot(D[p],D[p+1]*tallness);}
+   const base=curve(clips[i+1].time,u);seen[0]=base;seen[1]=reel.clip.n-1-base;[base,reel.clip.n-1-base].forEach((k,s)=>{if(k>NEAR-1||s&&base<NEAR-1)return;const g=pack!.paths[s],j=Math.floor(k),t=k-j;path[s]={list:g.exact,j,t};if(j>SHARP){if(s)w1=0;else w0=0;return;}const a=g.soft[j],b=g.soft[j+1];let D=warped[s];if(!D||D.length!==a.length)D=warped[s]=new Float32Array(a.length);let sum=0;const tallness=tall?1/SLIM:9/16,[full,gone]=MOVED[tall?0:1];for(let p=0;p<D.length;p+=2){D[p]=a[p]+(b[p]-a[p])*t;D[p+1]=a[p+1]+(b[p+1]-a[p+1])*t;sum+=Math.hypot(D[p],D[p+1]*tallness);}
     const w=(1-smooth((sum/(D.length/2)-full)/(gone-full)))*(1-smooth((k-5)/(SHARP-7)));if(s)w1=w;else w0=w;if(w>.001){const[gw,gh]=pack!.grid;gl.bindTexture(gl.TEXTURE_2D,warp[s]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,gw,gh,0,gl.RG,gl.FLOAT,D);}});
-   const r=reel.around(moment);if(r&&Math.abs(r.i-moment)<(w0+w1>.5&&state.live===0?4:40)){a=r.a;b=r.b;k=r.k;has=1;const key=i+':'+r.i;if(flowFor!==key){flowFor=key;const[w,h]=pack!.grid;gl.bindTexture(gl.TEXTURE_2D,flow);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8_SNORM,w,h,0,gl.RG,gl.BYTE,reel.flow.subarray(r.i*w*h*2,(r.i+1)*w*h*2));}}}
-  if(!has)lively=state.live=state.rest=0;   // no film yet: the sharp picture stands alone
+   const r=reel.around(moment);if(r&&Math.abs(r.i-moment)<(w0+w1>.5?4:40)){a=r.a;b=r.b;k=r.k;has=1;const key=i+':'+r.i;if(flowFor!==key){flowFor=key;const[w,h]=pack!.grid;gl.bindTexture(gl.TEXTURE_2D,flow);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8_SNORM,w,h,0,gl.RG,gl.BYTE,reel.flow.subarray(r.i*w*h*2,(r.i+1)*w*h*2));}}}
+  // At rest the scene's own film plays; as soon as the camera leaves she goes back to rest and the flight takes over
+  const scene=i+Math.round(x),play=playing.get(scene),near=Math.min(x,1-x)<.0015;let pair:ReturnType<Reel['around']>=null;
+  if(play&&near&&gap===0&&f.dt>0){const own=acts[scene].segs;if(state.live===0&&own)play.at=own[play.seg][0];const was=play.at;if(play.reel.calm(was))perform(scene,play,Math.min(f.dt,.08));if(Math.abs(play.at-was)<40&&play.at!==was)play.way=Math.sign(play.at-was);}   // on a slow device the movement takes longer, it never skips
+  if(play&&(near||state.live>0)){play.reel.want(play.at,play.way);pair=play.reel.around(play.at);if(pair&&Math.abs(pair.i-play.at)>6)pair=null;}
+  state.live=pair?clamp(state.live+(near?f.dt*2.2:-f.dt*9)):0;if(pair){lively=smooth(state.live);const[l,t,r,b]=acts[scene].rect,[p,q]=tall?[toTall(scene,[l,t]),toTall(scene,[r,b])]:[[l,t],[r,b]];gl.useProgram(prog);gl.uniform4f(at('spot'),p[0],p[1],q[0],q[1]);gl.uniform2f(at('edge'),l<=0&&r>=1?.06:0,!tall&&t<=0&&b>=1?.08:0);}
   const s0=held.get(i),s1=held.get(i+1);if(!s0)w0=0;if(!s1)w1=0;if(!has){if(s0&&(x<.5||!s1)){w0=1;w1=0;}else if(s1){w1=1;w0=0;}else return false;}
   frame(i,u);gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(prog);gl.bindVertexArray(vao);
-  [a,b,flow,s0?.p,s0?.m,s0?.z,s1?.p,s1?.m,s1?.z,noise,chars,path[0]&&w0>.001?warp[0]:flat,path[1]&&w1>.001?warp[1]:flat,s0?.s,s1?.s].forEach((t,n)=>bind(n,t));
+  const other=pair&&scene===i,same=pair&&scene!==i;
+  [a,b,flow,same?pair!.a:s0?.p,same?pair!.b:s0?.m,s0?.z,other?pair!.a:s1?.p,other?pair!.b:s1?.m,s1?.z,noise,chars,path[0]&&w0>.001?warp[0]:flat,path[1]&&w1>.001?warp[1]:flat,s0?.s,s1?.s].forEach((t,n)=>bind(n,t));
   const sway=[Math.sin(f.time*.23)*.0035,Math.sin(f.time*.31+1)*.0022],room=Math.max(0,(1-1/(tall?ROOM:ZOOM))/2-.002),ex=clamp(-state.px*.011-state.hx+sway[0],-.03,.03),ey=clamp(state.py*.007+state.hy+sway[1],-.022,.022);
   gl.uniform4f(at('view'),view[0],view[1],view[2]+clamp(state.px*.006,-room,room),view[3]-clamp(state.py*.004,-room,room));gl.uniform2f(at('eye'),ex,ey);gl.uniform2f(at('size'),pack?.track.w??1280,pack?.track.h??720);gl.uniform2f(at('css'),cssW,cssH);const wide=127/1024;gl.uniform2f(at('reach'),wide,wide*(tall?SLIM:16/9));gl.uniform4f(at('grain'),...(tall?[7.5,62,.0105,.0034]:[12.46,26,.0075,.0075]) as [number,number,number,number]);gl.uniform4fv(at('hot'),hot);state.glow+=(state.glowTo-state.glow)*(1-Math.exp(-f.dt*5));
   gl.uniform3fv(at('life0'),LIFE[i]);gl.uniform3fv(at('life1'),LIFE[Math.min(7,i+1)]);const go=(k:number)=>{const[x,y]=DRIFT[Math.min(7,k)];return tall?[x*1.5,y*.45]:[x,y];};gl.uniform2fv(at('drift0'),go(i));gl.uniform2fv(at('drift1'),go(i+1));{const c=clips[i+1],[p,q]=tall&&c?.tint||[[1,1,1],[1,1,1]],m=smooth(u);gl.uniform3f(at('tint'),p[0]+(q[0]-p[0])*m,p[1]+(q[1]-p[1])*m,p[2]+(q[2]-p[2])*m);}gl.uniform2f(at('unit'),view[0]/canvas.width,view[1]/canvas.height);gl.uniform1i(at('keeps'),keeps.length/4);if(keeps.length)gl.uniform4fv(at('keep'),keeps);
-  for(const[n,q] of[['k',k],['live',lively],['w0',w0],['w1',w1],['hasF',has],['hasP1',s1?1:0],['time',f.time],['flash',state.flash],['fade',smooth(state.fade)],['focus0',FOCUS[i]],['focus1',FOCUS[Math.min(7,i+1)]],['asp',cssW/cssH],['fine',canvas.width/cssW],['glow',state.glow],['clear',clear],['slim',cssW/cssH<.8?1:0]] as [string,number][])gl.uniform1f(at(n),q);
+  for(const[n,q] of[['k',k],['live',lively],['step_',pair?.k??0],['w0',w0],['w1',w1],['hasF',has],['hasP1',s1?1:0],['time',f.time],['flash',state.flash],['fade',smooth(state.fade)],['focus0',FOCUS[i]],['focus1',FOCUS[Math.min(7,i+1)]],['asp',cssW/cssH],['fine',canvas.width/cssW],['glow',state.glow],['clear',clear],['slim',cssW/cssH<.8?1:0]] as [string,number][])gl.uniform1f(at(n),q);
   gl.drawArrays(gl.TRIANGLES,0,3);eyeNow[0]=ex;eyeNow[1]=ey;nowAt[0]=i;nowAt[1]=w0;nowAt[2]=w1;
   const ms=Math.max(performance.now()-t0,f.dt*1000);state.ms+=(ms-state.ms)*.06;state.frame++;if(!o.force&&state.frame>60&&performance.now()-last>1600){if(state.ms>26&&scale>.5){if(++slow>26){scale=Math.max(.5,scale*.82);resize();slow=0;last=performance.now();}}else slow=0;if(state.ms<14&&scale<1){if(++fast>260){scale=Math.min(1,scale*1.12);resize();fast=0;last=performance.now();}}else fast=0;}
   return true;
  }
  const eyeNow=[0,0];
- return{resize,draw,point(x:number,y:number){state.pxTo=x;state.pyTo=y;},turn(x:number,y:number){state.hold=true;state.hx=clamp(state.hx-x*.035,-.024,.024);state.hy=clamp(state.hy-y*.035,-.016,.016);},release(){state.hold=false;},waiting:()=>state.wait,pulse(_k=-1){state.flash=.9;},
+ return{resize,draw,
+  /** Which tab a scene's own film is about right now (-1: none). Without such a film: null. */
+  acting:(i:number)=>{const a=playing.get(i),c=acts[i];if(!a||!c?.segs||state.live<.5)return null;const[s,h0]=c.segs[a.seg];return a.at>s+(h0-s)*.45?a.seg:-1;},
+  /** Point at this tab (-1: put the hand down); null lets the scene carry on by itself. */
+  aim(i:number,k:number|null){const a=playing.get(i);if(!a)return;if(k===null){if(!a.auto){a.auto=true;a.wait=.4;}}else{a.auto=false;a.aim=k;}},
+  point(x:number,y:number){state.pxTo=x;state.pyTo=y;},turn(x:number,y:number){state.hold=true;state.hx=clamp(state.hx-x*.035,-.024,.024);state.hy=clamp(state.hy-y*.035,-.016,.016);},release(){state.hold=false;},waiting:()=>state.wait,pulse(_k=-1){state.flash=.9;},
   /** Is this the tall phone film? */
   tall:()=>tall,
   /** How well the objects of a scene are followed right now: 1 near the scene, 0 once the film has lost sight of them. */
@@ -156,8 +175,8 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   avoid(boxes:number[],much:number){keeps=new Float32Array(boxes.slice(0,80));clear=much;},
   /** Light on the object behind the tab that is active; null lets it go dark. */
   light(spot:[number,number,number,number]|null){if(spot)spot.forEach((v,k)=>hot[k]=v);state.glowTo=spot?1:0;},
-  moving:()=>state.fade<1||state.wait||state.flash>.01||Math.abs(state.glow-state.glowTo)>.01||Math.abs(state.px-state.pxTo)>.003||Math.abs(state.hx)>.0005||!held.has(Math.round(state.at))||!!(reel&&!reel.calm(curve(reel.clip.time,clamp(state.at-reelFor)))),
-  stats:()=>({at:state.at,tall,ms:state.ms,scale,width:canvas.width,height:canvas.height,renderer:name,flights:[...packs.keys()],reel:reel?.state(),wait:state.wait}),
-  dispose(){alive=false;reel?.close();reel=null;held.forEach(drop);held.clear();gl.getExtension('WEBGL_lose_context')?.loseContext();}};
+  moving:()=>state.fade<1||state.wait||state.flash>.01||Math.abs(state.glow-state.glowTo)>.01||Math.abs(state.px-state.pxTo)>.003||Math.abs(state.hx)>.0005||!held.has(Math.round(state.at))||!!(reel&&!reel.calm(curve(clips[reelFor+1].time,clamp(state.at-reelFor)))),
+  stats:()=>({at:state.at,tall,ms:state.ms,scale,width:canvas.width,height:canvas.height,renderer:name,flights:[...packs.keys()],reel:reel?.state(),wait:state.wait,live:state.live,acts:[...playing].map(([k,a])=>[k,a.seg,Math.round(a.at)])}),
+  dispose(){alive=false;reel?.close();reel=null;playing.forEach(a=>a.reel.close());playing.clear();held.forEach(drop);held.clear();gl.getExtension('WEBGL_lose_context')?.loseContext();}};
 }
 export type Film=Awaited<ReturnType<typeof createFilm>>;
