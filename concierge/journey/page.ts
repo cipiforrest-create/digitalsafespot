@@ -1,4 +1,4 @@
-import {chapters,ui} from './copy';import {LENGTH,STOPS} from './flight';import type {Action,Lang,Pin} from './copy';
+import {chapters,ui} from './copy';import {LENGTH,STOPS} from './flight';import {LOOK,RISE} from './places';import type {Action,Lang,Pin} from './copy';
 export const SITE='https://digital-x-marketing.com';
 const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 export const link=(href:string,lang:Lang)=>href.startsWith('https:')?href:SITE+(lang==='bs'||href.startsWith('/cinematic-')?'':'/'+lang)+href;
@@ -17,7 +17,7 @@ export function renderPage(lang:Lang,version:string){
  const row=(list:Action[]|undefined,name:string)=>list?.length?`<div class="${name}${list.length>3?' four':''}">${list.map(action).join('')}</div>`:'';
  const scan=`<form class="scan" action="https://audit.digital-x-marketing.com/" method="get"><label class="sr" for="url">${esc(ui.address[lang])}</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h19M12 2.5c5 5.5 5 13.5 0 19m0-19c-5 5.5-5 13.5 0 19M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input id="url" name="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="2048" placeholder="${esc(ui.enter[lang])}" required><button class="solid">${esc(ui.test[lang])} <span aria-hidden="true">→</span></button></form><p class="hint">${esc(ui.first[lang])} <a href="https://audit.digital-x-marketing.com/">${esc(ui.example[lang])} ${arrow}</a></p>`;
  return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}" style="background:#05080c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -30,19 +30,20 @@ export function renderPage(lang:Lang,version:string){
 <link rel="preload" as="image" href="${root}media/1-still.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="${root}media/film/1-t.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="stylesheet" href="${root}journey.css?v=${version}">
-<script type="module" src="${root}app.js?v=${version}"></script>
+<script src="${root}start.js?v=${version}"></script>
+<script type="module" src="${root}app.js?v=${version}" data-app></script>
 </head>
 <body>
 <a class="skip" href="#kraj">${esc(ui.skip[lang])}</a>
 <header class="top">
-<a class="brand" href="${home}" aria-label="Digital X">${mark}<span>DIGITAL<b>X</b></span></a>
+<a class="brand" href="${home}" aria-label="Digital X"><img src="${root}logo.webp" width="371" height="96" alt="" decoding="async" fetchpriority="high"></a>
 <nav class="langs" aria-label="${esc(ui.lang[lang])}">${(['bs','en','de'] as Lang[]).map(l=>`<a href="${path(l)}" lang="${l}" hreflang="${l}"${l===lang?' aria-current="page"':''}>${l.toUpperCase()}</a>`).join('')}</nav>
 <a class="solid small" href="https://audit.digital-x-marketing.com/">${esc(ui.audit[lang])}</a>
 </header>
 <main>
 <section class="journey" data-journey data-base="${root}media/" data-version="${version}" data-next="${esc(ui.next[lang])}" data-restart="${esc(ui.restart[lang])}" data-tour="${esc(ui.tour[lang])}" data-tour-stop="${esc(ui.tourStop[lang])}" data-pause="${esc(ui.pause[lang])}" data-play="${esc(ui.play[lang])}" aria-label="Digital X">
 <div class="track" data-track style="--screens:${LENGTH.toFixed(3)}"><div class="stage" data-stage data-station="0">
-<div class="stills" aria-hidden="true">${chapters.map((_,i)=>`<picture><source media="(max-aspect-ratio:1/1)" ${i?'data-srcset':'srcset'}="${root}media/film/${i+1}-t.webp"><img data-still="${i}" ${i?'data-src':'src'}="${root}media/${i+1}-still.webp" width="1672" height="941" alt="" style="object-position:${chapters[i].focus}"${i?'':' data-on fetchpriority="high"'}></picture>`).join('')}</div>
+<div class="stills" aria-hidden="true">${chapters.map((_,i)=>`<picture><source media="(max-aspect-ratio:1/1)" ${i?'data-srcset':'srcset'}="${root}media/film/${i+1}-t.webp"><img data-still="${i}" ${i?'data-src':'src'}="${root}media/${i+1}-still.webp" width="1672" height="941" alt="" style="--look:${LOOK[i]};--rise:${RISE[i]}"${i?'':' data-on fetchpriority="high"'}></picture>`).join('')}</div>
 <canvas data-canvas aria-hidden="true"></canvas>
 <div class="shade" aria-hidden="true"></div>
 ${chapters.map((c,i)=>`<section class="chapter ${c.place}" id="${c.id}" data-chapter="${i}"${STOPS.includes(i)?'':' data-pass'}${i?'':' data-on'} ${c.title?`aria-labelledby="t${i}"`:`aria-label="${esc(c.alt[lang])}"`}>

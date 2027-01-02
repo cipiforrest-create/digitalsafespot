@@ -4,6 +4,8 @@ export type Point=[number,number];
 export type Spot={at:Point;face?:Point[];wide?:Point;tall?:Point;grow?:[number,number,number,number]};
 /** On phones the names at this scene stand in one tidy row below the objects, in the same order. */
 export const ROW=3;
+/** Where the camera looks at each stop: across the wide picture (upright tablets and half windows see a part of it) and up and down the tall one. */
+export const LOOK=[.508,.658,.299,.383,.831,.742,.508,.502],RISE=[.446,.49,.492,.5,.485,.487,.458,.487];
 /** The part of the wide picture a phone shows at each stop (left, right) and where its top and bottom lie in the tall picture. */
 export const TALL:[number,number,number,number][]=[[.215,.775,.2737,.7259],[.375,.995,.2957,.7044],[.008,.585,.2803,.7193],[.15,.995,.3229,.6226],[.018,.985,.3418,.6037],[.06,.93,.3273,.6182],[.285,.765,.2091,.7364],[.085,.915,.3295,.6345]];
 const grid=(x:number,w:number,px:number,y:number,h:number,py:number)=>(...c:Point[]):Point[]=>c.map(([a,b])=>[x+a/px*w,y+b/py*h]);

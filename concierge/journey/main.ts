@@ -1,12 +1,12 @@
-import {createFilm} from './film';import type {Film} from './film';import {chapters} from './copy';import {LENGTH,STOPS,clamp,follow,placeOf,smooth,station} from './flight';import {ROW,fit,grown,spots,toTall} from './places';import type {Point} from './places';
+import {createFilm} from './film';import type {Film} from './film';import {chapters} from './copy';import {LENGTH,LOOKOUT,STOPS,clamp,follow,placeOf,smooth,station} from './flight';import {ROW,fit,grown,spots,toTall} from './places';import type {Point} from './places';
 function mount(root:HTMLElement){
  const COUNT=root.querySelectorAll('[data-chapter]').length,LAST=STOPS.length-1;
  const q=<T extends HTMLElement>(s:string)=>root.querySelector<T>(s)!,track=q('[data-track]'),stage=q('[data-stage]'),rail=q('[data-rail]'),next=q<HTMLButtonElement>('[data-next-button]'),tour=q<HTMLButtonElement>('[data-tour-button]'),motion=q<HTMLButtonElement>('[data-motion-button]'),say=q('[data-say]'),load=q('[data-load]');
  const canvas=q<HTMLCanvasElement>('[data-canvas]'),sheet=document.querySelector<HTMLDialogElement>('[data-sheet]')!,parts=[...root.querySelectorAll<HTMLElement>('[data-chapter]')],stills=[...root.querySelectorAll<HTMLImageElement>('[data-still]')],steps=[...rail.querySelectorAll('a')],bars=[...rail.querySelectorAll<HTMLElement>('i')];
  const pins=parts.map(p=>[...p.querySelectorAll<HTMLElement>('.pin')]);pins.forEach(l=>l.forEach((el,k)=>el.style.setProperty('--i',String(k))));const words=root.dataset as Record<string,string>,query=new URLSearchParams(location.search).get('journey');
- document.documentElement.classList.add('js');
  let engine:Film|null=null,live=false,progress=0,top=0,length=1,screen=1,raf=0,last=0,time=2,visible=true,touring=false,fly:{from:number;to:number;at:number;ms:number}|null=null,station0=-1,stop=-1,speed=0,seen=0,alpha=-1,narrow=false,dirty=true,lit=-1,since=0,held=-1,sized='',edge=[70,0],boxes:number[]=[];
  const calm=matchMedia('(prefers-reduced-motion: reduce)');let still=calm.matches;
+ const pauses=(scene:number)=>STOPS.includes(scene)||scene===LOOKOUT;
  const wake=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick);};
  const measure=()=>{const r=track.getBoundingClientRect();top=r.top+scrollY;screen=stage.clientHeight;length=Math.max(1,r.height-screen);narrow=stage.clientWidth/screen<1;stage.toggleAttribute('data-narrow',narrow);};
  const wanted=()=>clamp((scrollY-top)/length),jump=(p:number)=>{progress=clamp(p);scrollTo({top:top+progress*length,behavior:'instant'});};
@@ -51,7 +51,7 @@ function mount(root:HTMLElement){
   raf=0;if(!visible||document.hidden)return;const dt=last?Math.min(.12,(now-last)/1000):.016;last=now;if(dirty){dirty=false;const was=screen;measure();if(was>1&&Math.abs(screen/was-1)>.2&&progress>0&&progress<1)jump(progress);engine?.resize();}   // a turned phone keeps its place
   const before=station(progress).at;
   if(fly){const k=fly.ms?clamp((now-fly.at)/fly.ms):1;jump(fly.from+(fly.to-fly.from)*smooth(k));if(k>=1)fly=null;}
-  else if(touring){jump(progress+dt*(alpha>.95&&STOPS.includes(station0)?.13:.32)/LENGTH);if(progress>=1)stopTour();}
+  else if(touring){jump(progress+dt*(alpha>.95&&pauses(station0)?.13:.32)/LENGTH);if(progress>=1)stopTour();}
   else{const to=wanted();progress=still?to:follow(progress*LENGTH,to*LENGTH,dt)/LENGTH;}
   const s=station(progress);if(still){s.at=s.near;s.alpha=1;}s.alpha*=1-clamp((scrollY-top-length)/(screen*.14));   // text leaves before the header slides over it
   speed+=((s.at-before)/Math.max(dt,.004)-speed)*Math.min(1,dt*10);arrive(s.near);count(s.at);
@@ -60,7 +60,7 @@ function mount(root:HTMLElement){
   if(engine){
    try{
     if(engine.draw({at:s.at,time,dt:still?1:dt,speed:still?0:speed})){if(alpha>.01)placeTabs(s.near);else engine.avoid([],0);if(alpha>.5&&!still&&engine.handy(s.near)){engine.aim(s.near,held);shine(held);}
-     else if(alpha>.9&&!still&&STOPS.includes(s.near)){since+=dt;const n=pins[station0].length;engine.aim(station0,held>=0?held:null);const self=engine.acting(station0);if(held>=0)shine(held);else if(self!==null)shine(self);else if(n)shine(since<.7?-1:Math.floor((since-.7)/2.3)%n);}else if(held<0)shine(-1);if(!live){live=true;stage.dataset.live='';load.remove();}}
+     else if(alpha>.9&&!still&&pauses(s.near)){since+=dt;const n=pins[station0].length;engine.aim(station0,held>=0?held:null);const self=engine.acting(station0);if(held>=0)shine(held);else if(self!==null)shine(self);else if(n)shine(since<.7?-1:Math.floor((since-.7)/2.3)%n);}else if(held<0)shine(-1);if(!live){live=true;stage.dataset.live='';load.remove();}}
    }catch(e){console.warn('Journey runs on stills:',e);fall();}
   }
   stage.toggleAttribute('data-wait',!!engine?.waiting());

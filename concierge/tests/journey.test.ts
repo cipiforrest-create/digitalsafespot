@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync,statSync} from 'node:fs';import {gunzipSync} from 'node:zlib';
-import {LENGTH,STOPS,camera,follow,placeOf,route,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Acts,Clips,Kind} from '../journey/reel';import {TALL,fit,grown,spots,toTall} from '../journey/places';
+import {LENGTH,STOPS,camera,follow,placeOf,route,station} from '../journey/flight';import {chapters,ui} from '../journey/copy';import type {Lang} from '../journey/copy';import {link,renderPage} from '../journey/page';import type {Acts,Clips,Kind} from '../journey/reel';import {LOOK,TALL,fit,grown,spots,toTall} from '../journey/places';
 const langs:Lang[]=['bs','en','de'],media='cinematic-journey/media/',reels=media+'film/';
 const clips:Clips=JSON.parse(readFileSync(reels+'clips.json','utf8')),acts:Acts=JSON.parse(readFileSync(reels+'acts.json','utf8'));
-test('the camera holds at five stops, rests briefly in the gallery, flies past the other scenes and never runs backwards',()=>{
- assert.deepEqual(STOPS,[0,2,3,6,7]);assert.deepEqual(route.map(r=>r.scene),[0,2,3,4,6,7]);assert.ok(route[3].to-route[3].from<1);const last=chapters.length-1;assert.equal(camera(0),0);assert.equal(camera(1),last);
+test('the camera holds at five stops, rests briefly in the gallery and over the fjord, flies past the other scenes and never runs backwards',()=>{
+ assert.deepEqual(STOPS,[0,2,3,6,7]);assert.deepEqual(route.map(r=>r.scene),[0,2,3,4,5,6,7]);assert.ok(route[3].to-route[3].from<1);assert.ok(route[4].to-route[4].from>1,'a hard swipe still sees the view over the fjord stand still');const last=chapters.length-1;assert.equal(camera(0),0);assert.equal(camera(1),last);
  for(let i=0;i<=last;i++){const s=station(placeOf(i));assert.ok(Math.abs(s.at-i)<1e-6);assert.equal(s.near,i);assert.equal(s.alpha,1);}
  for(const r of route)for(const k of[0,.5,1])assert.equal(camera((r.from+(r.to-r.from)*k)/LENGTH),r.scene);
  let before=0;for(let p=0;p<=1;p+=.0005){const at=camera(p);assert.ok(at>=before);assert.ok(at-before<.01,'no jumps');before=at;}
@@ -23,7 +23,7 @@ test('a filmed flight joins every stop to the next one',()=>{
   assert.equal(c.time.length,41);assert.equal(c.look.length,41);assert.equal(c.time[0],0);assert.equal(c.time[40],c.n-1);
   c.time.forEach((t,i)=>assert.ok(!i||t>c.time[i-1],`flight ${id} stands still or runs backwards`));assert.ok(c.look.every(v=>v>.12&&v<.88));
   c.look.forEach((v,i)=>assert.ok(!i||Math.abs(v-c.look[i-1])<.06,`narrow windows jump sideways in flight ${id}`));
-  if(end!==null)assert.ok(Math.abs(end-c.look[0])<.002,`narrow windows jump at stop ${id}`);end=c.look[40];
+  if(end!==null)assert.ok(Math.abs(end-c.look[0])<.002,`narrow windows jump at stop ${id}`);end=c.look[40];assert.ok(Math.abs(c.look[0]-LOOK[+id-1])<.002&&Math.abs(end-LOOK[+id])<.002,`the still of stop ${id} stands where its film stands`);
   for(const k of ['','p','s','v'] as Kind[]){const f=c.files[k],size=statSync(reels+f.name).size;assert.equal(f.sizes.length,c.n);assert.ok(f.at+f.sizes.reduce((a,b)=>a+b,0)<=size,f.name);}
   assert.equal((c.files.p.w/c.files.p.h).toFixed(3),'0.450','the phone film is tall');for(const[grid,f] of[[c.flow,'flow'],[c.pflow,'pflow']] as const)assert.equal(gunzipSync(readFileSync(`${reels}clip-${id}-${f}.bin`)).length,grid[0]*grid[1]*c.n*2);
   for(const[grid,f] of[[c.rain,'rain'],[c.prain,'prain']] as const)assert.equal(gunzipSync(readFileSync(`${reels}clip-${id}-${f}.bin`)).length,grid[0]*grid[1]*c.n,'every picture knows where it is open air');
@@ -49,7 +49,7 @@ test('every stop has complete copy and its pictures',()=>{
  for(let i=1;i<=chapters.length;i++)for(const f of ['','-s','-map','-z','-t','-t-map','-t-z','-sky','-t-sky'])assert.ok(existsSync(`${reels}${i}${f}.webp`),i+f);
 });
 test('pages keep one h1, work without script and link to the right language',()=>{
- for(const l of langs){const html=renderPage(l,'x');assert.equal(html.match(/<h1/g)?.length,1);assert.equal(html.match(/data-chapter=/g)?.length,chapters.length);assert.ok(!/<script(?![^>]*src=)/.test(html),'no inline script, the site CSP blocks it');assert.ok(!html.includes('undefined'));assert.ok(html.includes(ui.title[l].split('|')[1].trim()));}
+ for(const l of langs){const html=renderPage(l,'x');assert.equal(html.match(/<h1/g)?.length,1);assert.equal(html.match(/data-chapter=/g)?.length,chapters.length);assert.ok(!/<script(?![^>]*src=)/.test(html),'no inline script, the site CSP blocks it');assert.ok(!html.includes('undefined'));assert.ok(html.indexOf('start.js')<html.indexOf('<body>'),'the first picture is never the plain page');assert.ok(html.includes('logo.webp'));assert.ok(html.includes(ui.title[l].split('|')[1].trim()));}
  assert.equal(link('/usluge/x-signal/','de'),'https://digital-x-marketing.com/de/usluge/x-signal/');assert.equal(link('/cinematic-watch/','de'),'https://digital-x-marketing.com/cinematic-watch/');
 });
 test('every scene has its tabs, in every language and with a place in the picture',()=>{

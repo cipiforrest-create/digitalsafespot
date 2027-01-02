@@ -1,10 +1,10 @@
 /** The journey as one filmed flight: sharp living pictures at the stops, real footage in between, both driven by the scroll. */
-import {clamp,smooth} from './flight';import {Reel,load,pick} from './reel';import type {Acts,Clips,Item,Track} from './reel';import {toTall} from './places';import type {Point} from './places';
+import {clamp,smooth} from './flight';import {Reel,load,pick} from './reel';import type {Acts,Clips,Item,Track} from './reel';import {toTall,RISE} from './places';import type {Point} from './places';
 const software=/swiftshader|llvmpipe|softpipe|software|basic render/i,RATIO=1672/941,ZOOM=1.05;
 /** Around a scene the sharp picture travels along with the footage for up to SHARP pictures of the film, until it has moved by this part of the width (phone film, wide film). The names on the objects are followed a little longer. */
 const NEAR=32,SHARP=18,MOVED=[[.02,.1],[.002,.011]];
 /** Upright phones get their own, taller film: its shape, a little room for the camera, and the height the camera looks at per stop. */
-const SLIM=864/1920,ROOM=1.035,RISE=[.446,.49,.492,.5,.485,.487,.458,.487];
+const SLIM=864/1920,ROOM=1.035;
 /** Where dark bars stand before the open air: there the digits fall behind them. */
 const BARS=[0,0,0,1,1,.4,0,0];
 /** How much the water, the sky and the lines of light move at each stop. */
@@ -52,7 +52,7 @@ void main(){
  if(open>.004){vec2 m=p*css;float room=1.;for(int i=0;i<keeps;i++){vec2 d=max(abs(m-keep[i].xy)-keep[i].zw,0.);room*=smoothstep(2.,30.,length(d));}open*=mix(1.,room,clear);}
  if(open>.004){vec2 q=digits(p*css);c=mix(c*(1.-.3*open*q.y),vec3(.86,.92,.98),open*q.x);}
  vec2 e=(v-.5)*vec2(asp,1.);c*=1.-.10*smoothstep(.45,1.15,length(e));
- c+=(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005838))+time*.13))-.5)*.014;o=vec4(c*fade,1.);
+ c+=(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005838))+time*.13))-.5)*.014;o=vec4(c,1.);
 }`;
 /** Two pictures of an object's film, laid into the scene's board with soft edges. */
 const TILE=`#version 300 es
@@ -144,7 +144,7 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
    for(const i of Object.keys(acts))if(alive&&me===round)await(acts[i].items&&mouse.matches?wares(+i):scenery(+i)).catch(()=>{});for(let i=0;i<stops;i++)if(alive&&me===round)await Promise.all(names(i).map(n=>file(n))).catch(()=>{});return;}await flight(need).catch(()=>new Promise(r=>setTimeout(r,1500)));}};
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Journey shader: '+gl.getProgramInfoLog(prog));
  const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.useProgram(prog);['A','B','F','P0','M0','Z0','P1','M1','Z1','N','C','W0','W1','S0','S1','R'].forEach((n,i)=>gl.uniform1i(at(n),i));
- const warped:Float32Array[]=[],path:({list:Float32Array[];j:number;t:number}|null)[]=[null,null],nowAt=[0,1,0],seen=[0,0];let keeps=new Float32Array(0),clear=0;let cssW=1,cssH=1,scale=1,slow=0,fast=0,last=0;const cap=small?2:1.75,view=[1,1,.5,.5],state={at:0,px:0,py:0,pxTo:0,pyTo:0,hx:0,hy:0,hold:false,flash:0,fade:0,ms:16,frame:0,way:1,wait:false,late:false,live:0,glow:0,glowTo:0};const hot=[.5,.5,.1,.1];void rest();
+ const warped:Float32Array[]=[],path:({list:Float32Array[];j:number;t:number}|null)[]=[null,null],nowAt=[0,1,0],seen=[0,0];let keeps=new Float32Array(0),clear=0;let cssW=1,cssH=1,scale=1,slow=0,fast=0,last=0;const cap=small?2:1.75,view=[1,1,.5,.5],state={at:0,px:0,py:0,pxTo:0,pyTo:0,hx:0,hy:0,hold:false,flash:0,ms:16,frame:0,way:1,wait:false,late:false,live:0,glow:0,glowTo:0};const hot=[.5,.5,.1,.1];void rest();
  const drop=(s:Stop)=>[s.p,s.m,s.z,s.s].forEach(t=>gl.deleteTexture(t));
  function resize(){const t=isTall();if(t!==tall){tall=t;packs.clear();fetching.clear();reel?.close();reel=null;reelFor=-1;spare?.close();spare=null;spareFor=-1;flowFor='';rainFor='';held.forEach(drop);held.clear();coming.clear();playing.forEach(shut);playing.clear();void rest();}
   cssW=canvas.clientWidth||1;cssH=canvas.clientHeight||1;const r=Math.min(devicePixelRatio||1,cap,Math.sqrt((small?2.2e6:4.2e6)/(cssW*cssH)))*scale;canvas.width=Math.max(2,Math.round(cssW*r));canvas.height=Math.max(2,Math.round(cssH*r));}
@@ -155,7 +155,7 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   const wide=a>=RATIO;view[0]=wide?1/ZOOM:a/RATIO/ZOOM;view[1]=wide?RATIO/a/ZOOM:1/ZOOM;const room=Math.max(0,.5-view[0]/2-.018),c=clips[i+1];view[2]=.5+clamp(c?curve(c.look,curve(c.time,t)/(c.n-1))-.5:0,-room,room);view[3]=.5;
  }
  function draw(f:{at:number;time:number;dt:number;speed:number}){
-  if(gl.isContextLost())return false;const t0=performance.now(),e=1-Math.exp(-f.dt*2.6);pace.rush=Math.abs(f.speed)>.04;pace.at=state.at;state.px+=(state.pxTo-state.px)*e;state.py+=(state.pyTo-state.py)*e;state.flash*=Math.exp(-f.dt*2.4);state.fade=Math.min(1,state.fade+f.dt*1.6);if(!state.hold){const b=Math.exp(-f.dt*3);state.hx*=b;state.hy*=b;}
+  if(gl.isContextLost())return false;const t0=performance.now(),e=1-Math.exp(-f.dt*2.6);pace.rush=Math.abs(f.speed)>.04;pace.at=state.at;state.px+=(state.pxTo-state.px)*e;state.py+=(state.pyTo-state.py)*e;state.flash*=Math.exp(-f.dt*2.4);if(!state.hold){const b=Math.exp(-f.dt*3);state.hx*=b;state.hy*=b;}
   // The camera waits at a stop until the next flight has arrived, then catches up without a jump
   let to=clamp(f.at,0,stops-1);const now=Math.floor(Math.min(state.at,stops-1-1e-6));if(to>state.at)for(let i=now;i<flights&&i<to;i++)if(!packs.has(i)){to=Math.min(to,i);break;}
   if(to<state.at)for(let i=Math.ceil(state.at)-1;i>=0&&i+1>to;i--)if(!packs.has(i)){to=Math.max(to,i+1);break;}
@@ -189,7 +189,7 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   gl.uniform4f(at('view'),view[0],view[1],view[2]+clamp(state.px*.0035,-room,room),view[3]-clamp(state.py*.0025,-room,room));gl.uniform2f(at('eye'),ex,ey);gl.uniform2f(at('size'),pack?.track.w??1280,pack?.track.h??720);gl.uniform2f(at('css'),cssW,cssH);const wide=127/1024;gl.uniform2f(at('reach'),wide,wide*(tall?SLIM:16/9));gl.uniform4f(at('grain'),...(tall?[7.5,62,.0105,.0034]:[12.46,26,.0075,.0075]) as [number,number,number,number]);gl.uniform4fv(at('hot'),hot);state.glow+=(state.glowTo-state.glow)*(1-Math.exp(-f.dt*5));
   gl.uniform3fv(at('life0'),LIFE[i]);gl.uniform3fv(at('life1'),LIFE[Math.min(7,i+1)]);const go=(k:number)=>{const[x,y]=DRIFT[Math.min(7,k)];return tall?[x*1.5,y*.45]:[x,y];};gl.uniform2fv(at('drift0'),go(i));gl.uniform2fv(at('drift1'),go(i+1));{const c=clips[i+1],[p,q]=tall&&c?.tint||[[1,1,1],[1,1,1]],a=1-smooth(u/.28),b=1-smooth((1-u)/.28),t=(k:number)=>1+(p[k]-1)*a+(q[k]-1)*b;gl.uniform3f(at('tint'),t(0),t(1),t(2));   // the scenes' own brightness at both ends, the film's in between
   }gl.uniform2f(at('unit'),view[0]/canvas.width,view[1]/canvas.height);gl.uniform1i(at('keeps'),keeps.length/4);if(keeps.length)gl.uniform4fv(at('keep'),keeps);
-  for(const[n,q] of[['k',k],['live',lively],['step_',pair?.k??0],['acted',acted],['bars',BARS[i]+(BARS[Math.min(7,i+1)]-BARS[i])*u],['w0',w0],['w1',w1],['hasF',has],['hasP1',s1?1:0],['time',f.time],['flash',state.flash],['fade',smooth(state.fade)],['focus0',FOCUS[i]],['focus1',FOCUS[Math.min(7,i+1)]],['asp',cssW/cssH],['fine',canvas.width/cssW],['glow',state.glow],['clear',clear],['slim',cssW/cssH<.8?1:0]] as [string,number][])gl.uniform1f(at(n),q);
+  for(const[n,q] of[['k',k],['live',lively],['step_',pair?.k??0],['acted',acted],['bars',BARS[i]+(BARS[Math.min(7,i+1)]-BARS[i])*u],['w0',w0],['w1',w1],['hasF',has],['hasP1',s1?1:0],['time',f.time],['flash',state.flash],['focus0',FOCUS[i]],['focus1',FOCUS[Math.min(7,i+1)]],['asp',cssW/cssH],['fine',canvas.width/cssW],['glow',state.glow],['clear',clear],['slim',cssW/cssH<.8?1:0]] as [string,number][])gl.uniform1f(at(n),q);
   gl.drawArrays(gl.TRIANGLES,0,3);eyeNow[0]=ex;eyeNow[1]=ey;nowAt[0]=i;nowAt[1]=w0;nowAt[2]=w1;
   const ms=Math.max(performance.now()-t0,f.dt*1000);state.ms+=(ms-state.ms)*.06;state.frame++;if(!o.force&&state.frame>60&&performance.now()-last>1600){if(state.ms>26&&scale>.5){if(++slow>26){scale=Math.max(.5,scale*.82);resize();slow=0;last=performance.now();}}else slow=0;if(state.ms<14&&scale<1){if(++fast>260){scale=Math.min(1,scale*1.12);resize();fast=0;last=performance.now();}}else fast=0;}
   return true;
@@ -219,7 +219,7 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   avoid(boxes:number[],much:number){keeps=new Float32Array(boxes.slice(0,80));clear=much;},
   /** Light on the object behind the tab that is active; null lets it go dark. */
   light(spot:[number,number,number,number]|null){if(spot)spot.forEach((v,k)=>hot[k]=v);state.glowTo=spot?1:0;},
-  moving:()=>state.fade<1||state.wait||state.flash>.01||Math.abs(state.glow-state.glowTo)>.01||Math.abs(state.px-state.pxTo)>.003||Math.abs(state.hx)>.0005||!held.has(Math.round(state.at))||!!(reel&&!reel.calm(curve(clips[reelFor+1].time,clamp(state.at-reelFor)))),
+  moving:()=>state.wait||state.flash>.01||Math.abs(state.glow-state.glowTo)>.01||Math.abs(state.px-state.pxTo)>.003||Math.abs(state.hx)>.0005||!held.has(Math.round(state.at))||!!(reel&&!reel.calm(curve(clips[reelFor+1].time,clamp(state.at-reelFor)))),
   stats:()=>({at:state.at,tall,ms:state.ms,scale,width:canvas.width,height:canvas.height,renderer:name,flights:[...packs.keys()],reel:reel?.state(),wait:state.wait,live:state.live,acts:[...playing].map(([k,a])=>a.board?[k,...a.board.list.map(t=>Math.round(t.at)),a.auto?-1:a.aim]:[k,a.seg,Math.round(a.at)])}),
   dispose(){alive=false;reel?.close();reel=null;spare?.close();spare=null;playing.forEach(shut);playing.clear();held.forEach(drop);held.clear();gl.getExtension('WEBGL_lose_context')?.loseContext();}};
 }

@@ -4,7 +4,7 @@ One continuous camera flight, filmed and driven by the scroll, published at `/ci
 
 The flight leaves the stone X in the fjord, follows the line of light along the walkway, past the tablet, through the glass corridor and the gallery, up in the lift, through the clouds and into the space station. There are no cuts. Scrolling moves through the footage picture by picture, in both directions. Every percentage of the page belongs to one place of the flight, and nothing moves the camera but the visitor's own scroll, a tap on a number or button, or the tour.
 
-The flight passes eight scenes. At five of them (`STOPS` in `flight.ts`) the camera holds, as on the homepage: the stone X, X Core, the digital assistant, the space station and the crystal hall. In the gallery it rests for a moment, without a number. It flies past the walkway and the view over the fjord, where the names travel along with their objects. At each scene the footage lands exactly on a sharp picture with depth, moving water, drifting sky and light running along its lines. There the names of services, works and modules stand on the objects themselves as tabs. They light up in turn and lead to the pages of the website. Faint white digits fall far behind everything, in the open sky only, and keep clear of titles, tabs and buttons.
+The flight passes eight scenes. At five of them (`STOPS` in `flight.ts`) the camera holds, as on the homepage: the stone X, X Core, the digital assistant, the space station and the crystal hall. In the gallery and at the view over the fjord it rests for a moment, without a number. It flies past the walkway. At each scene the footage lands exactly on a sharp picture with depth, moving water, drifting sky and light running along its lines. There the names of services, works and modules stand on the objects themselves as tabs. They light up in turn and lead to the pages of the website. Faint white digits fall far behind everything, in the open sky only, and keep clear of titles, tabs and buttons.
 
 Upright windows get their own tall version of the flight, in which every scene shows all of its tabs.
 
@@ -17,13 +17,14 @@ Upright windows get their own tall version of the flight, in which every scene s
 | `reel.ts` | Decodes one flight picture by picture (WebCodecs, or a video element where that is missing) |
 | `main.ts` | Scroll, tour, keyboard, touch, tabs and the still-picture fallback |
 | `page.ts`, `journey.css` | Page template and styles |
+| `start.js` | Runs before the first picture is painted, so the plain version never flashes |
 | `film-source/` | The tools that turn a video and the pictures into the media files |
 
 Run `npm run build:journey` after a change, then copy `cinematic-journey/` to `public/cinematic-journey/`. The folder works on its own: copy it to any host that serves `.webp`, `.mp4`, `.bin`, `.json`, `.js` and `.css`.
 
 ## Media in `cinematic-journey/media/`
 
-- `N-still.webp`: shown while loading, without WebGL 2, or with data saving on.
+- `N-still.webp`: shown while loading, without WebGL 2, or with data saving on. `LOOK` and `RISE` in `places.ts` place it exactly where the film will stand, so nothing jumps when the film takes over.
 - `film/N.webp`, `film/N-s.webp`: the sharp picture of a stop. `-map` marks water (red), sky and mist (green) and lines of light (blue), `-z` is the distance, `-sky` marks where digits may fall. The same with `-t` is the tall picture for upright windows.
 - `film/clip-N.mp4`: the flight from stop N to the next one. `-p` is the tall flight (864 × 1920) for upright windows. `-s` is for tablets and phones on their side, `-v` is VP9 for browsers without H.264.
 - `film/clip-N-flow.bin`, `film/clip-N-pflow.bin`: how each picture moves into the next, so slow scrolling stays smooth.

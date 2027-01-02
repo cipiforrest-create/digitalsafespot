@@ -1,10 +1,12 @@
 export const clamp=(v:number,a=0,b=1)=>Math.min(b,Math.max(a,v)),smooth=(v:number)=>{const t=clamp(v);return t*t*(3-2*t);};
 /** The numbered stops, as on the homepage. */
 export const STOPS=[0,2,3,6,7];
-/** Where the camera rests: at the stops and, for a moment and without a number, in the gallery. */
-const RESTS=[0,2,3,4,6,7];
+/** The view over the fjord, with the whole system in sight. */
+export const LOOKOUT=5;
+/** Where the camera rests: at the stops and, for a moment and without a number, in the gallery and at the view over the fjord. */
+const RESTS=[0,2,3,4,LOOKOUT,6,7];
 /** How many screens of scrolling each rest takes, each flight from one to the next (the walk from X Core to the assistant is the long one), and the soft start and landing. */
-const HOLD=[.35,.85,1.15,.9,.85,.45],LEG=[4.8,4.8,2.5,4.5,2.1,0],EASE=.5;
+const HOLD=[.35,.85,1.15,.9,1.3,.85,.45],LEG=[4.8,4.8,2.5,2.5,2.5,2.1,0],EASE=.5;
 /** The route in screens: where every hold begins and ends. */
 export const route=(()=>{let s=0;return RESTS.map((scene,k)=>{const from=s,to=s+HOLD[k];s=to+LEG[k];return{scene,from,to};});})();
 export const LENGTH=route[route.length-1].to;
