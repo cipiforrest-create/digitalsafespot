@@ -48,7 +48,7 @@ tags=['-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-co
 x=['-c:v','libx264','-preset','veryslow','-g',str(GOP),'-keyint_min',str(GOP),'-sc_threshold','0','-bf','0','-refs','3','-flags','+cgop','-profile:v','high'];full=min(w,1920)
 files={'':(f'clip-{num}.mp4',x+['-crf','22' if full<=1280 else '25','-level','4.0' if full<=1280 else '4.2'],full,round(full*9/32)*2),'p':(f'clip-{num}-p.mp4',x+['-crf','26','-level','4.0'],tw,th),
  's':(f'clip-{num}-s.mp4',x+['-crf','26','-level','3.1'],1280,720),'v':(f'clip-{num}-v.mp4',['-c:v','libvpx-vp9','-crf','37','-b:v','0','-g',str(GOP),'-keyint_min',str(GOP),'-auto-alt-ref','0','-lag-in-frames','0','-row-mt','1','-cpu-used','2'],1280,720)}
-rec=dict(n=n,gop=GOP,files={},look=look)
+rec=dict(n=n,gop=GOP,files={},look=look,rain=[128,72],prain=[72,160])   # rain: the size of the masks from rain.py
 if only:rec=json.load(open(listing))[str(num)];files={only:files[only]}
 for k,(f,opt,ww,hh) in files.items():
     run('ffmpeg','-y','-loglevel','error','-framerate','24','-i',f'{tall}/%04d{slim[0][4:]}' if k=='p' else f'{tmp}/%04d{end}','-an','-vf',f'scale={ww}:{hh}:flags=lanczos:out_color_matrix=bt709:out_range=tv',*opt,*tags,f'{out}/{f}');rec['files'][k]=dict(name=f,w=ww,h=hh,**table(f'{out}/{f}'))

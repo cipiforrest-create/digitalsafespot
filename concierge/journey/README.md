@@ -12,7 +12,7 @@ Upright windows get their own tall version of the flight, in which every scene s
 | --- | --- |
 | `copy.ts` | All text, labels and links, in three languages |
 | `places.ts` | Where every tab stands: on the glass of an object, or as a small sign tied to it with a line of light |
-| `flight.ts` | The route: where the camera holds, how scroll becomes camera position, light scroll smoothing |
+| `flight.ts` | The route: where the camera holds, how scroll becomes camera position, calm scroll smoothing with a top speed |
 | `film.ts` | The WebGL 2 picture: footage, in-between pictures, living stops, falling digits, places on the screen |
 | `reel.ts` | Decodes one flight picture by picture (WebCodecs, or a video element where that is missing) |
 | `main.ts` | Scroll, tour, keyboard, touch, tabs and the still-picture fallback |
@@ -27,11 +27,12 @@ Run `npm run build:journey` after a change, then copy `cinematic-journey/` to `p
 - `film/N.webp`, `film/N-s.webp`: the sharp picture of a stop. `-map` marks water (red), sky and mist (green) and lines of light (blue), `-z` is the distance, `-sky` marks where digits may fall. The same with `-t` is the tall picture for upright windows.
 - `film/clip-N.mp4`: the flight from stop N to the next one. `-p` is the tall flight (864 × 1920) for upright windows. `-s` is for tablets and phones on their side, `-v` is VP9 for browsers without H.264.
 - `film/clip-N-flow.bin`, `film/clip-N-pflow.bin`: how each picture moves into the next, so slow scrolling stays smooth.
+- `film/clip-N-rain.bin`, `film/clip-N-prain.bin`, `film/act-4-rain.bin`: where every picture shows open air. There the white digits fall like rain, behind people, objects and window bars, never indoors. `-sky` says the same for the sharp pictures.
 - `film/clips.json`: where every picture sits in its file, the pace of each flight and where narrower wide windows look.
 
 - `film/act-N.mp4`, `-s`, `-v` and `film/acts.json`: a scene's own film, played while the camera rests there. The assistant touches the panel of each tab in turn, or the one under the mouse; the gallery, the station and the crystal hall have a loop. `segs` names the pictures of each movement: begin, first and last picture with the hand on the panel, end.
 
-A visitor only downloads one version of each flight. The first one loads before the page comes alive, the others follow in the background, the next one needed always first.
+A visitor only downloads one version of each flight. The first one loads before the page comes alive, the others follow in the background, the next one needed always first, then the films and pictures of the scenes. The reader of the next flight stands ready before the camera gets there.
 
 ## Replacing the footage
 
@@ -41,7 +42,7 @@ A visitor only downloads one version of each flight. The first one loads before 
 4. `python film-source/tall.py` joins each picture with its extended surroundings, `tallclip.py` makes the tall version of one flight and `tallstop.py` the tall files of one stop.
 5. `python film-source/clip.py` writes the files of one flight.
 6. `python film-source/stop.py` writes the files of one stop.
-7. `python film-source/digits.py` marks the open sky for the falling digits.
+7. The falling digits need masks (white is outside) for every picture; they came from a scene parser and a depth model. `rain.py` packs them. `pace.py` sets the pace of the flights again without touching the films.
 8. Set the places of the tabs in `places.ts`.
 9. Films for the rests: `gallery.py`, `station.py` and `sparks.py` draw the loops from the sharp pictures, `act.py` turns a folder of pictures into the files of one scene.
 

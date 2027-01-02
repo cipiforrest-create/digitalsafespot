@@ -17,7 +17,7 @@ function mount(root:HTMLElement){
  function stopTour(){if(!touring)return;touring=false;labels();}
  function labels(){tour.setAttribute('aria-pressed',String(touring));tour.setAttribute('aria-label',touring?words.tourStop:words.tour);motion.setAttribute('aria-pressed',String(still));motion.setAttribute('aria-label',still?words.play:words.pause);}
  /** Flies to a scene. Only a tap on a number, an arrow or a button does this; otherwise the camera belongs to the scroll. */
- function go(i:number){stopTour();const scene=clamp(i,0,COUNT-1),to=placeOf(scene),k=STOPS.indexOf(scene);fly={from:progress,to,at:performance.now(),ms:still?0:900+Math.abs(to-progress)*LENGTH*520};say.textContent=`${k<0?'':`${k+1} / ${STOPS.length}. `}${chapters[scene].title?.[document.documentElement.lang as 'bs']??''}`;wake();}
+ function go(i:number){stopTour();const scene=clamp(i,0,COUNT-1),to=placeOf(scene),k=STOPS.indexOf(scene);fly={from:progress,to,at:performance.now(),ms:still?0:Math.min(6500,1200+Math.abs(to-progress)*LENGTH*560)};say.textContent=`${k<0?'':`${k+1} / ${STOPS.length}. `}${chapters[scene].title?.[document.documentElement.lang as 'bs']??''}`;wake();}
  /** One tab after the other lights up, and the object behind it with it. */
  function shine(k:number){if(k===lit)return;pins[station0]?.[lit]?.removeAttribute('data-lit');lit=k;const el=pins[station0]?.[k];if(!el){engine?.light(null);return;}el.toggleAttribute('data-lit',true);const s=spots[station0][k],tall=!!engine?.tall(),c=tall?toTall(station0,s.at):s.at,f=s.face?.map(p=>tall?toTall(station0,p):p);engine?.light(f?[c[0],c[1],Math.abs(f[1][0]-f[0][0])*.62,Math.abs(f[3][1]-f[0][1])*.68]:[c[0],c[1],tall?.16:.075,tall?.05:.12]);}
  /** Names are written on the glass they belong to; where the glass is too small, a sign stands beside it, tied to it with a line of light. Both follow the camera. */
@@ -50,7 +50,7 @@ function mount(root:HTMLElement){
   raf=0;if(!visible||document.hidden)return;const dt=last?Math.min(.12,(now-last)/1000):.016;last=now;if(dirty){dirty=false;const was=screen;measure();if(was>1&&Math.abs(screen/was-1)>.2&&progress>0&&progress<1)jump(progress);engine?.resize();}   // a turned phone keeps its place
   const before=station(progress).at;
   if(fly){const k=fly.ms?clamp((now-fly.at)/fly.ms):1;jump(fly.from+(fly.to-fly.from)*smooth(k));if(k>=1)fly=null;}
-  else if(touring){jump(progress+dt*(alpha>.95&&STOPS.includes(station0)?.11:.22)/LENGTH);if(progress>=1)stopTour();}
+  else if(touring){jump(progress+dt*(alpha>.95&&STOPS.includes(station0)?.13:.32)/LENGTH);if(progress>=1)stopTour();}
   else{const to=wanted();progress=still?to:follow(progress*LENGTH,to*LENGTH,dt)/LENGTH;}
   const s=station(progress);if(still){s.at=s.near;s.alpha=1;}s.alpha*=1-clamp((scrollY-top-length)/(screen*.14));   // text leaves before the header slides over it
   speed+=((s.at-before)/Math.max(dt,.004)-speed)*Math.min(1,dt*10);arrive(s.near);count(s.at);

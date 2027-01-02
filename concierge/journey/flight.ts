@@ -4,7 +4,7 @@ export const STOPS=[0,2,3,6,7];
 /** Where the camera rests: at the stops and, for a moment and without a number, in the gallery. */
 const RESTS=[0,2,3,4,6,7];
 /** How many screens of scrolling each rest takes, each flight from one to the next (the walk from X Core to the assistant is the long one), and the soft start and landing. */
-const HOLD=[.3,.7,1,.45,.7,.4],LEG=[2.5,2.7,1.45,2.35,1.25,0],EASE=.34;
+const HOLD=[.35,.85,1.15,.6,.85,.45],LEG=[4.8,4.8,2.5,4.5,2.1,0],EASE=.5;
 /** The route in screens: where every hold begins and ends. */
 export const route=(()=>{let s=0;return RESTS.map((scene,k)=>{const from=s,to=s+HOLD[k];s=to+LEG[k];return{scene,from,to};});})();
 export const LENGTH=route[route.length-1].to;
@@ -20,5 +20,5 @@ export function placeOf(scene:number):number{
 }
 /** Where the camera is, which scene is closest, and how clearly its names show: they fade as soon as a hold ends and travel along a little longer where the camera only passes. */
 export function station(progress:number){const at=camera(progress),near=Math.round(at),off=Math.abs(at-near);return{at,near,alpha:STOPS.includes(near)?1-smooth((off-.012)*16):1-smooth((off-.13)*8)};}
-/** Takes the jerks out of wheel and finger, nothing more: the camera is where the scroll is, a blink later. */
-export function follow(at:number,to:number,dt:number){const d=to-at;return Math.abs(d)<2e-5||Math.abs(d)>2.5?to:at+d*(1-Math.exp(-dt*13));}
+/** The camera follows the scroll calmly: softly at the start and the end, and never faster than about 1.5 screens a second, however hard the swipe. It stops where the scroll stops. Only a leap across the page is taken at once. */
+export function follow(at:number,to:number,dt:number){const d=to-at,far=Math.abs(d);return far<2e-5||far>9?to:at+d/(1+far/.33)*(1-Math.exp(-dt*4.6));}

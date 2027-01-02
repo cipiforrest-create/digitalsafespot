@@ -4,10 +4,10 @@ export type Track={name:string;w:number;h:number;codec:string;head?:string;at:nu
 /** Computers, upright phones (their own tall film), other small screens, and VP9 for browsers without H.264. */
 export type Kind=''|'p'|'s'|'v';
 /** tint: how much red, green and blue the phone film needs at its start and end to match the sharp pictures. */
-export type Clip={n:number;gop:number;files:Record<Kind,Track>;flow:[number,number,number];pflow:[number,number,number];time:number[];look:number[];tint?:[number[],number[]]};
+export type Clip={n:number;gop:number;files:Record<Kind,Track>;flow:[number,number,number];pflow:[number,number,number];time:number[];look:number[];rain:[number,number];prain:[number,number];tint?:[number[],number[]]};
 export type Clips=Record<string,Clip>;
 /** A scene's own film while the camera rests: the part of the wide picture it covers (left, top, right, bottom) and, per tab, where its movement starts, where the hand touches (from, to) and where it ends. Without tabs it is one loop. */
-export type Act={n:number;gop:number;files:Record<'s'|'v'|'',Track>;rect:[number,number,number,number];segs?:[number,number,number,number][]};
+export type Act={n:number;gop:number;files:Record<'s'|'v'|'',Track>;rect:[number,number,number,number];segs?:[number,number,number,number][];rain?:[number,number]};
 export type Acts=Record<string,Act>;
 type Slot={tex:WebGLTexture;frame:number};
 const decoderFor=(t:Track):VideoDecoderConfig=>({codec:t.codec,codedWidth:t.w,codedHeight:t.h,optimizeForLatency:true,...(t.head?{description:Uint8Array.from(atob(t.head),c=>c.charCodeAt(0))}:{})});
@@ -23,13 +23,16 @@ export async function load(url:string,progress?:(part:number)=>void){
 }
 export class Reel{
  private slots:Slot[]=[];private dec:VideoDecoder|null=null;private next=-1;private aim=0;private way=1;private ahead:number;private offs:number[];private movie:HTMLVideoElement|null=null;private seeking=-1;private url='';dead=false;
- constructor(private gl:WebGL2RenderingContext,readonly clip:Clip|Act,private track:Track,private data:Uint8Array,private direct:boolean,readonly flow:Int8Array,room:number){
+ constructor(private gl:WebGL2RenderingContext,readonly clip:Clip|Act,private track:Track,private data:Uint8Array,private direct:boolean,readonly flow:Int8Array,private room:number){
   this.ahead=Math.max(3,Math.floor(room/3));this.offs=[];let o=track.at;for(const s of track.sizes){this.offs.push(o);o+=s;}
-  for(let i=0;i<room;i++){const tex=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,track.w,track.h);for(const[k,v] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);this.slots.push({tex,frame:-1});}
  }
+ /** Memory for pictures is taken only when it is needed. */
+ private slot(){const gl=this.gl,track=this.track,tex=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,track.w,track.h);for(const[k,v] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);const s:Slot={tex,frame:-1};this.slots.push(s);return s;}
+ /** Keeps only the pictures closest to where it was read last. */
+ trim(count:number){this.slots.sort((a,b)=>Math.abs(a.frame-this.aim)-Math.abs(b.frame-this.aim)).splice(count).forEach(s=>this.gl.deleteTexture(s.tex));}
  private has(f:number){return this.slots.some(s=>s.frame===f);}
  private keep(f:number,source:TexImageSource){
-  if(this.dead||this.has(f))return;let far=this.slots[0];const cost=(s:Slot)=>s.frame<0?1e9:Math.abs(s.frame-this.aim)*((s.frame-this.aim)*this.way<-1?1.6:1);for(const s of this.slots)if(cost(s)>cost(far))far=s;
+  if(this.dead||this.has(f))return;let far=this.slots.length<this.room?this.slot():this.slots[0];const cost=(s:Slot)=>s.frame<0?1e9:Math.abs(s.frame-this.aim)*((s.frame-this.aim)*this.way<-1?1.6:1);for(const s of this.slots)if(cost(s)>cost(far))far=s;
   if(far.frame>=0&&Math.abs(f-this.aim)>Math.abs(far.frame-this.aim)+1)return;
   const gl=this.gl;gl.bindTexture(gl.TEXTURE_2D,far.tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,this.track.w,this.track.h,gl.RGBA,gl.UNSIGNED_BYTE,source);far.frame=f;
  }
@@ -39,9 +42,9 @@ export class Reel{
  private faults=0;
  private feed(d:VideoDecoder,f:number){d.decode(new EncodedVideoChunk({type:f%this.clip.gop?'delta':'key',timestamp:f*1e4,data:this.data.subarray(this.offs[f],this.offs[f]+this.track.sizes[f])}));this.next=f+1;}
  /** Asks for the pictures at a moment of the flight; call it every time something is drawn. */
- want(at:number,way:number){
+ want(at:number,way:number,ahead=this.ahead){
   const n=this.clip.n,f0=Math.min(n-1,Math.floor(at));this.aim=at;if(way)this.way=Math.sign(way);
-  const list=[f0,Math.min(n-1,f0+1)];for(let k=1;k<=this.ahead;k++){const f=this.way>0?f0+1+k:f0-k;if(f>=0&&f<n)list.push(f);}
+  const list=[f0,Math.min(n-1,f0+1)];for(let k=1;k<=ahead;k++){const f=this.way>0?f0+1+k:f0-k;if(f>=0&&f<n)list.push(f);}
   const now=performance.now();
   for(let round=0;round<2;round++){
    const miss=list.find(f=>!this.has(f)&&f!==this.seeking&&!(this.direct&&now-(this.sent.get(f)??-1e9)<700));   // on its way already: ask for the next one

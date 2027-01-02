@@ -11,7 +11,7 @@ test('the camera holds at five stops, rests briefly in the gallery, flies past t
  for(let k=1;k<route.length;k++)for(let s=route[k-1].to+.03;s<route[k].from-.03;s+=.01)assert.ok(camera((s+.01)/LENGTH)>camera(s/LENGTH));
 });
 test('scroll follow reaches its target without overshoot and stays there',()=>{
- let at=0;for(let i=0;i<120;i++){const n=follow(at,2,1/60);assert.ok(n>=at&&n<=2);at=n;}
+ let at=0;for(let i=0;i<520;i++){const n=follow(at,2,1/60);assert.ok(n>=at&&n<=2);assert.ok(n-at<1.55/60,'a hard swipe never makes the camera rush');at=n;}
  assert.equal(at,2);assert.equal(follow(0,11,1/60),11,'far jumps are immediate');
 });
 test('the picture is never read at a size the graphics chip guesses, which scatters black specks',()=>{
@@ -26,6 +26,7 @@ test('a filmed flight joins every stop to the next one',()=>{
   if(end!==null)assert.ok(Math.abs(end-c.look[0])<.002,`narrow windows jump at stop ${id}`);end=c.look[40];
   for(const k of ['','p','s','v'] as Kind[]){const f=c.files[k],size=statSync(reels+f.name).size;assert.equal(f.sizes.length,c.n);assert.ok(f.at+f.sizes.reduce((a,b)=>a+b,0)<=size,f.name);}
   assert.equal((c.files.p.w/c.files.p.h).toFixed(3),'0.450','the phone film is tall');for(const[grid,f] of[[c.flow,'flow'],[c.pflow,'pflow']] as const)assert.equal(gunzipSync(readFileSync(`${reels}clip-${id}-${f}.bin`)).length,grid[0]*grid[1]*c.n*2);
+  for(const[grid,f] of[[c.rain,'rain'],[c.prain,'prain']] as const)assert.equal(gunzipSync(readFileSync(`${reels}clip-${id}-${f}.bin`)).length,grid[0]*grid[1]*c.n,'every picture knows where it is open air');
  }
 });
 test('the scenes move while the camera rests, and she touches the panel of every tab',()=>{
@@ -33,9 +34,10 @@ test('the scenes move while the camera rests, and she touches the panel of every
  for(const[i,a] of Object.entries(acts)){
   assert.equal(a.gop,10);const[l,t,r,b]=a.rect;assert.ok(l>=0&&t>=0&&r<=1&&b<=1&&l<r&&t<b);
   for(const k of['','s','v'] as const){const f=a.files[k]!;assert.equal(f.sizes.length,a.n);assert.ok(f.at+f.sizes.reduce((x,y)=>x+y,0)<=statSync(reels+f.name).size,f.name);}
+  if(a.rain)assert.equal(gunzipSync(readFileSync(`${reels}act-${+i+1}-rain.bin`)).length,a.rain[0]*a.rain[1]*a.n);
   if(!a.segs)continue;assert.equal(a.segs.length,chapters[+i].pins.length);let end=-1;for(const[s,h0,h1,e] of a.segs){assert.equal(s,end+1);assert.ok(s<h0&&h0<h1&&h1<e);end=e;}assert.equal(end,a.n-1);
  }
- assert.ok(acts['3'].segs);
+ assert.ok(acts['3'].segs&&acts['3'].rain);
 });
 test('every stop has complete copy and its pictures',()=>{
  assert.equal(chapters.length,8);
