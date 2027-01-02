@@ -39,6 +39,7 @@ for (const name of ['session', 'chat', 'audit', 'brief', 'execution', 'form-lead
   if (existsSync(`concierge/server/${name}.ts`)) await build({ entryPoints: [`concierge/server/${name}.ts`], outfile: `.concierge/${name}.cjs`, bundle: true, platform: 'node', format: 'cjs', target: 'node24', packages: 'external' });
 }
 if (existsSync('concierge/server/lead.ts')) await build({ entryPoints: ['concierge/server/lead.ts'], outfile: '.concierge/lead.cjs', bundle: true, platform: 'node', format: 'cjs', target: 'node24', packages: 'external' });
+await import('./journey/build.mjs');
 await stop();
 console.log('Concierge assets built; existing site files preserved.');
 // Build an isolated static output; server sources, dependencies and local secrets are never served.

@@ -232,6 +232,33 @@
     "schema": 0
   },
   {
+    "file": "./cinematic-journey/de/index.html",
+    "title": "Digital X | Cinematic-Reise",
+    "robots": "noindex",
+    "h1": [
+      "Erkennen, was bremst. Sicherer wachsen."
+    ],
+    "schema": 0
+  },
+  {
+    "file": "./cinematic-journey/en/index.html",
+    "title": "Digital X | Cinematic journey",
+    "robots": "noindex",
+    "h1": [
+      "See what to fix. Grow with confidence."
+    ],
+    "schema": 0
+  },
+  {
+    "file": "./cinematic-journey/index.html",
+    "title": "Digital X | Cinematic putovanje",
+    "robots": "noindex",
+    "h1": [
+      "Otkrijte šta popraviti. Rastite sigurnije."
+    ],
+    "schema": 0
+  },
+  {
     "file": "./cinematic-kodent/404/index.html",
     "title": "KODENT | Stomatološka ordinacija Podgorica404: This page could not be found.",
     "robots": "noindex",

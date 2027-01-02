@@ -19,6 +19,8 @@ const excludedDirectories = new Set([
   "znanje", "industrije", "usluge", "projekti", "tim", "uredjivacka-politika", "cinjenice", "pojmovnik", "3d-proizvodi",
   "cinematic-clothes", "cinematic-deepsea", "cinematic-dentist", "cinematic-hotel", "cinematic-penthouse", "cinematic-vanta", "cinematic-watch",
   "cinematic-kodent", "cinematic-perfume", "cinematic-sneakers",
+  // Keeps its EN/DE copies in its own folder (/cinematic-journey/en/, /de/); concierge/tests/journey.test.ts checks them.
+  "cinematic-journey",
 ]);
 // google-business-profile.html is the source of the middleware-served /usluge/google-business-profile/ (Bosnian only).
 const excludedFiles = new Set(["404.html", "audit.html", "hvala.html", "shop/product.html", "shop/category.html", "google-business-profile.html"]);
