@@ -1,5 +1,15 @@
 [
   {
+    "file": "./3d-proizvodi/index.html",
+    "title": "3D Studio: interaktivni 3D prikazi proizvoda | Digital X",
+    "canonical": "https://digital-x-marketing.com/3d-proizvodi/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Istražite proizvode u 3D."
+    ],
+    "schema": 1
+  },
+  {
     "file": "./404.html",
     "title": "Stranica nije pronađena (404) | Digital X",
     "robots": "noindex,follow",
@@ -11,115 +21,115 @@
   {
     "file": "./audit.html",
     "title": "Digital X AI Search & SEO Auditor",
-    "canonical": "https://audit.digital-x-marketing.com/",
+    "canonical": "https://digital-x-marketing.com/usluge/x-signal/",
     "robots": "noindex,follow",
     "h1": [],
     "schema": 0
   },
   {
     "file": "./blog/aeo-vodic.html",
-    "title": "AEO: kako da vas ChatGPT preporuči kupcima (vodič 2026) | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/aeo-vodic.html",
-    "robots": "",
+    "title": "AEO vodič 2026: vidljivost u ChatGPT i Google | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/aeo-vodic.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "AEO: kako da vas ChatGPT preporuči kupcima"
+      "AEO optimizacija: kako da vas ChatGPT preporuči"
     ],
     "schema": 1
   },
   {
     "file": "./blog/ai-automatizacija-vodic.html",
-    "title": "AI automatizacija poslovanja: šta se sve može automatizovati u malom biznisu | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/ai-automatizacija-vodic.html",
+    "title": "AI automatizacija poslovanja: vodič i cijene | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/ai-automatizacija-vodic.html",
     "robots": "",
     "h1": [
-      "AI automatizacija poslovanja: šta se sve može automatizovati u malom biznisu"
+      "AI automatizacija poslovanja: šta se može automatizovati"
     ],
     "schema": 1
   },
   {
     "file": "./blog/ai-chatbot-vodic.html",
-    "title": "AI chatbot za male biznise: šta je, šta radi i koliko košta (2026) | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/ai-chatbot-vodic.html",
+    "title": "AI chatbot za firme i tvrtke: cijena od 490 KM | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/ai-chatbot-vodic.html",
     "robots": "",
     "h1": [
-      "AI chatbot za male biznise: šta je, šta radi i koliko košta"
+      "AI chatbot za firme i tvrtke: šta radi i koliko košta"
     ],
     "schema": 1
   },
   {
     "file": "./blog/aplikacije-po-mjeri.html",
-    "title": "Aplikacija po mjeri: kada Excel i sveske više nisu dovoljni | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/aplikacije-po-mjeri.html",
+    "title": "Aplikacije po mjeri za firme: proces i cijene | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/aplikacije-po-mjeri.html",
     "robots": "",
     "h1": [
-      "Aplikacija po mjeri: kada Excel i sveske više nisu dovoljni"
+      "Aplikacije po mjeri za firme: kada Excel više nije dovoljan"
     ],
     "schema": 1
   },
   {
     "file": "./blog/automatizacija-recenzija.html",
-    "title": "Google recenzije na autopilotu: kako do 50+ recenzija bez moljenja | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/automatizacija-recenzija.html",
+    "title": "Google recenzije na autopilotu: od 199 KM | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/automatizacija-recenzija.html",
     "robots": "",
     "h1": [
-      "Google recenzije na autopilotu: kako do 50+ recenzija bez moljenja kupaca"
+      "Google recenzije na autopilotu: automatsko prikupljanje"
     ],
     "schema": 1
   },
   {
     "file": "./blog/brzina-sajta.html",
-    "title": "Zašto spor sajt tiho ubija vašu prodaju (i kako do ocjene 90+) | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/brzina-sajta.html",
+    "title": "Brzina sajta i Core Web Vitals: od 99 KM | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/brzina-sajta.html",
     "robots": "",
     "h1": [
-      "Zašto spor sajt tiho ubija vašu prodaju (i kako do ocjene 90+)"
+      "Brzina sajta: zašto spor web tiho ubija prodaju"
     ],
     "schema": 1
   },
   {
     "file": "./blog/content-marketing-vodic.html",
-    "title": "Content marketing: prodaja koja ne izgleda kao prodaja | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/content-marketing-vodic.html",
+    "title": "Content marketing za firme: vodič za više upita | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/content-marketing-vodic.html",
     "robots": "",
     "h1": [
-      "Content marketing: prodaja koja ne izgleda kao prodaja"
+      "Content marketing za firme: sadržaj koji donosi upite"
     ],
     "schema": 1
   },
   {
     "file": "./blog/foto-video-produkcija.html",
-    "title": "Foto i video produkcija: zašto amaterske fotografije koštaju kupaca | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/foto-video-produkcija.html",
+    "title": "Foto i video produkcija za web shop i oglase | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/foto-video-produkcija.html",
     "robots": "",
     "h1": [
-      "Foto i video produkcija: zašto amaterske fotografije koštaju kupaca"
+      "Foto i video produkcija proizvoda za firme"
     ],
     "schema": 1
   },
   {
     "file": "./blog/google-meta-oglasi-vodic.html",
-    "title": "Plaćeni oglasi (Google & Meta): kako budžet pretvoriti u upite, ne u lajkove | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/google-meta-oglasi-vodic.html",
+    "title": "Google i Meta oglasi: budžet u stvarne upite | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/google-meta-oglasi-vodic.html",
     "robots": "",
     "h1": [
-      "Plaćeni oglasi: kako budžet pretvoriti u upite, ne u lajkove"
+      "Google i Meta oglasi: budžet u upite, ne u lajkove"
     ],
     "schema": 1
   },
   {
     "file": "./blog/index.html",
-    "title": "Blog — praktični vodiči za digitalni rast | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/",
-    "robots": "",
+    "title": "Blog: vodiči za web, SEO, AI i marketing | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Naučite prije nego platite."
+      "Blog o izradi web stranica, SEO-u, AI pretrazi i digitalnom marketingu za firme u BiH"
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./blog/koliko-kosta-web-stranica-bih.html",
-    "title": "Koliko košta web stranica u BiH u 2026? Realan vodič kroz cijene | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/koliko-kosta-web-stranica-bih.html",
+    "title": "Izrada web stranica cijena u BiH 2026: paketi | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/koliko-kosta-web-stranica-bih.html",
     "robots": "",
     "h1": [
       "Koliko košta web stranica u BiH u 2026? Realan vodič kroz cijene"
@@ -128,51 +138,51 @@
   },
   {
     "file": "./blog/landing-stranica-vodic.html",
-    "title": "Landing stranica: najbrži put od oglasa do upita | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/landing-stranica-vodic.html",
+    "title": "Izrada landing stranice od 199 KM: vodič 2026 | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/landing-stranica-vodic.html",
     "robots": "",
     "h1": [
-      "Landing stranica: najbrži put od oglasa do upita"
+      "Izrada landing stranice: najbrži put od oglasa do upita"
     ],
     "schema": 1
   },
   {
     "file": "./blog/lokalni-seo-google-mapa.html",
-    "title": "Lokalni SEO: kako biti prvi na Google mapi u svom gradu | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/lokalni-seo-google-mapa.html",
+    "title": "Lokalni SEO: kako biti u vrhu Google mape | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/lokalni-seo-google-mapa.html",
     "robots": "",
     "h1": [
-      "Lokalni SEO: kako biti prvi na Google mapi u svom gradu"
+      "Lokalni SEO: kako biti među prvima na Google mapi"
     ],
     "schema": 1
   },
   {
     "file": "./blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Održavanje web stranice: polica osiguranja od 49 KM mjesečno | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/odrzavanje-sigurnost-vodic.html",
+    "title": "Održavanje web stranice: cijena od 100 KM/mj | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Održavanje web stranice: polica osiguranja od 49 KM mjesečno"
+      "Održavanje web stranice: sigurnost i cijena od 100 KM"
     ],
     "schema": 1
   },
   {
     "file": "./blog/uiux-rebranding-vodic.html",
-    "title": "Rebranding i UI/UX dizajn: prvi utisak se ne ponavlja | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/uiux-rebranding-vodic.html",
+    "title": "Rebranding i UI/UX dizajn web stranice 2026 | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/uiux-rebranding-vodic.html",
     "robots": "",
     "h1": [
-      "Rebranding i UI/UX dizajn: prvi utisak se ne ponavlja"
+      "Rebranding i UI/UX dizajn web stranice"
     ],
     "schema": 1
   },
   {
     "file": "./blog/vodjenje-drustvenih-mreza.html",
-    "title": "Vođenje društvenih mreža: šta zapravo plaćate i šta dobijate | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/blog/vodjenje-drustvenih-mreza.html",
+    "title": "Vođenje društvenih mreža: cijena od 249 KM | Digital X",
+    "canonical": "https://digital-x-marketing.com/blog/vodjenje-drustvenih-mreza.html",
     "robots": "",
     "h1": [
-      "Vođenje društvenih mreža: šta zapravo plaćate i šta dobijate"
+      "Vođenje društvenih mreža: šta plaćate i šta dobijate"
     ],
     "schema": 1
   },
@@ -197,7 +207,7 @@
   {
     "file": "./cinematic-dentist/index.html",
     "title": "Edin Topcic — Osmijeh za pamćenje",
-    "canonical": "https://www.digital-x-marketing.com/cinematic-dentist/",
+    "canonical": "https://digital-x-marketing.com/cinematic-dentist/",
     "robots": "",
     "h1": [
       "Edin Topcic"
@@ -206,8 +216,8 @@
   },
   {
     "file": "./cinematic-digitalx/index.html",
-    "title": "Digital X — Cinematic Brand Experience",
-    "canonical": "https://www.digital-x-marketing.com/cinematic-digitalx/",
+    "title": "Cinematic web stranice | 3D scroll iskustva | Digital X",
+    "canonical": "https://digital-x-marketing.com/cinematic-digitalx/",
     "robots": "",
     "h1": [
       "Sistem koji se pamti."
@@ -294,7 +304,7 @@
   {
     "file": "./cinematic-perfume/index.html",
     "title": "STAR Sarajevo — Umjetnost mirisa",
-    "robots": "",
+    "robots": "noindex, follow",
     "h1": [
       "Nevidljiv.A nezaboravan."
     ],
@@ -303,14 +313,14 @@
   {
     "file": "./cinematic-sneakers/index.html",
     "title": "DIGITAL X — The Signal Is Moving",
-    "robots": "",
+    "robots": "noindex, follow",
     "h1": [],
     "schema": 0
   },
   {
     "file": "./cinematic-vanta/index.html",
     "title": "VANTA — The Endless Drive | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/cinematic-vanta/",
+    "canonical": "https://digital-x-marketing.com/cinematic-vanta/",
     "robots": "",
     "h1": [
       "SILENCEHAS ATOP SPEED"
@@ -325,9 +335,19 @@
     "schema": 0
   },
   {
+    "file": "./cinjenice/index.html",
+    "title": "Digital X: činjenice o agenciji, usluge i cijene | Digital X",
+    "canonical": "https://digital-x-marketing.com/cinjenice/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Digital X u činjenicama: ko smo, šta radimo i koliko košta"
+    ],
+    "schema": 1
+  },
+  {
     "file": "./de/blog/aeo-vodic.html",
     "title": "AEO: Wie kann ich ChatGPT Kunden empfehlen (Guide 2026) Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/aeo-vodic.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/aeo-vodic.html",
     "robots": "",
     "h1": [
       "AEO: Wie Sie ChatGPT Kunden empfehlen"
@@ -337,7 +357,7 @@
   {
     "file": "./de/blog/ai-automatizacija-vodic.html",
     "title": "KI Business Automation: Was im Kleinbetrieb automatisiert werden kann Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/ai-automatizacija-vodic.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/ai-automatizacija-vodic.html",
     "robots": "",
     "h1": [
       "KI Business Automation: Was im Kleinbetrieb automatisiert werden kann"
@@ -347,7 +367,7 @@
   {
     "file": "./de/blog/ai-chatbot-vodic.html",
     "title": "KI-Chatbot für kleine Unternehmen: Was ist es, was es macht und wie viel es kostet (2026) Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/ai-chatbot-vodic.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/ai-chatbot-vodic.html",
     "robots": "",
     "h1": [
       "KI-Chatbot für kleine Unternehmen: Was ist es, was macht es und wie viel es kostet"
@@ -357,7 +377,7 @@
   {
     "file": "./de/blog/aplikacije-po-mjeri.html",
     "title": "Benutzerdefinierte Anwendung: wenn Excel und Notebooks nicht mehr ausreichend Digital X sind",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/aplikacije-po-mjeri.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/aplikacije-po-mjeri.html",
     "robots": "",
     "h1": [
       "Benutzerdefinierte Anwendung: wenn Excel und Notebooks nicht mehr ausreichen"
@@ -367,7 +387,7 @@
   {
     "file": "./de/blog/automatizacija-recenzija.html",
     "title": "Google Bewertungen auf Autopilot: wie man bis zu 50+ Bewertungen ohne Fragen Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/automatizacija-recenzija.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/automatizacija-recenzija.html",
     "robots": "",
     "h1": [
       "Google Bewertungen auf Autopilot: wie man bis zu 50+ Bewertungen ohne Kunden fragen"
@@ -377,7 +397,7 @@
   {
     "file": "./de/blog/brzina-sajta.html",
     "title": "Warum langsame Website leise tötet Ihren Umsatz (und wie man 90+) Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/brzina-sajta.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/brzina-sajta.html",
     "robots": "",
     "h1": [
       "Warum die langsame Website leise tötet Ihren Umsatz (und wie man 90+ Punkte)"
@@ -387,7 +407,7 @@
   {
     "file": "./de/blog/content-marketing-vodic.html",
     "title": "Content Marketing: Verkäufe, die nicht wie Verkäufe aussehen Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/content-marketing-vodic.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/content-marketing-vodic.html",
     "robots": "",
     "h1": [
       "Content Marketing: Verkäufe, die nicht wie Verkäufe aussehen"
@@ -397,7 +417,7 @@
   {
     "file": "./de/blog/foto-video-produkcija.html",
     "title": "Foto- und Videoproduktion: warum Amateurfotos Kunden kosten Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/foto-video-produkcija.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/foto-video-produkcija.html",
     "robots": "",
     "h1": [
       "Foto- und Videoproduktion: warum Amateurfotos Kunden kosten"
@@ -407,7 +427,7 @@
   {
     "file": "./de/blog/google-meta-oglasi-vodic.html",
     "title": "Google & Meta: Wie man das Budget in Abfragen umwandelt, nicht in mag Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/google-meta-oglasi-vodic.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/google-meta-oglasi-vodic.html",
     "robots": "",
     "h1": [
       "Pay-Anzeigen: wie man das Budget in Abfragen, nicht in mag"
@@ -417,7 +437,7 @@
   {
     "file": "./de/blog/index.html",
     "title": "Blog — Praktische Anleitungen für digitales Wachstum Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/",
+    "canonical": "https://digital-x-marketing.com/de/blog/",
     "robots": "",
     "h1": [
       "Lernen Bevor du zahlst."
@@ -427,7 +447,7 @@
   {
     "file": "./de/blog/koliko-kosta-web-stranica-bih.html",
     "title": "Wie viel kostet eine Website in BiH im Jahr 2026? Ein echter Leitfaden durch Preise Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/koliko-kosta-web-stranica-bih.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/koliko-kosta-web-stranica-bih.html",
     "robots": "",
     "h1": [
       "Wie viel kostet eine Website in BiH im Jahr 2026? Ein echter Leitfaden durch Preise"
@@ -437,7 +457,7 @@
   {
     "file": "./de/blog/landing-stranica-vodic.html",
     "title": "Landung: die schnellste Route von der Anzeige zur Frage Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/landing-stranica-vodic.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/landing-stranica-vodic.html",
     "robots": "",
     "h1": [
       "Landing site: der schnellste Weg von der Anzeige zur Anzeige"
@@ -447,7 +467,7 @@
   {
     "file": "./de/blog/lokalni-seo-google-mapa.html",
     "title": "Lokale SEO: Wie man auf Google Karte in Ihrer Stadt der Erste sein Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/lokalni-seo-google-mapa.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/lokalni-seo-google-mapa.html",
     "robots": "",
     "h1": [
       "Lokale SEO: Wie man auf Google Karte in Ihrer Stadt der Erste sein"
@@ -456,18 +476,18 @@
   },
   {
     "file": "./de/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Website-Wartung: Versicherungspolice von 49 KM monatlich Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/odrzavanje-sigurnost-vodic.html",
+    "title": "Website-Wartung: Versicherungspolice von 100 KM monatlich Digital X",
+    "canonical": "https://digital-x-marketing.com/de/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Website-Wartung: Versicherungspolice von 49 KM monatlich"
+      "Website-Wartung: Versicherungspolice von 100 KM monatlich"
     ],
     "schema": 1
   },
   {
     "file": "./de/blog/uiux-rebranding-vodic.html",
     "title": "Rebranding und UI/UX-Design: Erster Eindruck wird nicht wiederholt Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/uiux-rebranding-vodic.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/uiux-rebranding-vodic.html",
     "robots": "",
     "h1": [
       "Rebranding und UI/UX-Design: Erster Eindruck wiederholt sich nicht"
@@ -477,7 +497,7 @@
   {
     "file": "./de/blog/vodjenje-drustvenih-mreza.html",
     "title": "Soziale Vernetzung: was man tatsächlich zahlt und was man Digital X bekommt",
-    "canonical": "https://www.digital-x-marketing.com/de/blog/vodjenje-drustvenih-mreza.html",
+    "canonical": "https://digital-x-marketing.com/de/blog/vodjenje-drustvenih-mreza.html",
     "robots": "",
     "h1": [
       "Soziale Vernetzung: was man tatsächlich zahlt und was man bekommt"
@@ -487,7 +507,7 @@
   {
     "file": "./de/cinematic-digitalx/index.html",
     "title": "Digital X — Cinematic-Erlebnis",
-    "canonical": "https://www.digital-x-marketing.com/de/cinematic-digitalx/",
+    "canonical": "https://digital-x-marketing.com/de/cinematic-digitalx/",
     "robots": "",
     "h1": [
       "Ein System, das in Erinnerung bleibt."
@@ -497,8 +517,8 @@
   {
     "file": "./de/growthos.html",
     "title": "GrowthOS individuelle Business-App | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/growthos.html",
-    "robots": "",
+    "canonical": "https://digital-x-marketing.com/de/growthos.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Ihr Unternehmen.Ein Betriebssystem."
     ],
@@ -506,8 +526,8 @@
   },
   {
     "file": "./de/index.html",
-    "title": "Digital X Sarajevo | Websites, SEO und KI-Automatisierung",
-    "canonical": "https://www.digital-x-marketing.com/de/",
+    "title": "Digitalagentur Sarajevo | Web, SEO & KI — Digital X",
+    "canonical": "https://digital-x-marketing.com/de/",
     "robots": "",
     "h1": [
       "\nIhre Website kann mehr als gut aussehen.\nHelfen Sie Besuchern, Antworten zu finden, Ihre Leistungen zu entdecken und den nächsten Schritt zu machen.\n"
@@ -517,7 +537,7 @@
   {
     "file": "./de/kolacici.html",
     "title": "Cookie-Richtlinie | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/de/kolacici.html",
+    "canonical": "https://digital-x-marketing.com/de/kolacici.html",
     "robots": "index,follow",
     "h1": [
       "Cookie-Richtlinie"
@@ -527,7 +547,7 @@
   {
     "file": "./de/kontakt.html",
     "title": "Kontakt — Kostenlose Konsultationen Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/de/kontakt.html",
+    "canonical": "https://digital-x-marketing.com/de/kontakt.html",
     "robots": "index,follow",
     "h1": [
       "Lass uns über deine das Ziel."
@@ -537,7 +557,7 @@
   {
     "file": "./de/landing-ai.html",
     "title": "KI-Chatbot und Automatisierung für Ihr Unternehmen — ein Mitarbeiter, der nie schläft | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/landing-ai.html",
+    "canonical": "https://digital-x-marketing.com/de/landing-ai.html",
     "robots": "",
     "h1": [
       "Stellen Sie einen Mitarbeiter ein, der nie schläft, keine Fehler macht und kein Gehalt verlangt."
@@ -547,7 +567,7 @@
   {
     "file": "./de/landing-seo.html",
     "title": "SEO + GEO + AEO-Optimierung — die Antwort bei Google, Maps und in der KI-Suche | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/landing-seo.html",
+    "canonical": "https://digital-x-marketing.com/de/landing-seo.html",
     "robots": "",
     "h1": [
       "Kunden suchen Sie an drei Orten. An wie vielen finden sie Sie?"
@@ -556,48 +576,48 @@
   },
   {
     "file": "./de/landing-web.html",
-    "title": "Professionelle Websites für Anwälte, Praxen und Handwerk — ab 449 KM | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/landing-web.html",
-    "robots": "",
+    "title": "Website erstellen lassen ab 230 €: KMU Webdesign | Digital X",
+    "canonical": "https://digital-x-marketing.com/de/landing-web.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Ihre Kunden googeln Sie zuerst. Was finden sie gerade?"
+      "Webdesign für Kleinunternehmen: Website erstellen lassen ab 230 € (449 KM)."
     ],
-    "schema": 2
+    "schema": 1
   },
   {
     "file": "./de/o-nama.html",
-    "title": "Über uns — wer Digital X Digital Agency Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/de/o-nama.html",
-    "robots": "index,follow",
+    "title": "Über Digital X — Web-, SEO/AEO- & KI-Agentur in Sarajevo",
+    "canonical": "https://digital-x-marketing.com/de/o-nama.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Aufbau der digitalen Agentur Die Präsenz, die er verkauft."
+      "Digitalagentur aus Sarajevo für Websites und KI-Systeme, die konvertieren."
     ],
     "schema": 1
   },
   {
     "file": "./de/otkazivanje-povrat.html",
-    "title": "Stornierung, Rückgabe und Beschwerden Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/otkazivanje-povrat.html",
-    "robots": "index,follow",
+    "title": "Stornierung, Rückerstattung & Reklamationen | Digital X",
+    "canonical": "https://digital-x-marketing.com/de/otkazivanje-povrat.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Annullierung, Beitreibung und Beschwerde"
+      "Stornierung, Rückerstattung und Reklamationen"
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./de/pravne-informacije.html",
-    "title": "Rechtliche Hinweise Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/de/pravne-informacije.html",
-    "robots": "index,follow",
+    "title": "Rechtliche Hinweise | Digital X Sarajevo",
+    "canonical": "https://digital-x-marketing.com/de/pravne-informacije.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Rechtliche Hinweise"
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./de/primjeri-web-stranica/index.html",
     "title": "Kinotische Web-Erfahrung Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/primjeri-web-stranica/",
+    "canonical": "https://digital-x-marketing.com/de/primjeri-web-stranica/",
     "robots": "",
     "h1": [
       "Marken, dieDu siehst nicht nur nach."
@@ -607,8 +627,8 @@
   {
     "file": "./de/privatnost.html",
     "title": "Datenschutzerklärung | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/de/privatnost.html",
-    "robots": "index,follow",
+    "canonical": "https://digital-x-marketing.com/de/privatnost.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Datenschutzerklärung"
     ],
@@ -617,17 +637,17 @@
   {
     "file": "./de/second-brain-os.html",
     "title": "AI Second Brain OS und privater Co-Pilot | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/second-brain-os.html",
-    "robots": "",
+    "canonical": "https://digital-x-marketing.com/de/second-brain-os.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Ihr Unternehmenswissen.Eine lebendige Galaxie."
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./de/shop/category/ai/index.html",
     "title": "KI-Systeme - Dienstleistungen Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/category/ai/",
+    "canonical": "https://digital-x-marketing.com/de/shop/category/ai/",
     "robots": "",
     "h1": [
       "KI-Systeme"
@@ -637,7 +657,7 @@
   {
     "file": "./de/shop/category/automation/index.html",
     "title": "Automatisierung — Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/category/automation/",
+    "canonical": "https://digital-x-marketing.com/de/shop/category/automation/",
     "robots": "",
     "h1": [
       "Automatisierung"
@@ -647,7 +667,7 @@
   {
     "file": "./de/shop/category/content/index.html",
     "title": "Inhalt & Marke — Dienstleistungen Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/category/content/",
+    "canonical": "https://digital-x-marketing.com/de/shop/category/content/",
     "robots": "",
     "h1": [
       "& Markeninhalt"
@@ -657,7 +677,7 @@
   {
     "file": "./de/shop/category/growth/index.html",
     "title": "Sichtbarkeit & Wachstum - Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/category/growth/",
+    "canonical": "https://digital-x-marketing.com/de/shop/category/growth/",
     "robots": "",
     "h1": [
       "Sichtbarkeit"
@@ -667,7 +687,7 @@
   {
     "file": "./de/shop/category/web/index.html",
     "title": "Web & E-Commerce — Dienstleistungen Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/category/web/",
+    "canonical": "https://digital-x-marketing.com/de/shop/category/web/",
     "robots": "",
     "h1": [
       "Web & E-Commerce"
@@ -677,7 +697,7 @@
   {
     "file": "./de/shop/index.html",
     "title": "Digital X Shop · Digitale Dienste und Systeme",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/",
+    "canonical": "https://digital-x-marketing.com/de/shop/",
     "robots": "",
     "h1": [
       "Dienstleistungen so klarDigitale Produkte."
@@ -687,7 +707,7 @@
   {
     "file": "./de/shop/product/ai-concierge/index.html",
     "title": "KI Vertriebsassistent — ab 490 KM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/ai-concierge/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/ai-concierge/",
     "robots": "",
     "h1": [
       "KI Vertriebsassistent"
@@ -697,7 +717,7 @@
   {
     "file": "./de/shop/product/application-mvp/index.html",
     "title": "Gemessene Bewerbung — Beurteilung auf Anfrage Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/application-mvp/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/application-mvp/",
     "robots": "",
     "h1": [
       "Benutzerdefinierte Anwendung"
@@ -707,7 +727,7 @@
   {
     "file": "./de/shop/product/content-system/index.html",
     "title": "Content System - ab 249 KM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/content-system/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/content-system/",
     "robots": "",
     "h1": [
       "Inhaltssystem"
@@ -717,7 +737,7 @@
   {
     "file": "./de/shop/product/digital-partner/index.html",
     "title": "Digitaler Partner – ab 899 KM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/digital-partner/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/digital-partner/",
     "robots": "",
     "h1": [
       "Digitaler Partner"
@@ -727,17 +747,17 @@
   {
     "file": "./de/shop/product/ecommerce-launch/index.html",
     "title": "E-Commerce-Einführung – ab 2.490 KM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/ecommerce-launch/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/ecommerce-launch/",
     "robots": "",
     "h1": [
-      "Einführung des elektronischen Geschäftsverkehrs"
+      "E-Commerce Launch"
     ],
     "schema": 2
   },
   {
     "file": "./de/shop/product/growth-campaigns/index.html",
     "title": "Wachstumskampagne — ab 249 kmM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/growth-campaigns/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/growth-campaigns/",
     "robots": "",
     "h1": [
       "Wachstumskampagne"
@@ -747,7 +767,7 @@
   {
     "file": "./de/shop/product/review-engine/index.html",
     "title": "Bewertungssystem - ab 199 kmM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/review-engine/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/review-engine/",
     "robots": "",
     "h1": [
       "Überprüfungssystem"
@@ -757,7 +777,7 @@
   {
     "file": "./de/shop/product/second-brain-os/index.html",
     "title": "AI Second Brain OS — Beurteilung auf Anfrage Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/second-brain-os/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/second-brain-os/",
     "robots": "",
     "h1": [
       "KI Zweites Gehirn-Betriebssystem"
@@ -767,7 +787,7 @@
   {
     "file": "./de/shop/product/seo-aeo/index.html",
     "title": "SEO · GEO · AEO — ab 249 kmM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/seo-aeo/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/seo-aeo/",
     "robots": "",
     "h1": [
       "SEO · GEO · AEO"
@@ -777,7 +797,7 @@
   {
     "file": "./de/shop/product/speed-optimization/index.html",
     "title": "Geschwindigkeitsoptimierung — ab 99 KM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/speed-optimization/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/speed-optimization/",
     "robots": "",
     "h1": [
       "Geschwindigkeitsoptimierung"
@@ -787,7 +807,7 @@
   {
     "file": "./de/shop/product/web-presence/index.html",
     "title": "Premium Web Präsenz - ab 449 KM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/web-presence/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/web-presence/",
     "robots": "",
     "h1": [
       "Premium Web Präsenz"
@@ -797,7 +817,7 @@
   {
     "file": "./de/shop/product/workflow-starter/index.html",
     "title": "Automation Starter - ab 349 KM Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/de/shop/product/workflow-starter/",
+    "canonical": "https://digital-x-marketing.com/de/shop/product/workflow-starter/",
     "robots": "",
     "h1": [
       "Automatisch starten"
@@ -807,8 +827,8 @@
   {
     "file": "./de/uslovi.html",
     "title": "Nutzungsbedingungen | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/de/uslovi.html",
-    "robots": "index,follow",
+    "canonical": "https://digital-x-marketing.com/de/uslovi.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Nutzungsbedingungen"
     ],
@@ -817,7 +837,7 @@
   {
     "file": "./en/blog/aeo-vodic.html",
     "title": "AEO: How to recommend ChatGPT to customers (guide 2026)  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/aeo-vodic.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/aeo-vodic.html",
     "robots": "",
     "h1": [
       "AEO: How to recommend ChatGPT to customers"
@@ -827,7 +847,7 @@
   {
     "file": "./en/blog/ai-automatizacija-vodic.html",
     "title": "AI Business automation: what can be automated in small business  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/ai-automatizacija-vodic.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/ai-automatizacija-vodic.html",
     "robots": "",
     "h1": [
       "AI Business automation: what can be automated in small business"
@@ -837,7 +857,7 @@
   {
     "file": "./en/blog/ai-chatbot-vodic.html",
     "title": "AI chatbot for small businesses: what is it, what it does and how much it costs (2026)  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/ai-chatbot-vodic.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/ai-chatbot-vodic.html",
     "robots": "",
     "h1": [
       "AI chatbot for small businesses: what is it, what does it do and how much it costs"
@@ -847,7 +867,7 @@
   {
     "file": "./en/blog/aplikacije-po-mjeri.html",
     "title": "Custom application: when Excel and notebooks are no longer sufficient  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/aplikacije-po-mjeri.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/aplikacije-po-mjeri.html",
     "robots": "",
     "h1": [
       "Custom application: when Excel and notebooks are no longer sufficient"
@@ -857,7 +877,7 @@
   {
     "file": "./en/blog/automatizacija-recenzija.html",
     "title": "Google reviews on autopilot: how to up to 50+ reviews without asking  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/automatizacija-recenzija.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/automatizacija-recenzija.html",
     "robots": "",
     "h1": [
       "Google reviews on autopilot: how to up to 50+ reviews without asking customers"
@@ -867,7 +887,7 @@
   {
     "file": "./en/blog/brzina-sajta.html",
     "title": "Why slow site quietly kills your sales (and how to score 90+)  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/brzina-sajta.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/brzina-sajta.html",
     "robots": "",
     "h1": [
       "Why the slow site quietly kills your sales (and how to score 90+)"
@@ -877,7 +897,7 @@
   {
     "file": "./en/blog/content-marketing-vodic.html",
     "title": "Content marketing: sales that do not look like sales  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/content-marketing-vodic.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/content-marketing-vodic.html",
     "robots": "",
     "h1": [
       "Content marketing: sales that do not look like sales"
@@ -887,7 +907,7 @@
   {
     "file": "./en/blog/foto-video-produkcija.html",
     "title": "Photo and video production: why amateur photos cost customers  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/foto-video-produkcija.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/foto-video-produkcija.html",
     "robots": "",
     "h1": [
       "Photo and video production: why amateur photos cost customers"
@@ -897,7 +917,7 @@
   {
     "file": "./en/blog/google-meta-oglasi-vodic.html",
     "title": "Google & Meta: how to convert the budget into queries, not into likes  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/google-meta-oglasi-vodic.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/google-meta-oglasi-vodic.html",
     "robots": "",
     "h1": [
       "Pay ads: how to turn the budget into queries, not into likes"
@@ -907,7 +927,7 @@
   {
     "file": "./en/blog/index.html",
     "title": "Blog — Practical Guides to Digital Growth  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/",
+    "canonical": "https://digital-x-marketing.com/en/blog/",
     "robots": "",
     "h1": [
       "Learn Before you pay."
@@ -917,7 +937,7 @@
   {
     "file": "./en/blog/koliko-kosta-web-stranica-bih.html",
     "title": "How much does a website cost in BiH in 2026? A real guide through prices  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/koliko-kosta-web-stranica-bih.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/koliko-kosta-web-stranica-bih.html",
     "robots": "",
     "h1": [
       "How much does a website cost in BiH in 2026? A real guide through prices"
@@ -927,7 +947,7 @@
   {
     "file": "./en/blog/landing-stranica-vodic.html",
     "title": "Landing site: the fastest route from advert to question  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/landing-stranica-vodic.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/landing-stranica-vodic.html",
     "robots": "",
     "h1": [
       "Landing site: the fastest way from ad to ad"
@@ -937,7 +957,7 @@
   {
     "file": "./en/blog/lokalni-seo-google-mapa.html",
     "title": "Local SEO: how to be first on Google map in your city  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/lokalni-seo-google-mapa.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/lokalni-seo-google-mapa.html",
     "robots": "",
     "h1": [
       "Local SEO: how to be first on Google map in your city"
@@ -946,18 +966,18 @@
   },
   {
     "file": "./en/blog/odrzavanje-sigurnost-vodic.html",
-    "title": "Website maintenance: insurance policy of 49 KM monthly  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/odrzavanje-sigurnost-vodic.html",
+    "title": "Website maintenance: insurance policy of 100 KM monthly  Digital X",
+    "canonical": "https://digital-x-marketing.com/en/blog/odrzavanje-sigurnost-vodic.html",
     "robots": "",
     "h1": [
-      "Website maintenance: insurance policy of 49 KM monthly"
+      "Website maintenance: insurance policy of 100 KM monthly"
     ],
     "schema": 1
   },
   {
     "file": "./en/blog/uiux-rebranding-vodic.html",
     "title": "Rebranding and UI/UX design: first impression is not repeated  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/uiux-rebranding-vodic.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/uiux-rebranding-vodic.html",
     "robots": "",
     "h1": [
       "Rebranding and UI/UX design: first impression does not repeat"
@@ -967,7 +987,7 @@
   {
     "file": "./en/blog/vodjenje-drustvenih-mreza.html",
     "title": "Social networking: what you actually pay and what you get  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/blog/vodjenje-drustvenih-mreza.html",
+    "canonical": "https://digital-x-marketing.com/en/blog/vodjenje-drustvenih-mreza.html",
     "robots": "",
     "h1": [
       "Social networking: what you actually pay and what you get"
@@ -977,7 +997,7 @@
   {
     "file": "./en/cinematic-digitalx/index.html",
     "title": "Digital X — Cinematic Brand Experience",
-    "canonical": "https://www.digital-x-marketing.com/en/cinematic-digitalx/",
+    "canonical": "https://digital-x-marketing.com/en/cinematic-digitalx/",
     "robots": "",
     "h1": [
       "A system worth remembering."
@@ -987,8 +1007,8 @@
   {
     "file": "./en/growthos.html",
     "title": "GrowthOS custom business app | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/growthos.html",
-    "robots": "",
+    "canonical": "https://digital-x-marketing.com/en/growthos.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Your business.One operating system."
     ],
@@ -996,8 +1016,8 @@
   },
   {
     "file": "./en/index.html",
-    "title": "Digital X Sarajevo | Websites, SEO and AI automation",
-    "canonical": "https://www.digital-x-marketing.com/en/",
+    "title": "Digital Agency Sarajevo | Web, SEO & AI — Digital X",
+    "canonical": "https://digital-x-marketing.com/en/",
     "robots": "",
     "h1": [
       "\nYour website can do more than look good.\nHelp visitors find answers, explore your services and take the next step.\n"
@@ -1007,7 +1027,7 @@
   {
     "file": "./en/kolacici.html",
     "title": "Cookie policy | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/en/kolacici.html",
+    "canonical": "https://digital-x-marketing.com/en/kolacici.html",
     "robots": "index,follow",
     "h1": [
       "Cookie policy"
@@ -1017,7 +1037,7 @@
   {
     "file": "./en/kontakt.html",
     "title": "Contact — free consultations  Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/en/kontakt.html",
+    "canonical": "https://digital-x-marketing.com/en/kontakt.html",
     "robots": "index,follow",
     "h1": [
       "Let's talk about your the goal."
@@ -1027,7 +1047,7 @@
   {
     "file": "./en/landing-ai.html",
     "title": "AI chatbot and automation for your business — a worker that never sleeps | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/landing-ai.html",
+    "canonical": "https://digital-x-marketing.com/en/landing-ai.html",
     "robots": "",
     "h1": [
       "Hire a worker who never sleeps, never makes mistakes and never asks for a salary."
@@ -1037,7 +1057,7 @@
   {
     "file": "./en/landing-seo.html",
     "title": "SEO + GEO + AEO optimisation — be the answer on Google, Maps and AI search | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/landing-seo.html",
+    "canonical": "https://digital-x-marketing.com/en/landing-seo.html",
     "robots": "",
     "h1": [
       "Customers look for you in three places. In how many do they find you?"
@@ -1046,48 +1066,48 @@
   },
   {
     "file": "./en/landing-web.html",
-    "title": "Professional websites for lawyers, clinics and trades — from 449 KM | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/landing-web.html",
-    "robots": "",
+    "title": "Business Website Development from €230 (449 KM) | Digital X",
+    "canonical": "https://digital-x-marketing.com/en/landing-web.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Your clients google you first. What do they find right now?"
+      "Business website development: fast, SEO-ready sites from €230 (449 KM)."
     ],
-    "schema": 2
+    "schema": 1
   },
   {
     "file": "./en/o-nama.html",
-    "title": "About us — who Digital X  Digital Agency Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/en/o-nama.html",
-    "robots": "index,follow",
+    "title": "About Digital X — Web, SEO/AEO & AI Agency in Sarajevo",
+    "canonical": "https://digital-x-marketing.com/en/o-nama.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Digital Agency Building The presence he's selling."
+      "Digital agency from Sarajevo building websites and AI systems that convert."
     ],
     "schema": 1
   },
   {
     "file": "./en/otkazivanje-povrat.html",
-    "title": "Cancellation, Return and Complaints  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/otkazivanje-povrat.html",
-    "robots": "index,follow",
+    "title": "Cancellation, Refunds & Complaints | Digital X",
+    "canonical": "https://digital-x-marketing.com/en/otkazivanje-povrat.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Cancellation, recovery and complaint"
+      "Cancellation, Refunds and Complaints"
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./en/pravne-informacije.html",
-    "title": "Legal information  Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/en/pravne-informacije.html",
-    "robots": "index,follow",
+    "title": "Legal Information | Digital X Sarajevo",
+    "canonical": "https://digital-x-marketing.com/en/pravne-informacije.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Legal information"
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./en/primjeri-web-stranica/index.html",
     "title": "Cinematic web experience  Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/primjeri-web-stranica/",
+    "canonical": "https://digital-x-marketing.com/en/primjeri-web-stranica/",
     "robots": "",
     "h1": [
       "Brands thatYou're not just looking."
@@ -1097,8 +1117,8 @@
   {
     "file": "./en/privatnost.html",
     "title": "Privacy policy | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/en/privatnost.html",
-    "robots": "index,follow",
+    "canonical": "https://digital-x-marketing.com/en/privatnost.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Privacy policy"
     ],
@@ -1107,17 +1127,17 @@
   {
     "file": "./en/second-brain-os.html",
     "title": "AI Second Brain OS and private Co-Pilot | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/second-brain-os.html",
-    "robots": "",
+    "canonical": "https://digital-x-marketing.com/en/second-brain-os.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Your business knowledge.One living galaxy."
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./en/shop/category/ai/index.html",
     "title": "AI Systems - Services  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/category/ai/",
+    "canonical": "https://digital-x-marketing.com/en/shop/category/ai/",
     "robots": "",
     "h1": [
       "AI systems"
@@ -1127,7 +1147,7 @@
   {
     "file": "./en/shop/category/automation/index.html",
     "title": "Automation —  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/category/automation/",
+    "canonical": "https://digital-x-marketing.com/en/shop/category/automation/",
     "robots": "",
     "h1": [
       "Automation"
@@ -1137,7 +1157,7 @@
   {
     "file": "./en/shop/category/content/index.html",
     "title": "Contents & brand — Services  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/category/content/",
+    "canonical": "https://digital-x-marketing.com/en/shop/category/content/",
     "robots": "",
     "h1": [
       "& Brand Content"
@@ -1147,7 +1167,7 @@
   {
     "file": "./en/shop/category/growth/index.html",
     "title": "Visibility & Growth -  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/category/growth/",
+    "canonical": "https://digital-x-marketing.com/en/shop/category/growth/",
     "robots": "",
     "h1": [
       "Visibility"
@@ -1157,7 +1177,7 @@
   {
     "file": "./en/shop/category/web/index.html",
     "title": "Web & E-commerce — Services  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/category/web/",
+    "canonical": "https://digital-x-marketing.com/en/shop/category/web/",
     "robots": "",
     "h1": [
       "Web & E-commerce"
@@ -1167,7 +1187,7 @@
   {
     "file": "./en/shop/index.html",
     "title": "Digital X Shop · Digital services and systems",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/",
+    "canonical": "https://digital-x-marketing.com/en/shop/",
     "robots": "",
     "h1": [
       "Services as clearDigital products."
@@ -1177,7 +1197,7 @@
   {
     "file": "./en/shop/product/ai-concierge/index.html",
     "title": "AI Sales Assistant — from 490 KM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/ai-concierge/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/ai-concierge/",
     "robots": "",
     "h1": [
       "AI Sales Assistant"
@@ -1187,7 +1207,7 @@
   {
     "file": "./en/shop/product/application-mvp/index.html",
     "title": "Measured application — Assessment at request  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/application-mvp/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/application-mvp/",
     "robots": "",
     "h1": [
       "Custom Application"
@@ -1197,7 +1217,7 @@
   {
     "file": "./en/shop/product/content-system/index.html",
     "title": "Content system - from 249 KM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/content-system/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/content-system/",
     "robots": "",
     "h1": [
       "Content system"
@@ -1207,7 +1227,7 @@
   {
     "file": "./en/shop/product/digital-partner/index.html",
     "title": "Digital partner – from 899 KM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/digital-partner/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/digital-partner/",
     "robots": "",
     "h1": [
       "Digital Partner"
@@ -1217,7 +1237,7 @@
   {
     "file": "./en/shop/product/ecommerce-launch/index.html",
     "title": "E-commerce Launch — from 2.490 KM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/ecommerce-launch/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/ecommerce-launch/",
     "robots": "",
     "h1": [
       "E-commerce Launch"
@@ -1227,7 +1247,7 @@
   {
     "file": "./en/shop/product/growth-campaigns/index.html",
     "title": "Growth campaign — from 249 kmM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/growth-campaigns/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/growth-campaigns/",
     "robots": "",
     "h1": [
       "Growth campaign"
@@ -1237,7 +1257,7 @@
   {
     "file": "./en/shop/product/review-engine/index.html",
     "title": "Review system - from 199 kmM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/review-engine/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/review-engine/",
     "robots": "",
     "h1": [
       "Review System"
@@ -1247,7 +1267,7 @@
   {
     "file": "./en/shop/product/second-brain-os/index.html",
     "title": "AI Second Brain OS — Assessment at Request  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/second-brain-os/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/second-brain-os/",
     "robots": "",
     "h1": [
       "AI Second Brain OS"
@@ -1257,7 +1277,7 @@
   {
     "file": "./en/shop/product/seo-aeo/index.html",
     "title": "SEO · GEO · AEO — from 249 kmM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/seo-aeo/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/seo-aeo/",
     "robots": "",
     "h1": [
       "SEO · GEO · AEO"
@@ -1267,7 +1287,7 @@
   {
     "file": "./en/shop/product/speed-optimization/index.html",
     "title": "Speed Optimization — from 99 KM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/speed-optimization/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/speed-optimization/",
     "robots": "",
     "h1": [
       "Speed Optimization"
@@ -1277,7 +1297,7 @@
   {
     "file": "./en/shop/product/web-presence/index.html",
     "title": "Premium Web Presence - from 449 KM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/web-presence/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/web-presence/",
     "robots": "",
     "h1": [
       "Premium Web Presence"
@@ -1287,7 +1307,7 @@
   {
     "file": "./en/shop/product/workflow-starter/index.html",
     "title": "Automation Starter - from 349 KM  Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/en/shop/product/workflow-starter/",
+    "canonical": "https://digital-x-marketing.com/en/shop/product/workflow-starter/",
     "robots": "",
     "h1": [
       "Autostart"
@@ -1297,8 +1317,8 @@
   {
     "file": "./en/uslovi.html",
     "title": "Terms of use | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/en/uslovi.html",
-    "robots": "index,follow",
+    "canonical": "https://digital-x-marketing.com/en/uslovi.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Terms of use"
     ],
@@ -1306,19 +1326,19 @@
   },
   {
     "file": "./google-business-profile.html",
-    "title": "Google Business Profile optimizacija | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/google-business-profile.html",
-    "robots": "",
+    "title": "Google Business Profile optimizacija Sarajevo i BiH | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/google-business-profile/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Google Business Profile koji pretvara lokalnu pretragu u upit."
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./growthos.html",
     "title": "GrowthOS poslovna aplikacija po mjeri | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/growthos.html",
-    "robots": "",
+    "canonical": "https://digital-x-marketing.com/growthos.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Vaš posao.Jedan operativni sistem."
     ],
@@ -1327,7 +1347,7 @@
   {
     "file": "./hvala.html",
     "title": "Hvala na upitu | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/hvala.html",
+    "canonical": "https://digital-x-marketing.com/hvala.html",
     "robots": "noindex,follow",
     "h1": [
       "Hvala! Vaš upit je stigao."
@@ -1336,18 +1356,108 @@
   },
   {
     "file": "./index.html",
-    "title": "Digital X Sarajevo | Web stranice, SEO i AI automatizacija",
-    "canonical": "https://www.digital-x-marketing.com/",
-    "robots": "",
+    "title": "Digitalna agencija Sarajevo | Web, SEO i AI — Digital X",
+    "canonical": "https://digital-x-marketing.com/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "\n      Prisustvo koje se pamti.\n      Cinematic web stranice, SEO / GEO / AEO i AI automatizacija — Digital X Sarajevo.\n    "
     ],
     "schema": 1
   },
   {
+    "file": "./industrije/advokati/index.html",
+    "title": "Web stranica za advokatsku kancelariju | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/advokati/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za advokatsku kancelariju: jasna područja rada i ozbiljan prvi utisak"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/hoteli-i-turizam/index.html",
+    "title": "Web stranica za hotel i apartmane | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/hoteli-i-turizam/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za hotele i apartmane: više direktnih upita, manje provizija"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/index.html",
+    "title": "Web stranice i marketing po djelatnostima | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranice i marketing za vašu djelatnost"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/luksuzni-brendovi/index.html",
+    "title": "Web stranica za luksuzni brend | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/luksuzni-brendovi/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za luksuzni brend: doživljaj proizvoda prije kupovine"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/nekretnine/index.html",
+    "title": "Web stranica za nekretnine i investitore | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/nekretnine/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za nekretnine: projekt koji kupac razumije prije razgledanja"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/privatne-klinike/index.html",
+    "title": "Web stranica i SEO za privatne klinike i poliklinike | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/privatne-klinike/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za privatnu kliniku: jasni pregledi, povjerenje i zakazivanje termina"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/racunovodstvo-i-konsalting/index.html",
+    "title": "Web za računovodstvo i konsalting | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/racunovodstvo-i-konsalting/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za računovodstvo i konsalting: autoritet koji donosi B2B upite"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/restorani/index.html",
+    "title": "Web stranica za restoran: meni i mapa | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/restorani/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za restoran: meni, rezervacija i Google mapa na jednom mjestu"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./industrije/stomatologija/index.html",
+    "title": "Web stranica za stomatološku ordinaciju | Digital X",
+    "canonical": "https://digital-x-marketing.com/industrije/stomatologija/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za stomatološku ordinaciju: povjerenje prije prvog poziva"
+    ],
+    "schema": 1
+  },
+  {
     "file": "./kolacici.html",
     "title": "Politika kolačića | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/kolacici.html",
+    "canonical": "https://digital-x-marketing.com/kolacici.html",
     "robots": "index,follow",
     "h1": [
       "Politika kolačića"
@@ -1357,7 +1467,7 @@
   {
     "file": "./kontakt.html",
     "title": "Kontakt — besplatne konzultacije | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/kontakt.html",
+    "canonical": "https://digital-x-marketing.com/kontakt.html",
     "robots": "index,follow",
     "h1": [
       "Razgovarajmo o vašem cilju."
@@ -1367,7 +1477,7 @@
   {
     "file": "./landing-ai.html",
     "title": "AI chatbot i automatizacija za vaš biznis — radnik koji ne spava | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/landing-ai.html",
+    "canonical": "https://digital-x-marketing.com/landing-ai.html",
     "robots": "",
     "h1": [
       "Zaposlite radnika koji ne spava, ne griješi i ne traži platu."
@@ -1377,7 +1487,7 @@
   {
     "file": "./landing-seo.html",
     "title": "SEO + GEO + AEO optimizacija — budite odgovor na Googlu, mapi i u AI pretrazi | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/landing-seo.html",
+    "canonical": "https://digital-x-marketing.com/landing-seo.html",
     "robots": "",
     "h1": [
       "Kupci vas traže na tri mjesta. Na koliko vas pronađu?"
@@ -1387,7 +1497,7 @@
   {
     "file": "./landing-web.html",
     "title": "Profesionalna web stranica za advokate, ordinacije i obrte — od 449 KM | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/landing-web.html",
+    "canonical": "https://digital-x-marketing.com/landing-web.html",
     "robots": "",
     "h1": [
       "Klijent vas prvo gugla. Šta trenutno pronađe?"
@@ -1396,38 +1506,48 @@
   },
   {
     "file": "./o-nama.html",
-    "title": "O nama — ko je Digital X | Digitalna agencija Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/o-nama.html",
-    "robots": "index,follow",
+    "title": "O nama — agencija za digitalni marketing Sarajevo | Digital X",
+    "canonical": "https://digital-x-marketing.com/o-nama.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
-      "Digitalna agencija koja gradi prisustvo koje prodaje."
+      "Agencija za digitalni marketing koja gradi prisustvo koje prodaje."
     ],
     "schema": 1
   },
   {
     "file": "./otkazivanje-povrat.html",
     "title": "Otkazivanje, povrat i reklamacije | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/otkazivanje-povrat.html",
-    "robots": "index,follow",
+    "canonical": "https://digital-x-marketing.com/otkazivanje-povrat.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Otkazivanje, povrat i reklamacije"
     ],
-    "schema": 0
+    "schema": 1
+  },
+  {
+    "file": "./pojmovnik/index.html",
+    "title": "Pojmovnik: SEO, AEO, GEO, AI i web pojmovi | Digital X",
+    "canonical": "https://digital-x-marketing.com/pojmovnik/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Pojmovnik za SEO, AEO, GEO, AI automatizaciju i web razvoj"
+    ],
+    "schema": 1
   },
   {
     "file": "./pravne-informacije.html",
     "title": "Pravne informacije | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/pravne-informacije.html",
-    "robots": "index,follow",
+    "canonical": "https://digital-x-marketing.com/pravne-informacije.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Pravne informacije"
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./primjeri-web-stranica/index.html",
     "title": "Cinematic web iskustva | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/primjeri-web-stranica/",
+    "canonical": "https://digital-x-marketing.com/primjeri-web-stranica/",
     "robots": "",
     "h1": [
       "Brandovi kojene samo gledate."
@@ -1437,8 +1557,8 @@
   {
     "file": "./privatnost.html",
     "title": "Politika privatnosti | Digital X Sarajevo",
-    "canonical": "https://www.digital-x-marketing.com/privatnost.html",
-    "robots": "index,follow",
+    "canonical": "https://digital-x-marketing.com/privatnost.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Politika privatnosti"
     ],
@@ -1447,7 +1567,7 @@
   {
     "file": "./projekti/eynna-hair-dizajner-perika/index.html",
     "title": "Eynna Hair Dizajner perika | Digital X projekt",
-    "canonical": "https://www.digital-x-marketing.com/projekti/eynna-hair-dizajner-perika/",
+    "canonical": "https://digital-x-marketing.com/projekti/eynna-hair-dizajner-perika/",
     "robots": "",
     "h1": [
       "Eynna Hair — Dizajner perika"
@@ -1457,7 +1577,7 @@
   {
     "file": "./projekti/index.html",
     "title": "Digital X projekti | Web, SEO, AI i automatizacija",
-    "canonical": "https://www.digital-x-marketing.com/projekti/",
+    "canonical": "https://digital-x-marketing.com/projekti/",
     "robots": "",
     "h1": [
       "Projekti koji spajaju dizajn, vidljivost i sisteme"
@@ -1467,17 +1587,17 @@
   {
     "file": "./second-brain-os.html",
     "title": "AI Second Brain OS i privatni Co-Pilot | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/second-brain-os.html",
-    "robots": "",
+    "canonical": "https://digital-x-marketing.com/second-brain-os.html",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "h1": [
       "Vaše poslovno znanje.Jedna živa galaksija."
     ],
-    "schema": 0
+    "schema": 1
   },
   {
     "file": "./shop/category/ai/index.html",
     "title": "AI sistemi — usluge | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/category/ai/",
+    "canonical": "https://digital-x-marketing.com/shop/category/ai/",
     "robots": "",
     "h1": [
       "AI sistemi"
@@ -1487,7 +1607,7 @@
   {
     "file": "./shop/category/automation/index.html",
     "title": "Automatizacija — usluge | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/category/automation/",
+    "canonical": "https://digital-x-marketing.com/shop/category/automation/",
     "robots": "",
     "h1": [
       "Automatizacija"
@@ -1497,7 +1617,7 @@
   {
     "file": "./shop/category/content/index.html",
     "title": "Sadržaj & brend — usluge | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/category/content/",
+    "canonical": "https://digital-x-marketing.com/shop/category/content/",
     "robots": "",
     "h1": [
       "Sadržaj & brend"
@@ -1507,7 +1627,7 @@
   {
     "file": "./shop/category/growth/index.html",
     "title": "Vidljivost & rast — usluge | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/category/growth/",
+    "canonical": "https://digital-x-marketing.com/shop/category/growth/",
     "robots": "",
     "h1": [
       "Vidljivost & rast"
@@ -1517,7 +1637,7 @@
   {
     "file": "./shop/category/web/index.html",
     "title": "Web & E-commerce — usluge | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/category/web/",
+    "canonical": "https://digital-x-marketing.com/shop/category/web/",
     "robots": "",
     "h1": [
       "Web & E-commerce"
@@ -1527,7 +1647,7 @@
   {
     "file": "./shop/category.html",
     "title": "Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/",
+    "canonical": "https://digital-x-marketing.com/shop/",
     "robots": "noindex,follow",
     "h1": [],
     "schema": 0
@@ -1535,7 +1655,7 @@
   {
     "file": "./shop/index.html",
     "title": "Digital X Shop · digitalne usluge i sistemi",
-    "canonical": "https://www.digital-x-marketing.com/shop/",
+    "canonical": "https://digital-x-marketing.com/shop/",
     "robots": "",
     "h1": [
       "Usluge kao jasnidigitalni proizvodi."
@@ -1545,7 +1665,7 @@
   {
     "file": "./shop/product/ai-concierge/index.html",
     "title": "AI prodajni asistent — od 490 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/ai-concierge/",
+    "canonical": "https://digital-x-marketing.com/shop/product/ai-concierge/",
     "robots": "",
     "h1": [
       "AI prodajni asistent"
@@ -1555,7 +1675,7 @@
   {
     "file": "./shop/product/application-mvp/index.html",
     "title": "Aplikacija po mjeri — Procjena po zahtjevu | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/application-mvp/",
+    "canonical": "https://digital-x-marketing.com/shop/product/application-mvp/",
     "robots": "",
     "h1": [
       "Aplikacija po mjeri"
@@ -1565,7 +1685,7 @@
   {
     "file": "./shop/product/content-system/index.html",
     "title": "Sistem sadržaja — od 249 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/content-system/",
+    "canonical": "https://digital-x-marketing.com/shop/product/content-system/",
     "robots": "",
     "h1": [
       "Sistem sadržaja"
@@ -1575,7 +1695,7 @@
   {
     "file": "./shop/product/digital-partner/index.html",
     "title": "Digitalni partner — od 899 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/digital-partner/",
+    "canonical": "https://digital-x-marketing.com/shop/product/digital-partner/",
     "robots": "",
     "h1": [
       "Digitalni partner"
@@ -1585,7 +1705,7 @@
   {
     "file": "./shop/product/ecommerce-launch/index.html",
     "title": "E-commerce Launch — od 2.490 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/ecommerce-launch/",
+    "canonical": "https://digital-x-marketing.com/shop/product/ecommerce-launch/",
     "robots": "",
     "h1": [
       "E-commerce Launch"
@@ -1595,7 +1715,7 @@
   {
     "file": "./shop/product/growth-campaigns/index.html",
     "title": "Kampanje za rast — od 249 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/growth-campaigns/",
+    "canonical": "https://digital-x-marketing.com/shop/product/growth-campaigns/",
     "robots": "",
     "h1": [
       "Kampanje za rast"
@@ -1605,7 +1725,7 @@
   {
     "file": "./shop/product/review-engine/index.html",
     "title": "Sistem recenzija — od 199 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/review-engine/",
+    "canonical": "https://digital-x-marketing.com/shop/product/review-engine/",
     "robots": "",
     "h1": [
       "Sistem recenzija"
@@ -1615,7 +1735,7 @@
   {
     "file": "./shop/product/second-brain-os/index.html",
     "title": "AI Second Brain OS — Procjena po zahtjevu | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/second-brain-os/",
+    "canonical": "https://digital-x-marketing.com/shop/product/second-brain-os/",
     "robots": "",
     "h1": [
       "AI Second Brain OS"
@@ -1625,7 +1745,7 @@
   {
     "file": "./shop/product/seo-aeo/index.html",
     "title": "SEO · GEO · AEO — od 249 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/seo-aeo/",
+    "canonical": "https://digital-x-marketing.com/shop/product/seo-aeo/",
     "robots": "",
     "h1": [
       "SEO · GEO · AEO"
@@ -1635,7 +1755,7 @@
   {
     "file": "./shop/product/speed-optimization/index.html",
     "title": "Speed optimizacija — od 99 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/speed-optimization/",
+    "canonical": "https://digital-x-marketing.com/shop/product/speed-optimization/",
     "robots": "",
     "h1": [
       "Speed optimizacija"
@@ -1645,7 +1765,7 @@
   {
     "file": "./shop/product/web-presence/index.html",
     "title": "Premium web prisustvo — od 449 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/web-presence/",
+    "canonical": "https://digital-x-marketing.com/shop/product/web-presence/",
     "robots": "",
     "h1": [
       "Premium web prisustvo"
@@ -1655,7 +1775,7 @@
   {
     "file": "./shop/product/workflow-starter/index.html",
     "title": "Automation Starter — od 349 KM | Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/product/workflow-starter/",
+    "canonical": "https://digital-x-marketing.com/shop/product/workflow-starter/",
     "robots": "",
     "h1": [
       "Automation Starter"
@@ -1665,19 +1785,568 @@
   {
     "file": "./shop/product.html",
     "title": "Digital X Shop",
-    "canonical": "https://www.digital-x-marketing.com/shop/",
+    "canonical": "https://digital-x-marketing.com/shop/",
     "robots": "noindex,follow",
     "h1": [],
     "schema": 0
   },
   {
+    "file": "./tim/index.html",
+    "title": "Digital X tim i prakse u Sarajevu | Digital X",
+    "canonical": "https://digital-x-marketing.com/tim/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Digital X tim: prakse za web inženjering, SEO/GEO/AEO i AI automatizaciju"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./tools/dx-studio/src/page.html",
+    "title": "",
+    "robots": "",
+    "h1": [
+      "Tempo 04"
+    ],
+    "schema": 0
+  },
+  {
+    "file": "./uredjivacka-politika/index.html",
+    "title": "Urednička politika i metodologija | Digital X",
+    "canonical": "https://digital-x-marketing.com/uredjivacka-politika/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Urednička politika: ko priprema sadržaj, kako provjeravamo činjenice i kako mjerimo rezultate"
+    ],
+    "schema": 1
+  },
+  {
     "file": "./uslovi.html",
     "title": "Uslovi korištenja | Digital X",
-    "canonical": "https://www.digital-x-marketing.com/uslovi.html",
+    "canonical": "https://digital-x-marketing.com/uslovi.html",
     "robots": "index,follow",
     "h1": [
       "Uslovi korištenja"
     ],
     "schema": 0
+  },
+  {
+    "file": "./usluge/ai-chatbot-za-web-stranicu/index.html",
+    "title": "AI chatbot za web stranicu: cijena od 490 KM | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/ai-chatbot-za-web-stranicu/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "AI chatbot za web stranicu koji odgovara, kvalifikuje i prikuplja upite"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/digitalni-marketing-sarajevo/index.html",
+    "title": "Digitalni marketing Sarajevo: agencija i cijene | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/digitalni-marketing-sarajevo/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Agencija za digitalni marketing Sarajevo — marketing agencija za web, SEO i oglase"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/izrada-web-shopa/index.html",
+    "title": "Izrada web shopa u BiH: online trgovina od 2.490 KM | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/izrada-web-shopa/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Izrada web shopa u BiH: web shop izrada spremna za prvu narudžbu"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/izrada-web-stranica/sarajevo/index.html",
+    "title": "Izrada web stranica Sarajevo od 449 KM (7–14 dana)",
+    "canonical": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Izrada web stranica Sarajevo: cijene, rokovi i lokalni SEO"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/lokalni-seo-sarajevo/index.html",
+    "title": "Lokalni SEO Sarajevo: Google mapa i pretraga | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/lokalni-seo-sarajevo/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Lokalni SEO Sarajevo: Google mapa i lokalna pretraga za firme"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/optimizacija-brzine-sajta/index.html",
+    "title": "Optimizacija brzine sajta (od 99 KM) | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/optimizacija-brzine-sajta/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Optimizacija brzine web stranice: brži sajt, mjeren prije i poslije"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/optimizacija-meta-oglasa/index.html",
+    "title": "Optimizacija Meta oglasa: niža cijena | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/optimizacija-meta-oglasa/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Optimizacija Facebook i Instagram oglasa: niža cijena upita, bolja publika"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/redizajn-web-stranice/index.html",
+    "title": "Redizajn web stranice: kad ima smisla i šta košta | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/redizajn-web-stranice/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Redizajn web stranice: od stare stranice do stranice koja donosi upite"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/seo-aeo-geo-cijena/index.html",
+    "title": "SEO, GEO i AEO cijena (2026) | Paketi | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/seo-aeo-geo-cijena/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "SEO, GEO i AEO cijena: transparentni paketi bez doplate po AI promptu"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./usluge/web-dizajn/index.html",
+    "title": "Web dizajn Sarajevo: UI/UX i cijene od 199 KM | Digital X",
+    "canonical": "https://digital-x-marketing.com/usluge/web-dizajn/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web dizajn Sarajevo: dizajn koji posjetioca vodi do upita"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/agencija-ili-freelancer-web-stranica/index.html",
+    "title": "Agencija ili freelancer za web stranicu u BiH | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/agencija-ili-freelancer-web-stranica/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Agencija ili freelancer za izradu web stranice: šta odabrati i kako ne pogriješiti"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/ai-chatbot-rag-za-web-stranicu/index.html",
+    "title": "AI chatbot za web stranicu uz RAG i provjeru cijena | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/ai-chatbot-rag-za-web-stranicu/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako RAG chatbot koristi vaš cjenovnik i kada odgovor treba provjeriti"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/ai-recepcionar-i-automatizacija-upita/index.html",
+    "title": "AI recepcionar i obrada upita: Web, CRM i pozivi | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/ai-recepcionar-i-automatizacija-upita/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "AI recepcionar i automatizacija upita (X Lead Desk): kako povezati web, WhatsApp i CRM"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/ai-second-brain-baza-znanja-firme/index.html",
+    "title": "AI Second Brain za firme: interna baza znanja | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/ai-second-brain-baza-znanja-firme/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "AI Second Brain i interna baza znanja: kako organizovati dokumente, SOP-ove i ponude firme"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/ai-spremnost-web-stranica-bih-2026/index.html",
+    "title": "X Signal 2026 benchmark: AI spremnost sajta | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/ai-spremnost-web-stranica-bih-2026/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "X Signal 2026 benchmark: šta zaista odlučuje o vidljivosti u Google AI Modeu i LLM odgovorima"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/ai-za-male-firme/index.html",
+    "title": "AI za male firme: 7 primjena koje štede sat | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/ai-za-male-firme/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "AI u maloj firmi: gdje umjetna inteligencija stvarno štedi vrijeme"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/cinematic-web-brzina-pristupacnost/index.html",
+    "title": "Cinematic web bez kazne: 4 problema s našeg sajta | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/cinematic-web-brzina-pristupacnost/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Cinematic web bez kazne za brzinu i pristupačnost: 4 problema koja smo našli na vlastitom sajtu"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/core-web-vitals-optimizacija-brzine/index.html",
+    "title": "Core Web Vitals 2026: LCP, INP i brzina sajta | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/core-web-vitals-optimizacija-brzine/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Core Web Vitals i optimizacija brzine web stranice: kako postići LCP ≤ 2,5 s, INP < 200 ms i CLS < 0,1"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/digitalni-marketing-za-male-firme/index.html",
+    "title": "Digitalni marketing za male firme: plan 90 dana | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/digitalni-marketing-za-male-firme/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Digitalni marketing za male firme: odakle početi i šta raditi prvih 90 dana"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/fotografija-proizvoda-i-katalog-prodaja/index.html",
+    "title": "Fotografija proizvoda i katalog: više prodaje | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/fotografija-proizvoda-i-katalog-prodaja/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Fotografija proizvoda i digitalni katalog: standardi za web shop, oglase i B2B prodaju"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/ga4-consent-mode-v2-mjerenje-konverzija/index.html",
+    "title": "GA4 i Consent Mode v2: mjerenje za BiH i EU | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/ga4-consent-mode-v2-mjerenje-konverzija/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "GA4, Google Consent Mode v2 i mjerenje stvarnih konverzija za firme u BiH i DACH regiji"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/gdpr-pristupacnost-web-stranice/index.html",
+    "title": "GDPR, kolačići i pristupačnost weba u BiH | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/gdpr-pristupacnost-web-stranice/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "GDPR, kolačići i pristupačnost: šta web stranica firme iz BiH treba"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/google-ads-search-vs-performance-max-bih/index.html",
+    "title": "Google Ads Search vs. Performance Max u BiH | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/google-ads-search-vs-performance-max-bih/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Google Ads Search vs. Performance Max: koja kampanja donosi kvalitetnije upite u BiH"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/google-ai-overviews-kako-radi/index.html",
+    "title": "Google AI Overviews i AI Mode: kako biraju izvore | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/google-ai-overviews-kako-radi/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako Google AI Overviews i AI Mode biraju izvore i šta je query fan-out"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/google-business-profile-verifikacija-bih/index.html",
+    "title": "Google Business Profile verifikacija i suspenzija | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/google-business-profile-verifikacija-bih/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Google Business Profile verifikacija i suspenzija u BiH: koraci za odobrenje profila"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/google-oglasi-cijena/index.html",
+    "title": "Google oglasi: cijena, budžet i vodič 2026 | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/google-oglasi-cijena/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Google oglasi cijena: koliko košta Google oglašavanje i budžet"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/google-recenzije-i-ai-preporuke/index.html",
+    "title": "Google recenzije, Maps i AI preporuke u 2026 | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/google-recenzije-i-ai-preporuke/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako Google recenzije utiču na Google Maps i AI preporuke u 2026."
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/instagram-facebook-reklama-cijena/index.html",
+    "title": "Instagram i Facebook reklama: cijena 2026 | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/instagram-facebook-reklama-cijena/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Instagram i Facebook reklama: koliko košta i kako je postaviti da radi"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/izrada-web-stranica-vodic/index.html",
+    "title": "Izrada web stranica za firme i održavanje (2026) | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/izrada-web-stranica-vodic/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Izrada web stranica za firme i održavanje: koraci, cijene i rokovi"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/kako-mjeriti-ai-vidljivost/index.html",
+    "title": "Kako mjeriti AI vidljivost (ChatGPT i AI Mode) | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/kako-mjeriti-ai-vidljivost/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako mjeriti vidljivost brenda u ChatGPT-u, Perplexityju i Google AI Modeu"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/kako-mjeriti-rezultate-marketinga/index.html",
+    "title": "Kako mjeriti marketing: 6 ključnih brojeva | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/kako-mjeriti-rezultate-marketinga/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako mjeriti rezultate digitalnog marketinga bez gubljenja u izvještajima"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/kako-odabrati-digitalnu-agenciju/index.html",
+    "title": "Kako odabrati digitalnu agenciju: 9 pitanja | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/kako-odabrati-digitalnu-agenciju/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako odabrati digitalnu ili marketing agenciju: pitanja koja vrijedi postaviti"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/kako-otvoriti-web-shop-bih/index.html",
+    "title": "Kako otvoriti web shop u BiH: troškovi i koraci | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/kako-otvoriti-web-shop-bih/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako otvoriti web shop u BiH: od ideje do prve narudžbe"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/kako-smanjiti-cijenu-facebook-oglasa/index.html",
+    "title": "Kako sniziti cijenu Facebook i IG oglasa | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/kako-smanjiti-cijenu-facebook-oglasa/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako smanjiti cijenu Facebook i Instagram oglasa: 7 koraka koji stvarno rade"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/koliko-kosta-seo-optimizacija-bih/index.html",
+    "title": "SEO optimizacija cijena u BiH 2026: od 249 KM/mj | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/koliko-kosta-seo-optimizacija-bih/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "SEO optimizacija cijena u BiH (2026): realni paketi i troškovi"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/konverzija-web-stranice-cro-vodic/index.html",
+    "title": "CRO optimizacija: zašto posjetioci ne šalju upit | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/konverzija-web-stranice-cro-vodic/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Optimizacija konverzije web stranice (CRO): kako pretvoriti postojeće posjete u upite i narudžbe"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/kratki-video-reels-tiktok-produkcija/index.html",
+    "title": "Kratki video (Reels, TikTok): snimanje u 1 danu | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/kratki-video-reels-tiktok-produkcija/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kratki video za firme u BiH: kako snimiti mjesec dana Reels i TikTok sadržaja u jednom danu"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/llms-txt-sta-je-i-treba-li-vam/index.html",
+    "title": "Da li vam treba llms.txt? Google, ChatGPT i AI | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/llms-txt-sta-je-i-treba-li-vam/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Da li vam treba llms.txt u 2026: šta stvarno čitaju Google, ChatGPT, Claude i Perplexity"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/lokalni-seo-vise-gradova-bih/index.html",
+    "title": "Lokalni SEO za više gradova bez doorway stranica | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/lokalni-seo-vise-gradova-bih/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Lokalni SEO za više gradova u BiH: kako rangirati bez doorway spam rizika"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/meta-capi-server-side-tracking/index.html",
+    "title": "Meta Conversions API (CAPI): vodič za BiH | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/meta-capi-server-side-tracking/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Meta Conversions API (CAPI): zašto sam Pixel više nije dovoljan za oglase"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/meta-oglasi-kreativa-i-testiranje/index.html",
+    "title": "Meta Ads kreative u 2026: kako sniziti cijenu | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/meta-oglasi-kreativa-i-testiranje/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Meta Ads kreative i struktura testiranja: kako smanjiti cijenu upita na Instagramu i Facebooku"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/plan-sadrzaja-drustvene-mreze/index.html",
+    "title": "Plan sadržaja za društvene mreže i ritam | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/plan-sadrzaja-drustvene-mreze/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Plan sadržaja za društvene mreže: jednostavan sistem za mjesec dana objava"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/premium-web-ili-smart-website-launch/index.html",
+    "title": "Web za 449 ili 499 KM: koji paket odabrati? | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/premium-web-ili-smart-website-launch/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Web stranica za 449 ili 499 KM: Premium web prisustvo ili Smart Website Launch?"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/preusmjerenja-www-http-301-308/index.html",
+    "title": "WWW, HTTP i 301/308 preusmjerenja: provjera | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/preusmjerenja-www-http-301-308/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Koliko skokova do vaše početne stranice? WWW, HTTP i 301/308 preusmjerenja"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/redizajn-web-stranice-bez-gubitka-seo/index.html",
+    "title": "Redizajn web stranice: SEO i 301 preusmjerenja | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/redizajn-web-stranice-bez-gubitka-seo/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Kako smanjiti SEO rizike pri redizajnu web stranice"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/schema-markup-za-ai-pretragu/index.html",
+    "title": "Schema.org za AI pretragu 2026: šta radi danas | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/schema-markup-za-ai-pretragu/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Schema.org za AI pretragu u 2026: aktivni entiteti, povučeni tipovi i JSON-LD pravila"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/seo-aeo-geo-razlika/index.html",
+    "title": "SEO, AEO i GEO: razlika i AI vidljivost | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/seo-aeo-geo-razlika/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "SEO, AEO i GEO: u čemu je razlika i šta od toga treba vašoj firmi"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/sta-je-seo-optimizacija/index.html",
+    "title": "Šta je SEO optimizacija i kako funkcioniše (2026) | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/sta-je-seo-optimizacija/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Šta je SEO optimizacija: kako radi, koliko košta i kada daje rezultate"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/tehnicki-seo-audit-checklist/index.html",
+    "title": "Tehnički SEO audit: 10 grešaka na BiH sajtovima | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/tehnicki-seo-audit-checklist/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Tehnički SEO audit u 15 minuta: 10 grešaka koje najčešće koče BiH web stranice"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/visejezicna-web-stranica-bih-dijaspora/index.html",
+    "title": "Web stranica na BS, EN i DE za BiH i dijasporu | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/visejezicna-web-stranica-bih-dijaspora/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Višejezična web stranica za BiH i dijasporu: kako smo postavili bosanski, engleski i njemački"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/web-shop-placanje-dostava-bih/index.html",
+    "title": "Web shop plaćanje i dostava: kartice i pouzeće | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/web-shop-placanje-dostava-bih/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "Plaćanje i dostava u web shopu u BiH: kartično plaćanje, pouzeće, kuriri i pravila povrata"
+    ],
+    "schema": 1
+  },
+  {
+    "file": "./znanje/wordpress-shopify-ili-custom/index.html",
+    "title": "WordPress, Shopify ili custom web za firmu (2026) | Digital X",
+    "canonical": "https://digital-x-marketing.com/znanje/wordpress-shopify-ili-custom/",
+    "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "h1": [
+      "WordPress, Shopify ili stranica po mjeri: kako odabrati platformu"
+    ],
+    "schema": 1
   }
 ]

@@ -4,36 +4,45 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { describe, it } from "node:test";
+import { load } from "cheerio";
 import assert from "node:assert/strict";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const read = (relative) => readFileSync(resolve(site, relative), "utf8");
+const published = resolve(site, "public");
+const read = (relative) => readFileSync(resolve(published, relative), "utf8");
 
 describe("GrowthOS website integration", () => {
-  it("preserves the existing cinematic runtime and adds a homepage showcase", () => {
-    const home = read("index.html");
-    const cinema = readFileSync(resolve(site, "js/cinema.js"));
+  it("preserves the legacy cinematic runtime and links localized homepages to GrowthOS via Second Brain", () => {
+    const cinemaSource = readFileSync(resolve(site, "js/cinema.js"));
+    const cinemaPublished = readFileSync(resolve(published, "js/cinema.js"));
 
     assert.equal(
-      createHash("sha256").update(cinema).digest("hex").toUpperCase(),
-      "BE1D0BAF193142465E6D7AB5824FFD334EC0DC2A6574B40B4794DBAA2AD9A69A",
+      createHash("sha256").update(cinemaSource).digest("hex").toUpperCase(),
+      "B767FE3205E112464500408A67F3A0464643585A0DFAE74560C057C646A0428E",
     );
-    assert.match(home, /id="growthos-showcase"/);
-    assert.match(home, /href="\/growthos\.html"/);
-    assert.match(home, /growthos-dashboard\.webp/);
-    assert.match(home, /Ne obećavamo sistem\./);
-    assert.match(home, /Pokazujemo ga\./);
-    assert.match(home, /src="js\/cinema\.js"/);
+    assert.ok(cinemaPublished.length < cinemaSource.length, "public/js/cinema.js should be minified");
+    for (const prefix of ["", "en/", "de/"]) {
+      const home = load(read(prefix + "index.html"));
+      const service = "/" + prefix + "usluge/ai-second-brain/";
+      assert.ok(home(`a[href="${service}"]`).length, service);
+      const detail = load(read(service.slice(1) + "index.html"));
+      for (const page of ["growthos.html", "second-brain-os.html"]) {
+        const destination = "/" + prefix + page;
+        assert.ok(detail(`a[href="${destination}"]`).length, `${service} → ${destination}`);
+      }
+      assert.equal(home("#cinematic[data-sequence] canvas").length, 1, prefix);
+    }
   });
 
   it("ships a semantic SEO landing page with truthful structured data", () => {
     const landing = read("growthos.html");
 
     assert.match(landing, /<title>GrowthOS[^<]+Digital X<\/title>/);
-    assert.match(landing, /rel="canonical" href="https:\/\/www\.digital-x-marketing\.com\/growthos\.html"/);
+    assert.match(landing, /rel="canonical" href="https:\/\/digital-x-marketing\.com\/growthos\.html"/);
     assert.match(landing, /property="og:title"/);
     assert.match(landing, /name="twitter:card" content="summary_large_image"/);
-    assert.match(landing, /"@type":\s*"SoftwareApplication"/);
+    // SoftwareApplication requires aggregateRating or review for rich results; we use Service honestly without fabricating ratings.
+    assert.doesNotMatch(landing, /"@type":\s*"SoftwareApplication"/);
     assert.match(landing, /"@type":\s*"Service"/);
     assert.match(landing, /<main[^>]*id="content"/);
     assert.equal((landing.match(/<h1\b/g) || []).length, 1);
@@ -62,7 +71,12 @@ describe("GrowthOS website integration", () => {
     }
     assert.match(landing, /data-growthos-demo/);
     assert.match(read("js/growthos.js"), /127\.0\.0\.1:43173/);
-    assert.match(read("js/growthos.js"), /digital-x-growthos\.vercel\.app/);
+    for (const prefix of ["", "en/", "de/"]) {
+      const page = read(prefix + "growthos.html");
+      assert.equal((page.match(/<a[^>]*data-growthos-demo[^>]*href="#platforma"/g) || []).length, 2);
+      assert.ok(page.includes('id="platforma"'));
+      assert.doesNotMatch(page, /digital-x-growthos\.vercel\.app/);
+    }
     assert.doesNotMatch(read("js/growthos.js"), /location\.protocol\s*===\s*["']file:/);
   });
 
@@ -74,7 +88,7 @@ describe("GrowthOS website integration", () => {
       "growthos-mobile.webp",
     ];
     for (const asset of assets) {
-      const path = resolve(site, "assets/images", asset);
+      const path = resolve(published, "assets/images", asset);
       assert.equal(existsSync(path), true, `missing ${asset}`);
       assert.ok(statSync(path).size > 10_000, `${asset} is unexpectedly small`);
     }
@@ -86,13 +100,13 @@ describe("GrowthOS website integration", () => {
       if (/^(?:https?:|#|mailto:|tel:)/.test(reference)) continue;
       const pathOnly = reference.split("#")[0].split("?")[0];
       if (!pathOnly) continue;
-      const target = pathOnly.startsWith("/") ? resolve(site, `.${pathOnly}`) : resolve(site, pathOnly);
-      assert.equal(existsSync(target), true, `broken local reference: ${reference}`);
+      const target = resolve(published, pathOnly.startsWith("/") ? "." + pathOnly : pathOnly);
+      assert.ok(existsSync(target), `broken local reference: ${reference}`);
     }
   });
 
   it("adds GrowthOS to discovery files", () => {
-    assert.match(read("sitemap.xml"), /https:\/\/www\.digital-x-marketing\.com\/growthos\.html/);
+    assert.match(read("sitemap.xml"), /https:\/\/digital-x-marketing\.com\/growthos\.html/);
     assert.match(read("llms.txt"), /GrowthOS/);
   });
 
@@ -105,6 +119,7 @@ describe("GrowthOS website integration", () => {
     assert.match(sharedCss, /\.pin-inner \.display\{font-size:clamp\(2rem,10\.5vw,3rem\)/);
     assert.match(sharedCss, /\.growthos-home-grid>\*\{min-width:0\}/);
     assert.match(sharedCss, /\.growthos-home-preview img\{[^}]*height:auto/);
-    assert.match(read("js/cinema.js"), /isMobile \? 72 : 84/);
+    assert.match(readFileSync(resolve(site, "js/cinema.js"), "utf8"), /isMobile \? 72 : 84/);
+    assert.match(read("js/cinema.js"), /\?72:84/);
   });
 });

@@ -1,0 +1,9 @@
+source_url,target_scope,before_count,after_count,anchor_strategy,implementation_status
+/en/blog/,All 23 localized /en/znanje/* guides + /en/industrije/ + /en/usluge/seo-aeo-geo-cijena/ + /en/usluge/lokalni-seo-sarajevo/,0,23,"Injected <section class='visual-section deep-links' id='in-depth-guides'> before #strategy with clean topic anchors","Completed in concierge/znanje/localize.mjs"
+/de/blog/,All 23 localized /de/znanje/* guides + /de/industrije/ + /de/usluge/seo-aeo-geo-cijena/ + /de/usluge/lokalni-seo-sarajevo/,0,23,"Injected <section class='visual-section deep-links' id='in-depth-guides'> before #strategy with clean topic anchors","Completed in concierge/znanje/localize.mjs"
+"/en/znanje/* (all 23 localized articles)",4 sliding-window sibling localized guides per article,0,4,"Appended <ul class='more'> inside <section class='related'> on every entry.article === true","Completed in concierge/znanje/localize.mjs"
+"/de/znanje/* (all 23 localized articles)",4 sliding-window sibling localized guides per article,0,4,"Appended <ul class='more'> inside <section class='related'> on every entry.article === true","Completed in concierge/znanje/localize.mjs"
+/blog/vodjenje-drustvenih-mreza.html,/usluge/drustvene-mreze/ & /shop/product/content-system/,Verified present,Verified present,"Keep clear commercial CTA link with pricing anchor (249 KM/mo)","Next phase: strengthen inline comparison CTA"
+/blog/landing-stranica-vodic.html,/shop/product/landing-starter/,Verified present,Verified present,"Commercial anchor 'Landing stranica — od 199 KM'","Next phase: link from Google/Meta ads hero"
+/usluge/izrada-web-stranica/,/usluge/izrada-web-stranica/sarajevo/,Verified static pre-render,Verified static pre-render,"Sarajevo geo hub linked from web service & guides","Monitor indexation in live GSC"
+/cjenovnik/,/usluge/seo-aeo-geo-cijena/ & /shop/,Verified linked,Verified linked,"Cross-link package vs. custom SEO tiers","Verified"

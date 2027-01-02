@@ -1,5 +1,9 @@
 _preview/
 tests/
+docs/
+AGENTS.md
+AUDIT_REPORT.md
+domain-seo-migration-report.txt
 # Dev-only: source masters, QA output, local logs and secrets never ship.
 concierge/source-assets/
 concierge/.screenshots/
@@ -13,4 +17,5 @@ test-results/
 /public
 .concierge/
 .serena/
-concierge/.reports/
+concierge/.reports/*
+!concierge/.reports/sitemap-lastmod.json

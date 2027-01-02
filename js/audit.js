@@ -23,11 +23,12 @@ form.addEventListener('submit', async e => {
 
   // Lead ide u CRM odmah, ali conversion event tek nakon potvrđenog HTTP uspjeha.
   // Posjetiočev email i auditirani URL nikad ne ulaze u dataLayer.
+  const tracking = window.DXTracking?.leadTracking?.();
   fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ izvor: 'audit-alat', url, kontakt: email, email, consent: 'on', vrijeme: new Date().toISOString() }) })
+    body: JSON.stringify({ izvor: 'audit-alat', url, kontakt: email, email, consent: 'on', vrijeme: new Date().toISOString(), tracking }) })
     .then(function (response) {
       if (!response.ok) return;
-      if (window.DXTracking) window.DXTracking.generateLead({ formSource: 'website_audit_form', leadSource: 'website' });
+      if (window.DXTracking) window.DXTracking.trackLead({ formSource: 'website_audit_form', leadSource: 'website', email: email, eventId: tracking?.event_id });
       else {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'generate_lead', form_source: 'website_audit_form', lead_source: 'website', value: 1, currency: 'BAM', page_location: location.origin + location.pathname });
@@ -61,7 +62,7 @@ form.addEventListener('submit', async e => {
     // llms.txt / AI-crawler pristup i GBP se ne mogu provjeriti iz browsera → ide u puni izvještaj
     const aeoNote = 'llms.txt, pristup AI crawlera (GPTBot, ClaudeBot, PerplexityBot) i Q&A struktura sadržaja provjeravaju se ručno — stižu u punom izvještaju na email.';
 
-    if (perf < 50) issues.unshift(['r', 'Brzina na mobitelu: ' + perf + '/100 — svaki sekund čekanja košta do 20% posjetilaca.']);
+    if (perf < 50) issues.unshift(['r', 'Brzina na mobitelu: ' + perf + '/100 — svaka sekunda čekanja povećava broj posjetilaca koji odu.']);
     else if (perf < 90) issues.push(['y', 'Brzina na mobitelu: ' + perf + '/100 — ima prostora, konkurencija s 90+ prolazi bolje na Googlu.']);
     if (seoBase < 90) issues.push(['y', 'Google SEO osnove: ' + seoBase + '/100 — čak i osnovni signali nisu kompletni.']);
 

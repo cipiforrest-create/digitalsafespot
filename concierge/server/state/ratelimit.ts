@@ -26,7 +26,7 @@ export function ipKey(req: Request): string {
   return createHmac('sha256', salt).update(grouped).digest('base64url').slice(0, 20);
 }
 // Per-action bucket configuration (§14 defaults).
-export type Action = 'session' | 'chat' | 'brief' | 'audit' | 'lead' | 'report' | 'voice';
+export type Action = 'session' | 'chat' | 'brief' | 'audit' | 'lead' | 'form' | 'report' | 'voice';
 const CONFIG: Record<Action, { session?: LimitSpec; ip?: LimitSpec; failClosed: boolean }> = {
   session: { ip: { max: 20, windowSec: 600 }, failClosed: false },
   chat: { session: { max: 30, windowSec: 600 }, ip: { max: 150, windowSec: 86_400 }, failClosed: true },
@@ -34,6 +34,7 @@ const CONFIG: Record<Action, { session?: LimitSpec; ip?: LimitSpec; failClosed: 
   brief: { session: { max: 60, windowSec: 600 }, ip: { max: 300, windowSec: 86_400 }, failClosed: false },
   audit: { session: { max: 5, windowSec: 600 }, ip: { max: 20, windowSec: 86_400 }, failClosed: true },
   lead: { session: { max: 5, windowSec: 3_600 }, ip: { max: 10, windowSec: 86_400 }, failClosed: false },
+  form: { ip: { max: 20, windowSec: 86_400 }, failClosed: false }, // website forms and shop orders have no session
   report: { session: { max: 3, windowSec: 86_400 }, failClosed: false },
   voice: { session: { max: 8, windowSec: 600 }, failClosed: true },
 };

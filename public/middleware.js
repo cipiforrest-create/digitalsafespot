@@ -1,5 +1,6 @@
 import { CINEMATIC_PAGES, enhanceCinematicHtml } from "./lib/cinematic-seo.mjs";
-import conciergeRoutes from "./lib/concierge-routes.json";
+import conciergeRoutes from "./lib/concierge-routes.json" with { type: "json" };
+import htmlRouteList from "./lib/html-routes.json" with { type: "json" };
 import {
   enhanceGscIndexingHtml,
   filterGscSitemap,
@@ -17,6 +18,7 @@ import {
   addResponsiveImageCandidates,
   enhanceSiteHtml,
   normalizeHeadingHierarchy,
+  spaceHeadingBreaks,
   removeEmptyHeadings,
   shouldEnhanceSitePath,
 } from "./lib/site-seo.mjs";
@@ -29,13 +31,22 @@ import {
 } from "./lib/service-seo.mjs";
 import { enhanceStructuredDataHtml } from "./lib/structured-data-fixes.mjs";
 import { enhancePerformanceHtml } from "./lib/performance-html.mjs";
+import { isTagGatewayPath, proxyTagGateway } from "./lib/tag-gateway.mjs";
+import { withConsentRegion } from "./lib/consent-region.mjs";
 import {
   canonicalHostTarget,
+  cleanShopQueryTarget,
+  htmlTwinTarget,
+  trailingSlashTarget,
   isRetiredLegacyPath,
   legacyServiceTarget,
 } from "./lib/routing-policy.mjs";
 
 const RAW_QUERY = "__dx_seo_raw";
+// Public IDs (not secrets); keep in step with lib/tracking-head.mjs DEFAULT_TRACKING.
+const GTM_ID = "GTM-MRZ2SZT7";
+const TAG_GATEWAY_PATH = "/metrics";
+const HTML_ROUTES = new Set(htmlRouteList);
 const CONTINUE_REQUEST = { headers: { "x-middleware-next": "1" } };
 const CINEMATIC_ENGINE_VERSION = "20260910-2fd6fd2";
 
@@ -57,7 +68,9 @@ function next() {
 export const config = {
   runtime: "edge",
   matcher: [
-    "/((?!api/|assets/|media/|fonts/|css/|js/|lib/|cinematic-shared/|_vercel/|.*\\.(?:png|jpg|jpeg|webp|avif|gif|svg|ico|woff2?|ttf|mp4|webm|pdf)$).*)",
+    "/metrics",
+    "/metrics/:path*",
+    "/((?!api/|feeds/|assets/|media/|fonts/|css/|js/|lib/|cinematic-shared/|_vercel/|.*\\.(?:png|jpg|jpeg|webp|avif|gif|svg|ico|woff2?|ttf|mp4|webm|pdf)$).*)",
   ],
 };
 
@@ -86,6 +99,7 @@ function finalizeHtml(html, pathname) {
   let enhanced = replaceLegacyServiceLinks(html);
   enhanced = removeEmptyHeadings(enhanced);
   enhanced = normalizeHeadingHierarchy(enhanced);
+  enhanced = spaceHeadingBreaks(enhanced);
   enhanced = addResponsiveImageCandidates(enhanced);
   enhanced = enhanceStructuredDataHtml(enhanced, pathname);
   enhanced = enhancePerformanceHtml(enhanced);
@@ -227,10 +241,8 @@ async function enhanceCinematicRequest(request, slug) {
     upstream = await rawFetch(request, "text/html,application/xhtml+xml", "DigitalX-Cinematic-Proxy/1.0");
   } catch (error) {
     console.error("Cinematic upstream fetch failed", slug, error);
-    return new Response("Cinematic experience is temporarily unavailable.", {
-      status: 502,
-      headers: { "content-type": "text/plain; charset=utf-8" },
-    });
+    // Serve the static page unenhanced rather than an error: crawlers must never see a 5xx here.
+    return next();
   }
 
   const contentType = upstream.headers.get("content-type") || "";
@@ -309,14 +321,29 @@ export default async function middleware(request) {
   const requestUrl = new URL(request.url);
   const pathname = requestUrl.pathname;
 
+  // Google tag gateway (first-party GTM/GA4/Ads): before redirects, so /metrics is never rewritten.
+  if (isTagGatewayPath(pathname, TAG_GATEWAY_PATH)) return proxyTagGateway(request, GTM_ID, { gatewayPath: TAG_GATEWAY_PATH });
+
   // Internal source request: continue to the deployment's original static/rewrite handler.
   if (requestUrl.searchParams.get(RAW_QUERY) === "1") return next();
 
-  const canonicalTarget = canonicalHostTarget(requestUrl);
-  if (canonicalTarget) return redirect301(canonicalTarget);
+  // Every page tells the tracking head whether this visitor is asked for cookie consent first.
+  return withConsentRegion(await respond(request, requestUrl, pathname), request);
+}
+
+async function respond(request, requestUrl, pathname) {
+  // Serve 410 Gone immediately for retired WordPress spam paths so they never bounce through trailing-slash 301s.
+  if (isRetiredLegacyPath(pathname)) return retired410();
 
   const serviceTarget = legacyServiceTarget(requestUrl);
   if (serviceTarget) return redirect301(serviceTarget);
+
+  const shopQueryTarget = cleanShopQueryTarget(requestUrl);
+  if (shopQueryTarget) return redirect301(shopQueryTarget);
+
+  const slashTarget = htmlTwinTarget(requestUrl, HTML_ROUTES) || trailingSlashTarget(requestUrl);
+  const canonicalTarget = canonicalHostTarget(slashTarget ? new URL(slashTarget) : requestUrl) || slashTarget;
+  if (canonicalTarget) return redirect301(canonicalTarget);
 
   // The homepage is the prebuilt 3D homepage (concierge/build.mjs); the classic-homepage enhancements don't apply.
   const pagePath = pathname.replace(/^\/(?:en|de)(?=\/|$)/, '') || '/';
@@ -324,12 +351,11 @@ export default async function middleware(request) {
 
   if (pathname === WATCH_BUNDLE_PATH) return patchWatchBundleRequest(request);
   if (pathname === PENTHOUSE_BUNDLE_PATH) return patchPenthouseBundleRequest(request);
-  if (isRetiredLegacyPath(pathname)) return retired410();
   if (pathname === "/sitemap.xml") return next();
   if (isServicePath(pathname)) return enhanceServiceRequest(request, pathname);
 
-  const slug = pathname.split("/").filter(Boolean)[0];
-  if (CINEMATIC_PAGES[slug]) return enhanceCinematicRequest(request, slug);
+  const slug = pathname.slice(1).replace(/\/(?:index\.html)?$/, "");
+  if (Object.hasOwn(CINEMATIC_PAGES, slug)) return enhanceCinematicRequest(request, slug);
 
   if (
     pathname.startsWith("/blog/") ||

@@ -1,3 +1,4 @@
+import {reducedMotionQuery} from './motion';
 type State={name:string;start:number;end:number;transition:string;scale:number;anchor:number[]};
 export function frameAt(states:readonly State[],progress:number){
  const p=Math.max(0,Math.min(1,progress));
@@ -11,7 +12,7 @@ export function mountXCore(section:HTMLElement,signal:AbortSignal){
  if(!ctx)return;
  const states:State[]=JSON.parse(section.dataset.xManifest||'[]');if(states.length!==15)return;
  const copies=[...section.querySelectorAll<HTMLElement>('[data-x-copy]')];
- const reduced=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:720px)');
+ const reduced=reducedMotionQuery,mobile=matchMedia('(max-width:720px)');
  const images=new Map<number,ImageBitmap>(),pending=new Map<number,AbortController>(),failed=new Set<number>();
  let raf=0,visible=false,width=0,height=0,bucket=0,last=0,stopped=false,generation=0,lastProgress=0;
  const limit=()=>mobile.matches?4:6;

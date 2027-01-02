@@ -1,6 +1,7 @@
 import {ui} from './page-language';
 
-import { goalLabels, type Context, type AuditCheck, type AuditResult } from '../shared/contracts';
+import type { Context, AuditCheck, AuditResult } from '../shared/contracts';
+import { goalLabels } from '../shared/goals';
 import { auditSummary, categories, priorities, reportHtml, reportText, scoreMethod, severityLabel } from '../shared/audit-report';
 import { readSse } from '../shared/sse';
 import { el, text, post, track } from './dom';
@@ -13,6 +14,7 @@ export class Forms {
   private request: AbortController | null = null;
   private submissionId = crypto.randomUUID();
   private fingerprint = '';
+  private trackedSubmissionId = '';
   private deliveryConfigured = false;
   constructor(private context: () => Context, private recommendation: () => string) {
     document.querySelectorAll('[data-close-dialog]').forEach(b => b.addEventListener('click', () => b.closest('dialog')?.close()));
@@ -89,6 +91,9 @@ export class Forms {
     followup.onsubmit = e => { e.preventDefault(); if (!followup.reportValidity()) return; el<HTMLDialogElement>('#audit-dialog').close(); this.prepareInquiry({ email: email.value, service: 'Detaljnija analiza web stranice', objective: `Želim detaljan izvještaj i preporuke za ${result.finalUrl} (rezultat ${s.score}/100).` }); };
     if (this.deliveryConfigured) host.append(followup);
     const download = text('button', 'Preuzmi besplatan izvještaj', 'button primary'); download.type = 'button'; download.onclick = () => { this.exportLead(); track('concierge_audit_download'); }; host.append(download);
+    host.append(text('p', s.band === 'good'
+      ? ui('Tehnička osnova je dobra. Ova provjera ne mjeri pozicije na Googleu, preporuke u AI pretrazi ni koliko posjetilaca pošalje upit. To možemo pregledati zajedno s vama.', 'The technical basis is good. This check does not measure Google positions, AI search recommendations or how many visitors send an enquiry. We can review those together with you.', 'Die technische Basis ist gut. Diese Prüfung misst weder Google-Positionen noch Empfehlungen in der KI-Suche oder wie viele Besucher eine Anfrage senden. Das können wir gemeinsam mit Ihnen prüfen.')
+      : ui('Ove stavke možemo popraviti umjesto vas. Javite nam se za prijedlog i cijenu.', 'We can fix these items for you. Contact us for a proposal and price.', 'Wir können diese Punkte für Sie beheben. Fragen Sie uns nach einem Vorschlag und Preis.'), 'audit-offer'));
     const actions = text('div', '', 'dialog-actions'); const next = text('button', 'Razgovarajmo o sljedećem koraku', 'button'); next.onclick = () => { el<HTMLDialogElement>('#audit-dialog').close(); this.openLead(); };
     const another = text('button', 'Provjeri drugu stranicu', 'button'); another.onclick = () => { this.result = null; this.step = 0; this.renderStep(); }; actions.append(next, another); host.append(actions);
   }
@@ -97,10 +102,11 @@ export class Forms {
     item.append(text('span', severityLabel[check.severity].toUpperCase(), 'check-status'), text('h4', check.title), text('p', check.evidence));
     if (check.recommendation) item.append(text('p', check.recommendation, 'recommendation')); item.append(text('small', `Provjereno: ${check.url}`)); return item;
   }
-  prepareInquiry(values:{name?:string;email?:string;service?:string;objective?:string}){
+  prepareInquiry(values:{name?:string;email?:string;phone?:string;service?:string;objective?:string}){
     this.openLead();const form=el<HTMLFormElement>('#lead-form');
     if(values.name)(form.elements.namedItem('name') as HTMLInputElement).value=values.name.slice(0,120);
     if(values.email)(form.elements.namedItem('email') as HTMLInputElement).value=values.email.slice(0,254);
+    if(values.phone)(form.elements.namedItem('phone') as HTMLInputElement).value=values.phone.slice(0,40);
     const summary=form.elements.namedItem('summary') as HTMLTextAreaElement;
     summary.value=[values.service?`Zanimanje za: ${values.service}`:'',values.objective||'',this.result?summary.value:''].filter(Boolean).join('\n').slice(0,4000);
   }
@@ -111,21 +117,36 @@ export class Forms {
     if(this.values.url)(form.elements.namedItem('businessWebsite') as HTMLInputElement).value=this.values.url;
     (form.elements.namedItem('consent') as HTMLInputElement).checked=false;el('#lead-status').textContent='';el<HTMLDialogElement>('#lead-dialog').showModal();
   }
-  private leadPayload() { const form=el<HTMLFormElement>('#lead-form');const data=new FormData(form);return {source:'AI Concierge',submissionId:this.submissionId,company:String(data.get('company')||''),businessWebsite:String(data.get('businessWebsite')||''),name:String(data.get('name')||''),email:String(data.get('email')||''),goal:this.context().goal,summary:String(data.get('summary')||''),recommendedService:this.recommendation().slice(0,160),auditStatus:this.auditStatus,...this.auditPayload(),consent:data.get('consent')==='on',website:String(data.get('website')||'')}; }
+  private leadPayload() { const form=el<HTMLFormElement>('#lead-form');const data=new FormData(form);return {source:'AI Concierge',submissionId:this.submissionId,company:String(data.get('company')||''),businessWebsite:String(data.get('businessWebsite')||''),name:String(data.get('name')||''),email:String(data.get('email')||''),phone:String(data.get('phone')||''),goal:this.context().goal,summary:String(data.get('summary')||''),recommendedService:this.recommendation().slice(0,160),auditStatus:this.auditStatus,...this.auditPayload(),consent:data.get('consent')==='on',website:String(data.get('website')||'')}; }
   private auditPayload(){const r=this.result;if(!r?.signature||!r.checks.every(c=>c.severity))return {};const {signature,...result}=r;return {audit:{result,signature}};}
   private async submitLead() {
-    const form=el<HTMLFormElement>('#lead-form');if(!form.reportValidity())return;const button=form.querySelector<HTMLButtonElement>('[type=submit]')!;button.disabled=true;const status=el('#lead-status');status.textContent='Šaljemo vaš odobreni sažetak…';
+    const form = el<HTMLFormElement>('#lead-form');
+    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    if (button.disabled || !form.reportValidity()) return;
+    button.disabled = true;
+    const status=el('#lead-status');status.textContent='Šaljemo vaš odobreni sažetak…';
     try { const payload=this.leadPayload();const fingerprint=JSON.stringify({...payload,submissionId:''});if(this.fingerprint&&this.fingerprint!==fingerprint)this.submissionId=crypto.randomUUID();this.fingerprint=fingerprint;payload.submissionId=this.submissionId;
-      await post('/api/concierge/session',{mode:'text',context:this.context()});const response=await post('/api/lead',payload);const data=await response.json() as {message:string};status.textContent=data.message;track('concierge_lead_handoff',{status:'accepted'});
+      await post('/api/concierge/session',{mode:'text',context:this.context()});
+      // The same event_id goes to the CRM, GTM, the Pixel and the Conversions API. It is not part of the fingerprint above.
+      const eventId=`generate_lead.${payload.submissionId}`,tracking=window.DXTracking?.leadTracking?.(eventId);
+      const response = await post('/api/lead', {...payload,...(tracking?{tracking}:{})});
+      const data = await response.json() as {message?: string; status: string};
+      status.textContent = data.message || '';
+      if (['email_sent', 'saved', 'webhook_accepted', 'delivered'].includes(data.status) && this.trackedSubmissionId !== payload.submissionId) {
+        this.trackedSubmissionId = payload.submissionId;
+        // Verified success only: the lead endpoint accepted it. Hashed email/phone/name go to GTM and Meta CAPI.
+        if (window.DXTracking) void window.DXTracking.trackLead({formSource: 'ai_concierge', leadSource: 'website', email: payload.email, phone: payload.phone, name: payload.name, service: payload.recommendedService, eventId}).catch(() => undefined);
+        else track('concierge_lead_handoff', {status: 'accepted'});
+      }
     } catch(error) { status.textContent=error instanceof Error?error.message:'Upit nije poslan. Preuzmite sažetak ili pokušajte ponovo.';this.offerMail(status); } finally {button.disabled=false;}
   }
   // Fallback that always works: the visitor's own e-mail app, addressed to Digital X, with summary and report highlights.
-  private offerMail(status:HTMLElement){const p=this.leadPayload(),r=this.normalized(),body=[`${p.name} · ${p.email}${p.company?` · ${p.company}`:''}`,p.businessWebsite,'',p.summary,r?`\n${reportText(r)}`:''].filter(v=>v!==undefined).join('\n').slice(0,1800);
-   const link=text('a','Pošaljite upit iz svoje e-mail aplikacije','button mail-fallback');link.setAttribute('href',`mailto:digital.x.agency.ba@gmail.com?subject=${encodeURIComponent(`Upit — ${p.company||p.name||'Digital X'}${r?` · X Signal ${auditSummary(r.checks).score}/100`:''}`)}&body=${encodeURIComponent(body)}`);status.append(document.createElement('br'),link);
+  private offerMail(status:HTMLElement){const p=this.leadPayload(),r=this.normalized(),body=[`${p.name} · ${p.email}${p.phone?` · ${p.phone}`:''}${p.company?` · ${p.company}`:''}`,p.businessWebsite,'',p.summary,r?`\n${reportText(r)}`:''].filter(v=>v!==undefined).join('\n').slice(0,1800);
+   const link=text('a','Pošaljite upit iz svoje e-mail aplikacije','button mail-fallback');link.setAttribute('href',`mailto:marketing@digital-x-marketing.com?subject=${encodeURIComponent(`Upit — ${p.company||p.name||'Digital X'}${r?` · X Signal ${auditSummary(r.checks).score}/100`:''}`)}&body=${encodeURIComponent(body)}`);status.append(document.createElement('br'),link);
   }
   private exportLead() { const p=this.leadPayload(),r=this.normalized();
     const esc=(v:string)=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-    const summary=`<section style="max-width:640px;margin:24px auto;font-family:Arial,sans-serif"><h2>Sažetak upita</h2><p>${esc(p.name)} · ${esc(p.email)}${p.company?` · ${esc(p.company)}`:''}</p><pre style="white-space:pre-wrap;font-family:inherit">${esc(p.summary)}</pre></section>`;
+    const summary=`<section style="max-width:640px;margin:24px auto;font-family:Arial,sans-serif"><h2>Sažetak upita</h2><p>${esc(p.name)} · ${esc(p.email)}${p.phone?` · ${esc(p.phone)}`:''}${p.company?` · ${esc(p.company)}`:''}</p><pre style="white-space:pre-wrap;font-family:inherit">${esc(p.summary)}</pre></section>`;
     const html=r?reportHtml(r).replace('</body>',`${summary}</body>`):`<!doctype html><html lang="bs"><meta charset="utf-8"><title>Digital X upit</title><body>${summary}</body></html>`;
     const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));const link=document.createElement('a');link.href=url;link.download=r?'digital-x-izvjestaj.html':'digital-x-upit.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000); }
 }

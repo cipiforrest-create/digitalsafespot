@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import lead from '../server/lead';
+import { setMailTransport } from '../server/mail';
 import { sign, type Request, type Response } from '../server/http';
 import { emptyBrief, captureField, advance } from '../server/orchestrator/project-brief';
 import { saveBrief } from '../server/state/brief-state';
@@ -38,7 +39,7 @@ const v2 = () => ({ v: 2 as const, submissionId: randomUUID(), consent: true as 
 
 function reset() {
   process.env.CONCIERGE_SESSION_SECRET = SECRET;
-  delete process.env.N8N_WEBHOOK_URL; delete process.env.RESEND_API_KEY; delete process.env.DX_LEAD_V1;
+  delete process.env.N8N_WEBHOOK_URL; delete process.env.SMTP_USER; delete process.env.SMTP_PASSWORD; delete process.env.DX_LEAD_V1;
 }
 
 // ---------- NO RECEIPT = NO CLAIM: no destination configured ----------
@@ -78,12 +79,12 @@ test('v2 webhook 5xx is not reported as delivered', async (t) => {
   assert.deepEqual(res.body.channels, []);
 });
 
-// ---------- Email (Resend) success is an accepted receipt and a human-reply claim ----------
+// ---------- Email success is an accepted receipt and a human-reply claim ----------
 test('v2 email success returns delivered with the email channel', async (t) => {
-  reset(); process.env.RESEND_API_KEY = 're_unit_test';
+  reset(); process.env.SMTP_USER = 'owner@gmail.example'; process.env.SMTP_PASSWORD = 'unit test';
   const sid = randomUUID(); await seedReadyBrief(sid);
   let sends = 0;
-  t.mock.method(globalThis, 'fetch', async () => { sends++; return new globalThis.Response('{}', { status: 200 }); });
+  t.after(setMailTransport(async () => { sends++; }));
   const res = await invoke(v2(), sid);
   assert.equal(sends, 1);
   assert.equal(res.body.delivered, true);

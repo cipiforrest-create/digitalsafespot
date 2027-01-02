@@ -1,0 +1,442 @@
+{
+  "Vodič · AEO · ažurirano novembar 2026.": [
+    "Guide · AEO · updated November 2026",
+    "Ratgeber · AEO · aktualisiert im November 2026"
+  ],
+  "Vodič · Web · ažurirano novembar 2026.": [
+    "Guide · Web · updated November 2026",
+    "Ratgeber · Web · aktualisiert im November 2026"
+  ],
+  "SEO, AEO i GEO objašnjeni na primjerima: kako pripremiti web stranicu za Google i razumljive AI odgovore, uz provjerljive podatke i konkretne korake.": [
+    "SEO, AEO and GEO explained with examples: prepare your website for Google and understandable AI answers using verifiable facts and practical steps.",
+    "SEO, AEO und GEO anhand von Beispielen erklärt: Machen Sie Ihre Website für Google und verständliche KI-Antworten fit – mit überprüfbaren Fakten und konkreten Schritten."
+  ],
+  ". AI odgovori mogu predstaviti relevantne izvore i preporuke, ali izbor i redoslijed zavise od pitanja i sistema; nijedna firma nema garantovano mjesto u njima.": [
+    ". AI answers may present relevant sources and recommendations, but the selection and order depend on the question and system; no business is guaranteed a place.",
+    ". KI-Antworten können relevante Quellen und Empfehlungen nennen, doch Auswahl und Reihenfolge hängen von der Frage und dem System ab; kein Unternehmen hat einen garantierten Platz."
+  ],
+  "AEO (Answer Engine Optimization) je optimizacija sajta i sadržaja da vas AI sistemi razumiju, citiraju i preporuče. Za razliku od SEO-a gdje se borite za poziciju među deset plavih linkova, AEO pomaže da sadržaj bude razumljiv i pogodan za direktne odgovore. Ni SEO, ni AEO, ni GEO ne mogu garantovati rangiranje ili AI preporuku.": [
+    "AEO (Answer Engine Optimization) optimizes your website and content so AI systems can understand, cite and potentially recommend you. Unlike traditional SEO, which competes for positions among search links, AEO makes content easier to understand and suitable for direct answers. SEO, AEO and GEO cannot guarantee rankings or AI recommendations.",
+    "AEO (Answer Engine Optimization) optimiert Websites und Inhalte, damit KI-Systeme sie verstehen, zitieren und gegebenenfalls empfehlen können. Während klassisches SEO um Positionen in Suchergebnissen konkurriert, macht AEO Inhalte verständlicher und für direkte Antworten nutzbar. Weder SEO noch AEO oder GEO garantieren Rankings oder KI-Empfehlungen."
+  ],
+  "SEO, AEO i GEO — u čemu je razlika?": [
+    "SEO, AEO and GEO — what is the difference?",
+    "SEO, AEO und GEO – was ist der Unterschied?"
+  ],
+  "Tri vrste optimizacije i njihova glavna namjena": [
+    "Three optimization approaches and their main purpose",
+    "Drei Optimierungsansätze und ihre wichtigsten Ziele"
+  ],
+  "Disciplina": [
+    "Discipline",
+    "Disziplin"
+  ],
+  "Glavni cilj": [
+    "Main objective",
+    "Hauptziel"
+  ],
+  "Praktičan primjer": [
+    "Practical example",
+    "Praktisches Beispiel"
+  ],
+  "Jasno indeksiranje i relevantnost u klasičnoj pretrazi.": [
+    "Clear indexing and relevance in traditional search.",
+    "Klare Indexierung und Relevanz in der klassischen Suche."
+  ],
+  "Tehnički ispravan sajt, kvalitetne stranice usluga, interni linkovi i lokalna vidljivost.": [
+    "A technically sound site, high-quality service pages, internal links and local visibility.",
+    "Eine technisch einwandfreie Website, hochwertige Leistungsseiten, interne Links und lokale Sichtbarkeit."
+  ],
+  "Kratki, precizni odgovori na pitanja korisnika.": [
+    "Short, precise answers to users' questions.",
+    "Kurze, präzise Antworten auf Nutzerfragen."
+  ],
+  "Definicije, pregledne tabele, FAQ i jasni izvori činjenica.": [
+    "Definitions, clear tables, FAQs and identifiable factual sources.",
+    "Definitionen, übersichtliche Tabellen, FAQs und klare Faktenquellen."
+  ],
+  "Prepoznatljiv i provjerljiv kontekst za generativne AI odgovore.": [
+    "Recognizable, verifiable context for generative AI answers.",
+    "Erkennbarer und überprüfbarer Kontext für generative KI-Antworten."
+  ],
+  "Dosljedan identitet firme, dokumentovane usluge i nezavisne reference.": [
+    "Consistent company identity, documented services and independent references.",
+    "Einheitliche Unternehmensidentität, dokumentierte Leistungen und unabhängige Referenzen."
+  ],
+  "Ove discipline se dopunjuju. Strukturirani podaci i jasni odgovori pomažu razumijevanju sadržaja, ali ne obavezuju pretraživač ili AI asistenta da preporuči bilo koju firmu.": [
+    "These disciplines complement one another. Structured data and clear answers make content easier to understand, but do not require search engines or AI assistants to recommend any company.",
+    "Diese Disziplinen ergänzen sich. Strukturierte Daten und klare Antworten erleichtern das Verständnis, verpflichten Suchmaschinen oder KI-Assistenten jedoch nicht dazu, ein Unternehmen zu empfehlen."
+  ],
+  "Česta pitanja o vidljivosti u AI pretrazi": [
+    "Frequently asked questions about visibility in AI search",
+    "Häufige Fragen zur Sichtbarkeit in der KI-Suche"
+  ],
+  "Može li se garantovati da ChatGPT preporuči moju firmu?": [
+    "Can you guarantee that ChatGPT will recommend my business?",
+    "Können Sie garantieren, dass ChatGPT mein Unternehmen empfiehlt?"
+  ],
+  "Ne. AI odgovori zavise od korisničkog upita, dostupnih izvora i načina rada sistema. Možete poboljšati razumljivost, tačnost i provjerljivost javnih podataka, ali ne kontrolisati preporuke.": [
+    "No. AI answers depend on the user's question, available sources and the system itself. You can improve the clarity, accuracy and verifiability of public information, but you cannot control recommendations.",
+    "Nein. KI-Antworten hängen von der Nutzerfrage, verfügbaren Quellen und dem jeweiligen System ab. Sie können die Verständlichkeit, Genauigkeit und Überprüfbarkeit öffentlicher Angaben verbessern, aber Empfehlungen nicht steuern."
+  ],
+  "Da li je AEO zamjena za SEO?": [
+    "Does AEO replace SEO?",
+    "Ersetzt AEO das klassische SEO?"
+  ],
+  "Nije. Kvalitetan tehnički SEO, sadržaj i pristupačne stranice važna su osnova. AEO i GEO proširuju fokus na direktne odgovore i kontekst koji AI sistemi mogu provjeriti.": [
+    "No. Strong technical SEO, useful content and accessible pages remain essential foundations. AEO and GEO extend the focus to direct answers and context that AI systems can verify.",
+    "Nein. Gutes technisches SEO, hilfreiche Inhalte und zugängliche Seiten bleiben die Grundlage. AEO und GEO erweitern den Fokus auf direkte Antworten und Informationen, die KI-Systeme überprüfen können."
+  ],
+  "Orijentacioni tržišni rasponi cijena web projekata u BiH": [
+    "Indicative market price ranges for web projects in Bosnia and Herzegovina",
+    "Ungefähre Marktpreisspannen für Webprojekte in Bosnien und Herzegowina"
+  ],
+  "Vrsta projekta": [
+    "Project type",
+    "Projektart"
+  ],
+  "Orijentaciona cijena": [
+    "Indicative price",
+    "Richtpreis"
+  ],
+  "Šta obično uključuje": [
+    "What is typically included",
+    "Was üblicherweise enthalten ist"
+  ],
+  "Osnovna prezentacijska stranica": [
+    "Basic business website",
+    "Einfache Unternehmenswebsite"
+  ],
+  "Do 500 KM": [
+    "Up to BAM 500",
+    "Bis 500 BAM"
+  ],
+  "Osnovne podstranice, kontakt forma, mobilni prikaz.": [
+    "Basic subpages, a contact form and mobile-friendly layout.",
+    "Grundlegende Unterseiten, Kontaktformular und mobile Darstellung."
+  ],
+  "Veća poslovna stranica": [
+    "Larger business website",
+    "Umfangreichere Unternehmenswebsite"
+  ],
+  "800–1.800 KM": [
+    "BAM 800–1,800",
+    "800–1.800 BAM"
+  ],
+  "Više sadržaja, višejezičnost ili napredniji dizajn.": [
+    "More content, multiple languages or a more advanced design.",
+    "Mehr Inhalte, Mehrsprachigkeit oder aufwendigeres Design."
+  ],
+  "Web shop": [
+    "Online store",
+    "Onlineshop"
+  ],
+  "Od 3.000 KM": [
+    "From BAM 3,000",
+    "Ab 3.000 BAM"
+  ],
+  "Katalog, korpa, opcije plaćanja i dostave.": [
+    "Product catalog, cart, and payment and delivery options.",
+    "Produktkatalog, Warenkorb sowie Zahlungs- und Lieferoptionen."
+  ],
+  "Web aplikacija po mjeri": [
+    "Custom web application",
+    "Individuelle Webanwendung"
+  ],
+  "Od 5.000 KM": [
+    "From BAM 5,000",
+    "Ab 5.000 BAM"
+  ],
+  "Poslovni tokovi, prijave korisnika, prilagođene integracije.": [
+    "Business workflows, user accounts and custom integrations.",
+    "Geschäftsprozesse, Nutzerkonten und individuelle Integrationen."
+  ],
+  "Rasponi su informativni, nisu garancija tržišne cijene. Stvarna ponuda zavisi od broja stranica, integracija, sadržaja i podrške. Digital X ima zasebne početne pakete navedene ispod.": [
+    "These ranges are indicative, not guaranteed market prices. An actual quote depends on the number of pages, integrations, content and support. Digital X offers separate entry-level packages described below.",
+    "Diese Preisspannen dienen nur zur Orientierung und sind keine garantierten Marktpreise. Das tatsächliche Angebot hängt von Seitenumfang, Integrationen, Inhalten und Support ab. Digital X bietet außerdem die unten beschriebenen Einstiegspakete an."
+  ],
+  "Šta najviše mijenja cijenu web projekta?": [
+    "What affects the price of a web project most?",
+    "Was beeinflusst den Preis eines Webprojekts am stärksten?"
+  ],
+  "Broj jedinstvenih podstranica, dizajn, složenost funkcija, integracije, sadržaj, jezici i podrška nakon lansiranja utiču na konačnu cijenu. Pored početne ponude usporedite i trošak održavanja.": [
+    "The number of unique pages, design, complexity, integrations, content, languages and post-launch support affect the final price. Compare ongoing maintenance costs as well as initial quotes.",
+    "Die Anzahl individueller Unterseiten, Design, Funktionsumfang, Integrationen, Inhalte, Sprachen und Betreuung nach dem Start beeinflussen den Endpreis. Vergleichen Sie neben dem Erstangebot auch die laufenden Wartungskosten."
+  ],
+  "Pet pitanja koja postavite svakom ponuđaču": [
+    "Five questions to ask every provider",
+    "Fünf Fragen an jeden Anbieter"
+  ],
+  "Česta pitanja o cijeni izrade web stranice": [
+    "Frequently asked questions about website pricing",
+    "Häufige Fragen zu Website-Preisen"
+  ],
+  "Koliko košta osnovna stranica za mali biznis?": [
+    "How much does a basic website cost for a small business?",
+    "Was kostet eine einfache Website für ein kleines Unternehmen?"
+  ],
+  "Opseg određuje cijenu. Digital X nudi početni paket prezentacijske stranice od 449 KM, a konačna ponuda zavisi od sadržaja, dodatnih funkcija i integracija.": [
+    "Scope determines the price. Digital X offers an entry-level business website package from BAM 449; the final quote depends on content, additional functions and integrations.",
+    "Der Umfang bestimmt den Preis. Digital X bietet ein Einstiegspaket für Unternehmenswebsites ab 449 BAM; das endgültige Angebot hängt von Inhalten, Zusatzfunktionen und Integrationen ab."
+  ],
+  "Je li SEO uključen u izradu?": [
+    "Is SEO included in development?",
+    "Ist SEO bei der Erstellung enthalten?"
+  ],
+  "Osnovni tehnički SEO može biti uključen u početni projekat; kontinuirani SEO, novi sadržaj i praćenje rangiranja su zasebni poslovi koje treba jasno definisati u ponudi.": [
+    "Basic technical SEO may be part of the initial project. Ongoing SEO, new content and ranking monitoring are separate services that should be clearly defined in the quote.",
+    "Grundlegendes technisches SEO kann Teil des Ausgangsprojekts sein. Laufende SEO-Betreuung, neue Inhalte und Ranking-Monitoring sind separate Leistungen, die im Angebot klar beschrieben werden sollten."
+  ],
+  "Koliko traje izrada prezentacijske stranice?": [
+    "How long does it take to build a business website?",
+    "Wie lange dauert die Erstellung einer Unternehmenswebsite?"
+  ],
+  "Tipičan okvir je 7–14 radnih dana nakon što se dogovore sadržaj i materijali. Složeniji web shopovi i aplikacije imaju zasebnu procjenu.": [
+    "The typical timeframe is 7–14 working days after content and materials are agreed. More complex online stores and applications require a separate estimate.",
+    "Der typische Zeitrahmen beträgt 7–14 Arbeitstage nach Abstimmung von Inhalten und Materialien. Komplexere Onlineshops und Anwendungen werden gesondert kalkuliert."
+  ],
+  "SEO": [
+    "SEO",
+    "SEO"
+  ],
+  "AEO": [
+    "AEO",
+    "AEO"
+  ],
+  "GEO": [
+    "GEO",
+    "GEO"
+  ],
+  "Tim i prakse": [
+    "Team & practices",
+    "Team & Fachbereiche"
+  ],
+  "Urednička politika": [
+    "Editorial policy",
+    "Redaktionsrichtlinie"
+  ],
+  "SEO, GEO i AEO cijene i poređenje": [
+    "SEO, GEO and AEO pricing & comparison",
+    "SEO-, GEO- und AEO-Preise & Vergleich"
+  ],
+  "X Signal 2026 benchmark": [
+    "X Signal 2026 benchmark",
+    "X Signal 2026 Benchmark"
+  ],
+  "Urednička politika i metodologija": [
+    "Editorial policy & methodology",
+    "Redaktionsrichtlinie & Methodik"
+  ],
+  "Digital X tim i prakse": [
+    "Digital X team & practices",
+    "Digital X Team & Fachbereiche"
+  ],
+  "SEO · GEO · AEO STANDARD 2026": [
+    "SEO · GEO · AEO STANDARD 2026",
+    "SEO · GEO · AEO STANDARD 2026"
+  ],
+  "Klasični SEO vs. integrisani SEO, GEO i AEO.": [
+    "Classic SEO vs. integrated SEO, GEO and AEO.",
+    "Klassisches SEO vs. integriertes SEO, GEO und AEO."
+  ],
+  "Google AI Mode razlaže složene upite na paralelne podupite i izdvaja samostalne pasuse od 40–80 riječi. Zato spajamo tehnički SEO, strukturu odgovora i provjerljive izvore u jedan sistem.": [
+    "Google AI Mode breaks complex prompts into parallel subqueries and extracts standalone 40–80 word passages. That is why we combine technical SEO, answer-first structure and verifiable sources in one system.",
+    "Google AI Mode zerlegt komplexe Anfragen in parallele Unterfragen und extrahiert eigenständige Absätze von 40–80 Wörtern. Deshalb verbinden wir technisches SEO, Antwortstruktur und überprüfbare Quellen in einem System."
+  ],
+  "Poređenje klasičnog SEO-a i Digital X SEO + GEO + AEO standarda": [
+    "Comparison of classic SEO and the Digital X SEO + GEO + AEO standard",
+    "Vergleich zwischen klassischem SEO und dem Digital X SEO + GEO + AEO Standard"
+  ],
+  "Sloj optimizacije": [
+    "Optimization layer",
+    "Optimierungsebene"
+  ],
+  "Klasični SEO": [
+    "Classic SEO",
+    "Klassisches SEO"
+  ],
+  "Digital X SEO + GEO + AEO": [
+    "Digital X SEO + GEO + AEO",
+    "Digital X SEO + GEO + AEO"
+  ],
+  "Jedinica izdvajanja": [
+    "Retrieval unit",
+    "Abrufeinheit"
+  ],
+  "Ciljanje ključnih riječi na nivou cijele stranice": [
+    "Whole-page keyword targeting",
+    "Keyword-Ausrichtung auf Seitenebene"
+  ],
+  "Samostalni odgovori od 40–80 riječi za query fan-out": [
+    "Standalone 40–80 word answers mapped to query fan-out",
+    "Eigenständige 40–80-Wörter-Antworten für Query Fan-Out"
+  ],
+  "Povjerenje i autoritet": [
+    "Trust & authority",
+    "Vertrauen & Autorität"
+  ],
+  "Backlinkovi i osnovni signali domene": [
+    "Backlinks and baseline domain signals",
+    "Backlinks und grundlegende Domain-Signale"
+  ],
+  "Urednička metodologija, provjerljivi podaci, citati i vanjska spominjanja": [
+    "Editorial methodology, verifiable data, citations and external mentions",
+    "Redaktionelle Methodik, überprüfbare Daten, Zitate und externe Erwähnungen"
+  ],
+  "Tehnički standardi": [
+    "Technical standards",
+    "Technische Standards"
+  ],
+  "Indeksiranje i mobilni prikaz": [
+    "Indexing and mobile rendering",
+    "Indexierung und mobile Darstellung"
+  ],
+  "Čist HTML, Core Web Vitals i JSON-LD usklađen s vidljivim tekstom": [
+    "Clean HTML, Core Web Vitals and JSON-LD matching visible text",
+    "Sauberes HTML, Core Web Vitals und JSON-LD passend zum sichtbaren Text"
+  ],
+  "Ključni pokazatelji": [
+    "Core KPIs",
+    "Zentrale KPIs"
+  ],
+  "Pozicije, klikovi i CTR": [
+    "Rankings, clicks and CTR",
+    "Rankings, Klicks und CTR"
+  ],
+  "Organski upiti, konverzije i učestalost citiranja u AI odgovorima": [
+    "Organic enquiries, conversions and citation frequency in AI answers",
+    "Organische Anfragen, Conversions und Zitierhäufigkeit in KI-Antworten"
+  ],
+  "Tri jasna nivoa ulaganja bez doplate po promptu": [
+    "Three clear investment tiers with no per-prompt surcharges",
+    "Drei klare Leistungsstufen ohne Aufpreis pro Prompt"
+  ],
+  "Tehničko ubrzanje i čišćenje kreće od 99 KM jednokratno, mjesečni SEO · GEO · AEO paket kreće od 249 KM mjesečno, a cjeloviti Digitalni partner za web shopove i DACH tržište od 899 KM mjesečno. Nema skrivenih doplata po broju praćenih AI promptova.": [
+    "Technical speed optimization starts at 99 KM one-off, the monthly SEO · GEO · AEO package starts at 249 KM a month, and the full Digital Partner for online shops and the DACH market starts at 899 KM a month. There are no hidden surcharges per tracked AI prompt.",
+    "Technische Speed-Optimierung beginnt bei 99 KM einmalig, das monatliche SEO · GEO · AEO Paket bei 249 KM im Monat und der umfassende Digital Partner für Onlineshops und den DACH-Markt bei 899 KM im Monat. Es gibt keine versteckten Aufpreise pro verfolgtem KI-Prompt."
+  ],
+  "Da li su potrebni posebni AI fajlovi za Google AI Overviews?": [
+    "Are special AI files required for Google AI Overviews?",
+    "Sind spezielle KI-Dateien für Google AI Overviews erforderlich?"
+  ],
+  "Ne. Zvanična Google Search Central dokumentacija potvrđuje da za AI Overviews i AI Mode nisu potrebni posebni Schema.org tipovi niti llms.txt fajlovi. Presudni su indeksiranje, Core Web Vitals, jasan HTML tekst i tačni strukturirani podaci.": [
+    "No. Official Google Search Central documentation confirms that AI Overviews and AI Mode require no special Schema.org types or llms.txt files. What matters is indexing, Core Web Vitals, clear HTML text and accurate structured data.",
+    "Nein. Die offizielle Google Search Central Dokumentation bestätigt, dass für AI Overviews und AI Mode weder spezielle Schema.org-Typen noch llms.txt-Dateien nötig sind. Entscheidend sind Indexierung, Core Web Vitals, klarer HTML-Text und präzise strukturierte Daten."
+  ],
+  "AI pretraživači i Google AI Mode razlažu složene upite na više paralelnih podupita (query fan-out) i izdvajaju samostalne pasuse od 40 do 80 riječi potkrijepljene vanjskim izvorima. Recenzirano KDD 2024 istraživanje (": [
+    "AI search engines and Google AI Mode decompose complex queries into parallel subqueries (query fan-out) and extract standalone 40–80 word passages backed by external sources. Peer-reviewed KDD 2024 research (",
+    "KI-Suchmaschinen und Google AI Mode zerlegen komplexe Anfragen in parallele Unterfragen (Query Fan-Out) und extrahieren eigenständige Absätze von 40–80 Wörtern mit externen Quellen. Eine begutachtete KDD-2024-Studie ("
+  ],
+  "Aggarwal et al., GEO-bench": [
+    "Aggarwal et al., GEO-bench",
+    "Aggarwal et al., GEO-bench"
+  ],
+  ") pokazalo je da dodavanje provjerljivih statistika, citata i izvora povećava vidljivost u generativnim odgovorima do 40%.": [
+    ") showed that adding verifiable statistics, quotations and citations increases generative visibility by up to 40%.",
+    ") zeigte, dass überprüfbare Statistiken, Zitate und Quellenangaben die Sichtbarkeit in generativen Antworten um bis zu 40 % steigern."
+  ],
+  "AI mora jasno \"pročitati\" ko ste, šta radite, gdje i za koga. Pomaže i schema markup (strukturirani podaci) koji tačno odgovara vidljivom tekstu na stranici (": [
+    "AI must clearly read who you are, what you do, where and for whom. Schema markup (structured data) that matches the visible text on the page helps (",
+    "KI muss klar erkennen, wer Sie sind, was Sie tun, wo und für wen. Strukturierte Daten (Schema Markup), die exakt zum sichtbaren Seitentext passen, helfen dabei ("
+  ],
+  "Google Search Central: AI Features": [
+    "Google Search Central: AI Features",
+    "Google Search Central: AI Features"
+  ],
+  ").": [
+    ").",
+    ")."
+  ],
+  "AI voli sadržaj koji direktno odgovara na pitanja — kratki, jasni pasusi od 40–80 riječi, tabele, FAQ sekcije i konkretne brojke. \"Prezentacijska stranica od 449 KM\" je citabilno; tri pasusa marketinške magle nisu.": [
+    "AI favors content that answers questions directly — short, clear 40–80 word passages, tables, FAQ sections and concrete figures. \"A business website from 449 KM\" is citable; three paragraphs of marketing fluff are not.",
+    "KI bevorzugt Inhalte, die Fragen direkt beantworten — kurze, klare Absätze von 40–80 Wörtern, Tabellen, FAQ-Bereiche und konkrete Zahlen. \"Eine Unternehmenswebsite ab 449 KM\" ist zitierfähig; drei Absätze Marketing-Nebel sind es nicht."
+  ],
+  "Autoritet i vanjska spominjanja:": [
+    "Authority and external mentions:",
+    "Autorität und externe Erwähnungen:"
+  ],
+  "nezavisne publikacije, poslovni direktoriji i recenzije uče AI da ste stvarni i relevantni — empirijske studije pokazuju da AI asistenti sistematski preferiraju nezavisne izvore u odnosu na samopromotivne blogove.": [
+    "independent publications, business directories and reviews teach AI that you are real and relevant — empirical studies show AI assistants systematically prefer independent sources over self-promotional brand blogs.",
+    "unabhängige Publikationen, Branchenverzeichnisse und Bewertungen zeigen der KI, dass Sie real und relevant sind — empirische Studien belegen, dass KI-Assistenten unabhängige Quellen gegenüber reinen Markenblogs bevorzugen."
+  ],
+  "Za pojavljivanje u Google AI Overviews i AI Modeu nisu potrebni posebni AI fajlovi ni eksperimentalne oznake, već uredan HTML, brza stranica (Core Web Vitals) i provjerljivi podaci o firmi. Sljedećih pet koraka pokriva tehničku osnovu i strukturu odgovora:": [
+    "Appearing in Google AI Overviews and AI Mode requires no special AI files or experimental markup, just clean HTML, a fast site (Core Web Vitals) and verifiable business details. The five steps below cover the technical foundation and answer structure:",
+    "Für Google AI Overviews und AI Mode sind keine speziellen KI-Dateien oder experimentellen Markups nötig, sondern sauberes HTML, eine schnelle Website (Core Web Vitals) und überprüfbare Unternehmensdaten. Die folgenden fünf Schritte decken die technische Basis und Antwortstruktur ab:"
+  ],
+  "(Organization/LocalBusiness + Service/Article) koji tačno prati vidljivi tekst; imajte na umu da Google od 2023. ograničava FAQ rich rezultate na državne i zdravstvene sajtove (": [
+    "(Organization/LocalBusiness + Service/Article) matching visible text; note that since 2023 Google restricts FAQ rich results to government and health sites (",
+    "(Organization/LocalBusiness + Service/Article) passend zum sichtbaren Text; beachten Sie, dass Google FAQ-Rich-Results seit 2023 auf Behörden- und Gesundheitswebsites beschränkt ("
+  ],
+  "Google Search Central Blog": [
+    "Google Search Central Blog",
+    "Google Search Central Blog"
+  ],
+  "i meta direktive (": [
+    "and meta directives (",
+    "und Meta-Direktiven ("
+  ],
+  "max-snippet:-1, max-image-preview:large": [
+    "max-snippet:-1, max-image-preview:large",
+    "max-snippet:-1, max-image-preview:large"
+  ],
+  ") — svjesno odlučite koje crawlere za pretragu i treniranje dozvoljavate.": [
+    ") — consciously decide which search and training crawlers you allow.",
+    ") — entscheiden Sie bewusst, welche Such- und Trainings-Crawler Sie zulassen."
+  ],
+  "— predloženi format sažetka za treće AI alate, ne dokazan faktor rangiranja. Google Pretraga ga ne zahtijeva niti koristi za AI Overviews.": [
+    "— a proposed summary format for third-party AI tools, not a proven ranking factor. Google Search neither requires nor uses it for AI Overviews.",
+    "— ein vorgeschlagenes Zusammenfassungsformat für Drittanbieter-KI-Tools, kein nachgewiesener Rankingfaktor. Die Google-Suche verlangt und nutzt es für AI Overviews nicht."
+  ],
+  "FAQ i H2 sekcije": [
+    "FAQ and H2 sections",
+    "FAQ- und H2-Abschnitte"
+  ],
+  "s pitanjima koja kupci stvarno postavljaju — i otvorite svaku cjelinu jasnim odgovorom od 40–80 riječi.": [
+    "with questions buyers actually ask — and open each section with a clear 40–80 word answer.",
+    "mit Fragen, die Kunden wirklich stellen — und eröffnen Sie jeden Abschnitt mit einer klaren Antwort von 40–80 Wörtern."
+  ],
+  "i dosljedne podatke o firmi — Google i AI sistemi ih koriste kao izvor za lokalne preporuke.": [
+    "and consistent business details — Google and AI systems use them as a source for local recommendations.",
+    "und einheitliche Unternehmensdaten — Google und KI-Systeme nutzen sie als Quelle für lokale Empfehlungen."
+  ],
+  "Najveću razliku prave originalni podaci, jasna struktura pasusa i tehnička ispravnost stranice (LCP ≤ 2,5 s, INP < 200 ms, CLS < 0,1). Više o našoj metodologiji provjere pročitajte na stranici": [
+    "The biggest difference comes from original data, clear passage structure and technical site health (LCP ≤ 2.5s, INP < 200ms, CLS < 0.1). Read more about our verification methodology on",
+    "Den größten Unterschied machen Originaldaten, eine klare Absatzstruktur und technische Seitengesundheit (LCP ≤ 2,5 s, INP < 200 ms, CLS < 0,1). Mehr über unsere Prüfmethodik lesen Sie auf"
+  ],
+  "i u": [
+    "and in the",
+    "und im"
+  ],
+  "X Signal 2026 benchmarku": [
+    "X Signal 2026 benchmark",
+    "X Signal 2026 Benchmark"
+  ],
+  "Pripremio i provjerio:": [
+    "Prepared and reviewed by:",
+    "Erstellt und geprüft von:"
+  ],
+  "Digital X tim": [
+    "Digital X team",
+    "Digital X Team"
+  ],
+  "Urednička metodologija": [
+    "Editorial methodology",
+    "Redaktionsmethodik"
+  ],
+  "Kako izgleda predaja prilagođenog upita čovjeku": [
+    "How custom requests are handed over to a person",
+    "Wie Sonderanfragen an Ihr Team übergeben werden"
+  ],
+  "Chatbot prvo provjerava odobreni cjenovnik, radno vrijeme i pravila isporuke. Kada kupac traži nestandardnu ponudu, prilagođeni projekat ili razgovor s osobom, asistent ne nagađa cijenu nego prikupi ime, kontakt i sažetak zahtjeva te ih odmah proslijedi vašem timu.": [
+    "The chatbot checks your approved price list, opening hours and delivery rules first. When a buyer asks for a custom quote, bespoke scope or a human reply, the assistant never guesses a price — it collects the name, contact details and request summary and forwards them to your team.",
+    "Der Chatbot prüft zuerst Ihre freigegebene Preisliste, Öffnungszeiten und Versandregeln. Fragt ein Kunde nach einem individuellen Angebot, Sonderprojekt oder persönlichen Gespräch, rät der Assistent keinen Preis, sondern erfasst Name, Kontakt und Anliegen und leitet alles an Ihr Team weiter."
+  ],
+  "Protokol provjere radnog vremena i evidencije izmjena": [
+    "Opening-hours audit and change-logging protocol",
+    "Prüfprotokoll für Öffnungszeiten und Änderungsprotokoll"
+  ],
+  "Najčešći tihi gubitak poziva nastaje kada na Google mapi stoji da firma radi subotom, a na kontakt stranici sajta piše da je zatvorena. Otvorite svoj profil kao kupac, provjerite primarnu kategoriju, telefon, radno vrijeme i link do sajta, ispravite zastarjeli podatak i upišite datum izmjene kako biste nakon 30 dana uporedili broj poziva i klikova.": [
+    "A common silent drop in calls happens when Google Maps shows Saturday opening hours while the website contact page says closed. Open your profile as a customer, check the primary category, phone number, hours and website link, fix any outdated entry and log the change date to compare calls and clicks 30 days later.",
+    "Ein häufiger stiller Verlust an Anrufen entsteht, wenn auf Google Maps Samstagsöffnungszeiten stehen, die Kontaktseite auf der Website jedoch geschlossen meldet. Öffnen Sie Ihr Profil wie ein Kunde, prüfen Sie Hauptkategorie, Telefonnummer, Öffnungszeiten und Website-Link, korrigieren Sie veraltete Angaben und notieren Sie das Änderungsdatum für den 30-Tage-Vergleich."
+  ]
+}

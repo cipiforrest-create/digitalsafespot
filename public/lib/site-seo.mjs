@@ -1,8 +1,10 @@
-const SITE_ORIGIN = "https://www.digital-x-marketing.com";
+import { BUSINESS_GEO, EDITORIAL_POLICY_URL, GBP_MAP_URL, LOCAL_BUSINESS_IMAGE, SAME_AS, SERVICE_COUNTRIES, merchantReturnPolicy } from "./entity-profile.mjs";
+
+const SITE_ORIGIN = "https://digital-x-marketing.com";
 const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 const LOCAL_BUSINESS_ID = `${SITE_ORIGIN}/#local-business`;
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
-const UPDATED_DATE = "2026-08-26";
+const UPDATED_DATE = "2026-11-27";
 
 const BLOG_ITEMS = [
   ["Koliko košta web stranica u BiH u 2026?", "/blog/koliko-kosta-web-stranica-bih.html"],
@@ -49,6 +51,7 @@ const FAQS = {
     ["Po čemu se razlikuje od običnog AI chatbota?", "Obični chatbot uglavnom odgovara iz općeg modelskog znanja. Second Brain radi nad odobrenim poslovnim izvorima, prikazuje porijeklo konteksta i može izvršavati samo unaprijed dozvoljene radnje."],
     ["Da li AI automatski izvršava osjetljive radnje?", "Ne. Osjetljive komande mogu biti postavljene tako da čekaju potvrdu korisnika, uz evidenciju izvora, odluke i izvršenja."],
     ["Koje izvore može povezati?", "Opseg zavisi od projekta, ali tipično uključuje dokumente, bilješke, sastanke, CRM zapise, projekte i druge izvore za koje organizacija odobri pristup."],
+    ["Kako se procjenjuje cijena i uvođenje Second Brain OS sistema?", "Uvođenje počinje mapiranjem poslovnih izvora i jedne konkretne operativne prepreke (npr. razbijanje silosa znanja ili ubrzavanje prodajne pripreme), nakon čega firma dobija faznu pisanu ponudu u KM ili EUR prije početka rada."],
   ],
   "/primjeri-web-stranica/": [
     ["Kako odabrati pravi tip web stranice?", "Pođite od poslovnog cilja: landing stranica je najbolja kada imate jednu ponudu i jedan izvor prometa, prezentacijska stranica kada morate objasniti više usluga, a e-commerce kada korisnik treba završiti kupovinu online."],
@@ -57,8 +60,10 @@ const FAQS = {
   ],
   "/o-nama.html": [
     ["Šta je Digital X?", "Digital X je digitalna agencija iz Sarajeva koja povezuje web razvoj, SEO/GEO/AEO, aplikacije, oglašavanje, sadržaj i AI automatizaciju u jedan sistem rasta."],
-    ["Gdje Digital X radi?", "Tim je baziran u Sarajevu i radi online sa klijentima u Bosni i Hercegovini, regionu i dijaspori, zavisno od vrste projekta."],
+    ["Ko stoji iza agencije Digital X Marketing?", "Digital X Marketing je specijalizirani digitalni, web i AI tim sa sjedištem u Sarajevu (Patriotske lige bb, 71000 Sarajevo). Rad po stručnim praksama i urednička provjera vodi se kroz Digital X tim, a puni ugovorni podaci dostavljaju se u pisanoj ponudi prije početka rada."],
+    ["Gdje Digital X radi?", "Tim je baziran u Sarajevu i radi online sa klijentima u Bosni i Hercegovini, regionu (Hrvatska, Srbija, Crna Gora) i dijaspori (Njemačka, Austrija, Švicarska), zavisno od vrste projekta."],
     ["Kako počinje saradnja?", "Saradnja počinje kratkom dijagnozom cilja i postojećeg stanja. Nakon toga se definišu prioriteti, opseg, faze i mjerljiv rezultat prije početka izvedbe."],
+    ["Kako provjeravate kvalitet AI i SEO isporuka?", "Svaka stranica, kampanja i AI automatizacija prolazi tehničku i uredničku provjeru po javnoj metodologiji, bez neprovjerenih garancija pozicija i sa jasnom ljudskom kontrolom osjetljivih radnji."],
   ],
 };
 
@@ -109,6 +114,14 @@ export function removeEmptyHeadings(html) {
   );
 }
 
+// "Ne uklapate se<br>u gotov paket?" looks right in a browser, but plain-text extractors read "seu". A space before
+// the break is collapsed on screen and keeps the words apart in extracted text.
+export function spaceHeadingBreaks(html) {
+  return String(html).replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, (heading) =>
+    heading.replace(/([^\s>]|<\/[a-z][a-z0-9]*>)(?=<br\b)/gi, "$1 ")
+  );
+}
+
 export function normalizeHeadingHierarchy(html) {
   let previous = null;
   return String(html).replace(/<h([1-6])(\b[^>]*)>([\s\S]*?)<\/h\1>/gi, (match, levelText, attrs, body) => {
@@ -151,10 +164,27 @@ function baseEntities() {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,
       name: "Digital X",
-      alternateName: "Digital X Sarajevo",
+      legalName: "Digital X Marketing",
+      alternateName: ["Digital X Sarajevo", "Digital X Marketing"],
       url: `${SITE_ORIGIN}/`,
-      email: "digital.x.agency.ba@gmail.com",
+      logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/assets/icon-512.png` },
+      image: LOCAL_BUSINESS_IMAGE,
+      email: "marketing@digital-x-marketing.com",
       telephone: "+387644383566",
+      founder: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Digital X" },
+      publishingPrinciples: EDITORIAL_POLICY_URL,
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: ["BA", "HR", "RS", "ME", "DE", "AT", "CH"],
+        returnPolicyCountry: "BA",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 15,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+        refundType: "https://schema.org/FullRefund",
+        merchantReturnLink: `${SITE_ORIGIN}/otkazivanje-povrat.html`,
+      },
+      sameAs: [...SAME_AS],
       areaServed: ["BA", "HR", "RS", "ME", "DE", "AT", "CH"],
       knowsLanguage: ["bs", "hr", "sr", "en", "de"],
     },
@@ -163,14 +193,28 @@ function baseEntities() {
       "@id": LOCAL_BUSINESS_ID,
       name: "Digital X Sarajevo",
       url: `${SITE_ORIGIN}/`,
-      email: "digital.x.agency.ba@gmail.com",
+      image: LOCAL_BUSINESS_IMAGE,
+      email: "marketing@digital-x-marketing.com",
       telephone: "+387644383566",
+      priceRange: "199 KM - 3490 KM",
+      hasMap: GBP_MAP_URL,
       parentOrganization: { "@id": ORGANIZATION_ID },
       address: {
         "@type": "PostalAddress",
+        streetAddress: "Patriotske lige bb",
         addressLocality: "Sarajevo",
+        postalCode: "71000",
         addressCountry: "BA",
       },
+      geo: BUSINESS_GEO,
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "17:00",
+        },
+      ],
       areaServed: {
         "@type": "Country",
         name: "Bosna i Hercegovina",
@@ -274,26 +318,24 @@ function routeEntities(pathname) {
     });
   } else if (pathname === "/growthos.html") {
     graph.push({
-      "@type": "SoftwareApplication",
-      "@id": `${canonical}#software`,
-      name: "GrowthOS",
+      "@type": "Service",
+      "@id": `${canonical}#service`,
+      name: "GrowthOS — razvoj poslovnih aplikacija po mjeri",
       url: canonical,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      creator: { "@id": ORGANIZATION_ID },
+      serviceType: "Razvoj poslovnih aplikacija po mjeri",
       provider: { "@id": ORGANIZATION_ID },
+      areaServed: ["BA", "HR", "RS", "DE", "AT", "CH"],
       description: "Modularna poslovna aplikacija po mjeri za CRM, projekte, operacije, automatizacije, izvještaje i povezano poslovno znanje.",
     });
   } else if (pathname === "/second-brain-os.html") {
     graph.push({
-      "@type": "SoftwareApplication",
-      "@id": `${canonical}#software`,
+      "@type": "Service",
+      "@id": `${canonical}#service`,
       name: "AI Second Brain OS",
       url: canonical,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      creator: { "@id": ORGANIZATION_ID },
+      serviceType: "AI poslovni sistem znanja",
       provider: { "@id": ORGANIZATION_ID },
+      areaServed: ["BA", "HR", "RS", "DE", "AT", "CH"],
       description: "Privatni poslovni sloj znanja koji povezuje odobrene izvore, kontekst i kontrolisane AI akcije.",
     });
   } else if (pathname === "/primjeri-web-stranica/") {

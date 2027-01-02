@@ -1,9 +1,8 @@
 import { z } from 'zod';
 import { contextSchema, toolDeclarations } from '../shared/contracts';
 import { systemPrompt } from '../shared/knowledge';
-import { mailConfigured } from './mail';
 import { guard, createSession, apiKey, HttpError, json, fail, getSession, clearSession, type Request, type Response } from './http';
-import { liveModel, n8nWebhookUrl, voiceEnabled } from './core/config';
+import { liveModel, enquiryDeliveryConfigured, voiceEnabled } from './core/config';
 import { startTrace } from './core/trace';
 import { enforce } from './state/ratelimit';
 import { endSession } from './state/session-state';
@@ -16,7 +15,7 @@ export default async function handler(req: Request, res: Response) {
     if (input.mode === 'end') { try { const existing = getSession(req); trace.setSession(existing.sid); await endSession(existing.sid); } catch { /* No valid session to end. */ } clearSession(res); json(res, 200, { status: 'ended' }); trace.end('ok', { mode: 'end' }); return; }
     const session = createSession(req, res);
     trace.setSession(session.sid);
-    if (input.mode !== 'voice') { json(res, 200, { expiresAt: session.exp, leadConfigured: Boolean(n8nWebhookUrl()) || mailConfigured() }); trace.end('ok', { mode: input.mode }); return; }
+    if (input.mode !== 'voice') { json(res, 200, { expiresAt: session.exp, leadConfigured: enquiryDeliveryConfigured() }); trace.end('ok', { mode: input.mode }); return; }
     // T09: voice is off in P0. Reject before any microphone permission or Live token can occur.
     if (!voiceEnabled()) throw new HttpError(403, 'Voice is unavailable right now. You can continue in text.');
     const key = apiKey(); await enforce(req, 'voice', session.sid);

@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "crons": [
+    {
+      "path": "/api/mail-outbox",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "functions": {
     "api/concierge/chat.js": {
       "maxDuration": 45
@@ -20,241 +26,320 @@
     },
     "api/lead.js": {
       "maxDuration": 20
+    },
+    "api/mail-outbox.js": {
+      "maxDuration": 30
     }
   },
   "redirects": [
     {
-      "source": "/cinematic-journey",
-      "destination": "/cinematic-journey/",
-      "permanent": false
-    },
-    {
-      "source": "/shop/product.html",
+      "source": "/usluge/izrada-web-stranica/:city(banja-luka|mostar|tuzla|zenica)",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "web-presence"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/web-presence/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/usluge/izrada-web-stranica/:city(banja-luka|mostar|tuzla|zenica)/",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "ecommerce-launch"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/ecommerce-launch/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/usluge/izrada-web-stranica/:city(banja-luka|mostar|tuzla|zenica)/index.html",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "application-mvp"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/application-mvp/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "second-brain-os"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/second-brain-os/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)/",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "ai-concierge"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/ai-concierge/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica).html",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "workflow-starter"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/workflow-starter/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/izrada-web-stranica-sarajevo",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "review-engine"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/review-engine/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/izrada-web-stranica-sarajevo/",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "seo-aeo"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/seo-aeo/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/izrada-web-stranica-sarajevo.html",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "growth-campaigns"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/growth-campaigns/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/usluge/izrada-web-stranica/sarajevo/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/promocije/smart-website-launch",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "speed-optimization"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/speed-optimization/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/shop/product/smart-website-launch/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/promocije/smart-website-launch/",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "content-system"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/content-system/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/shop/product/smart-website-launch/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/product.html",
+      "source": "/primjeri-web-stranica/:slug(halcyon|deepsea)",
       "has": [
         {
-          "type": "query",
-          "key": "id",
-          "value": "digital-partner"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/product/digital-partner/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/primjeri-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/category.html",
+      "source": "/primjeri-web-stranica/:slug(halcyon|deepsea)/",
       "has": [
         {
-          "type": "query",
-          "key": "category",
-          "value": "web"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/category/web/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/primjeri-web-stranica/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/category.html",
+      "source": "/",
       "has": [
         {
-          "type": "query",
-          "key": "category",
-          "value": "ai"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/category/ai/",
-      "permanent": true
+      "destination": "https://digital-x-marketing.com/",
+      "statusCode": 301
     },
     {
-      "source": "/shop/category.html",
+      "source": "/(.*)",
       "has": [
         {
-          "type": "query",
-          "key": "category",
-          "value": "automation"
+          "type": "host",
+          "value": "www.digital-x-marketing.com"
         }
       ],
-      "destination": "/shop/category/automation/",
+      "destination": "https://digital-x-marketing.com/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/promocije/smart-website-launch",
+      "destination": "/shop/product/smart-website-launch/",
       "permanent": true
     },
     {
-      "source": "/shop/category.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "category",
-          "value": "growth"
-        }
-      ],
-      "destination": "/shop/category/growth/",
+      "source": "/promocije/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
       "permanent": true
     },
     {
-      "source": "/shop/category.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "category",
-          "value": "content"
-        }
-      ],
-      "destination": "/shop/category/content/",
+      "source": "/primjeri-web-stranica/halcyon",
+      "destination": "/primjeri-web-stranica/",
       "permanent": true
     },
     {
-      "source": "/shop/product.html",
-      "destination": "/shop/",
+      "source": "/primjeri-web-stranica/halcyon/",
+      "destination": "/primjeri-web-stranica/",
       "permanent": true
     },
     {
-      "source": "/shop/category.html",
-      "destination": "/shop/",
+      "source": "/primjeri-web-stranica/deepsea",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/primjeri-web-stranica/deepsea/",
+      "destination": "/primjeri-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/smart-website-launch",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/smart-website-launch",
+      "destination": "/en/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/smart-website-launch/",
+      "destination": "/en/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/de/smart-website-launch",
+      "destination": "/de/shop/product/smart-website-launch/",
+      "permanent": true
+    },
+    {
+      "source": "/de/smart-website-launch/",
+      "destination": "/de/shop/product/smart-website-launch/",
       "permanent": true
     },
     {
       "source": "/audit.html",
-      "destination": "https://audit.digital-x-marketing.com/",
+      "destination": "/usluge/x-signal/",
       "permanent": true
     },
     {
       "source": "/audit",
-      "destination": "https://audit.digital-x-marketing.com/",
+      "destination": "/usluge/x-signal/",
       "permanent": true
     },
     {
       "source": "/audit/",
-      "destination": "https://audit.digital-x-marketing.com/",
+      "destination": "/usluge/x-signal/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/banja-luka",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/banja-luka/",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/mostar",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/mostar/",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/tuzla",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/tuzla/",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/zenica",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/usluge/izrada-web-stranica/zenica/",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica)/",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-:city(banja-luka|mostar|tuzla|zenica).html",
+      "destination": "/usluge/izrada-web-stranica/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo",
+      "destination": "/usluge/izrada-web-stranica/sarajevo/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo/",
+      "destination": "/usluge/izrada-web-stranica/sarajevo/",
+      "permanent": true
+    },
+    {
+      "source": "/izrada-web-stranica-sarajevo.html",
+      "destination": "/usluge/izrada-web-stranica/sarajevo/",
       "permanent": true
     },
     {
@@ -330,6 +415,16 @@
     {
       "source": "/index.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/index.html",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/de/index.html",
+      "destination": "/de/",
       "permanent": true
     },
     {
@@ -484,113 +579,91 @@
     },
     {
       "source": "/",
-      "destination": "https://www.digital-x-marketing.com/",
-      "permanent": true,
-      "has": [
-        {
-          "type": "host",
-          "value": "digital-x-marketing.com"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "destination": "https://www.digital-x-marketing.com/$1",
-      "permanent": true,
-      "has": [
-        {
-          "type": "host",
-          "value": "digital-x-marketing.com"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "destination": "https://www.digital-x-marketing.com/",
-      "permanent": true,
+      "destination": "https://digital-x-marketing.com/",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
-      "source": "/(.*)",
-      "destination": "https://www.digital-x-marketing.com/$1",
-      "permanent": true,
+      "source": "/((?!api/mail-outbox$).*)",
+      "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/",
-      "destination": "https://www.digital-x-marketing.com/",
-      "permanent": true,
+      "destination": "https://digital-x-marketing.com/",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
-      "source": "/(.*)",
-      "destination": "https://www.digital-x-marketing.com/$1",
-      "permanent": true,
+      "source": "/((?!api/mail-outbox$).*)",
+      "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/",
-      "destination": "https://www.digital-x-marketing.com/",
-      "permanent": true,
+      "destination": "https://digital-x-marketing.com/",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-cipiforrest-7602-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
-      "source": "/(.*)",
-      "destination": "https://www.digital-x-marketing.com/$1",
-      "permanent": true,
+      "source": "/((?!api/mail-outbox$).*)",
+      "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-cipiforrest-7602-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/",
-      "destination": "https://www.digital-x-marketing.com/",
-      "permanent": true,
+      "destination": "https://digital-x-marketing.com/",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-kth7lby38-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
-      "source": "/(.*)",
-      "destination": "https://www.digital-x-marketing.com/$1",
-      "permanent": true,
+      "source": "/((?!api/mail-outbox$).*)",
+      "destination": "https://digital-x-marketing.com/$1",
       "has": [
         {
           "type": "host",
           "value": "digital-x-agency-kth7lby38-eynna-hair.vercel.app"
         }
-      ]
+      ],
+      "statusCode": 301
     },
     {
       "source": "/cinematic-digiritalx",
@@ -615,11 +688,6 @@
     {
       "source": "/en/cinematic-digiritalx/",
       "destination": "/en/cinematic-digitalx/",
-      "permanent": false
-    },
-    {
-      "source": "/en/cinematic-digiritalx/",
-      "destination": "/en/cinematic-digitalx/",
       "statusCode": 301
     },
     {
@@ -631,11 +699,6 @@
       "source": "/de/cinematic-digiritalx",
       "destination": "/de/cinematic-digitalx/",
       "statusCode": 301
-    },
-    {
-      "source": "/de/cinematic-digiritalx/",
-      "destination": "/de/cinematic-digitalx/",
-      "permanent": false
     },
     {
       "source": "/de/cinematic-digiritalx/",
@@ -695,6 +758,16 @@
     {
       "source": "/ai-concierge-preview/concierge/",
       "destination": "/ai-concierge-preview/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-visibility-tracker",
+      "destination": "/usluge/ai-visibility-tracker/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-visibility-tracker/",
+      "destination": "/usluge/ai-visibility-tracker/",
       "permanent": true
     },
     {
@@ -804,7 +877,7 @@
     },
     {
       "source": "/ai-concierge-preview/launch/",
-      "destination": "/smart-website-launch/",
+      "destination": "/shop/product/smart-website-launch/",
       "permanent": true
     },
     {
@@ -986,6 +1059,51 @@
       "source": "/usluge/ai-concierge/",
       "destination": "/ai-concierge-preview/",
       "permanent": true
+    },
+    {
+      "source": "/znanje",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/znanje/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/znanje/index.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/radovi",
+      "destination": "/projekti/",
+      "permanent": true
+    },
+    {
+      "source": "/radovi/",
+      "destination": "/projekti/",
+      "permanent": true
+    },
+    {
+      "source": "/en/radovi",
+      "destination": "/en/projekti/",
+      "permanent": true
+    },
+    {
+      "source": "/en/radovi/",
+      "destination": "/en/projekti/",
+      "permanent": true
+    },
+    {
+      "source": "/de/radovi",
+      "destination": "/de/projekti/",
+      "permanent": true
+    },
+    {
+      "source": "/de/radovi/",
+      "destination": "/de/projekti/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -1007,6 +1125,10 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://digital-x-pi.vercel.app blob: data:; worker-src 'self' blob:; connect-src 'self' https://digital-x-pi.vercel.app wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleapis.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.google.ba https://www.google.hr https://www.google.rs https://www.google.de https://www.google.at https://www.google.ch https://connect.facebook.net https://www.facebook.com; frame-src 'self' https://digital-x-growthos.vercel.app https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; base-uri 'self'; form-action 'self' https://www.facebook.com mailto:; object-src 'none'"
         }
       ]
     },
@@ -1019,7 +1141,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://digital-x-pi.vercel.app blob: data:; worker-src 'self' blob:; connect-src 'self' wss://generativelanguage.googleapis.com https://digital-x-pi.vercel.app https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleapis.com; frame-src https://digital-x-growthos.vercel.app https://www.googletagmanager.com; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://digital-x-pi.vercel.app blob: data:; worker-src 'self' blob:; connect-src 'self' https://digital-x-pi.vercel.app wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleapis.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.google.ba https://www.google.hr https://www.google.rs https://www.google.de https://www.google.at https://www.google.ch https://connect.facebook.net https://www.facebook.com; frame-src 'self' https://digital-x-growthos.vercel.app https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; base-uri 'self'; form-action 'self' https://www.facebook.com mailto:; object-src 'none'"
         }
       ]
     },
@@ -1032,12 +1154,21 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.google.ba https://www.google.hr https://www.google.rs https://www.google.de https://www.google.at https://www.google.ch https://connect.facebook.net https://www.facebook.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; base-uri 'self'; form-action 'self' https://www.facebook.com; object-src 'none'; frame-ancestors 'self'"
         }
       ]
     },
     {
       "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/3d-proizvodi/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -1117,7 +1248,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.google.ba https://www.google.hr https://www.google.rs https://www.google.de https://www.google.at https://www.google.ch https://connect.facebook.net https://www.facebook.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; base-uri 'self'; form-action 'self' https://www.facebook.com; object-src 'none'; frame-ancestors 'self'"
         },
         {
           "key": "Cache-Control",
@@ -1126,7 +1257,7 @@
       ]
     },
     {
-      "source": "/ai-concierge-preview/((?!media/).*)",
+      "source": "/ai-concierge-preview/((?!media/|assets/[a-z-]+-[A-Z0-9]{8}\\.js|assets/(?:main|deck|chat)\\.js|[^/]+\\.css$|pcm-worklet\\.js$).*)",
       "headers": [
         {
           "key": "Permissions-Policy",
@@ -1134,7 +1265,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.google.ba https://www.google.hr https://www.google.rs https://www.google.de https://www.google.at https://www.google.ch https://connect.facebook.net https://www.facebook.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; base-uri 'self'; form-action 'self' https://www.facebook.com; object-src 'none'; frame-ancestors 'self'"
         },
         {
           "key": "Cache-Control",
@@ -1143,7 +1274,52 @@
       ]
     },
     {
-      "source": "/ai-concierge-preview/media/(.*)",
+      "source": "/ai-concierge-preview/([^/]+\\.css|pcm-worklet\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*\\.css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/znanje/assets/(.*\\.(?:js|css))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/dx-home/(.*\\.(?:js|css))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/ai-concierge-preview/media/((?!cinema-v1/).*)",
       "headers": [
         {
           "key": "Permissions-Policy",
@@ -1151,11 +1327,38 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.google.ba https://www.google.hr https://www.google.rs https://www.google.de https://www.google.at https://www.google.ch https://connect.facebook.net https://www.facebook.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; base-uri 'self'; form-action 'self' https://www.facebook.com; object-src 'none'; frame-ancestors 'self'"
         },
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/ai-concierge-preview/media/cinema-v1/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/ai-concierge-preview/assets/([a-z-]+-[A-Z0-9]{8}\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/ai-concierge-preview/assets/((?:main|deck|chat)\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -1169,6 +1372,23 @@
         {
           "key": "Cache-Control",
           "value": "private, no-store"
+        }
+      ]
+    },
+    {
+      "source": "/feeds/:path*",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
     }

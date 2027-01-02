@@ -1,14 +1,16 @@
 import {ui} from './page-language';
 
-import {goalLabels,validateTool,type Goal,type Context,type Message,type ToolCall,type ToolResult,type Section} from '../shared/contracts';
-import {pageFromPath,type PageId} from '../shared/catalogue';
+import type {Goal,Context,Message,ToolCall,ToolResult,Section} from '../shared/contracts';
+import {goalLabels} from '../shared/goals';
+import {pageFromPath,type PageId} from './routes';
 import {readSse} from '../shared/sse';
-import {el,text,notice,post,track,loadAnalytics} from './dom';
+import {el,text,notice,post,track,loadAnalytics,getConsent,applyConsent,type ConsentChoice} from './dom';
 import {Forms} from './forms';
 import {Waveform} from './waveform';
 import {xStageState,xStageVoice,xStageChunk} from './x-stage';
 import {voiceLabel,type VoiceState} from './voice-state';
 import {navigate} from './navigation';
+import {chatIcon} from './chat-icon';
 import {renderMessage} from './messages';
 import {WebsiteTour} from './tour';
 import {tourStops,type TourStopId} from '../shared/tour';
@@ -44,7 +46,7 @@ function isActionTurn(value:string,command?:ActionCommand):boolean{const state=l
 function context():Context{let copy=messages.slice(-16).map(m=>({...m,content:m.content.slice(0,2000)}));while(copy.reduce((n,m)=>n+m.content.length,0)>12000)copy=copy.slice(1);return{goal,messages:copy,pageId:pageFromPath(location.pathname)||'home',locale:document.documentElement.lang==='de'?'de':document.documentElement.lang==='en'?'en':'bs'};}
 const forms=new Forms(context,()=>recommendation),waveform=new Waveform(document.querySelector('#waveform')),heroWave=new Waveform(document.querySelector('[data-x-wave]'));
 heroWave.onLevel=xStageVoice;
-const tour=new WebsiteTour({minimize:minimizePanel,narrate:narrateTour,canAdvance:()=>!busy&&!voiceStarting&&!['speaking','thinking','connecting','recovering'].includes(lastVoiceState)&&!document.querySelector('dialog[open]')});
+const tour=new WebsiteTour({minimize:minimizePanel,narrate:narrateTour,spoken:()=>Boolean(voice?.connected),canAdvance:()=>!busy&&!voiceStarting&&!['speaking','thinking','connecting','recovering'].includes(lastVoiceState)&&!document.querySelector('dialog[open]')});
 const drafts:Partial<Record<Message['role'],{node:HTMLElement;value:string}>>={};
 function setStatus(value:string){el('#conversation-status').textContent=value;el('#dock-status').textContent=value;}
 function sending(value:boolean){busy=value;el<HTMLButtonElement>('#chat-form [type=submit]').disabled=value;el('#chat-form').setAttribute('aria-busy',String(value));}
@@ -61,7 +63,7 @@ function transcript(role:Message['role'],value:string,done=false){if(role==='use
 function finishDrafts(){transcript('user','',true);transcript('assistant','',true);}
 function selectGoal(value:Goal){goal=value;document.querySelectorAll<HTMLButtonElement>('[data-goal]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.goal===value)));track('concierge_goal_selected',{goal:value});}
 async function reveal(section:Section,move=true):Promise<ToolResult['status']>{if(document.querySelector('dialog[open]'))return'deferred';if(!document.getElementById(section)){if(!move)return'deferred';if(!await navigate('home'))return'deferred';}if(move)actionMinimize();const node=document.getElementById(section);if(!node)return'rejected';if(move)node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});node.classList.add('is-highlighted');setTimeout(()=>node.classList.remove('is-highlighted'),6000);track('concierge_section_reveal',{section});return'applied';}
-async function execute(raw:ToolCall):Promise<ToolResult>{try{const call=validateTool(raw);let status:ToolResult['status']='applied';switch(call.name){
+async function execute(raw:ToolCall):Promise<ToolResult>{try{const {validateTool}=await import('../shared/contracts');const call=validateTool(raw);let status:ToolResult['status']='applied';switch(call.name){
 case'select_goal':selectGoal(call.args.goal as Goal);break;
 case'navigate_to_section':status=await reveal(call.args.section as Section);break;
 case'highlight_solution':status=await reveal(call.args.section as Section,false);break;
@@ -80,7 +82,13 @@ async function executeAction(action:ChatV2Action):Promise<void>{switch(action.ty
 // P3d action-card handlers. The server owns the pending lead.create action and its state; the client only renders the
 // card and dispatches a Confirm/Edit/Cancel command back through a normal chat turn (no direct execution API call).
 // The same card node is reused so collection → confirmation → execution update in place.
-function onActionCard(card:ActionCard):HTMLElement{openPanel();const node=renderActionCard(el('#transcript'),card,{onCommand:sendActionCommand},actionCardNode);actionCardNode=node;scrollTranscript();if(card.state==='succeeded'||card.state==='cancelled'){actionCardNode=null;setLeadState('done');}else setLeadState('live');return node;}
+// A chat enquiry counts as a lead once, when the server reports the saved record as verified.
+function trackChatLead(card:ActionCard):void{
+ if(card.capability!=='lead.create'||card.state!=='succeeded'||leadState()!=='live')return;
+ const field=(key:string)=>card.fields.find(f=>f.key===key)?.value;
+ void window.DXTracking?.trackLead({formSource:'ai_concierge_chat',leadSource:'website',email:field('contactEmail'),phone:field('phone'),name:field('contactName'),eventId:`generate_lead.${card.executionId||crypto.randomUUID()}`}).catch(()=>undefined);
+}
+function onActionCard(card:ActionCard):HTMLElement{openPanel();trackChatLead(card);const node=renderActionCard(el('#transcript'),card,{onCommand:sendActionCommand},actionCardNode);actionCardNode=node;scrollTranscript();if(card.state==='succeeded'||card.state==='cancelled'){actionCardNode=null;setLeadState('done');}else setLeadState('live');return node;}
 function onExecutionStatus(card:ExecutionStatusCard):void{applyExecutionStatus(actionCardNode,card);}
 // A card button sends an empty-message turn carrying the explicit command. The server re-validates every step, so a
 // double Confirm replays the same idempotency key and creates no second lead.
@@ -142,8 +150,8 @@ if(CHAT_V2&&!tourStep&&isActionTurn(value,command)){let carded=false;const shown
 try{await post('/api/concierge/session',{mode:'text',context:input},controller.signal);let continuation:string|undefined;let results:ToolResult[]=[];
 for(let round=0;round<4;round++){
 const response=await post('/api/concierge/chat',{context:input,...(continuation?{continuation,results}:{})},controller.signal);
-if(!response.body)throw new Error('Veza je prekinuta. Pokušajte ponovo.');accepted=true;clearSubmittedDraft(value);results=[];continuation=undefined;
-await readSse(response.body,async(event,data)=>{if(controller.signal.aborted)return;if(event==='delta'){const delta=(data as {text?:unknown}).text;if(typeof delta!=='string')throw new Error('Odgovor nije ispravan. Pokušajte ponovo.');answer+=delta;xStageChunk();if(answer.length>14000)throw new Error('Odgovor je predug. Postavite kraće pitanje.');node||=addMessage('assistant','');renderMessage(node,answer);tour.caption(answer);scrollTranscript();}if(event==='tool')results.push(await execute(data as ToolCall));if(event==='done')continuation=(data as {continuation?:string}).continuation;if(event==='error')throw new Error((data as {message:string}).message);});if(!continuation)break;
+if(!response.body)throw new Error('Veza je prekinuta. Pokušajte ponovo.');accepted=true;clearSubmittedDraft(value);results=[];continuation=undefined;const before=answer;
+await readSse(response.body,async(event,data)=>{if(controller.signal.aborted)return;if(event==='delta'){const delta=(data as {text?:unknown}).text;if(typeof delta!=='string')throw new Error('Odgovor nije ispravan. Pokušajte ponovo.');answer+=delta;xStageChunk();if(answer.length>14000)throw new Error('Odgovor je predug. Postavite kraće pitanje.');node||=addMessage('assistant','');renderMessage(node,answer);tour.caption(answer);scrollTranscript();}if(event==='reset'){answer=before;if(node)renderMessage(node,answer);}if(event==='tool')results.push(await execute(data as ToolCall));if(event==='done')continuation=(data as {continuation?:string}).continuation;if(event==='error')throw new Error((data as {message:string}).message);});if(!continuation)break;
 }if(!answer)throw new Error('Nije stigao potpun odgovor. Pokušajte ponovo.');messages.push({role:'assistant',content:answer});retryValue='';retryNode=null;setState('idle');tour.completed();
 }catch(error){if(!controller.signal.aborted){tour.pause();setState('error');setStatus(error instanceof Error?error.message:'Veza je prekinuta. Pokušajte ponovo.');if(userNode){userNode.parentElement!.dataset.failed='true';retryValue=value;retryNode=userNode;el('#retry-message').hidden=false;}if(node){const partial=node as HTMLElement;partial.parentElement!.dataset.failed='true';partial.append(document.createTextNode('\n[Odgovor je prekinut]'));}if(!accepted&&!tourStep){const draft=el<HTMLTextAreaElement>('#chat-input');if(!draft.value)draft.value=value;resizeInput();}}}
 finally{if(request===controller){sending(false);request=null;}}
@@ -156,12 +164,18 @@ if(target.dataset.tourAction)void tour.action(target.dataset.tourAction);
 if(target.dataset.productInquiry){tour.pause();recommendation=target.dataset.productInquiry;forms.prepareInquiry({service:recommendation});}
 if(target.hasAttribute('data-audit')||target.hasAttribute('data-strategy'))tour.pause();
 if(target.hasAttribute('data-talk'))void startVoice();if(target.hasAttribute('data-text'))toText();if(target.hasAttribute('data-audit'))forms.openAudit();if(target.hasAttribute('data-strategy')){finishDrafts();forms.openLead();track('concierge_strategy_open');}
-if(target.dataset.goal){const value=target.dataset.goal as Goal;selectGoal(value);void sendMessage(target.dataset.goalPrompt||goalLabels[value]);}
+if(target.dataset.goal){
+ const value=target.dataset.goal as Goal;
+ selectGoal(value);
+ const label=target.querySelector('span')?.innerText.replace(/\s+/g,' ').trim();
+ void sendMessage(target.dataset.goalPrompt||label||goalLabels[value]);
+}
 if(target.matches('.menu-toggle')){const menu=el('#mobile-menu');menu.hidden=!menu.hidden;target.setAttribute('aria-expanded',String(!menu.hidden));}
 if(target.id==='run-demo')startDemo();if(target.closest('#mobile-menu')){el('#mobile-menu').hidden=true;document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false');}
-if(target instanceof HTMLAnchorElement&&!target.closest('.language-nav')&&!target.target&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){const url=new URL(target.href);const id=pageFromPath(url.pathname);if(url.origin===location.origin&&id){event.preventDefault();tour.pause();minimizePanel();void navigate(id,url.hash).catch(()=>notice('Stranica se nije otvorila. Pokušajte ponovo.'));}}
+// A link whose own handler already acted (e.g. the Answer Signal questions) is not a page navigation.
+if(!event.defaultPrevented&&target instanceof HTMLAnchorElement&&!target.closest('.language-nav')&&!target.target&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){const url=new URL(target.href);const id=pageFromPath(url.pathname);if(url.origin===location.origin&&id){event.preventDefault();tour.pause();minimizePanel();void navigate(id,url.hash).catch(()=>notice('Stranica se nije otvorila. Pokušajte ponovo.'));}}
 });
-document.addEventListener('submit',event=>{const form=event.target as HTMLFormElement;if(!form.matches('[data-inquiry-form]'))return;event.preventDefault();if(!form.reportValidity())return;tour.pause();const data=new FormData(form);recommendation=String(data.get('service')||'');forms.prepareInquiry({name:String(data.get('name')||''),email:String(data.get('email')||''),service:recommendation,objective:String(data.get('objective')||'')});});
+document.addEventListener('submit',event=>{const form=event.target as HTMLFormElement;if(!form.matches('[data-inquiry-form]'))return;event.preventDefault();if(!form.reportValidity())return;tour.pause();const data=new FormData(form);recommendation=String(data.get('service')||'');forms.prepareInquiry({name:String(data.get('name')||''),email:String(data.get('email')||''),phone:String(data.get('phone')||''),service:recommendation,objective:String(data.get('objective')||'')});});
 el('#voice-mode').addEventListener('click',()=>void startVoice());el('#text-mode').addEventListener('click',()=>{tour.pause();toText();});el('#stop-voice').addEventListener('click',()=>{tour.pause();toText();});
 for(const selector of ['#mute-voice','#dock-mute'])el(selector).addEventListener('click',()=>{muted=!muted;voice?.setMuted(muted);updateMute();});
 el('#end-conversation').addEventListener('click',()=>closeConversation(true));el('#dock-end').addEventListener('click',()=>closeConversation(true));el('#close-conversation').addEventListener('click',()=>closeConversation());
@@ -171,14 +185,51 @@ el<HTMLFormElement>('#chat-form').addEventListener('submit',event=>{event.preven
 el('#chat-input').addEventListener('input',resizeInput);el('#chat-input').addEventListener('keydown',event=>{const key=event as KeyboardEvent;if(key.key==='Enter'&&!key.shiftKey&&!key.isComposing&&key.keyCode!==229){key.preventDefault();el<HTMLFormElement>('#chat-form').requestSubmit();}});
 el('#retry-message').addEventListener('click',()=>{if(retryValue)void sendMessage(retryValue,true);});el('#review-lead').addEventListener('click',()=>{finishDrafts();forms.openLead();});
 el('#transcript').addEventListener('scroll',()=>{const node=el('#transcript');followTail=node.scrollHeight-node.scrollTop-node.clientHeight<60;if(followTail)el('#new-messages').hidden=true;});el('#new-messages').addEventListener('click',()=>{followTail=true;scrollTranscript();el('#new-messages').hidden=true;});
-el('#cookie-preferences').addEventListener('click',()=>el<HTMLDialogElement>('#consent-dialog').showModal());document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('dx-consent',b.dataset.consent!);}catch{/* Optional storage. */}el<HTMLDialogElement>('#consent-dialog').close();if(b.dataset.consent==='granted')loadAnalytics();else if(document.getElementById('concierge-gtm'))location.reload();});
+el('#cookie-preferences').addEventListener('click',()=>el<HTMLDialogElement>('#consent-dialog').showModal());
+function mountConsentControls(){
+ const actions=document.querySelector('#consent-dialog .dialog-actions');
+ if(actions){
+  actions.querySelector('[data-consent="granted"]')?.classList.remove('primary');
+  let allowAll=actions.querySelector<HTMLButtonElement>('[data-consent="all"]');
+  if(!allowAll){allowAll=text('button','','button primary');allowAll.type='button';allowAll.dataset.consent='all';actions.append(allowAll);}
+  allowAll.textContent=ui('Dozvoli sve','Allow all','Alle erlauben');allowAll.hidden=false;
+ }
+ // Only visitors who must be asked first see the bar (lib/consent-region.mjs); the footer button opens the settings for all.
+ if(window.__dxStrictConsent&&!getConsent()&&!location.pathname.startsWith('/ai-concierge-preview')&&!document.getElementById('dx-consent-bar')){
+  const bar=text('aside','','dx-consent-bar');bar.id='dx-consent-bar';bar.setAttribute('data-nosnippet','');
+  bar.setAttribute('aria-label',ui('Postavke kolačića','Cookie preferences','Cookie-Einstellungen'));
+  const copy=text('p',ui('Koristimo nužne kolačiće za rad stranice te opcionalnu analitiku i mjerenje kampanja uz vašu saglasnost.','We use essential cookies for site operation and optional analytics and campaign measurement with your consent.','Wir verwenden notwendige Cookies für den Betrieb sowie optionale Analyse- und Kampagnenmessung mit Ihrer Einwilligung.'));
+  const btns=text('div','','dx-consent-bar-actions');
+  const deny=text('button',ui('Samo nužni','Essential only','Nur notwendige'));deny.type='button';deny.dataset.consent='denied';
+  const analytics=text('button',ui('Analitika','Analytics','Analyse'));analytics.type='button';analytics.dataset.consent='analytics';
+  const all=text('button',ui('Dozvoli sve','Allow all','Alle erlauben'),'dx-consent-primary');all.type='button';all.dataset.consent='all';
+  btns.append(deny,analytics,all);bar.append(copy,btns);
+  (document.querySelector('.concierge-chrome')||document.body).append(bar);
+ }
+ document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b=>b.onclick=()=>{
+  const raw=b.dataset.consent;const choice:ConsentChoice=raw==='all'?'all':raw==='granted'||raw==='analytics'?'analytics':'denied';
+  document.getElementById('dx-consent-bar')?.remove();
+  const dlg=document.querySelector<HTMLDialogElement>('#consent-dialog');if(dlg?.open)dlg.close();
+  applyConsent(choice);
+ });
+}
+mountConsentControls();
+// The chat button stays in the bottom right corner of every page; it hides only while the conversation is on screen.
+function mountChatLauncher(){
+ const launcher=text('button','','chat-launcher');launcher.type='button';launcher.setAttribute('aria-label',ui('Otvorite chat s AI asistentom','Open the chat with the AI assistant','Chat mit dem KI-Assistenten öffnen'));
+ launcher.innerHTML=chatIcon;launcher.addEventListener('click',()=>{track('concierge_chat_launcher');toText();});
+ (document.querySelector('.concierge-chrome')||document.body).append(launcher);
+}
+mountChatLauncher();
 function viewport(){const view=window.visualViewport;document.documentElement.style.setProperty('--visible-height',`${view?.height||innerHeight}px`);document.documentElement.style.setProperty('--keyboard-offset',`${Math.max(0,innerHeight-(view?.height||innerHeight)-(view?.offsetTop||0))}px`);}
 mountExamplePrompts();
-window.visualViewport?.addEventListener('resize',viewport);window.visualViewport?.addEventListener('scroll',viewport);viewport();
+// No measurement at start-up (it forced a layout during load): the CSS falls back to 100dvh and 0px until the
+// visual viewport changes, e.g. when the on-screen keyboard opens.
+window.visualViewport?.addEventListener('resize',viewport);window.visualViewport?.addEventListener('scroll',viewport);
 document.addEventListener('concierge:navigated',()=>{waveform.attach(document.querySelector('#waveform'));heroWave.attach(document.querySelector('[data-x-wave]'));void import('./page-effects').then(m=>{m.mountEffects();xStageState(lastVoiceState);});});
 window.addEventListener('popstate',()=>{const id=pageFromPath(location.pathname);if(id)void navigate(id,location.hash,false).catch(()=>notice('Povratak nije uspio. Otvorite stranicu ponovo.'));});
 document.addEventListener('visibilitychange',()=>{waveform.resume();heroWave.resume();});window.addEventListener('pagehide',()=>{request?.abort();voice?.stop();});loadAnalytics();
 // Page effects (ambient canvas, cinema story, 3D world) start once the hero has painted its largest element (or
 // after 2.5 s), so the first screen never waits for their setup work.
 function afterHeroPaint(run:()=>void){let done=false;const go=()=>{if(done)return;done=true;observer?.disconnect();requestAnimationFrame(()=>setTimeout(run,0));};const observer='PerformanceObserver' in window&&PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')?new PerformanceObserver(go):null;observer?.observe({type:'largest-contentful-paint',buffered:true});setTimeout(go,observer?2500:0);}
-afterHeroPaint(()=>void import('./page-effects').then(m=>m.mountEffects()));
+afterHeroPaint(()=>void import('./page-effects').then(m=>{m.mountEffects();xStageState(lastVoiceState);}));

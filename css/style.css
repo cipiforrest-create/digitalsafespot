@@ -196,7 +196,7 @@ article.post blockquote{border-left:1px solid var(--a1);padding:12px 20px;backgr
 /* footer */
 footer{border-top:1px solid var(--border);padding:64px 0 40px;background:var(--bg2)}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:38px}
-footer h4{font-size:.78rem;margin-bottom:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--a1);font-family:var(--sans);font-weight:500}
+footer h3,footer h4{font-size:.78rem;margin-bottom:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--a1);font-family:var(--sans);font-weight:500}
 footer a{display:block;color:var(--muted);font-size:.86rem;margin-bottom:9px}
 footer a:hover{color:var(--a2)}
 .copy{color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);padding-top:24px;letter-spacing:.06em}
@@ -212,6 +212,7 @@ footer a:hover{color:var(--a2)}
 .cine-sec.film-only{display:none}
 #s1{background-image:url('../assets/film/poster-hero.webp');background-size:cover;background-position:center;background-repeat:no-repeat}
 .cine-play-wrap{display:none}}
+@media (scripting:none){.reveal,.pin-inner,.callout{opacity:1;transform:none;transition:none}}
 
 /* landing */
 .land-hero{padding:170px 0 80px}
@@ -222,8 +223,8 @@ footer a:hover{color:var(--a2)}
 
 @media(max-width:900px){
   .g3,.g4{grid-template-columns:repeat(2,1fr)}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .land-flex{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+  .land-flex{grid-template-columns:minmax(0,1fr)}
   .callouts{grid-template-columns:1fr 1fr;gap:5vh 26px}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(5,8,12,.97);flex-direction:column;padding:22px;border-bottom:1px solid var(--border)}
   .nav-links.open{display:flex}
@@ -251,6 +252,9 @@ footer a:hover{color:var(--a2)}
 .image-frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 [data-depth]{--depth-x:0deg;--depth-y:0deg;--depth-lift:0px;--depth-scale:1;transform:perspective(1000px) translate3d(0,var(--depth-lift),0) rotateX(var(--depth-x)) rotateY(var(--depth-y)) scale(var(--depth-scale));transform-origin:center;backface-visibility:hidden;will-change:transform;transition:transform .12s linear,filter .35s ease}
 .nav-links{gap:18px}
+/* Eight tabs in one line: tighter below 1180px, and always in German, where the labels are longest. */
+@media(min-width:901px){.nav-links a{white-space:nowrap}.nav-links:lang(de){gap:13px}.nav-links:lang(de) a{letter-spacing:.05em;font-size:.76rem}}
+@media(min-width:901px) and (max-width:1180px){.nav-links{gap:13px}.nav-links a{letter-spacing:.05em;font-size:.74rem}.nav-links:lang(de){gap:9px}.nav-links:lang(de) a{letter-spacing:0;font-size:.7rem}.nav-links .btn-sm{padding-inline:9px}}
 
 .visual-services{background:linear-gradient(180deg,var(--bg),var(--bg2))}
 .visual-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -878,5 +882,6 @@ p.reveal,.container.narrow p{max-width:72ch}
   .wt-stage{aspect-ratio:auto;display:block}
   .wt-item{opacity:1}
 }
-
-
+/* Small phones: logo, language switch and menu button share 320px. */
+@media(max-width:360px){.nav-in{padding-inline:10px;gap:8px}.nav-in .burger{margin-left:0}.nav-in .language-switcher{margin:0 0 0 auto}}
+@media(max-width:480px){h1,h2{overflow-wrap:break-word;hyphens:auto}}

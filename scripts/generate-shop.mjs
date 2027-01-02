@@ -82,7 +82,7 @@ function gtmNoscript() {
 }
 
 function nav(base) {
-  return `<nav><div class="nav-in"><a class="logo" href="${base}/">DIGITAL <b>X</b></a><button class="burger" aria-label="Meni">☰</button><div class="nav-links"><a href="/#usluge">Usluge</a><a href="/#cjenovnik">Cjenovnik</a><a href="/#radovi">Radovi</a><a href="/primjeri-web-stranica/">Primjeri</a><a href="/shop/">Shop</a><a href="/blog/">Blog</a><button class="cart-button" type="button" data-cart-open>Korpa <span data-cart-count>0</span></button></div></div></nav>`;
+  return `<nav><div class="nav-in"><a class="logo" href="${base}/">DIGITAL <b>X</b></a><button class="burger" aria-label="Meni">☰</button><div class="nav-links"><a href="/#usluge">Usluge</a><a href="/#cjenovnik">Cjenovnik</a><a href="/#radovi">Radovi</a><a href="/primjeri-web-stranica/">Primjeri</a><a href="/3d-proizvodi/" hreflang="bs">3D Studio</a><a href="/shop/">Shop</a><a href="/blog/">Blog</a><button class="cart-button" type="button" data-cart-open>Korpa <span data-cart-count>0</span></button></div></div></nav>`;
 }
 
 function categoryNav(base) {
@@ -181,6 +181,30 @@ function productSchema(product, canonical) {
       priceCurrency: "BAM",
       availability: "https://schema.org/InStock",
       url: canonical,
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: "0.00", currency: "BAM" },
+        shippingDestination: ["BA", "HR", "RS", "ME", "DE", "AT", "CH"].map((addressCountry) => ({
+          "@type": "DefinedRegion",
+          addressCountry,
+        })),
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 3, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 14, unitCode: "DAY" },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: ["BA", "HR", "RS", "ME", "DE", "AT", "CH"],
+        returnPolicyCountry: "BA",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 15,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+        refundType: "https://schema.org/FullRefund",
+        merchantReturnLink: absolute("otkazivanje-povrat.html"),
+      },
     };
   }
   return common;
@@ -254,43 +278,24 @@ for (const [relative, content] of outputs) {
 
 const sitemapPath = resolve(site, "sitemap.xml");
 let sitemap = await readFile(sitemapPath, "utf8");
-sitemap = sitemap.replace(/\s*<url><loc>https:\/\/www\.digital-x-marketing\.com\/shop\/(?:category|product)\.html\?[^<]+<\/loc><lastmod>[^<]+<\/lastmod><\/url>/g, "");
-sitemap = sitemap.replace(/\s*<url><loc>https:\/\/www\.digital-x-marketing\.com\/shop\/(?:category|product)\/[^/]+\/<\/loc><lastmod>[^<]+<\/lastmod><\/url>/g, "");
+sitemap = sitemap.replace(/\s*<url><loc>https:\/\/digital-x-marketing\.com\/shop\/(?:category|product)\.html\?[^<]+<\/loc><lastmod>[^<]+<\/lastmod><\/url>/g, "");
+sitemap = sitemap.replace(/\s*<url><loc>https:\/\/digital-x-marketing\.com\/shop\/(?:category|product)\/[^/]+\/<\/loc><lastmod>[^<]+<\/lastmod><\/url>/g, "");
 const routeLines = [
   ...categoryEntries.map(([id]) => `  <url><loc>${absolute(catalog.categoryPath(id))}</loc><lastmod>${lastmod}</lastmod></url>`),
   ...catalog.products.map((product) => `  <url><loc>${absolute(catalog.productPath(product.id))}</loc><lastmod>${lastmod}</lastmod></url>`),
 ].join("\n");
 sitemap = sitemap.replace(
-  /(<url><loc>https:\/\/www\.digital-x-marketing\.com\/shop\/<\/loc><lastmod>[^<]+<\/lastmod><\/url>)/,
+  /(<url><loc>https:\/\/digital-x-marketing\.com\/shop\/<\/loc><lastmod>[^<]+<\/lastmod><\/url>)/,
   `$1\n${routeLines}`,
 );
 
 const vercelPath = resolve(site, "vercel.json");
 const vercel = JSON.parse(await readFile(vercelPath, "utf8"));
-const exactLegacyRedirects = [
-  ...catalog.products.map((product) => ({
-    source: "/shop/product.html",
-    has: [{ type: "query", key: "id", value: product.id }],
-    destination: `/${catalog.productPath(product.id)}`,
-    permanent: true,
-  })),
-  ...categoryEntries.map(([id]) => ({
-    source: "/shop/category.html",
-    has: [{ type: "query", key: "category", value: id }],
-    destination: `/${catalog.categoryPath(id)}`,
-    permanent: true,
-  })),
-];
-const legacyFallbackRedirects = [
-  { source: "/shop/product.html", destination: "/shop/", permanent: true },
-  { source: "/shop/category.html", destination: "/shop/", permanent: true },
-];
-vercel.redirects = [
-  ...exactLegacyRedirects,
-  ...legacyFallbackRedirects,
-  ...vercel.redirects.filter((redirect) =>
-    !["/shop/product.html", "/shop/category.html"].includes(redirect.source)),
-];
+// Legacy /shop/product.html?id=... and /shop/category.html?category=... redirects are handled in
+// one hop by middleware.js (lib/routing-policy.mjs) so query parameters are stripped cleanly.
+vercel.redirects = vercel.redirects.filter(
+  (redirect) => !["/shop/product.html", "/shop/category.html"].includes(redirect.source),
+);
 const vercelOutput = `${JSON.stringify(vercel, null, 2)}\n`;
 
 if (process.argv.includes("--check")) {
@@ -299,7 +304,7 @@ if (process.argv.includes("--check")) {
     assert.equal(actual, expected, `${relative} has drifted; run npm run generate:shop`);
   }
   assert.equal(await readFile(sitemapPath, "utf8"), sitemap, "sitemap.xml has drifted; run npm run generate:shop");
-  assert.equal(await readFile(vercelPath, "utf8"), vercelOutput, "vercel.json legacy redirects have drifted; run npm run generate:shop");
+  assert.equal((await readFile(vercelPath, "utf8")).replace(/\r\n/g, "\n"), vercelOutput, "vercel.json legacy redirects have drifted; run npm run generate:shop");
   console.log(`Verified 1 catalog, ${categoryEntries.length} category, and ${catalog.products.length} product pages.`);
 } else {
   await rm(resolve(site, "shop", "product"), { recursive: true, force: true });

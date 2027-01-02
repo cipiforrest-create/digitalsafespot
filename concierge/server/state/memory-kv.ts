@@ -53,6 +53,12 @@ class MemoryKv implements Kv {
         case 'GET': results.push(await this.get(rest[0])); break;
         case 'SET': results.push(await this.set(rest[0], rest[1]).then(() => 'OK')); break;
         case 'DEL': results.push(await this.del(rest[0]).then(() => 1)); break;
+        case 'SADD': case 'SREM': {
+          const set = new Set<string>(JSON.parse((await this.get(rest[0])) || '[]') as string[]);
+          for (const member of rest.slice(1)) if (command.toUpperCase() === 'SADD') set.add(member); else set.delete(member);
+          await this.set(rest[0], JSON.stringify([...set])); results.push(1); break;
+        }
+        case 'SMEMBERS': results.push(JSON.parse((await this.get(rest[0])) || '[]')); break;
         default: throw new StoreError(`Unsupported pipeline command: ${command}`);
       }
     }

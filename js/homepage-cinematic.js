@@ -286,26 +286,31 @@
       data.vrijeme = new Date().toISOString();
       say('Šaljem…');
       try {
+        const tracking = window.DXTracking?.leadTracking?.();
         const response = await fetch('/api/lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify({ ...data, tracking }),
         });
         if (!response.ok) throw new Error('fallback');
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: 'generate_lead',
-          form_source: data.izvor,
-          lead_source: 'website',
-          value: 1,
-          currency: 'BAM',
-          page_location: location.origin + location.pathname,
-        });
+        if (window.DXTracking) {
+          await window.DXTracking.trackLead({ formSource: data.izvor, leadSource: 'website', email: data.email || (/@/.test(data.kontakt || '') ? data.kontakt : undefined), phone: data.telefon || data.phone, name: data.ime || data.name, service: data.usluga || data.service, eventId: tracking?.event_id }).catch(function () {});
+        } else {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'generate_lead',
+            form_source: data.izvor,
+            lead_source: 'website',
+            value: 1,
+            currency: 'BAM',
+            page_location: location.origin + location.pathname,
+          });
+        }
         location.href = '/hvala.html';
       } catch {
         const body = Object.entries(data).map(([key, value]) => `${key}: ${value}`).join('\n');
         say('Otvaramo pripremljeni email — pošaljite ga i javljamo se u roku od 24 sata.');
-        location.href = `mailto:digital.x.agency.ba@gmail.com?subject=${encodeURIComponent(`Upit sa sajta (${data.izvor})`)}&body=${encodeURIComponent(body)}`;
+        location.href = `mailto:marketing@digital-x-marketing.com?subject=${encodeURIComponent(`Upit sa sajta (${data.izvor})`)}&body=${encodeURIComponent(body)}`;
       }
     });
   }

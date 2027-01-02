@@ -1,6 +1,6 @@
 import {tourStops,type TourStopId} from '../shared/tour';
 import {navigate} from './navigation';
-type Options={minimize:()=>void;narrate:(id:TourStopId)=>Promise<void>;canAdvance:()=>boolean};
+type Options={minimize:()=>void;narrate:(id:TourStopId)=>Promise<void>;canAdvance:()=>boolean;spoken:()=>boolean};
 export class WebsiteTour{
  private index=-1;private paused=false;private timer=0;private moving=false;private generation=0;
  constructor(private options:Options){
@@ -22,7 +22,7 @@ export class WebsiteTour{
   }catch{this.pause();return false;}finally{this.moving=false;}
  }
  private async next(narrate=true,fromModel=false){if(!this.active||this.moving)return false;if(!fromModel&&!this.options.canAdvance()){this.pause();return false;}if(this.index===tourStops.length-1){this.stop();return true;}this.index++;return this.move(narrate);}
- completed(){clearTimeout(this.timer);if(!this.active||this.paused||document.hidden)return;this.timer=window.setTimeout(()=>{if(this.options.canAdvance())void this.next();else this.pause();},10000);}
+ completed(){clearTimeout(this.timer);if(!this.active||this.paused||document.hidden)return;this.timer=window.setTimeout(()=>{if(this.options.canAdvance())void this.next();else this.pause();},this.options.spoken()?1500:10000);}
  pause(){clearTimeout(this.timer);if(!this.active)return;this.generation++;this.paused=true;this.render();}
  stop(){clearTimeout(this.timer);this.generation++;this.index=-1;this.paused=false;this.render();}
 }

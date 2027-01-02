@@ -7,8 +7,8 @@ import { goalSchema } from './contracts';
 /** Bump when the receipt or lead-v2 shape changes. */
 export const LEAD_RECEIPT_VERSION = 1;
 
-// The delivery channels the concierge can dispatch to. `email` = Resend team notification; `webhook` = n8n/CRM.
-export const destinationKindSchema = z.enum(['email', 'webhook']);
+// The delivery channels the concierge can dispatch to. `email` = sent to the owner's mailbox; `saved` = stored and queued for e-mail; `webhook` = n8n/CRM.
+export const destinationKindSchema = z.enum(['email', 'saved', 'webhook']);
 export type DestinationKind = z.infer<typeof destinationKindSchema>;
 
 // A single destination's outcome. `accepted` means the destination confirmed intake (2xx / provider id). `failed`
@@ -16,7 +16,7 @@ export type DestinationKind = z.infer<typeof destinationKindSchema>;
 export const receiptSchema = z.object({
   kind: destinationKindSchema,
   status: z.enum(['accepted', 'failed']),
-  // A provider-side identifier when the destination returned one (e.g. Resend id). Never fabricated.
+  // A provider-side identifier when the destination returned one (e.g. a message key). Never fabricated.
   reference: z.string().min(1).max(200).nullable(),
   at: z.number(),
 }).strict();

@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 // Regression A (§ legacy /api/lead contract). The production homepage forms (js/main.js) POST a plain
 // {izvor, vrijeme, kontakt|email, ...} body to /api/lead and rely on: honeypot => 200, missing contact => 400,
 // no N8N_WEBHOOK_URL => 503 {fallback:true} (client mailto fallback), n8n OK => 200 {ok:true}, n8n failure =>
-// 503 {fallback:true}. The upgraded Concierge MUST NOT change this legacy path; only `source:'AI Concierge'`
+// 503 {fallback:true}. Enquiries are e-mailed and stored first (mail.test.ts); the webhook is optional. Only `source:'AI Concierge'`
 // bodies are delegated to the concierge lead engine. This test pins that contract so the port cannot regress it.
 const require = createRequire(import.meta.url);
 // api/lead.js is a CommonJS Vercel function at the site root; load it exactly as the platform would.
