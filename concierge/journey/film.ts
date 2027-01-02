@@ -1,5 +1,5 @@
 /** The journey as one filmed flight: sharp living pictures at the stops, real footage in between, both driven by the scroll. */
-import {clamp,smooth} from './flight';import {Reel,load,pick} from './reel';import type {Acts,Clips,Track} from './reel';import {toTall} from './places';import type {Point} from './places';
+import {clamp,smooth} from './flight';import {Reel,load,pick} from './reel';import type {Acts,Clips,Item,Track} from './reel';import {toTall} from './places';import type {Point} from './places';
 const software=/swiftshader|llvmpipe|softpipe|software|basic render/i,RATIO=1672/941,ZOOM=1.05;
 /** Around a scene the sharp picture travels along with the footage for up to SHARP pictures of the film, until it has moved by this part of the width (phone film, wide film). The names on the objects are followed a little longer. */
 const NEAR=32,SHARP=18,MOVED=[[.02,.1],[.002,.011]];
@@ -37,7 +37,7 @@ vec3 stop(sampler2D P,sampler2D M,sampler2D Z,sampler2D W,sampler2D S,sampler2D 
  vec2 s=q*grain.xy*clamp(d*.55,.5,2.4);float a=n(s*.21*vec2(1.,.62)+vec2(time*.012,-time*.03)),b=n(s*.47-vec2(time*.02,time*.055)),rip=a+b-1.;
  vec2 t=q+vec2(rip*.5,(b-.5)*.8)*m.r*life.x*grain.zw*w;vec3 c;
  if(m.g>.01&&life.y>0.){float p0=fract(time*.032),p1=fract(time*.032+.5);vec2 g=drift*life.y*m.g*w*(.65+.7*n(q*1.7));c=mix(textureLod(P,t-g*(p0-.5),level).rgb,textureLod(P,t-g*(p1-.5),level).rgb,abs(p0*2.-1.));}else c=textureLod(P,t,level).rgb;
- if(live>.001){vec2 a=(q-spot.xy)/(spot.zw-spot.xy),d=min(a,1.-a)+edge;float g=live*smoothstep(0.,.06,d.x)*smoothstep(0.,.08,d.y);if(g>.001){c=mix(c,mix(clip(X,a),clip(Y,a),step_),g);if(acted>.5){vec2 o=textureLod(R,a,0.).rg;back=mix(back,mix(o.r,o.g,step_),g);}}}
+ if(live>.001){vec2 a=(q-spot.xy)/(spot.zw-spot.xy),d=min(a,1.-a)+edge;float g=live*smoothstep(0.,.06,d.x)*smoothstep(0.,.08,d.y)*textureLod(X,a,0.).a;if(g>.001){c=mix(c,mix(clip(X,a),clip(Y,a),step_),g);if(acted>.5){vec2 o=textureLod(R,a,0.).rg;back=mix(back,mix(o.r,o.g,step_),g);}}}
  c*=1.+m.r*life.x*rip*.7*w;c+=c*m.g*life.y*(n(vec2(q.x*.9+q.y*.55+time*.006,time*.011))-.5)*.55*w;
  float wave=pow(.5+.5*sin(q.x*9.+q.y*13.+n(q*.6)*5.-time*1.9),4.);return c+c*m.b*(life.z*.42*(wave-.12)+flash)*w;
 }
@@ -54,11 +54,16 @@ void main(){
  vec2 e=(v-.5)*vec2(asp,1.);c*=1.-.10*smoothstep(.45,1.15,length(e));
  c+=(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005838))+time*.13))-.5)*.014;o=vec4(c*fade,1.);
 }`;
+/** Two pictures of an object's film, laid into the scene's board with soft edges. */
+const TILE=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D A,B;uniform float k;
+void main(){vec2 d=min(v,1.-v);o=vec4(mix(textureLod(A,v,0.).rgb,textureLod(B,v,0.).rgb,k),smoothstep(0.,.05,min(d.x,d.y)));}`;
 type Path={exact:Float32Array[];soft:Float32Array[]};type Stop={p:WebGLTexture;m:WebGLTexture;z:WebGLTexture;s:WebGLTexture;deep:Uint8ClampedArray};
 export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version:string;small:boolean;force:boolean;stops:number;progress:(v:number)=>void}){
  const{canvas,small,stops}=o,gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!o.force})!;if(!gl)throw Error('no WebGL2');
  const dbg=gl.getExtension('WEBGL_debug_renderer_info'),name=String(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'');if(!o.force&&software.test(name))throw Error('software rendering');
  const shader=(type:number,src:string)=>{const s=gl.createShader(type)!;gl.shaderSource(s,src);gl.compileShader(s);return s;},prog=gl.createProgram()!;gl.attachShader(prog,shader(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(prog);
+ const tile=gl.createProgram()!;gl.attachShader(tile,shader(gl.VERTEX_SHADER,VERT));gl.attachShader(tile,shader(gl.FRAGMENT_SHADER,TILE));gl.linkProgram(tile);const tileAt={A:gl.getUniformLocation(tile,'A'),B:gl.getUniformLocation(tile,'B'),k:gl.getUniformLocation(tile,'k')};
  const url=(f:string)=>`${o.base}film/${f}?v=${o.version}`,spot=new Map<string,WebGLUniformLocation|null>(),at=(n:string)=>{let l=spot.get(n);if(l===undefined)spot.set(n,l=gl.getUniformLocation(prog,n));return l;};
  const texture=(mip:boolean,wrap:number=gl.CLAMP_TO_EDGE)=>{const t=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap);return t;};
  // Tileable noise for water, sky and light
@@ -102,11 +107,28 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
  };
  const flight=(i:number,p?:(v:number)=>void):Promise<void>=>{let f=fetching.get(i);if(!f){f=(async()=>{const c=clips[i+1];if(!c)throw Error('no clip '+(i+1));const mine=tall,k=await pick(c,mine?'p':small?'s':'');const grid=mine?c.pflow:c.flow,rg=mine?c.prain:c.rain,[data,flow,rain]=await Promise.all([load(url(k.track.name),p),load(url(`clip-${i+1}-${mine?'p':''}flow.bin`)).then(d=>unpack(d,i+1,grid)).catch(()=>new Int8Array(c.n*grid[0]*grid[1]*2)),sky(`clip-${i+1}-${mine?'p':''}rain.bin`,rg,c.n).catch(()=>new Uint8Array(c.n*rg[0]*rg[1]))]);const paths=await follow(flow,i+1,grid);if(mine===tall)packs.set(i,{track:k.track,grid,data,direct:k.direct,flow,rain,paths});})();const me=f;f.catch(()=>{if(fetching.get(i)===me)fetching.delete(i);});fetching.set(i,f);}return f;};
  // Scenes that go on living while the camera rests: a short film of their own, either one loop or one movement per tab
- type Act={reel:Reel;rain:Uint8Array|null;at:number;seg:number;aim:number;auto:boolean;wait:number;way:number;sway?:number};const playing=new Map<number,Act>(),calling=new Set<number>();
+ type Board={tex:WebGLTexture;fbo:WebGLFramebuffer;w:number;h:number;rect:Item['rect'];list:{item:Item;reel:Reel;at:number;way:number;wait:number;drawn:string}[]};type Act={reel:Reel;board?:Board;rain:Uint8Array|null;at:number;seg:number;aim:number;auto:boolean;wait:number;way:number;sway?:number};const playing=new Map<number,Act>(),calling=new Set<number>();
+ const shut=(a:Act)=>{if(a.board){a.board.list.forEach(t=>t.reel.close());gl.deleteFramebuffer(a.board.fbo);gl.deleteTexture(a.board.tex);}else a.reel.close();};
+ /** With a mouse, every object of such a scene has its own film and answers the pointer; otherwise one film shows them all. */
+ const mouse=matchMedia('(hover:hover) and (pointer:fine)'),goods=new Map<number,Promise<{k:Awaited<ReturnType<typeof pick>>;data:Uint8Array}[]>>();
+ const wares=(i:number)=>{let p=goods.get(i);if(!p){p=Promise.all(acts[i].items!.map(async t=>{const k=await pick(t,'');return{k,data:await load(url(k.track.name))};}));p.catch(()=>goods.delete(i));goods.set(i,p);}return p;};
+ const lay=(i:number,all:Awaited<ReturnType<typeof wares>>):Board=>{const[l,t,r,b]=acts[i].rect,w=Math.round((r-l)*2160),h=Math.round((b-t)*1215),tex=gl.createTexture()!,fbo=gl.createFramebuffer()!;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,w,h);for(const[k,v] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return{tex,fbo,w,h,rect:acts[i].rect,list:all.map(({k,data},n)=>({item:acts[i].items![n],reel:new Reel(gl,acts[i].items![n],k.track,data,k.direct,new Int8Array(0),14),at:0,way:1,wait:0,drawn:''}))};};
+ /** An object drifts quietly; under the pointer it goes through its movement again and again, and comes back to rest when the pointer leaves. */
+ function handle(a:Act,dt:number){a.board!.list.forEach((t,n)=>{const{idle,pause}=t.item,end=t.item.n-1,on=!a.auto&&a.aim===n,was=t.at,step=dt*24;if(!t.reel.calm(was))return;
+  if(t.at<idle){if(!on)t.at=(t.at+step)%idle;else{t.at+=(t.at<idle/2?-4:4)*step;if(t.at<=0||t.at>=idle){t.at=idle;t.wait=0;}}}
+  else if(t.wait>0&&on)t.wait-=dt;
+  else if(!on&&t.at-idle<(end-idle)*.28){t.at-=step*1.7;if(t.at<=idle)t.at=0;}
+  else{t.at+=step*(on?1:1.7);if(t.at>=end){t.at=on?idle:0;t.wait=pause;}}
+  if(t.at!==was&&Math.abs(t.at-was)<20)t.way=Math.sign(t.at-was);});}
+ function paint(a:Act,b:Board){let used=false;b.list.forEach(t=>{t.reel.want(t.at,t.way);const p=t.reel.around(t.at);if(!p||Math.abs(p.i-t.at)>6)return;const key=p.i+':'+p.k.toFixed(2);if(key===t.drawn)return;t.drawn=key;
+   if(!used){used=true;gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.useProgram(tile);gl.bindVertexArray(vao);gl.uniform1i(tileAt.A,0);gl.uniform1i(tileAt.B,1);}
+   const[l,tp,r,bt]=t.item.rect,[L,T,R,B]=b.rect,x=Math.round((l-L)/(R-L)*b.w),y=Math.round((tp-T)/(B-T)*b.h);gl.viewport(x,y,Math.round((r-l)/(R-L)*b.w),Math.round((bt-tp)/(B-T)*b.h));bind(0,p.a);bind(1,p.b);gl.uniform1f(tileAt.k,p.k);gl.drawArrays(gl.TRIANGLES,0,3);});
+  if(used)gl.bindFramebuffer(gl.FRAMEBUFFER,null);return b.list.every(t=>t.drawn);}
  const scenes=new Map<string,Promise<{k:Awaited<ReturnType<typeof pick>>;data:Uint8Array;rain:Uint8Array|null}>>();
  /** Fetches a scene's own film, once. */
  const scenery=(i:number)=>{const c=acts[i],kind=tall||small?'s':'',key=i+kind;let p=scenes.get(key);if(!p){p=(async()=>{const k=await pick(c,kind),[data,rain]=await Promise.all([load(url(k.track.name)),c.rain?sky(`act-${i+1}-rain.bin`,c.rain,c.n).catch(()=>null):null]);return{k,data,rain};})();p.catch(()=>scenes.delete(key));scenes.set(key,p);}return p;};
- async function act(i:number){const c=acts[i];if(!c||playing.has(i)||calling.has(i))return;calling.add(i);try{const{k,data,rain}=await scenery(i);if(alive&&Math.abs(i-state.at)<1.3)playing.set(i,{reel:new Reel(gl,c,k.track,data,k.direct,new Int8Array(0),small?9:12),rain,at:c.segs?.[0]?.[0]??0,seg:0,aim:-1,auto:true,wait:.5,way:1});}catch{/* The sharp picture stays. */}finally{calling.delete(i);}}
+ async function act(i:number){const c=acts[i];if(!c||playing.has(i)||calling.has(i))return;calling.add(i);try{if(c.items&&mouse.matches){const all=await wares(i);if(alive&&Math.abs(i-state.at)<1.3){const board=lay(i,all);playing.set(i,{reel:board.list[0].reel,board,rain:null,at:0,seg:0,aim:-1,auto:true,wait:0,way:1});}return;}const{k,data,rain}=await scenery(i);if(alive&&Math.abs(i-state.at)<1.3)playing.set(i,{reel:new Reel(gl,c,k.track,data,k.direct,new Int8Array(0),small?9:12),rain,at:c.segs?.[0]?.[0]??0,seg:0,aim:-1,auto:true,wait:.5,way:1});}catch{/* The sharp picture stays. */}finally{calling.delete(i);}}
  /** Moves a scene's own film on. With tabs: out to the tab, a little sway while it is meant, back to rest, then the next. */
  function perform(i:number,a:Act,dt:number){const c=acts[i],n=c.n;if(!c.segs){a.at=(a.at+dt*24)%n;return;}const[s,h0,h1,e]=c.segs[a.seg],want=a.auto?a.seg:a.aim,fast=a.auto?1.15:want===a.seg?1.9:3.2;
   if(a.wait>0&&a.auto){a.wait-=dt;return;}
@@ -119,12 +141,12 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
  const part=[0,0],say=()=>o.progress(.08+part[0]*.32+part[1]*.6);await Promise.all([still(0,v=>{part[0]=v;say();}),flights>0?flight(0,v=>{part[1]=v;say();}):0]);void still(1);
  // The rest arrives in the background, the flight that is needed next always first
  let round=0;const rest=async()=>{const me=++round;for(let tries=0;alive&&me===round&&tries<flights*3;tries++){const need=[...Array(flights).keys()].filter(i=>!packs.has(i)).sort((a,b)=>(a+1>state.at?a-state.at:8+state.at-a)-(b+1>state.at?b-state.at:8+state.at-b))[0];if(need===undefined){   // then the films and pictures of the scenes, so nothing has to be fetched on the way
-   for(const i of Object.keys(acts))if(alive&&me===round)await scenery(+i).catch(()=>{});for(let i=0;i<stops;i++)if(alive&&me===round)await Promise.all(names(i).map(n=>file(n))).catch(()=>{});return;}await flight(need).catch(()=>new Promise(r=>setTimeout(r,1500)));}};
+   for(const i of Object.keys(acts))if(alive&&me===round)await(acts[i].items&&mouse.matches?wares(+i):scenery(+i)).catch(()=>{});for(let i=0;i<stops;i++)if(alive&&me===round)await Promise.all(names(i).map(n=>file(n))).catch(()=>{});return;}await flight(need).catch(()=>new Promise(r=>setTimeout(r,1500)));}};
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Journey shader: '+gl.getProgramInfoLog(prog));
  const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.useProgram(prog);['A','B','F','P0','M0','Z0','P1','M1','Z1','N','C','W0','W1','S0','S1','R'].forEach((n,i)=>gl.uniform1i(at(n),i));
  const warped:Float32Array[]=[],path:({list:Float32Array[];j:number;t:number}|null)[]=[null,null],nowAt=[0,1,0],seen=[0,0];let keeps=new Float32Array(0),clear=0;let cssW=1,cssH=1,scale=1,slow=0,fast=0,last=0;const cap=small?2:1.75,view=[1,1,.5,.5],state={at:0,px:0,py:0,pxTo:0,pyTo:0,hx:0,hy:0,hold:false,flash:0,fade:0,ms:16,frame:0,way:1,wait:false,late:false,live:0,glow:0,glowTo:0};const hot=[.5,.5,.1,.1];void rest();
  const drop=(s:Stop)=>[s.p,s.m,s.z,s.s].forEach(t=>gl.deleteTexture(t));
- function resize(){const t=isTall();if(t!==tall){tall=t;packs.clear();fetching.clear();reel?.close();reel=null;reelFor=-1;spare?.close();spare=null;spareFor=-1;flowFor='';rainFor='';held.forEach(drop);held.clear();coming.clear();playing.forEach(a=>a.reel.close());playing.clear();void rest();}
+ function resize(){const t=isTall();if(t!==tall){tall=t;packs.clear();fetching.clear();reel?.close();reel=null;reelFor=-1;spare?.close();spare=null;spareFor=-1;flowFor='';rainFor='';held.forEach(drop);held.clear();coming.clear();playing.forEach(shut);playing.clear();void rest();}
   cssW=canvas.clientWidth||1;cssH=canvas.clientHeight||1;const r=Math.min(devicePixelRatio||1,cap,Math.sqrt((small?2.2e6:4.2e6)/(cssW*cssH)))*scale;canvas.width=Math.max(2,Math.round(cssW*r));canvas.height=Math.max(2,Math.round(cssH*r));}
  const bind=(unit:number,t:WebGLTexture|null|undefined)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t??blank);};
  const curve=(t:number[],x:number)=>{const p=clamp(x)*(t.length-1),i=Math.min(t.length-2,Math.floor(p));return t[i]+(t[i+1]-t[i])*(p-i);};
@@ -139,11 +161,12 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   if(to<state.at)for(let i=Math.ceil(state.at)-1;i>=0&&i+1>to;i--)if(!packs.has(i)){to=Math.max(to,i+1);break;}
   state.wait=Math.abs(to-f.at)>.01;const gap=to-state.at,before=state.at;if(state.wait)state.late=true;else if(Math.abs(gap)<.03)state.late=false;state.at=state.late?state.at+Math.sign(gap)*Math.min(Math.abs(gap),Math.max(.01,f.dt*3)):to;if(state.at!==before)state.way=Math.sign(state.at-before);
   const i=clamp(Math.floor(state.at),0,Math.max(0,flights-1)),x=state.at-i,u=x;let w0=x<.002?1:0,w1=x>.998?1:0;path[0]=path[1]=null;
-  for(let k=0;k<stops;k++){if(acts[k]){if(Math.abs(k-state.at)<(small?.55:.9))void act(k);else if(Math.abs(k-state.at)>1.2&&playing.has(k)){playing.get(k)!.reel.close();playing.delete(k);}}if(Math.abs(k-state.at)<1.3)void still(k).catch(()=>{});else if(Math.abs(k-state.at)>(small?1.6:2.2)&&held.has(k)){const s=held.get(k)!;held.delete(k);drop(s);}}
+  for(let k=0;k<stops;k++){if(acts[k]){if(Math.abs(k-state.at)<(small?.55:.9))void act(k);else if(Math.abs(k-state.at)>1.2&&playing.has(k)){shut(playing.get(k)!);playing.delete(k);}}if(Math.abs(k-state.at)<1.3)void still(k).catch(()=>{});else if(Math.abs(k-state.at)>(small?1.6:2.2)&&held.has(k)){const s=held.get(k)!;held.delete(k);drop(s);}}
   const pack=packs.get(i);if(reelFor!==i&&pack){const old=reel,was=reelFor;if(spareFor===i&&spare){reel=spare;}else{spare?.close();reel=decode(i,pack);}reelFor=i;spare=old;spareFor=old?was:-1;spare?.trim(4);}
   // The reader of the flight next door stands ready with its first pictures, so nothing waits at a scene
   {const side=x<.3?i-1:x>.55?i+1:-1,next=packs.get(side);if(next&&reelFor===i){if(spareFor!==side){spare?.close();spare=decode(side,next);spareFor=side;}const c=clips[side+1];spare!.want(side<i?c.n-2:0,side<i?-1:1,3);}}
   let a:WebGLTexture|null=null,b:WebGLTexture|null=null,k=0,has=0,lively=0;
+  seen[0]=x<.5?0:1e3;seen[1]=x<.5?1e3:0;   // the names also show while the next flight is still on its way
   if(reel&&reelFor===i){const moment=clamp(curve(clips[i+1].time,u),0,reel.clip.n-1);
    reel.want(moment,f.speed||state.way);
    // The sharp picture of a close scene, moved to where the film is
@@ -152,10 +175,12 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
    const r=reel.around(moment);if(r&&Math.abs(r.i-moment)<(w0+w1>.5?4:40)){a=r.a;b=r.b;k=r.k;has=1;const key=i+':'+r.i;if(flowFor!==key){flowFor=key;const[w,h]=pack!.grid;gl.bindTexture(gl.TEXTURE_2D,flow);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8_SNORM,w,h,0,gl.RG,gl.BYTE,reel.flow.subarray(r.i*w*h*2,(r.i+1)*w*h*2));}const c=clips[i+1];if(!state.live||!playing.get(Math.round(state.at))?.rain)air(key,pack!.rain,tall?c.prain:c.rain,r.i);}}
   // At rest the scene's own film plays; as soon as the camera leaves she goes back to rest and the flight takes over
   const scene=i+Math.round(x),play=playing.get(scene),near=Math.min(x,1-x)<.0015;let pair:ReturnType<Reel['around']>=null;
-  if(play&&near&&gap===0&&f.dt>0){const own=acts[scene].segs;if(state.live===0&&own)play.at=own[play.seg][0];const was=play.at;if(play.reel.calm(was))perform(scene,play,Math.min(f.dt,.08));if(Math.abs(play.at-was)<40&&play.at!==was)play.way=Math.sign(play.at-was);}   // on a slow device the movement takes longer, it never skips
-  if(play&&!near&&state.live===0&&Math.min(x,1-x)<.1)play.reel.want(play.at,play.way,2);
-  if(play&&(near||state.live>0)){play.reel.want(play.at,play.way);pair=play.reel.around(play.at);if(pair&&Math.abs(pair.i-play.at)>6)pair=null;}
-  state.live=pair?clamp(state.live+(near?f.dt*2.2:-f.dt*9)):0;let acted=0;if(pair){lively=smooth(state.live);if(play!.rain){acted=1;air('act'+scene+':'+pair.i,play!.rain,acts[scene].rain!,pair.i);}const[l,t,r,b]=acts[scene].rect,[p,q]=tall?[toTall(scene,[l,t]),toTall(scene,[r,b])]:[[l,t],[r,b]];gl.useProgram(prog);gl.uniform4f(at('spot'),p[0],p[1],q[0],q[1]);gl.uniform2f(at('edge'),l<=0&&r>=1?.06:0,!tall&&t<=0&&b>=1?.08:0);}
+  if(play?.board&&near&&gap===0&&f.dt>0){if(state.live===0)play.board.list.forEach(t=>{t.at=0;t.wait=0;});handle(play,Math.min(f.dt,.08));}
+  else if(play&&near&&gap===0&&f.dt>0){const own=acts[scene].segs;if(state.live===0&&own)play.at=own[play.seg][0];const was=play.at;if(play.reel.calm(was))perform(scene,play,Math.min(f.dt,.08));if(Math.abs(play.at-was)<40&&play.at!==was)play.way=Math.sign(play.at-was);}   // on a slow device the movement takes longer, it never skips
+  if(play&&!near&&state.live===0&&Math.min(x,1-x)<.1){if(play.board)play.board.list.forEach(t=>t.reel.want(0,1,2));else play.reel.want(play.at,play.way,2);}
+  if(play?.board&&(near||state.live>0)){if(paint(play,play.board))pair={a:play.board.tex,b:play.board.tex,k:0,i:0};}
+  else if(play&&(near||state.live>0)){play.reel.want(play.at,play.way);pair=play.reel.around(play.at);if(pair&&Math.abs(pair.i-play.at)>6)pair=null;}
+  state.live=pair?clamp(state.live+(near?f.dt*2.2:-f.dt*(play!.board?4:9))):0;let acted=0;if(pair){lively=smooth(state.live);if(play!.rain){acted=1;air('act'+scene+':'+pair.i,play!.rain,acts[scene].rain!,pair.i);}const[l,t,r,b]=acts[scene].rect,[p,q]=tall?[toTall(scene,[l,t]),toTall(scene,[r,b])]:[[l,t],[r,b]];gl.useProgram(prog);gl.uniform4f(at('spot'),p[0],p[1],q[0],q[1]);gl.uniform2f(at('edge'),play!.board||l<=0&&r>=1?.06:0,play!.board||!tall&&t<=0&&b>=1?.08:0);}
   const s0=held.get(i),s1=held.get(i+1);if(!s0)w0=0;if(!s1)w1=0;if(!has){if(s0&&(x<.5||!s1)){w0=1;w1=0;}else if(s1){w1=1;w0=0;}else return false;}
   frame(i,u);gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(prog);gl.bindVertexArray(vao);
   const other=pair&&scene===i,same=pair&&scene!==i;
@@ -172,6 +197,8 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
  const eyeNow=[0,0];
  return{resize,draw,
   /** Which tab a scene's own film is about right now (-1: none). Without such a film: null. */
+  /** Do the objects of this scene answer the pointer? */
+  handy:(i:number)=>!!playing.get(i)?.board&&state.live>.3,
   acting:(i:number)=>{const a=playing.get(i),c=acts[i];if(!a||!c?.segs||state.live<.5)return null;const[s,h0]=c.segs[a.seg];return a.at>s+(h0-s)*.45?a.seg:-1;},
   /** Point at this tab (-1: put the hand down); null lets the scene carry on by itself. */
   aim(i:number,k:number|null){const a=playing.get(i);if(!a)return;if(k===null){if(!a.auto){a.auto=true;a.wait=.4;}}else{a.auto=false;a.aim=k;}},
@@ -193,7 +220,7 @@ export async function createFilm(o:{canvas:HTMLCanvasElement;base:string;version
   /** Light on the object behind the tab that is active; null lets it go dark. */
   light(spot:[number,number,number,number]|null){if(spot)spot.forEach((v,k)=>hot[k]=v);state.glowTo=spot?1:0;},
   moving:()=>state.fade<1||state.wait||state.flash>.01||Math.abs(state.glow-state.glowTo)>.01||Math.abs(state.px-state.pxTo)>.003||Math.abs(state.hx)>.0005||!held.has(Math.round(state.at))||!!(reel&&!reel.calm(curve(clips[reelFor+1].time,clamp(state.at-reelFor)))),
-  stats:()=>({at:state.at,tall,ms:state.ms,scale,width:canvas.width,height:canvas.height,renderer:name,flights:[...packs.keys()],reel:reel?.state(),wait:state.wait,live:state.live,acts:[...playing].map(([k,a])=>[k,a.seg,Math.round(a.at)])}),
-  dispose(){alive=false;reel?.close();reel=null;spare?.close();spare=null;playing.forEach(a=>a.reel.close());playing.clear();held.forEach(drop);held.clear();gl.getExtension('WEBGL_lose_context')?.loseContext();}};
+  stats:()=>({at:state.at,tall,ms:state.ms,scale,width:canvas.width,height:canvas.height,renderer:name,flights:[...packs.keys()],reel:reel?.state(),wait:state.wait,live:state.live,acts:[...playing].map(([k,a])=>a.board?[k,...a.board.list.map(t=>Math.round(t.at)),a.auto?-1:a.aim]:[k,a.seg,Math.round(a.at)])}),
+  dispose(){alive=false;reel?.close();reel=null;spare?.close();spare=null;playing.forEach(shut);playing.clear();held.forEach(drop);held.clear();gl.getExtension('WEBGL_lose_context')?.loseContext();}};
 }
 export type Film=Awaited<ReturnType<typeof createFilm>>;

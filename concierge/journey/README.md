@@ -30,7 +30,7 @@ Run `npm run build:journey` after a change, then copy `cinematic-journey/` to `p
 - `film/clip-N-rain.bin`, `film/clip-N-prain.bin`, `film/act-4-rain.bin`: where every picture shows open air. There the white digits fall like rain, behind people, objects and window bars, never indoors. `-sky` says the same for the sharp pictures.
 - `film/clips.json`: where every picture sits in its file, the pace of each flight and where narrower wide windows look.
 
-- `film/act-N.mp4`, `-s`, `-v` and `film/acts.json`: a scene's own film, played while the camera rests there. The assistant touches the panel of each tab in turn, or the one under the mouse; the gallery, the station and the crystal hall have a loop. `segs` names the pictures of each movement: begin, first and last picture with the hand on the panel, end.
+- `film/act-N.mp4`, `-s`, `-v` and `film/acts.json`: a scene's own film, played while the camera rests there. The assistant touches the panel of each tab in turn, or the one under the mouse; the gallery, the station and the crystal hall have a loop. In the gallery's loop the four objects move by themselves (the watch closes and opens, night falls at the penthouse, the silk waves, the perfume opens and closes). With a mouse the gallery uses `items` instead: a small film per object (`act-5-watch.mp4` and so on, `-v` for VP9), first a quiet loop (`idle` pictures), then its movement, which plays while the pointer is on that screen. `segs` names the pictures of each movement: begin, first and last picture with the hand on the panel, end.
 
 A visitor only downloads one version of each flight. The first one loads before the page comes alive, the others follow in the background, the next one needed always first, then the films and pictures of the scenes. The reader of the next flight stands ready before the camera gets there.
 
@@ -44,7 +44,7 @@ A visitor only downloads one version of each flight. The first one loads before 
 6. `python film-source/stop.py` writes the files of one stop.
 7. The falling digits need masks (white is outside) for every picture; they came from a scene parser and a depth model. `rain.py` packs them. `pace.py` sets the pace of the flights again without touching the films.
 8. Set the places of the tabs in `places.ts`.
-9. Films for the rests: `gallery.py`, `station.py` and `sparks.py` draw the loops from the sharp pictures, `act.py` turns a folder of pictures into the files of one scene.
+9. Films for the rests: `station.py` and `sparks.py` draw the loops from the sharp pictures; `goods.py` moves the objects of the gallery, cut out of the sharp picture by `watch.py`, `villa.py` and `perfume.py` (they need the LaMa fill model as an ONNX file), and `items.py` packs them; `act.py` turns a folder of pictures into the files of one scene.
 
 The tools need Python with OpenCV, NumPy and SciPy, plus PyTorch for `sharpen.py`, and ffmpeg.
 

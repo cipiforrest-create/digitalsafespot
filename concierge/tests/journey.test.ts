@@ -3,7 +3,7 @@ import {LENGTH,STOPS,camera,follow,placeOf,route,station} from '../journey/fligh
 const langs:Lang[]=['bs','en','de'],media='cinematic-journey/media/',reels=media+'film/';
 const clips:Clips=JSON.parse(readFileSync(reels+'clips.json','utf8')),acts:Acts=JSON.parse(readFileSync(reels+'acts.json','utf8'));
 test('the camera holds at five stops, rests briefly in the gallery, flies past the other scenes and never runs backwards',()=>{
- assert.deepEqual(STOPS,[0,2,3,6,7]);assert.deepEqual(route.map(r=>r.scene),[0,2,3,4,6,7]);assert.ok(route[3].to-route[3].from<.6);const last=chapters.length-1;assert.equal(camera(0),0);assert.equal(camera(1),last);
+ assert.deepEqual(STOPS,[0,2,3,6,7]);assert.deepEqual(route.map(r=>r.scene),[0,2,3,4,6,7]);assert.ok(route[3].to-route[3].from<1);const last=chapters.length-1;assert.equal(camera(0),0);assert.equal(camera(1),last);
  for(let i=0;i<=last;i++){const s=station(placeOf(i));assert.ok(Math.abs(s.at-i)<1e-6);assert.equal(s.near,i);assert.equal(s.alpha,1);}
  for(const r of route)for(const k of[0,.5,1])assert.equal(camera((r.from+(r.to-r.from)*k)/LENGTH),r.scene);
  let before=0;for(let p=0;p<=1;p+=.0005){const at=camera(p);assert.ok(at>=before);assert.ok(at-before<.01,'no jumps');before=at;}
@@ -34,10 +34,11 @@ test('the scenes move while the camera rests, and she touches the panel of every
  for(const[i,a] of Object.entries(acts)){
   assert.equal(a.gop,10);const[l,t,r,b]=a.rect;assert.ok(l>=0&&t>=0&&r<=1&&b<=1&&l<r&&t<b);
   for(const k of['','s','v'] as const){const f=a.files[k]!;assert.equal(f.sizes.length,a.n);assert.ok(f.at+f.sizes.reduce((x,y)=>x+y,0)<=statSync(reels+f.name).size,f.name);}
+  if(a.items){assert.equal(a.items.length,chapters[+i].pins.length,'every tab has its object');for(const t of a.items){assert.ok(t.idle>0&&t.idle<t.n&&t.pause>=0);assert.ok(t.rect[0]>=l&&t.rect[1]>=.1&&t.rect[2]<=r&&t.rect[3]<=b);for(const k of['','v'] as const){const f=t.files[k];assert.equal(f.sizes.length,t.n);assert.ok(f.at+f.sizes.reduce((x,y)=>x+y,0)<=statSync(reels+f.name).size,f.name);}}}
   if(a.rain)assert.equal(gunzipSync(readFileSync(`${reels}act-${+i+1}-rain.bin`)).length,a.rain[0]*a.rain[1]*a.n);
   if(!a.segs)continue;assert.equal(a.segs.length,chapters[+i].pins.length);let end=-1;for(const[s,h0,h1,e] of a.segs){assert.equal(s,end+1);assert.ok(s<h0&&h0<h1&&h1<e);end=e;}assert.equal(end,a.n-1);
  }
- assert.ok(acts['3'].segs&&acts['3'].rain);
+ assert.ok(acts['3'].segs&&acts['3'].rain);assert.ok(acts['4'].items);
 });
 test('every stop has complete copy and its pictures',()=>{
  assert.equal(chapters.length,8);
@@ -52,7 +53,7 @@ test('pages keep one h1, work without script and link to the right language',()=
  assert.equal(link('/usluge/x-signal/','de'),'https://digital-x-marketing.com/de/usluge/x-signal/');assert.equal(link('/cinematic-watch/','de'),'https://digital-x-marketing.com/cinematic-watch/');
 });
 test('every scene has its tabs, in every language and with a place in the picture',()=>{
- assert.deepEqual(chapters.map(c=>c.pins.length),[0,0,4,4,4,2,4,6]);
+ assert.deepEqual(chapters.map(c=>c.pins.length),[0,0,4,4,4,4,4,6]);
  chapters.forEach((c,i)=>{
   assert.equal(c.pins.length,spots[i].length,`stop ${i+1}`);
   for(const a of[...c.top??[],...c.foot??[]]){for(const l of langs)assert.ok(a.label[l]);assert.ok(a.href||a.go!==undefined||a.tour);}

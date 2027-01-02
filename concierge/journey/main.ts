@@ -43,7 +43,8 @@ function mount(root:HTMLElement){
    {const t=film.project(i,mid,mid),far=Math.max(-t[0],t[0]-W,-t[1],t[1]-H)/40;el.style.setProperty('--seen',(hold*clamp(.5-far)).toFixed(2));}   // a sign leaves with its object
    // The line starts at the edge of the sign and ends on the object
    const ends:Point[]=s.face?[[(s.face[0][0]+s.face[1][0])/2,(s.face[0][1]+s.face[1][1])/2],[(s.face[3][0]+s.face[2][0])/2,(s.face[3][1]+s.face[2][1])/2]]:[s.at],to=ends.map(p=>film.project(i,at(p),mid)).sort((p,q)=>Math.hypot(p[0]-x,p[1]-y)-Math.hypot(q[0]-x,q[1]-y))[0],dx=to[0]-x,dy=to[1]-y,cut=Math.min(1,(w/2)/Math.max(1,Math.abs(dx)),(h/2)/Math.max(1,Math.abs(dy))),len=Math.hypot(dx,dy)*(1-cut);
-   thread.style.width=Math.max(0,len).toFixed(1)+'px';thread.hidden=len<9;thread.style.transform=`translate3d(${(x+dx*cut).toFixed(1)}px,${(y+dy*cut).toFixed(1)}px,0) rotate(${Math.atan2(dy,dx).toFixed(4)}rad)`;
+   const star=el.querySelector<HTMLElement>('.galaxy');if(star)star.style.transform=`translate3d(${to[0].toFixed(1)}px,${to[1].toFixed(1)}px,0)`;const reach=star?Math.max(0,len-(narrow?40:58)):len;
+   thread.style.width=Math.max(0,reach).toFixed(1)+'px';thread.hidden=len<9;thread.style.transform=`translate3d(${(x+dx*cut).toFixed(1)}px,${(y+dy*cut).toFixed(1)}px,0) rotate(${Math.atan2(dy,dx).toFixed(4)}rad)`;
   });film.avoid(clear,alpha);
  }
  function tick(now:number){
@@ -58,7 +59,8 @@ function mount(root:HTMLElement){
   if(!still)time+=dt;
   if(engine){
    try{
-    if(engine.draw({at:s.at,time,dt:still?1:dt,speed:still?0:speed})){if(alpha>.01)placeTabs(s.near);else engine.avoid([],0);if(alpha>.9&&!still&&STOPS.includes(s.near)){since+=dt;const n=pins[station0].length;engine.aim(station0,held>=0?held:null);const self=engine.acting(station0);if(held>=0)shine(held);else if(self!==null)shine(self);else if(n)shine(since<.7?-1:Math.floor((since-.7)/2.3)%n);}else if(held<0)shine(-1);if(!live){live=true;stage.dataset.live='';load.remove();}}
+    if(engine.draw({at:s.at,time,dt:still?1:dt,speed:still?0:speed})){if(alpha>.01)placeTabs(s.near);else engine.avoid([],0);if(alpha>.5&&!still&&engine.handy(s.near)){engine.aim(s.near,held);shine(held);}
+     else if(alpha>.9&&!still&&STOPS.includes(s.near)){since+=dt;const n=pins[station0].length;engine.aim(station0,held>=0?held:null);const self=engine.acting(station0);if(held>=0)shine(held);else if(self!==null)shine(self);else if(n)shine(since<.7?-1:Math.floor((since-.7)/2.3)%n);}else if(held<0)shine(-1);if(!live){live=true;stage.dataset.live='';load.remove();}}
    }catch(e){console.warn('Journey runs on stills:',e);fall();}
   }
   stage.toggleAttribute('data-wait',!!engine?.waiting());
@@ -66,6 +68,9 @@ function mount(root:HTMLElement){
   if(fly||touring||(engine&&!still)||engine?.moving()||Math.abs(progress-wanted())>5e-5||now-seen<900)wake();else last=0;
  }
  function fall(){engine?.dispose();engine=null;live=false;delete stage.dataset.live;load.remove();showStill(Math.max(0,station0));}
+ /** Which object of the scene is under the mouse, if its objects answer to it. */
+ const under=(e:PointerEvent)=>{const own=(e.target as Element).closest('.pin');if(own)return pins[station0].indexOf(own as HTMLElement);const box=stage.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top,tall=engine!.tall();
+  return spots[station0].findIndex(s=>{const q=s.face?.map(p=>engine!.project(station0,tall?toTall(station0,p):p));return!!q&&q.every((a,i)=>{const b=q[(i+1)%q.length];return(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0])>=0;});});};
  const interrupt=()=>{fly=null;stopTour();seen=performance.now();wake();};
  addEventListener('scroll',()=>{seen=performance.now();wake();},{passive:true});addEventListener('touchstart',()=>{fly=null;},{passive:true});addEventListener('wheel',interrupt,{passive:true});addEventListener('touchmove',interrupt,{passive:true});
  new ResizeObserver(()=>{dirty=true;seen=performance.now();wake();}).observe(stage);addEventListener('load',()=>{dirty=true;wake();});
@@ -84,10 +89,10 @@ function mount(root:HTMLElement){
  document.addEventListener('keydown',e=>{if(sheet.open||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowUp','ArrowDown','PageUp','PageDown',' '].includes(e.key)){fly=null;stopTour();return;}if(!visible||!(document.activeElement===document.body||stage.contains(document.activeElement)))return;const to=({ArrowRight:STOPS[Math.min(LAST,stop+1)],ArrowLeft:STOPS[Math.max(0,stop-1)],Home:0,End:STOPS[LAST]} as Record<string,number>)[e.key];if(to!==undefined){e.preventDefault();go(to);}});
  // Pointer: hovering shifts the camera, dragging walks around the subject.
  let drag:{id:number;x:number;y:number}|null=null;
- stage.addEventListener('pointermove',e=>{if(!engine||!e.isPrimary)return;if(drag){engine.turn((e.clientX-drag.x)*.0034,(e.clientY-drag.y)*.0022);drag.x=e.clientX;drag.y=e.clientY;seen=performance.now();wake();return;}if(e.pointerType==='mouse'&&!still){engine.point(e.clientX/stage.clientWidth*2-1,1-e.clientY/stage.clientHeight*2);wake();}},{passive:true});
+ stage.addEventListener('pointermove',e=>{if(!engine||!e.isPrimary)return;if(drag){engine.turn((e.clientX-drag.x)*.0034,(e.clientY-drag.y)*.0022);drag.x=e.clientX;drag.y=e.clientY;seen=performance.now();wake();return;}if(e.pointerType==='mouse'&&!still){if(engine.handy(station0)){const k=under(e);if(k!==held){if(k<0&&held>=0)since=.7+held*2.3;held=k;}}engine.point(e.clientX/stage.clientWidth*2-1,1-e.clientY/stage.clientHeight*2);wake();}},{passive:true});
  canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);stage.toggleAttribute('data-drag',true);});
  for(const n of['pointerup','pointercancel'] as const)canvas.addEventListener(n,()=>{drag=null;stage.removeAttribute('data-drag');engine?.release();seen=performance.now();wake();});
- stage.addEventListener('pointerleave',()=>engine?.point(0,0));
+ stage.addEventListener('pointerleave',()=>{engine?.point(0,0);if(engine?.handy(station0))held=-1;});
  stage.addEventListener('scroll',()=>{stage.scrollTop=stage.scrollLeft=0;},{passive:true});   // returning to a tab never pushes the picture aside
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fall();});
  measure();progress=wanted();labels();arrive(station(progress).near);count(station(progress).at);wake();

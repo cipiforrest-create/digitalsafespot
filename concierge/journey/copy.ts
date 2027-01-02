@@ -1,6 +1,6 @@
 export type Lang='bs'|'en'|'de';export type Text=Record<Lang,string>;
 /** A tab on an object: its name, what the panel tells, the price line and the page it leads to. icon: shown where phones set the name below the object. */
-export type Pin={name:Text;note?:Text;items?:Record<Lang,string[]>;price?:Text;href?:string;icon?:'voice'|'flow'|'net'|'chart'};
+export type Pin={name:Text;note?:Text;items?:Record<Lang,string[]>;price?:Text;href?:string;icon?:'voice'|'flow'|'net'|'chart';sky?:boolean};
 /** A button: a page (href), another scene (go) or the guided tour. */
 export type Action={label:Text;href?:string;go?:number;tour?:true;look?:'solid'|'ghost'|'link';icon?:'mic'};
 /** One scene of the flight. The camera holds at the ones listed in flight.ts and flies past the others. */
@@ -62,7 +62,8 @@ export const chapters:Chapter[]=[
   {href:'/cinematic-clothes/',name:t('Moda','Fashion','Mode')},{href:'/cinematic-perfume/',name:t('Parfem','Perfume','Parfüm')}]},
  {id:'pogled',place:'left-high',focus:'48% 50%',title:t('Vidite cijeli sistem.','See the whole system.','Sehen Sie das ganze System.'),text:t('Web, sadržaj, pretraga i upiti povezani su na jednom mjestu.','Web, content, search and enquiries, connected in one place.','Web, Inhalte, Suche und Anfragen an einem Ort verbunden.'),
   alt:t('Pogled iz staklenog lifta na paviljon, most i kameni X u fjordu.','The view from a glass lift over the pavilion, the bridge and the stone X in the fjord.','Blick aus einem Glaslift auf Pavillon, Brücke und das steinerne X im Fjord.'),pins:[
-  {href:'/projekti/',name:t('Radovi','Work','Projekte')},{href:'/shop/',name:t('Shop','Shop','Shop')}]},
+  {href:'/projekti/',name:t('Radovi','Work','Projekte')},{href:'/shop/',name:t('Shop','Shop','Shop')},
+  {href:'/o-nama.html',name:t('O nama','About us','Über uns')},{href:'/blog/',name:t('Galaksija znanja','Galaxy of knowledge','Galaxie des Wissens'),sky:true}]},
  {id:'infrastruktura',place:'left-high',focus:'64% 50%',title:t('Infrastruktura rasta za AI eru.','Growth infrastructure for the AI era.','Infrastruktur für Wachstum im KI-Zeitalter.'),
   foot:[{label:check,href:AUDIT,look:'solid'},{label:t('Pogledajte naša web iskustva ↓','Explore our web experiences ↓','Entdecken Sie unsere Web-Erlebnisse ↓'),go:4,look:'ghost'}],
   alt:t('Svemirska stanica u obliku slova X iznad Zemlje pri izlasku sunca.','An X-shaped space station above Earth at sunrise.','Eine X-förmige Raumstation über der Erde bei Sonnenaufgang.'),pins:[

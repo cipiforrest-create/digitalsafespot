@@ -7,7 +7,9 @@ export type Kind=''|'p'|'s'|'v';
 export type Clip={n:number;gop:number;files:Record<Kind,Track>;flow:[number,number,number];pflow:[number,number,number];time:number[];look:number[];rain:[number,number];prain:[number,number];tint?:[number[],number[]]};
 export type Clips=Record<string,Clip>;
 /** A scene's own film while the camera rests: the part of the wide picture it covers (left, top, right, bottom) and, per tab, where its movement starts, where the hand touches (from, to) and where it ends. Without tabs it is one loop. */
-export type Act={n:number;gop:number;files:Record<'s'|'v'|'',Track>;rect:[number,number,number,number];segs?:[number,number,number,number][];rain?:[number,number]};
+export type Act={n:number;gop:number;files:Record<'s'|'v'|'',Track>;rect:[number,number,number,number];segs?:[number,number,number,number][];rain?:[number,number];items?:Item[]};
+/** One object of a scene with a film of its own, for computers with a mouse: first a quiet loop (idle pictures), then its movement, from rest back to rest, and how many seconds it waits before it starts again. */
+export type Item={n:number;gop:number;files:Record<''|'v',Track>;rect:[number,number,number,number];idle:number;pause:number};
 export type Acts=Record<string,Act>;
 type Slot={tex:WebGLTexture;frame:number};
 const decoderFor=(t:Track):VideoDecoderConfig=>({codec:t.codec,codedWidth:t.w,codedHeight:t.h,optimizeForLatency:true,...(t.head?{description:Uint8Array.from(atob(t.head),c=>c.charCodeAt(0))}:{})});
@@ -23,7 +25,7 @@ export async function load(url:string,progress?:(part:number)=>void){
 }
 export class Reel{
  private slots:Slot[]=[];private dec:VideoDecoder|null=null;private next=-1;private aim=0;private way=1;private ahead:number;private offs:number[];private movie:HTMLVideoElement|null=null;private seeking=-1;private url='';dead=false;
- constructor(private gl:WebGL2RenderingContext,readonly clip:Clip|Act,private track:Track,private data:Uint8Array,private direct:boolean,readonly flow:Int8Array,private room:number){
+ constructor(private gl:WebGL2RenderingContext,readonly clip:Clip|Act|Item,private track:Track,private data:Uint8Array,private direct:boolean,readonly flow:Int8Array,private room:number){
   this.ahead=Math.max(3,Math.floor(room/3));this.offs=[];let o=track.at;for(const s of track.sizes){this.offs.push(o);o+=s;}
  }
  /** Memory for pictures is taken only when it is needed. */
@@ -46,8 +48,8 @@ export class Reel{
   const n=this.clip.n,f0=Math.min(n-1,Math.floor(at));this.aim=at;if(way)this.way=Math.sign(way);
   const list=[f0,Math.min(n-1,f0+1)];for(let k=1;k<=ahead;k++){const f=this.way>0?f0+1+k:f0-k;if(f>=0&&f<n)list.push(f);}
   const now=performance.now();
-  for(let round=0;round<2;round++){
-   const miss=list.find(f=>!this.has(f)&&f!==this.seeking&&!(this.direct&&now-(this.sent.get(f)??-1e9)<700));   // on its way already: ask for the next one
+  for(let round=0;round<4;round++){
+   const miss=list.find(f=>!this.has(f)&&f!==this.seeking&&!(this.direct&&now-(this.sent.get(f)??-1e9)<1200));   // on its way already: ask for the next one
    if(miss===undefined){const f=this.next;if(this.direct&&this.dec&&!this.calm(at)&&f>f0&&f<Math.min(n,f0+14)&&this.dec.decodeQueueSize<4){this.feed(this.dec,f);this.sent.set(f,now);}return;}   // decoders hold back their last pictures until more arrive
    if(!this.direct){this.seek(list.find(f=>!this.has(f))!);return;}
    const d=this.dec&&this.dec.state==='configured'?this.dec:this.open();if(d.decodeQueueSize>this.clip.gop)return;
